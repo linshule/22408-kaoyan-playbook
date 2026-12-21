@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>L00 序章 · 系统全景与八大母题 · 408 大纲系统贯通</title>
+<script>
+try {
+  const p = JSON.parse(localStorage.getItem('kaoyan408_prefs_v1') || '{}');
+  if (p.theme) document.documentElement.setAttribute('data-theme', p.theme);
+  if (p.fontSize) document.documentElement.style.setProperty('--reader-font-size', p.fontSize);
+  if (p.maxWidth) document.documentElement.style.setProperty('--reader-max-width', p.maxWidth);
+} catch(e) {}
+</script>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-slug="L00" data-badge="L00">
+<div class="read-progress" id="read-progress"></div>
+<div class="app-shell">
+  
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-brand">
+    <div class="brand-row">
+      <a class="brand-title" href="index.html">
+        <span class="brand-logo">408</span>
+        <span>系统贯通 · 冲刺台</span>
+      </a>
+    </div>
+    <div class="sidebar-status">
+      <div class="countdown-row">
+        <span class="countdown-badge js-countdown">距初试 17 天</span>
+        <span>已掌握 <strong class="js-mastery-count">0 / 29</strong></span>
+      </div>
+      <div class="mastery-bar-track"><div class="mastery-bar-fill"></div></div>
+    </div>
+  </div>
+  <nav class="sidebar-scroll" aria-label="课程目录">
+    <a class="nav-home-link " href="index.html">🏠 考前冲刺总控台 (主页)</a>
+    <div class="nav-group"><div class="nav-group-title"><span>考前防爆四件套 &amp; 序章</span></div><a class="nav-item " href="00-master.html" data-slug="00-master"><span class="nav-code">00</span><span class="nav-label">总控手册 · 16讲总纲与覆盖矩阵</span><span class="nav-badges"><span class="nav-done-dot">✓</span></span></a><a class="nav-item " href="01-blindspots.html" data-slug="01-blindspots"><span class="nav-code">01</span><span class="nav-label">零考与极少考防爆红宝书</span><span class="nav-badges"><span title="3项零考警报">🚨</span><span class="nav-done-dot">✓</span></span></a><a class="nav-item " href="02-pitfalls.html" data-slug="02-pitfalls"><span class="nav-code">02</span><span class="nav-label">官方口径·勘误·个人避坑</span><span class="nav-badges"><span class="nav-done-dot">✓</span></span></a><a class="nav-item " href="03-cheatsheet.html" data-slug="03-cheatsheet"><span class="nav-code">03</span><span class="nav-label">48h公式·端口·大题模板</span><span class="nav-badges"><span class="nav-done-dot">✓</span></span></a><a class="nav-item active" href="L00.html" data-slug="L00"><span class="nav-code">L00</span><span class="nav-label">序章 · 系统全景与八大母题</span><span class="nav-badges"><span class="nav-done-dot">✓</span></span></a></div><div class="nav-group"><div class="nav-group-title"><span>横向语言 · 数据结构 (45分)</span></div><a class="nav-item " href="L01-P1.html" data-slug="L01-P1"><span class="nav-code">L01-P1</span><span class="nav-label">内存模型·顺序表·链表</span><span class="nav-badges"><span title="1项零考警报">🚨</span><span class="nav-done-dot">✓</span></span></a><a class="nav-item " href="L01-P2.html" data-slug="L01-P2"><span class="nav-code">L01-P2</span><span class="nav-label">栈与队列</span><span class="nav-badges"><span title="1项零考警报">🚨</span><span class="nav-done-dot">✓</span></span></a><a class="nav-item " href="L01-P3.html" data-slug="L01-P3"><span class="nav-code">L01-P3</span><span class="nav-label">栈的应用与卡特兰数</span><span class="nav-badges"><span class="nav-done-dot">✓</span></span></a><a class="nav-item " href="L01-P4.html" data-slug="L01-P4"><span class="nav-code">L01-P4</span><span class="nav-label">数组·特殊矩阵·KMP</span><span class="nav-badges"><span title="1项极少考预警">⚠️</span><span class="nav-done-dot">✓</span></span></a><a class="nav-item " href="L02-P1.html" data-slug="L02-P1"><span class="nav-code">L02-P1</span><span class="nav-label">二叉树性质与线索化</span><span class="nav-badges"><span title="1项零考警报">🚨</span><span class="nav-done-dot">✓</span></span></a><a class="nav-item " href="L02-P2.html" data-slug="L02-P2"><span class="nav-code">L02-P2</span><span class="nav-label">树森林·哈夫曼·并查集·堆</span><span class="nav-badges"><span title="1项零考警报">🚨</span><span class="nav-done-dot">✓</span></span></a><a class="nav-item " href="L02-P3.html" data-slug="L02-P3"><span class="nav-code">L02-P3</span><span class="nav-label">图存储·BFS/DFS·拓扑</span><span class="nav-badges"><span title="1项零考警报">🚨</span><span class="nav-done-dot">✓</span></span></a><a class="nav-item " href="L02-P4.html" data-slug="L02-P4"><span class="nav-code">L02-P4</span><span class="nav-label">MST·最短路·拓扑·关键路径</span><span class="nav-badges"><span title="2项极少考预警">⚠️</span><span class="nav-done-dot">✓</span></span></a><a class="nav-item " href="L03-P1.html" data-slug="L03-P1"><span class="nav-code">L03-P1</span><span class="nav-label">折半·BST·AVL·红黑树</span><span class="nav-badges"><span title="1项零考警报">🚨</span><span class="nav-done-dot">✓</span></span></a><a class="nav-item " href="L03-P2.html" data-slug="L03-P2"><span class="nav-code">L03-P2</span><span class="nav-label">B/B+树与散列表</span><span class="nav-badges"><span title="1项零考警报">🚨</span><span class="nav-done-dot">✓</span></span></a><a class="nav-item " href="L03-P3.html" data-slug="L03-P3"><span class="nav-code">L03-P3</span><span class="nav-label">九大内部排序与堆应用</span><span class="nav-badges"><span title="1项极少考预警">⚠️</span><span class="nav-done-dot">✓</span></span></a><a class="nav-item " href="L03-P4.html" data-slug="L03-P4"><span class="nav-code">L03-P4</span><span class="nav-label">败者树与外部排序</span><span class="nav-badges"><span title="1项零考警报">🚨</span><span class="nav-done-dot">✓</span></span></a></div><div class="nav-group"><div class="nav-group-title"><span>计算层 · 组成原理 (45分)</span></div><a class="nav-item " href="L04.html" data-slug="L04"><span class="nav-code">L04</span><span class="nav-label">数制·补码·乘除·IEEE754</span><span class="nav-badges"><span title="1项零考警报">🚨</span><span class="nav-done-dot">✓</span></span></a><a class="nav-item " href="L05.html" data-slug="L05"><span class="nav-code">L05</span><span class="nav-label">指令系统与机器级代码</span><span class="nav-badges"><span title="2项极少考预警">⚠️</span><span class="nav-done-dot">✓</span></span></a><a class="nav-item " href="L06.html" data-slug="L06"><span class="nav-code">L06</span><span class="nav-label">CPU数据通路与指令流水线</span><span class="nav-badges"><span title="2项极少考预警">⚠️</span><span class="nav-done-dot">✓</span></span></a></div><div class="nav-group"><div class="nav-group-title"><span>存储层 · 计组×OS交界</span></div><a class="nav-item " href="L07.html" data-slug="L07"><span class="nav-code">L07</span><span class="nav-label">存储层次·Cache·TLB</span><span class="nav-badges"><span title="1项零考警报">🚨</span><span class="nav-done-dot">✓</span></span></a><a class="nav-item " href="L08.html" data-slug="L08"><span class="nav-code">L08</span><span class="nav-label">虚存·多级页表·页面置换</span><span class="nav-badges"><span title="1项零考警报">🚨</span><span class="nav-done-dot">✓</span></span></a></div><div class="nav-group"><div class="nav-group-title"><span>资源层 · 操作系统 (35分)</span></div><a class="nav-item " href="L09.html" data-slug="L09"><span class="nav-code">L09</span><span class="nav-label">进程·线程·CPU调度</span><span class="nav-badges"><span title="4项零考警报">🚨</span><span class="nav-done-dot">✓</span></span></a><a class="nav-item " href="L10.html" data-slug="L10"><span class="nav-code">L10</span><span class="nav-label">PV同步互斥与死锁</span><span class="nav-badges"><span title="3项极少考预警">⚠️</span><span class="nav-done-dot">✓</span></span></a><a class="nav-item " href="L11.html" data-slug="L11"><span class="nav-code">L11</span><span class="nav-label">文件·磁盘·IO与计组总线</span><span class="nav-badges"><span title="3项零考警报">🚨</span><span class="nav-done-dot">✓</span></span></a></div><div class="nav-group"><div class="nav-group-title"><span>通信层 · 计算机网络 (25分)</span></div><a class="nav-item " href="L12.html" data-slug="L12"><span class="nav-code">L12</span><span class="nav-label">体系结构·物理层·链路层</span><span class="nav-badges"><span title="1项零考警报">🚨</span><span class="nav-done-dot">✓</span></span></a><a class="nav-item " href="L13.html" data-slug="L13"><span class="nav-code">L13</span><span class="nav-label">网络层·IP·路由·组播移动IP</span><span class="nav-badges"><span title="2项零考警报">🚨</span><span class="nav-done-dot">✓</span></span></a><a class="nav-item " href="L14.html" data-slug="L14"><span class="nav-code">L14</span><span class="nav-label">传输层·UDP·TCP与拥塞控制</span><span class="nav-badges"><span title="1项零考警报">🚨</span><span class="nav-done-dot">✓</span></span></a><a class="nav-item " href="L15.html" data-slug="L15"><span class="nav-code">L15</span><span class="nav-label">应用层与408全科统合</span><span class="nav-badges"><span title="1项零考警报">🚨</span><span class="nav-done-dot">✓</span></span></a></div>
+  </nav>
+</aside>
+<div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+  <div class="main-wrap">
+    
+<header class="topbar">
+  <div class="topbar-left">
+    <button type="button" class="icon-btn" id="btn-sidebar-toggle" title="折叠/展开目录">☰ 目录</button>
+    <span class="topbar-crumb">L00 · 序章 · 系统全景与八大母题</span>
+  </div>
+  <div class="topbar-right">
+    <button type="button" class="search-trigger" id="btn-open-search">
+      <span>🔍 全库/真题检索</span>
+      <span class="kbd">Ctrl+K</span>
+    </button>
+    
+      <button type="button" class="pill-btn" id="btn-toggle-blindspots" title="仅显示零考/极少考盲区与个人踩坑">🚨 只看盲区/踩坑</button>
+      <button type="button" class="pill-btn" id="btn-toggle-recall" title="遮盖答案与结论进行主动回忆">🧠 自测遮罩</button>
+      <button type="button" class="pill-btn" id="btn-toggle-mastery">○ 标记已掌握</button>
+
+    <div class="theme-seg" role="group" aria-label="阅读主题">
+      <button type="button" data-set-theme="light" title="晴空纸墨 (日间)">☀️ 日间</button>
+      <button type="button" data-set-theme="sepia" title="护眼羊皮 (暖纸)">📜 护眼</button>
+      <button type="button" data-set-theme="dark" title="深夜暗夜">🌙 暗夜</button>
+    </div>
+    <div class="popover-wrap">
+      <button type="button" class="icon-btn" id="btn-bookmarks">★ 收藏 (<span class="js-bm-count">0</span>)</button>
+      <div class="popover-panel" id="popover-bookmarks" style="width:330px;max-height:420px;overflow-y:auto;">
+        <div class="pop-label">重点收藏书签</div>
+        <div id="bookmarks-list"></div>
+      </div>
+    </div>
+    <div class="popover-wrap">
+      <button type="button" class="icon-btn" id="btn-settings" title="阅读排版设置">Aa 设置</button>
+      <div class="popover-panel" id="popover-settings">
+        <div class="pop-row">
+          <span class="pop-label">正文字号</span>
+          <div class="pop-btn-row">
+            <button type="button" class="pill-btn" data-set-font="15px">紧凑</button>
+            <button type="button" class="pill-btn" data-set-font="16px">标准</button>
+            <button type="button" class="pill-btn" data-set-font="17.5px">大字</button>
+          </div>
+        </div>
+        <div class="pop-row">
+          <span class="pop-label">阅读栏宽度</span>
+          <div class="pop-btn-row">
+            <button type="button" class="pill-btn" data-set-width="880px">标准专注</button>
+            <button type="button" class="pill-btn" data-set-width="1140px">宽屏表格</button>
+          </div>
+        </div>
+        <div class="pop-row">
+          <span class="pop-label">复习进度备份</span>
+          <div class="pop-btn-row">
+            <button type="button" class="pill-btn" id="btn-export-progress">⬇ 导出 JSON</button>
+            <button type="button" class="pill-btn" id="btn-import-progress">⬆ 导入恢复</button>
+            <input type="file" id="input-import-progress" accept=".json" hidden>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+    <div class="content-body">
+      <main class="article-wrap">
+        <article class="article-card">
+          <div class="doc-hero">
+            <div class="doc-badges"><span class="doc-badge primary">L00 · 全局</span><span class="doc-badge">约 10,636 字 · 预计 24 分钟</span></div>
+          </div>
+          <div class="mode-banner blindspot-banner">
+            <span>🚨 当前处于【只看盲区 / 踩坑】视图：已过滤常规内容，仅保留零考警报、极少考预警与个人实考踩坑。</span>
+            <div class="mode-banner-actions">
+              <button type="button" class="pill-btn" id="btn-reset-filter">恢复完整讲义</button>
+            </div>
+          </div>
+          <div class="mode-banner recall-banner">
+            <span>🧠 当前处于【主动回忆自测】模式：真题结论、口径对撞与老师自问自答已遮盖，先思考再点击揭晓。</span>
+            <div class="mode-banner-actions">
+              <button type="button" class="pill-btn" id="btn-recall-reveal-all">👁️ 全部揭晓</button>
+              <button type="button" class="pill-btn" id="btn-recall-hide-all">🙈 全部遮盖</button>
+            </div>
+          </div>
+          <div class="md-body" id="doc-md-body">
+            <h1 id="top">L00 · 序章：408 的系统全景与八条母题（v2.0 考前不看教材总复习导读）</h1>
+<blockquote>
+<p><strong>本讲定位</strong>：整套「408 考前不看教材终极总复习体系」的系统地基与防过拟合心法总纲。读完本序章（约 15 分钟），后面 24 份讲义（<code>L01-P1</code>~<code>L15</code>）的因果架构、799 道 2009–2025 真题挂载逻辑与零考盲区预警将全部严丝合缝地扣在一起。
+<strong>考前冲刺直达三件套</strong>：<a href="01-blindspots.html">01 零考与极少考高危盲区红宝书</a> ｜ <a href="02-pitfalls.html">02 408官方口径与个人避坑总录</a> ｜ <a href="03-cheatsheet.html">03 公式常数与八大母题大题模板</a></p>
+</blockquote>
+<hr/>
+<h2 id="一-本讲坐标"><span class="heading-text">一、本讲坐标</span><span class="heading-tools"><button class="bm-btn" data-bm-doc="L00 · 序章 · 系统全景与八大母题" data-bm-title="一、本讲坐标" data-bm-url="L00.html#一-本讲坐标" type="button">☆ 收藏</button></span></h2>
+<p>这一讲不在纵向栈的任何一层，它在<strong>栈的外面</strong>——是那张把四科叠在一起的图本身。</p>
+<div class="code-card"><div class="code-card-head"><span>TEXT</span><button class="copy-btn" type="button">复制</button></div><pre><code>向上：L01~L15，每一讲都会回到这里认领自己的位置
+向下：无（这是地基）
+</code></pre></div><hr/>
+<h2 id="二-先诊断-你现在的状态到底缺什么"><span class="heading-text">二、先诊断：你现在的状态到底缺什么</span><span class="heading-tools"><button class="bm-btn" data-bm-doc="L00 · 序章 · 系统全景与八大母题" data-bm-title="二、先诊断：你现在的状态到底缺什么" data-bm-url="L00.html#二-先诊断-你现在的状态到底缺什么" type="button">☆ 收藏</button></span></h2>
+<p>四科分类真题你已经刷通关了。这意味着什么？意味着你手里有一张<strong>按考点索引的地图</strong>：</p>
+<blockquote>
+<p>「Cache 映射方式」→ 我知道三道选择题的套路<br/>
+「银行家算法」→ 我知道怎么算安全序列<br/>
+「三次握手」→ 我知道为什么不能两次</p>
+</blockquote>
+<p>这张地图很值钱。但它有一个隐含假设：</p>
+<blockquote>
+<p><strong>每年的题，都是既有考点的重新组合。</strong></p>
+</blockquote>
+<p>这个假设在 2009~2019 年基本成立。2020 年以后开始松动。原因不神秘：<strong>命题人也知道有人在刷分类题本</strong>。他们防刷题的办法不是换知识点（换不了，大纲就那 100 多个条目），而是<strong>换场景</strong>：</p>
+<ul>
+<li>同一个「虚拟地址转换」，以前问"给定页表求物理地址"，现在问"TLB 和 Cache 同时缺失时，谁先被访问、要访存几次"</li>
+<li>同一个「滑动窗口」，以前问"发送窗口大小是多少"，现在问"如果接收方窗口为 0 而发送方还有数据要发，会发生什么"</li>
+<li>同一个「DMA」，以前问"周期挪用是挪用谁的周期"，现在问"如果把 DMA 和中断放在同一条总线事务里比较，谁更适合作业系统 I/O 的主力"</li>
+</ul>
+<p>这些题，<strong>知识点你都会，但你还是会卡</strong>。为什么？</p>
+<p>因为它们考的不是"你记不记得这个点"，而是"<strong>你知不知道这个点为什么必须长成这样</strong>"。</p>
+<p>打个比方。分类刷题像是背下了"从家到学校有 5 条路，分别怎么走"。过拟合就是你把这 5 条路的路名、每个红绿灯的位置都背熟了。但考试那天封了一条路，你就傻了。而真正吃透的人是知道<strong>这片城区是网格状布局、主干道是南北向</strong>——他不需要背路，他能现场推。</p>
+<p>这一讲要给你的，就是"这片城区是网格状布局"这个认知。</p>
+<hr/>
+<h2 id="三-第一层认知-四科不是四门课-是一条栈"><span class="heading-text">三、第一层认知：四科不是四门课，是一条栈</span><span class="heading-tools"><button class="bm-btn" data-bm-doc="L00 · 序章 · 系统全景与八大母题" data-bm-title="三、第一层认知：四科不是四门课，是一条栈" data-bm-url="L00.html#三-第一层认知-四科不是四门课-是一条栈" type="button">☆ 收藏</button></span></h2>
+<h3 id="3-1-把它们摞起来"><span class="heading-text">3.1 把它们摞起来</span><span class="heading-tools"><button class="bm-btn" data-bm-doc="L00 · 序章 · 系统全景与八大母题" data-bm-title="3.1 把它们摞起来" data-bm-url="L00.html#3-1-把它们摞起来" type="button">☆ 收藏</button></span></h3>
+<p>先问一个最朴素的问题：<strong>一台计算机到底在干什么？</strong></p>
+<p>它在做一件事：<strong>把一个想法（比如"算出 1 到 100 的和"）变成硅片里的电平变化，再把结果变回人能看懂的东西。</strong></p>
+<p>这个"翻译"过程太长了，长到没人能一次想清楚。所以人类把它切成了一段一段，每段找一个"代言人"：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align:left">这一段在翻译什么</th>
+<th style="text-align:left">代言人</th>
+<th style="text-align:left">408 里的科目</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">想法 → 机器能执行的步骤序列</td>
+<td style="text-align:left">汇编/编译器</td>
+<td style="text-align:left">计组 4 章（机器级代码）</td>
+</tr>
+<tr>
+<td style="text-align:left">步骤序列 → 电信号在电路里跑</td>
+<td style="text-align:left">ISA + 微架构</td>
+<td style="text-align:left">计组 5 章</td>
+</tr>
+<tr>
+<td style="text-align:left">运算结果 → 存在哪儿、下次去哪儿取</td>
+<td style="text-align:left">存储层次</td>
+<td style="text-align:left">计组 3 章 + OS 3 章</td>
+</tr>
+<tr>
+<td style="text-align:left">一条程序独占机器 → 多条程序分着用</td>
+<td style="text-align:left">操作系统</td>
+<td style="text-align:left">OS 1/2/4/5 章</td>
+</tr>
+<tr>
+<td style="text-align:left">一台机器 → 成千上万台机器连成一张网</td>
+<td style="text-align:left">网络协议栈</td>
+<td style="text-align:left">计网 6 章</td>
+</tr>
+<tr>
+<td style="text-align:left">一堆数据 → 摆成什么形状才处理得快</td>
+<td style="text-align:left">数据结构</td>
+<td style="text-align:left">DS 全部</td>
+</tr>
+</tbody>
+</table></div>
+<p>摞起来就是这条栈：</p>
+<div class="code-card"><div class="code-card-head"><span>TEXT</span><button class="copy-btn" type="button">复制</button></div><pre><code>应用层协议   DNS / FTP / 邮件 / HTTP                        ← 计网 6
+传输层       TCP / UDP                                      ← 计网 5
+网络层       IP / 路由 / 转发                                ← 计网 4
+链路层       成帧 / 差错控制 / 介质访问 / 交换机              ← 计网 3
+物理层       信号 / 编码 / 介质 / 中继器                      ← 计网 2
+────────────────────── 机器与机器之间 ──────────────────────
+文件与 I/O   文件系统 / 缓冲 / 磁盘调度 / 总线 / DMA          ← OS 4/5 + 计组 6
+内存与进程   虚存 / 调度 / 同步 / 死锁                        ← OS 1/2/3
+────────────────────── 程序与程序之间 ──────────────────────
+指令系统     ISA：指令格式 / 寻址 / 机器级代码                ← 计组 4
+微架构       CPU / 数据通路 / 流水线 / 异常中断               ← 计组 5
+存储层次     Cache / 主存 / 磁盘 / TLB                        ← 计组 3
+数据表示     补码 / IEEE754 / 运算电路                        ← 计组 2
+────────────────────── 门与线之间 ──────────────────────────
+        硅 + 电磁波（考纲外，408 不考）
+</code></pre></div><h3 id="3-2-为什么这个图比教材目录有用"><span class="heading-text">3.2 为什么这个图比教材目录有用</span><span class="heading-tools"><button class="bm-btn" data-bm-doc="L00 · 序章 · 系统全景与八大母题" data-bm-title="3.2 为什么这个图比教材目录有用" data-bm-url="L00.html#3-2-为什么这个图比教材目录有用" type="button">☆ 收藏</button></span></h3>
+<p>因为<strong>408 的大题，几乎全部出在接缝上</strong>。</p>
+<p>我把近十几年的大题按接缝归了一下类，你自己看看对不对得上：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align:left">接缝</th>
+<th style="text-align:left">典型大题</th>
+<th style="text-align:left">考的是"两层怎么对接"</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">ISA ↔ 微架构</td>
+<td style="text-align:left">给一条指令，写出各周期的微操作、需要几个时钟</td>
+<td style="text-align:left">一条指令怎么被拆成硬件动作</td>
+</tr>
+<tr>
+<td style="text-align:left">存储层次 ↔ 微架构</td>
+<td style="text-align:left">给地址序列，求 Cache 命中率、总访问时间</td>
+<td style="text-align:left">一次访存到底走了几站</td>
+</tr>
+<tr>
+<td style="text-align:left">虚存（软）↔ 页表/TLB（硬）</td>
+<td style="text-align:left">给页大小、页表项大小、地址位数，求页表占几页、访问几次内存</td>
+<td style="text-align:left">软件的分页和硬件的地址转换怎么对上</td>
+</tr>
+<tr>
+<td style="text-align:left">文件系统（软）↔ 磁盘（硬）</td>
+<td style="text-align:left">给 inode 结构求最大文件大小；给磁道请求序列求调度总时间</td>
+<td style="text-align:left">逻辑文件怎么落到物理扇区</td>
+</tr>
+<tr>
+<td style="text-align:left">相邻协议层</td>
+<td style="text-align:left">给一个 HTTP 请求，从 DNS 到 ARP 到帧，问全过程各层加了什么头</td>
+<td style="text-align:left">封装/解封装的每一层职责</td>
+</tr>
+<tr>
+<td style="text-align:left">进程 ↔ CPU</td>
+<td style="text-align:left">PV 操作题、调度算法题</td>
+<td style="text-align:left">并发的软件语义怎么用硬件原语实现</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>可操作的结论</strong>：你复习任何一个知识点时，都要能回答"<strong>它上面接谁、下面接谁、中间传的是什么</strong>"。
+答不上来，说明你只记住了它的名字，没记住它的位置。</p>
+</blockquote>
+<h3 id="3-3-一个示范-拿-一次访存-走完全栈"><span class="heading-text">3.3 一个示范：拿"一次访存"走完全栈</span><span class="heading-tools"><button class="bm-btn" data-bm-doc="L00 · 序章 · 系统全景与八大母题" data-bm-title='3.3 一个示范：拿"一次访存"走完全栈' data-bm-url="L00.html#3-3-一个示范-拿-一次访存-走完全栈" type="button">☆ 收藏</button></span></h3>
+<p>这是 408 里最能体现"系统"的一道隐形主线，几乎每年都换个马甲考。我把它走一遍，你就明白"位置感"是什么：</p>
+<ol>
+<li><strong>CPU 要执行 <code>load r1, [x]</code></strong>（ISA 层）→ 指令里的 <code>x</code> 是<strong>虚拟地址</strong>。</li>
+<li><strong>微架构</strong>把它送进 MMU（存储层次层）→ 先查 <strong>TLB</strong>。TLB 命中 → 直接拿到物理页框号；不命中 → 走<strong>页表</strong>（可能是多级，每级一次访存）。</li>
+<li>页表项若有效位为 0 → <strong>缺页异常</strong>（这已经是 OS 的地盘）→ OS 的缺页处理程序去<strong>磁盘</strong>取页、按<strong>置换算法</strong>选一个牺牲页、必要时<strong>写回</strong>、更新页表、再重新执行这条指令。</li>
+<li>拿到物理地址后 → 查 <strong>Cache</strong>（直接/组相联/全相联）。命中 → 若干个周期返回；不命中 → 访问<strong>主存</strong>，并按写策略决定要不要写回。</li>
+<li>如果这一页在磁盘上，还要经过 <strong>DMA + 中断</strong>（计组 6 章 + OS 5 章）才能搬进内存。</li>
+<li>如果这个 <code>x</code> 其实是一个<strong>网络文件</strong>（NFS），那还要串到<strong>网络协议栈</strong>去（计网）——这一步 408 不考，但存在。</li>
+</ol>
+<p>你看，一条 <code>load</code> 指令，穿过了四科。<strong>这就是系统视角</strong>。分类刷题的时候，这 6 步被切成了 6 道互不相干的题；现在你知道它们是同一条路上不同的收费站。</p>
+<hr/>
+<h2 id="四-第二层认知-ds-是横向的-形状语言"><span class="heading-text">四、第二层认知：DS 是横向的"形状语言"</span><span class="heading-tools"><button class="bm-btn" data-bm-doc="L00 · 序章 · 系统全景与八大母题" data-bm-title='四、第二层认知：DS 是横向的"形状语言"' data-bm-url="L00.html#四-第二层认知-ds-是横向的-形状语言" type="button">☆ 收藏</button></span></h2>
+<p>上一节说 DS 是"一堆数据摆成什么形状"。注意它不是栈里的某一层，它是<strong>横着穿过所有层的</strong>。</p>
+<p>为什么？因为每一层都要存"一堆东西"，而"怎么摆"直接决定快慢：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align:left">层</th>
+<th style="text-align:left">摆法</th>
+<th style="text-align:left">为什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">数据表示</td>
+<td style="text-align:left">定长位串、数组</td>
+<td style="text-align:left">硬件要能批量并行处理</td>
+</tr>
+<tr>
+<td style="text-align:left">存储层次</td>
+<td style="text-align:left">组相联 = 分桶 + 桶内随便放</td>
+<td style="text-align:left">直接映射太死（冲突多），全相联太贵（比较器多），折中</td>
+</tr>
+<tr>
+<td style="text-align:left">CPU</td>
+<td style="text-align:left">栈（调用栈）、队列（取指缓冲）</td>
+<td style="text-align:left">后进先出的嵌套、先进先出的顺序</td>
+</tr>
+<tr>
+<td style="text-align:left">进程</td>
+<td style="text-align:left">队列（就绪/阻塞）、树（父子进程）</td>
+<td style="text-align:left">排队、层次</td>
+</tr>
+<tr>
+<td style="text-align:left">内存</td>
+<td style="text-align:left">多级表、位图</td>
+<td style="text-align:left">稀疏映射、位级分配</td>
+</tr>
+<tr>
+<td style="text-align:left">文件</td>
+<td style="text-align:left">树（目录）、索引（inode）</td>
+<td style="text-align:left">层次命名、随机访问</td>
+</tr>
+<tr>
+<td style="text-align:left">网络</td>
+<td style="text-align:left">队列（缓冲）、图（拓扑）、Trie（前缀）、哈希（转发表）</td>
+<td style="text-align:left">排队、连通、最长前缀</td>
+</tr>
+<tr>
+<td style="text-align:left">死锁</td>
+<td style="text-align:left">图（资源分配图）</td>
+<td style="text-align:left">循环等待就是环</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>一句话</strong>：DS 的 45 分不是"另一门课"，它是后面三科的<strong>词汇表</strong>。
+你如果 DS 只是"会写代码"，那后面遇到「B+ 树索引」「Trie 做最长前缀匹配」「资源分配图判环」，你就只能硬背结论。</p>
+</blockquote>
+<hr/>
+<h2 id="五-第三层认知-八条母题"><span class="heading-text">五、第三层认知：八条母题</span><span class="heading-tools"><button class="bm-btn" data-bm-doc="L00 · 序章 · 系统全景与八大母题" data-bm-title="五、第三层认知：八条母题" data-bm-url="L00.html#五-第三层认知-八条母题" type="button">☆ 收藏</button></span></h2>
+<p>这是本讲的核心。下面 8 条，是我把 408 全部条目反复归约之后剩下的"生成规则"。</p>
+<p><strong>判断标准很简单</strong>：一条母题如果只能解释一个科目，它就不是母题。所以每一条我都给四科的同构例证——你能感觉到"这是同一件事"，才算真懂。</p>
+<h3 id="m1-抽象与分层"><span class="heading-text">M1 抽象与分层</span><span class="heading-tools"><button class="bm-btn" data-bm-doc="L00 · 序章 · 系统全景与八大母题" data-bm-title="M1 抽象与分层" data-bm-url="L00.html#m1-抽象与分层" type="button">☆ 收藏</button></span></h3>
+<blockquote>
+<p><strong>内核：每层只承诺接口，隐藏实现。层内可以随便换，只要接口不变。</strong></p>
+</blockquote>
+<ul>
+<li><strong>DS</strong>：线性表的"逻辑结构"和"存储结构"分开——你可以用数组也可以用链表，用的人只关心"能插入、能删除"。</li>
+<li><strong>CO</strong>：同一条 <code>add</code> 指令，Intel 和 ARM 内部电路完全不同，但程序员看到的语义一样。这就是 <strong>ISA 是契约</strong>：上面是软件，下面是微架构，中间只认契约。</li>
+<li><strong>OS</strong>：进程是 CPU 的抽象（你不用管寄存器怎么切）、虚拟地址是内存的抽象（你不用管物理内存在哪）、文件是磁盘的抽象（你不用管扇区）。</li>
+<li><strong>CN</strong>：TCP 只承诺"可靠字节流"，不管下面走的是光纤还是 WiFi。</li>
+</ul>
+<p><strong>判据</strong>：看到"如果不分层会怎样"、"新增一层会付出什么代价"，就是 M1。</p>
+<h3 id="m2-命名与间接"><span class="heading-text">M2 命名与间接</span><span class="heading-tools"><button class="bm-btn" data-bm-doc="L00 · 序章 · 系统全景与八大母题" data-bm-title="M2 命名与间接" data-bm-url="L00.html#m2-命名与间接" type="button">☆ 收藏</button></span></h3>
+<blockquote>
+<p><strong>内核：名字和位置之间永远隔着一张表。表怎么查，决定系统多快。</strong></p>
+</blockquote>
+<p>这是 408 里出现频率最高的一条，几乎每个大题都在考它。</p>
+<ul>
+<li><strong>CO</strong>：虚拟地址 →（<strong>页表</strong>）→ 物理地址 →（<strong>Cache 映射</strong>）→ 具体行</li>
+<li><strong>OS</strong>：文件名 →（<strong>目录项</strong>）→ inode →（<strong>索引块</strong>）→ 磁盘块</li>
+<li><strong>OS</strong>：逻辑地址 →（<strong>段表 + 页表</strong>）→ 物理地址</li>
+<li><strong>CN</strong>：域名 →（<strong>DNS</strong>）→ IP →（<strong>路由表</strong>）→ 下一跳 →（<strong>ARP 表</strong>）→ MAC →（<strong>交换机 MAC 表</strong>）→ 端口</li>
+<li><strong>DS</strong>：关键字 →（<strong>哈希函数</strong>）→ 桶；关键字 →（<strong>比较树</strong>）→ 结点</li>
+</ul>
+<p><strong>判据</strong>：看到"查表""映射""转换""解析""索引"，就是 M2。而且<strong>凡是问"要访问几次表/几次内存"，都是 M2 的量化版</strong>。</p>
+<h3 id="m3-局部性"><span class="heading-text">M3 局部性</span><span class="heading-tools"><button class="bm-btn" data-bm-doc="L00 · 序章 · 系统全景与八大母题" data-bm-title="M3 局部性" data-bm-url="L00.html#m3-局部性" type="button">☆ 收藏</button></span></h3>
+<blockquote>
+<p><strong>内核：访问不是均匀分布的。既然有偏，就把"随机"改造成"顺序"，把"远"改造成"近"。</strong></p>
+</blockquote>
+<p>给它一个数字，你才知道它多狠。</p>
+<p>设 Cache 命中时间 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn></mrow><annotation encoding="application/x-tex">1</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span></span> 个周期，缺失代价 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>100</mn></mrow><annotation encoding="application/x-tex">100</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">100</span></span></span></span></span> 个周期：</p>
+<p><div class="math-display"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext>AMAT</mtext><mo>=</mo><mi>h</mi><mo>×</mo><mn>1</mn><mo>+</mo><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>h</mi><mo stretchy="false">)</mo><mo>×</mo><mn>100</mn></mrow><annotation encoding="application/x-tex">\text{AMAT} = h \times 1 + (1-h)\times 100</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord text"><span class="mord">AMAT</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7778em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">h</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">h</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">100</span></span></span></span></span></div></p>
+<ul>
+<li>命中率 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>=</mo><mn>0.95</mn></mrow><annotation encoding="application/x-tex">h = 0.95</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal">h</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0.95</span></span></span></span></span> → <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext>AMAT</mtext><mo>=</mo><mn>0.95</mn><mo>+</mo><mn>5</mn><mo>=</mo><mn>5.95</mn></mrow><annotation encoding="application/x-tex">\text{AMAT} = 0.95 + 5 = 5.95</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord text"><span class="mord">AMAT</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">0.95</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">5</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">5.95</span></span></span></span></span> 周期</li>
+<li>命中率 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>=</mo><mn>0.90</mn></mrow><annotation encoding="application/x-tex">h = 0.90</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal">h</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0.90</span></span></span></span></span> → <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext>AMAT</mtext><mo>=</mo><mn>0.90</mn><mo>+</mo><mn>10</mn><mo>=</mo><mn>10.9</mn></mrow><annotation encoding="application/x-tex">\text{AMAT} = 0.90 + 10 = 10.9</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord text"><span class="mord">AMAT</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">0.90</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">10</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">10.9</span></span></span></span></span> 周期</li>
+</ul>
+<p><strong>命中率只掉了 5 个百分点，平均访存时间几乎翻倍。</strong></p>
+<p>这说明什么？说明"最后那几个百分点的命中率"最值钱。而提升命中率的唯一武器，就是局部性——<strong>时间局部性</strong>（刚用过的东西还会用）和<strong>空间局部性</strong>（用了这个，旁边那个大概率也要用）。</p>
+<p>四科的同构：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align:left">科目</th>
+<th style="text-align:left">局部性怎么体现</th>
+<th style="text-align:left">命中的是什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">CO</td>
+<td style="text-align:left">Cache 一次搬一整个块（不是搬一个字）</td>
+<td style="text-align:left">空间局部性</td>
+</tr>
+<tr>
+<td style="text-align:left">CO</td>
+<td style="text-align:left">TLB 缓存页表项</td>
+<td style="text-align:left">时间局部性</td>
+</tr>
+<tr>
+<td style="text-align:left">OS</td>
+<td style="text-align:left">工作集模型：进程在一段时间内只碰一小撮页</td>
+<td style="text-align:left">时间局部性</td>
+</tr>
+<tr>
+<td style="text-align:left">OS</td>
+<td style="text-align:left">磁盘缓冲区、page cache</td>
+<td style="text-align:left">时间局部性</td>
+</tr>
+<tr>
+<td style="text-align:left">DS</td>
+<td style="text-align:left">B+ 树把一个结点做成一个磁盘块大小</td>
+<td style="text-align:left">把"一次 I/O"塞满有用数据</td>
+</tr>
+<tr>
+<td style="text-align:left">CN</td>
+<td style="text-align:left">HTTP keep-alive：一个 TCP 连接传多个对象</td>
+<td style="text-align:left">省掉重复握手</td>
+</tr>
+<tr>
+<td style="text-align:left">CN</td>
+<td style="text-align:left">ARP 缓存、DNS 缓存</td>
+<td style="text-align:left">时间局部性</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>判据</strong>：看到"缓存""缓冲区""预取""一次搬一块""工作集""keep-alive"，就是 M3。</p>
+<h3 id="m4-有序性"><span class="heading-text">M4 有序性</span><span class="heading-tools"><button class="bm-btn" data-bm-doc="L00 · 序章 · 系统全景与八大母题" data-bm-title="M4 有序性" data-bm-url="L00.html#m4-有序性" type="button">☆ 收藏</button></span></h3>
+<blockquote>
+<p><strong>内核：只要有序，一次比较就能排除一半候选。<span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(n)</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.02778em;">O</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span></span> 变 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>log</mi><mo>⁡</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(\log n)</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.02778em;">O</span><span class="mopen">(</span><span class="mop">lo<span style="margin-right:0.01389em;">g</span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span></span>。</strong></p>
+</blockquote>
+<p>数字感受一下：<span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><mn>1</mn><msup><mn>0</mn><mn>6</mn></msup></mrow><annotation encoding="application/x-tex">n = 10^6</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">6</span></span></span></span></span></span></span></span></span></span></span></span> 条记录。</p>
+<ul>
+<li>顺序查找：平均 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5</mn><mo>×</mo><mn>1</mn><msup><mn>0</mn><mn>5</mn></msup></mrow><annotation encoding="application/x-tex">5\times 10^5</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">5</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">5</span></span></span></span></span></span></span></span></span></span></span></span> 次比较</li>
+<li>折半查找：<span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false">⌈</mo><msub><mrow><mi>log</mi><mo>⁡</mo></mrow><mn>2</mn></msub><mn>1</mn><msup><mn>0</mn><mn>6</mn></msup><mo stretchy="false">⌉</mo><mo>=</mo><mn>20</mn></mrow><annotation encoding="application/x-tex">\lceil \log_2 10^6 \rceil = 20</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:1.0641em;vertical-align:-0.25em;"></span><span class="mopen">⌈</span><span class="mop"><span class="mop">lo<span style="margin-right:0.01389em;">g</span></span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.207em;"><span style="top:-2.4559em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.2441em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">1</span><span class="mord"><span class="mord">0</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">6</span></span></span></span></span></span></span></span><span class="mclose">⌉</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">20</span></span></span></span></span> 次比较</li>
+</ul>
+<p><strong>差 25000 倍。</strong> 这就是为什么"排序"这门手艺值 45 分。</p>
+<p>四科的同构：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align:left">科目</th>
+<th style="text-align:left">有序性在哪</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">DS</td>
+<td style="text-align:left">折半、BST、AVL、B 树、B+ 树——全是"维持有序 + 二分"的不同实现</td>
+</tr>
+<tr>
+<td style="text-align:left">DS</td>
+<td style="text-align:left">排序算法：本质是把"无序"改造成"有序"，代价是 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>n</mi><mi>log</mi><mo>⁡</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(n\log n)</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.02778em;">O</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop">lo<span style="margin-right:0.01389em;">g</span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span></span></td>
+</tr>
+<tr>
+<td style="text-align:left">CO</td>
+<td style="text-align:left"><strong>扩展操作码</strong>：短操作码不能是长操作码的前缀——这就是<strong>前缀码</strong>，和哈夫曼编码同源</td>
+</tr>
+<tr>
+<td style="text-align:left">OS</td>
+<td style="text-align:left">磁盘调度 SSTF/SCAN/C-SCAN：把随机的磁道请求按<strong>磁道号有序</strong>扫描，减少来回跑</td>
+</tr>
+<tr>
+<td style="text-align:left">CN</td>
+<td style="text-align:left"><strong>CIDR 最长前缀匹配</strong>：路由表按前缀长度有序，才能"匹配最长的那个"</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>注意 CO 那条。扩展操作码和哈夫曼编码看着八竿子打不着，但它们是同一个约束：<strong>任何一个编码不能是另一个编码的前缀，否则无法唯一解码</strong>。你在 DS 学过前缀码，在 CO 又见到它，这叫"同一个母题换了身衣服"。</p>
+</blockquote>
+<p><strong>判据</strong>：看到"折半""判定树""平衡""前缀""扫描""排序后"就是 M4。</p>
+<h3 id="m5-容量有限与替换"><span class="heading-text">M5 容量有限与替换</span><span class="heading-tools"><button class="bm-btn" data-bm-doc="L00 · 序章 · 系统全景与八大母题" data-bm-title="M5 容量有限与替换" data-bm-url="L00.html#m5-容量有限与替换" type="button">☆ 收藏</button></span></h3>
+<blockquote>
+<p><strong>内核：装不下，就必须选"丢谁"。所有替换算法，都在用不同姿势猜未来。</strong></p>
+</blockquote>
+<ul>
+<li><strong>CO</strong>：Cache 满了丢哪一行（LRU / 随机 / FIFO）</li>
+<li><strong>CO</strong>：TLB 满了丢哪一项</li>
+<li><strong>OS</strong>：内存满了换出哪一页（OPT / FIFO / LRU / CLOCK / 改进 CLOCK）</li>
+<li><strong>OS</strong>：缓冲区满了冲掉哪块、目录项缓存淘汰谁</li>
+<li><strong>CN</strong>：ARP 表老化、DNS 缓存过期、Web 缓存替换</li>
+</ul>
+<p>这里有个特别值得记的洞察：<strong>OPT 是"上帝视角"，现实中不可能实现，但它是所有算法的上界</strong>。而 <strong>FIFO 会出现 Belady 异常</strong>（加内存反而缺页更多），因为它丢的是"最老的"，不是"最不用的"——<strong>年龄 ≠ 未来使用概率</strong>。</p>
+<p>这个洞察换个场景照样成立：Cache 用 FIFO 替换，同样可能"加容量反而命中率下降"（大纲没明说，但逻辑一致，遇到这种题别慌）。</p>
+<p><strong>判据</strong>：看到"满了怎么办""淘汰""替换""缺页""命中率随容量变化"，就是 M5。</p>
+<h3 id="m6-并发与互斥"><span class="heading-text">M6 并发与互斥</span><span class="heading-tools"><button class="bm-btn" data-bm-doc="L00 · 序章 · 系统全景与八大母题" data-bm-title="M6 并发与互斥" data-bm-url="L00.html#m6-并发与互斥" type="button">☆ 收藏</button></span></h3>
+<blockquote>
+<p><strong>内核：多个执行流共享有限资源，只会出两类问题——竞争（谁先谁后不确定）和同步（必须按某个顺序）。</strong></p>
+</blockquote>
+<ul>
+<li><strong>OS</strong>：PV 操作解决互斥（一次只一个进）和同步（A 必须先于 B）；死锁是"互相等的环"</li>
+<li><strong>CO</strong>：流水线的<strong>结构冒险</strong>就是硬件级的竞争——两条指令同时要用同一个部件；<strong>数据冒险</strong>就是硬件级的同步——后一条必须等前一条算完</li>
+<li><strong>CO</strong>：多重中断的<strong>屏蔽字</strong>，本质是"临界区"——我正在处理中断，别让同级或低级打断我</li>
+<li><strong>CN</strong>：TCP 滑动窗口是"并发发送"，而序号和确认就是"同步约束"——你可以一次发 10 个段，但必须能判断哪个到了</li>
+<li><strong>DS</strong>：资源分配图判环 = 图论版的死锁检测</li>
+</ul>
+<blockquote>
+<p>注意 CO 那条：<strong>流水线冒险和 PV 操作是同一件事的两个层次</strong>。软件层用信号量保证顺序，硬件层用旁路/停顿保证顺序。你如果只把 PV 当"OS 的背书题"，就会在计组流水线题上反应慢半拍。</p>
+</blockquote>
+<p><strong>判据</strong>：看到"同时""顺序""互斥""死锁""冒险""窗口"，就是 M6。</p>
+<h3 id="m7-冗余与可靠性"><span class="heading-text">M7 冗余与可靠性</span><span class="heading-tools"><button class="bm-btn" data-bm-doc="L00 · 序章 · 系统全景与八大母题" data-bm-title="M7 冗余与可靠性" data-bm-url="L00.html#m7-冗余与可靠性" type="button">☆ 收藏</button></span></h3>
+<blockquote>
+<p><strong>内核：用空间或带宽换"发现错误/纠正错误"的能力，而且代价可以精确算。</strong></p>
+</blockquote>
+<ul>
+<li><strong>CN</strong>：CRC（检错）、海明码（纠错）、UDP/TCP 校验和、ARQ 重传</li>
+<li><strong>CN</strong>：停等/GBN/SR——用"重传"换"正确"，窗口越大效率越高但要更多序号</li>
+<li><strong>CO</strong>：奇偶校验（1 位检错）</li>
+<li><strong>OS</strong>：文件系统的一致性（备份超级块）、RAID（⬜ <strong>考纲没有，别背</strong>）</li>
+</ul>
+<p>这里有个必须吃透的量化关系（海明码的核心，🟥 考纲内）：</p>
+<p><div class="math-display"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext>检 </mtext><mi>e</mi><mtext> 位错需要 </mtext><mi>d</mi><mo>≥</mo><mi>e</mi><mo>+</mo><mn>1</mn><mo separator="true">,</mo><mspace width="2em"></mspace><mtext>纠 </mtext><mi>e</mi><mtext> 位错需要 </mtext><mi>d</mi><mo>≥</mo><mn>2</mn><mi>e</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">\text{检 } e \text{ 位错需要 } d \ge e+1, \qquad \text{纠 } e \text{ 位错需要 } d \ge 2e+1</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.8304em;vertical-align:-0.136em;"></span><span class="mord text"><span class="mord cjk_fallback">检</span><span class="mord"> </span></span><span class="mord mathnormal">e</span><span class="mord text"><span class="mord"> </span><span class="mord cjk_fallback">位错需要</span><span class="mord"> </span></span><span class="mord mathnormal">d</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≥</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">e</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord">1</span><span class="mpunct">,</span><span class="mspace" style="margin-right:2em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord text"><span class="mord cjk_fallback">纠</span><span class="mord"> </span></span><span class="mord mathnormal">e</span><span class="mord text"><span class="mord"> </span><span class="mord cjk_fallback">位错需要</span><span class="mord"> </span></span><span class="mord mathnormal">d</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">≥</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">2</span><span class="mord mathnormal">e</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span></span></div></p>
+<p>其中 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>d</mi></mrow><annotation encoding="application/x-tex">d</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal">d</span></span></span></span></span> 是最小码距。为什么？因为"纠错"要求任何两个合法码字之间至少隔 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>e</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">2e+1</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">2</span><span class="mord mathnormal">e</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span></span>，这样错 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>e</mi></mrow><annotation encoding="application/x-tex">e</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">e</span></span></span></span></span> 位之后，离原来的码字还比离别的码字近——才能"就近归位"。这就是"冗余"的数学本质。</p>
+<p><strong>判据</strong>：看到"校验""纠错""重传""确认""冗余""码距"，就是 M7。</p>
+<h3 id="m8-量化与守恒"><span class="heading-text">M8 量化与守恒</span><span class="heading-tools"><button class="bm-btn" data-bm-doc="L00 · 序章 · 系统全景与八大母题" data-bm-title="M8 量化与守恒" data-bm-url="L00.html#m8-量化与守恒" type="button">☆ 收藏</button></span></h3>
+<blockquote>
+<p><strong>内核：一切性能都能写成 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext>总代价</mtext><mo>=</mo><mo>∑</mo><mo stretchy="false">(</mo><mtext>次数</mtext><mo>×</mo><mtext>单次代价</mtext><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\text{总代价} = \sum(\text{次数} \times \text{单次代价})</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord text"><span class="mord cjk_fallback">总代价</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mop op-symbol small-op" style="position:relative;top:0em;">∑</span><span class="mopen">(</span><span class="mord text"><span class="mord cjk_fallback">次数</span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord text"><span class="mord cjk_fallback">单次代价</span></span><span class="mclose">)</span></span></span></span></span>。优化只该动占比最大的那一项。</strong></p>
+</blockquote>
+<p>这条是"高分与满分的分界线"。408 的计算题全在这：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align:left">科目</th>
+<th style="text-align:left">公式形态</th>
+<th style="text-align:left">你要找的"次数"和"单次代价"</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">CO</td>
+<td style="text-align:left"><span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext>CPU 时间</mtext><mo>=</mo><mtext>指令数</mtext><mo>×</mo><mtext>CPI</mtext><mo>×</mo><mtext>时钟周期</mtext></mrow><annotation encoding="application/x-tex">\text{CPU 时间} = \text{指令数}\times\text{CPI}\times\text{时钟周期}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord text"><span class="mord">CPU </span><span class="mord cjk_fallback">时间</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord text"><span class="mord cjk_fallback">指令数</span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord text"><span class="mord">CPI</span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord text"><span class="mord cjk_fallback">时钟周期</span></span></span></span></span></span></td>
+<td style="text-align:left">哪个因子还能压</td>
+</tr>
+<tr>
+<td style="text-align:left">CO</td>
+<td style="text-align:left"><span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext>AMAT</mtext><mo>=</mo><mi>h</mi><mtext> </mtext><msub><mi>t</mi><mi>c</mi></msub><mo>+</mo><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>h</mi><mo stretchy="false">)</mo><mtext> </mtext><msub><mi>t</mi><mi>m</mi></msub></mrow><annotation encoding="application/x-tex">\text{AMAT} = h\,t_c + (1-h)\,t_m</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord text"><span class="mord">AMAT</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8444em;vertical-align:-0.15em;"></span><span class="mord mathnormal">h</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">t</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">c</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">h</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">t</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">m</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span></td>
+<td style="text-align:left">命中率还是缺失代价</td>
+</tr>
+<tr>
+<td style="text-align:left">CO</td>
+<td style="text-align:left">流水线加速比 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mo>=</mo><mstyle displaystyle="true" scriptlevel="0"><mfrac><mrow><mi>n</mi><mtext> </mtext><mi>k</mi></mrow><mrow><mi>k</mi><mo>+</mo><mi>n</mi><mo>−</mo><mn>1</mn></mrow></mfrac></mstyle></mrow><annotation encoding="application/x-tex">S=\dfrac{n\,k}{k+n-1}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.05764em;">S</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.1408em;vertical-align:-0.7693em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3714em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.03148em;">k</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mord">1</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.03148em;">k</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.7693em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span>（理想）</td>
+<td style="text-align:left">流水段数 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.03148em;">k</span></span></span></span></span> 与指令数 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span></span></td>
+</tr>
+<tr>
+<td style="text-align:left">OS</td>
+<td style="text-align:left">周转时间 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo></mrow><annotation encoding="application/x-tex">=</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.3669em;"></span><span class="mrel">=</span></span></span></span></span> 完成 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo></mrow><annotation encoding="application/x-tex">-</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="mord">−</span></span></span></span></span> 到达；带权周转 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo></mrow><annotation encoding="application/x-tex">=</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.3669em;"></span><span class="mrel">=</span></span></span></span></span> 周转 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">/</mi></mrow><annotation encoding="application/x-tex">/</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">/</span></span></span></span></span> 运行</td>
+<td style="text-align:left">调度顺序</td>
+</tr>
+<tr>
+<td style="text-align:left">OS</td>
+<td style="text-align:left">缺页率、有效访问时间 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext>EAT</mtext><mo>=</mo><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>p</mi><mo stretchy="false">)</mo><msub><mi>t</mi><mtext>mem</mtext></msub><mo>+</mo><mi>p</mi><mtext> </mtext><msub><mi>t</mi><mtext>缺页</mtext></msub></mrow><annotation encoding="application/x-tex">\text{EAT}=(1-p)t_{\text{mem}}+p\,t_{\text{缺页}}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord text"><span class="mord">EAT</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal">p</span><span class="mclose">)</span><span class="mord"><span class="mord mathnormal">t</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord mtight">mem</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8095em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">p</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mord mathnormal">t</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3283em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord text mtight"><span class="mord cjk_fallback mtight">缺页</span></span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span></td>
+<td style="text-align:left">缺页率 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi></mrow><annotation encoding="application/x-tex">p</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal">p</span></span></span></span></span> 有多敏感</td>
+</tr>
+<tr>
+<td style="text-align:left">CN</td>
+<td style="text-align:left">时延 = 发送 + 传播 + 处理 + 排队</td>
+<td style="text-align:left">谁是瓶颈</td>
+</tr>
+<tr>
+<td style="text-align:left">CN</td>
+<td style="text-align:left">信道利用率 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>U</mi><mo>=</mo><mstyle displaystyle="true" scriptlevel="0"><mfrac><mtext>有效传输时间</mtext><mtext>总时间</mtext></mfrac></mstyle></mrow><annotation encoding="application/x-tex">U=\dfrac{\text{有效传输时间}}{\text{总时间}}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.10903em;">U</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.0463em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3603em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord text"><span class="mord cjk_fallback">总时间</span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord text"><span class="mord cjk_fallback">有效传输时间</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span></span></td>
+<td style="text-align:left">停等 vs 滑动窗口</td>
+</tr>
+<tr>
+<td style="text-align:left">DS</td>
+<td style="text-align:left">时间复杂度、ASL</td>
+<td style="text-align:left">比较次数</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>⚠️ <strong>考纲边界提示</strong>：Amdahl 定律（"优化占比最大的部分才有意义"）本身不是大纲条目，但它就是 M8 的思维内核。<strong>你可以用它想问题，但答题时不要写"根据 Amdahl 定律"去代替推导</strong>——408 要的是把数算出来，不是引定理名。</p>
+</blockquote>
+<p><strong>判据</strong>：看到任何"求时间/求效率/求利用率/求吞吐/求平均"，就是 M8。</p>
+<hr/>
+<h2 id="六-元结构-整个-408-其实只有一个套路"><span class="heading-text">六、元结构：整个 408 其实只有一个套路</span><span class="heading-tools"><button class="bm-btn" data-bm-doc="L00 · 序章 · 系统全景与八大母题" data-bm-title="六、元结构：整个 408 其实只有一个套路" data-bm-url="L00.html#六-元结构-整个-408-其实只有一个套路" type="button">☆ 收藏</button></span></h2>
+<p>现在把 M1、M2、M3 摞起来，你会看到一个<strong>在四科里反复出现的三层结构</strong>：</p>
+<p><div class="math-display"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><menclose notation="box"><mstyle displaystyle="false" scriptlevel="0"><mstyle displaystyle="false" scriptlevel="0"><mstyle displaystyle="true" scriptlevel="0"><mrow><mtext> 抽象（给东西起个名字） </mtext><mo>⟶</mo><mtext> 间接（查表把名字翻译成位置） </mtext><mo>⟶</mo><mtext> 缓存（把翻译结果记住） </mtext></mrow></mstyle></mstyle></mstyle></menclose></mrow><annotation encoding="application/x-tex">\boxed{\ \text{抽象（给东西起个名字）}\ \longrightarrow\ \text{间接（查表把名字翻译成位置）}\ \longrightarrow\ \text{缓存（把翻译结果记住）}\ }</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:1.3743em;vertical-align:-0.351em;"></span><span class="mord"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.0233em;"><span style="top:-3.3743em;"><span class="pstrut" style="height:3.3743em;"></span><span class="boxpad"><span class="mord"><span class="mord"><span class="mspace"> </span><span class="mord text"><span class="mord cjk_fallback">抽象（给东西起个名字）</span></span><span class="mspace"> </span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">⟶</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord text"><span class="mord cjk_fallback">间接（查表把名字翻译成位置）</span></span><span class="mspace"> </span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">⟶</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mord text"><span class="mord cjk_fallback">缓存（把翻译结果记住）</span></span><span class="mspace"> </span></span></span></span></span><span style="top:-3.0233em;"><span class="pstrut" style="height:3.3743em;"></span><span class="stretchy fbox" style="height:1.3743em;border-style:solid;border-width:0.04em;"></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.351em;"><span></span></span></span></span></span></span></span></span></span></div></p>
+<p>再叠加 M3（局部性——让缓存有意义）和 M8（量化——算清这套机制的代价），闭环就完整了。</p>
+<p>我不讲道理，直接给你四个实例对照。<strong>你自己看是不是同一件事</strong>：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align:left">场景</th>
+<th style="text-align:left">抽象（名字）</th>
+<th style="text-align:left">间接（表）</th>
+<th style="text-align:left">缓存（记住）</th>
+<th style="text-align:left">代价量化</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>计组：CPU 访存</strong></td>
+<td style="text-align:left">虚拟地址</td>
+<td style="text-align:left">页表（可能多级）</td>
+<td style="text-align:left"><strong>TLB</strong></td>
+<td style="text-align:left">缺页率 × 缺页代价</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>OS：读一个文件</strong></td>
+<td style="text-align:left">文件名 + 偏移</td>
+<td style="text-align:left">目录项 → inode → 索引块 → 数据块</td>
+<td style="text-align:left"><strong>page cache</strong></td>
+<td style="text-align:left">命中率 × 磁盘 I/O</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>计网：发一个包</strong></td>
+<td style="text-align:left">域名</td>
+<td style="text-align:left">DNS → IP → 路由表 → ARP → MAC</td>
+<td style="text-align:left"><strong>DNS/ARP/路由缓存</strong></td>
+<td style="text-align:left">每跳时延、RTT 数</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>DS：查一个 key</strong></td>
+<td style="text-align:left">关键字</td>
+<td style="text-align:left">哈希函数 / 比较树</td>
+<td style="text-align:left">无硬件缓存，靠结构本身</td>
+<td style="text-align:left">ASL、树高</td>
+</tr>
+</tbody>
+</table></div>
+<p>再往细看，每一层都在解决同一对矛盾：</p>
+<blockquote>
+<p><strong>"用多少层表"（间接的深度）× "查表要几次访存"（间接的代价）</strong></p>
+</blockquote>
+<p>这句话能直接推出 408 里一堆结论：</p>
+<ul>
+<li>单级页表 → 一次访存查页表，但页表太大 → 所以要多级页表（用更多层 + 更多次访存，换空间）</li>
+<li>多级页表 → 访存次数变多 → 所以要 TLB（用缓存把次数打回 1 次）</li>
+<li>inode 直接索引 → 小文件快，大文件装不下 → 所以要"直接 + 一级 + 二级 + 三级间接"（用分层换容量）</li>
+<li>路由表太大 → 查表慢 → 所以用 CIDR + 前缀树，把"逐条比对"变成"按前缀长度逐层缩小"</li>
+</ul>
+<p><strong>这四句话，你不需要背，你能推出来。</strong> 这就是"吃透"和"背过"的区别。</p>
+<h3 id="6-1-防过拟合的最终答案"><span class="heading-text">6.1 防过拟合的最终答案</span><span class="heading-tools"><button class="bm-btn" data-bm-doc="L00 · 序章 · 系统全景与八大母题" data-bm-title="6.1 防过拟合的最终答案" data-bm-url="L00.html#6-1-防过拟合的最终答案" type="button">☆ 收藏</button></span></h3>
+<p>所以遇到一道没见过的题，你要问的不是"这题属于哪个考点"，而是四个问题：</p>
+<ol>
+<li><strong>这里什么是被抽象掉的名字？</strong>（谁在装傻）</li>
+<li><strong>名字到位置中间那张表在哪？有几层？</strong>（间接有多深）</li>
+<li><strong>有没有一层缓存把这个表的答案记住了？</strong>（局部性用上了没）</li>
+<li><strong>这套机制的代价怎么算？哪一项占大头？</strong>（M8）</li>
+</ol>
+<p>这四个问题，能覆盖 408 里 <strong>80% 以上的"新颖题"</strong>。</p>
+<hr/>
+<h2 id="七-三级标注-怎么保证-吃透黑书-但不-超纲"><span class="heading-text">七、三级标注：怎么保证"吃透黑书"但不"超纲"</span><span class="heading-tools"><button class="bm-btn" data-bm-doc="L00 · 序章 · 系统全景与八大母题" data-bm-title='七、三级标注：怎么保证"吃透黑书"但不"超纲"' data-bm-url="L00.html#七-三级标注-怎么保证-吃透黑书-但不-超纲" type="button">☆ 收藏</button></span></h2>
+<p>你说"黑书里有超纲内容，严格按考纲来"。这句话操作起来需要一个可执行的规则，否则每次都会吵"这个要不要讲"。</p>
+<p>我们约定三级标注：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align:center">标记</th>
+<th style="text-align:left">含义</th>
+<th style="text-align:left">处理方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center">🟥 <strong>【考纲明确】</strong></td>
+<td style="text-align:left">大纲条目原文写着</td>
+<td style="text-align:left"><div class="recall-cloak" data-recall-cell="true"><div class="recall-content">必须讲透、必须能推、必须会算</div><button class="recall-peek-btn" type="button">👁️ 点击揭晓</button></div></td>
+</tr>
+<tr>
+<td style="text-align:center">🟨 <strong>【考纲隐含】</strong></td>
+<td style="text-align:left">大纲没单列，但要满足某条目必须懂</td>
+<td style="text-align:left"><div class="recall-cloak" data-recall-cell="true"><div class="recall-content">讲到"够用"就停，明确说这是推导链的一环</div><button class="recall-peek-btn" type="button">👁️ 点击揭晓</button></div></td>
+</tr>
+<tr>
+<td style="text-align:center">⬜ <strong>【考纲外】</strong></td>
+<td style="text-align:left">黑书有、大纲没有</td>
+<td style="text-align:left"><div class="recall-cloak" data-recall-cell="true"><div class="recall-content"><strong>一句话点名边界，然后立刻回来</strong>。不展开、不背、不出题</div><button class="recall-peek-btn" type="button">👁️ 点击揭晓</button></div></td>
+</tr>
+</tbody>
+</table></div>
+<p>举个例子，示范一次"刹车"：</p>
+<blockquote>
+<p>CSAPP 讲虚拟内存时，会讲<strong>多级页表的四级具体结构</strong>和 <strong>TLB 的组相联细节</strong>。408 的处理是：多级页表的<strong>地址划分与访存次数</strong>是 🟥（年年考）；TLB 的<strong>组相联内部结构</strong>是 🟨（知道"TLB 也是一种 Cache、也有组相联和替换"就够）；<strong>x86-64 的具体四级页表位宽（9/9/9/9/12）</strong>是 ⬜（记住这个数字没有任何意义，408 不会给 x86 的具体位宽，它给你的是"页大小 4KB、地址 32 位、页表项 4B，求页表占几页"这种可推的题）。</p>
+</blockquote>
+<p>完整的"黑书超纲刹车表"在总控手册 §五，共 18 条，覆盖 CSAPP / OSTEP / 王道里所有常见的超纲点（RAID、MESI、日志文件系统、Y86、pthread、CUBIC 拥塞控制……）。<strong>每次讲黑书的例子前我都会对一遍那张表。</strong></p>
+<hr/>
+<h2 id="八-反过拟合演练-三个-命题人可能的新问法"><span class="heading-text">八、反过拟合演练：三个"命题人可能的新问法"</span><span class="heading-tools"><button class="bm-btn" data-bm-doc="L00 · 序章 · 系统全景与八大母题" data-bm-title='八、反过拟合演练：三个"命题人可能的新问法"' data-bm-url="L00.html#八-反过拟合演练-三个-命题人可能的新问法" type="button">☆ 收藏</button></span></h2>
+<p>这一节每讲都有，目的是训练迁移。你先自己想 30 秒，再看参考方向。</p>
+<p><strong>Q1（M2 变形）</strong>：如果把页表项从 4B 改成 8B，其他都不变，会发生什么连锁反应？</p>
+<details>
+<summary>参考方向</summary>
+<p>页表项变大 → 一页能放的页表项变少 → 覆盖同样大的地址空间需要更多页表页 → 页表级数可能增加（或多占内存）→ 查表访存次数可能增加 → TLB 缺失代价上升 → 更依赖 TLB 命中率。</p>
+<p>注意这一串是<strong>因果链</strong>，不是四个孤立结论。这种题就是在考 M2 的"代价传导"。</p>
+</details>
+<p><strong>Q2（M3 变形）</strong>：一个程序访问内存的跨度是 4KB 的整数倍，且每次跨 4KB，Cache 块大小 64B。它的空间局部性好不好？</p>
+<details>
+<summary>参考方向</summary>
+<p>不好。每次访问落在一个新块的<strong>第一个字节</strong>，一个块里后面 63 字节全浪费了。这叫"<strong>空间局部性被访问模式破坏</strong>"。</p>
+<p>延伸：这正好解释了为什么数组按行访问（C 语言）比按列快——按列访问时，每跳一次就换块，块内数据全废。这个例子在 CO 和 OS（页的局部性）都成立。</p>
+</details>
+<p><strong>Q3（M8 变形）</strong>：某系统 Cache 命中率 99%，但缺失代价是命中时间的 500 倍。命中率再提升 0.5 个百分点有意义吗？</p>
+<details>
+<summary>参考方向</summary>
+<p><span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>=</mo><mn>0.99</mn></mrow><annotation encoding="application/x-tex">h=0.99</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal">h</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0.99</span></span></span></span></span>：<span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext>AMAT</mtext><mo>=</mo><mn>0.99</mn><mo>×</mo><mn>1</mn><mo>+</mo><mn>0.01</mn><mo>×</mo><mn>500</mn><mo>=</mo><mn>5.99</mn></mrow><annotation encoding="application/x-tex">\text{AMAT}=0.99\times1+0.01\times500=5.99</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord text"><span class="mord">AMAT</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">0.99</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">0.01</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">500</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">5.99</span></span></span></span></span>
+<span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>=</mo><mn>0.995</mn></mrow><annotation encoding="application/x-tex">h=0.995</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal">h</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0.995</span></span></span></span></span>：<span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext>AMAT</mtext><mo>=</mo><mn>0.995</mn><mo>×</mo><mn>1</mn><mo>+</mo><mn>0.005</mn><mo>×</mo><mn>500</mn><mo>=</mo><mn>3.495</mn></mrow><annotation encoding="application/x-tex">\text{AMAT}=0.995\times1+0.005\times500=3.495</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord text"><span class="mord">AMAT</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">0.995</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">0.005</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">500</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">3.495</span></span></span></span></span></p>
+<p>提升 0.5 个百分点，AMAT 降了 <strong>42%</strong>。非常有意义。</p>
+<p>这就是 M8 的敏感度分析：<strong>不要看"提升了多少"，要看"剩下的那一项占多大"</strong>。</p>
+</details>
+<hr/>
+<h2 id="九-考前贯通自问自答-老师问-老师答-3-分钟打通全栈直觉"><span class="heading-text">九、考前贯通自问自答（老师问、老师答，3 分钟打通全栈直觉）</span><span class="heading-tools"><button class="bm-btn" data-bm-doc="L00 · 序章 · 系统全景与八大母题" data-bm-title="九、考前贯通自问自答（老师问、老师答，3 分钟打通全栈直觉）" data-bm-url="L00.html#九-考前贯通自问自答-老师问-老师答-3-分钟打通全栈直觉" type="button">☆ 收藏</button></span></h2>
+<h4 id="设问-1-把-打开一个网页-的链路延长-从敲回车到屏幕亮起-至少经过哪-8-次-查表">❓ 设问 1：把"打开一个网页"的链路延长，从敲回车到屏幕亮起，至少经过哪 8 次「查表/转换（M2）」？</h4>
+<blockquote>
+<p><strong>老师自问自答</strong>：</p><div class="recall-cloak" data-recall-cell="true"><div class="recall-content"><ol>
+<li>键盘中断类型号 →（<strong>中断向量表 IVT</strong>）→ 键盘中断服务程序入口（CO + OS）；</li>
+<li>浏览器进程虚拟地址 →（<strong>TLB / 多级页表</strong>）→ 物理页框号（CO + OS）；</li>
+<li>物理地址 →（<strong>Cache 标记阵列 Tag</strong>）→ Cache 行数据（CO）；</li>
+<li>域名 <code>www.test.com</code> →（<strong>DNS 层次域名服务器/缓存</strong>）→ 服务器公网 IP（CN）；</li>
+<li>目的 IP →（<strong>路由器转发表 FIB 最长前缀匹配</strong>）→ 下一跳 IP 与出接口（CN）；</li>
+<li>下一跳 IP →（<strong>ARP 缓存表/广播</strong>）→ 下一跳网卡 MAC（CN）；</li>
+<li>目的 MAC →（<strong>以太网交换机自学习 MAC 表</strong>）→ 物理转发端口（CN）；</li>
+<li>服务端请求路径 <code>/index.html</code> →（<strong>目录项 → inode → 索引块</strong>）→ 物理磁盘块号（OS）。</li>
+</ol></div><button class="recall-peek-btn" type="button">👁️ 点击揭晓</button></div>
+
+<p><strong>迁移规律</strong>：整台联网计算机本质上就是一条首尾相接的 <strong>M2 查表接力赛</strong>，每张表前面几乎都挂了一层 <strong>M3 缓存</strong>（TLB、Cache、DNS 缓存、ARP 缓存、dentry 缓存）！</p>
+</blockquote>
+<h4 id="设问-2-用-m4-有序性-解释-为什么-b-树除了树内有序-还要把所有叶子结点用链">❓ 设问 2：用 M4（有序性）解释，为什么 B+ 树除了树内有序，还要把所有叶子结点用链表串起来？</h4>
+<blockquote>
+<p><strong>老师自问自答</strong>：<span class="recall-cloak" data-recall-cell="true"><span class="recall-content">树内有序只能把<strong>单点查找</strong>从 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(n)</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.02778em;">O</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span></span> 压到 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>log</mi><mo>⁡</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(\log n)</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.02778em;">O</span><span class="mopen">(</span><span class="mop">lo<span style="margin-right:0.01389em;">g</span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span></span>；但数据库与文件系统极高频的操作是<strong>范围查询</strong>（如 <code>WHERE id BETWEEN 100 AND 200</code>）。如果没有叶子链表，每找下一个键都要从根重新往下爬或反复回溯父节点触发大量随机磁盘 I/O；把叶子用双向链表横向串起来后，先经树干 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>log</mi><mo>⁡</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(\log n)</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.02778em;">O</span><span class="mopen">(</span><span class="mop">lo<span style="margin-right:0.01389em;">g</span></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span></span> 定位到 <code>100</code>，再顺叶子链表直接连续顺序扫描到 <code>200</code>，把随机 I/O 改造成了顺序 I/O（同时叠加了 M3 空间局部性）！</span><button class="recall-peek-btn" type="button">👁️ 点击揭晓</button></span>：
+树内有序只能把</p>
+</blockquote>
+<h4 id="设问-3-用-m6-并发与互斥-瞬间区分下面四种场景-哪些必须互斥-哪些只需要同步">❓ 设问 3：用 M6（并发与互斥）瞬间区分下面四种场景：哪些必须互斥，哪些只需要同步？</h4>
+<blockquote>
+<p><strong>老师自问自答</strong>：</p><div class="recall-cloak" data-recall-cell="true"><div class="recall-content"><ul>
+<li><code>(a)</code> 两进程共享同一台打印机 → <strong>互斥</strong>（临界资源一次只能被一个执行流独占，否则打印行交错乱码；可用 SPOOLing 虚拟化破除独占）；</li>
+<li><code>(b)</code> 生产者放数据、消费者取数据 → <strong>同步</strong>（严格先后因果约束：无数据则消费者必须等；若共用同一缓冲区指针修改则额外叠加互斥锁）；</li>
+<li><code>(c)</code> 两线程修改同一全局计数器 <code>count++</code> → <strong>互斥</strong>（读-改-写非原子，交替执行引发竞态条件丢更新）；</li>
+<li><code>(d)</code> 线程 A 算完结果，线程 B 才能使用 → <strong>同步</strong>（典型前驱图单向同步，设初值为 0 的信号量 <code>s=0</code>，A 尾 <code>V(s)</code>、B 首 <code>P(s)</code>）。</li>
+</ul></div><button class="recall-peek-btn" type="button">👁️ 点击揭晓</button></div>
+
+</blockquote>
+<hr/>
+<h2 id="十-考前不看教材使用路线与下讲钩子"><span class="heading-text">十、考前不看教材使用路线与下讲钩子</span><span class="heading-tools"><button class="bm-btn" data-bm-doc="L00 · 序章 · 系统全景与八大母题" data-bm-title="十、考前不看教材使用路线与下讲钩子" data-bm-url="L00.html#十-考前不看教材使用路线与下讲钩子" type="button">☆ 收藏</button></span></h2>
+<ul>
+<li><strong>考前 23 天通读路线</strong>：<code>L00</code> → 按板块通读 <code>L01-P1</code>~<code>L15</code>（每讲自带 <strong>2009–2025 全量真题锚点</strong> + <strong>🚨 零考/极少考高危警报</strong>）→ 最后 7 天聚焦 <a href="01-blindspots.html">01 零考红宝书</a> + <a href="02-pitfalls.html">02 官方口径与个人避坑</a> → 考前 48 小时速刷 <a href="03-cheatsheet.html">03 公式与大题模板</a>。</li>
+<li><strong>下一讲预告（L01-P1）</strong>：从 DS 线性结构切入，看穿贯穿四科的根本二分——<strong>顺序存储（算得出，<span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(1)</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.02778em;">O</span><span class="mopen">(</span><span class="mord">1</span><span class="mclose">)</span></span></span></span></span> 随机访问，插删搬家）vs 链式存储（问得出，<span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(1)</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.02778em;">O</span><span class="mopen">(</span><span class="mord">1</span><span class="mclose">)</span></span></span></span></span> 插删，只能顺着走）</strong>。后面的栈、队列、树、图、B+ 树、inode、页表、路由表，全都是这条二分在不同物理约束下的具体答案。</li>
+</ul>
+<hr/>
+<h2 id="附-本讲用到的标注"><span class="heading-text">附：本讲用到的标注</span><span class="heading-tools"><button class="bm-btn" data-bm-doc="L00 · 序章 · 系统全景与八大母题" data-bm-title="附：本讲用到的标注" data-bm-url="L00.html#附-本讲用到的标注" type="button">☆ 收藏</button></span></h2>
+<p>本讲为方法论导入，不涉及具体大纲条目覆盖。所有 🟥/🟨/⬜ 标注示例（多级页表、TLB、x86 位宽）均为<strong>演示性质</strong>，正式覆盖以总控手册 §四 矩阵为准。</p>
+
+            <div class="filter-empty-note" id="filter-empty-note">
+              本讲暂无标注为「🚨 零考 / ⚠️ 极少考 / 🔥 个人踩坑」的独立段落。点击上方「恢复完整讲义」即可返回正常阅读。
+            </div>
+          </div>
+        </article>
+        <nav class="chapter-pager" aria-label="章节切换">
+          <a class="pager-card prev" href="03-cheatsheet.html"><span class="pager-dir">← 上一讲</span><span class="pager-title">03 · 48h公式·端口·大题模板</span></a>
+          <a class="pager-card next" href="L01-P1.html"><span class="pager-dir">下一讲 →</span><span class="pager-title">L01-P1 · 内存模型·顺序表·链表</span></a>
+        </nav>
+      </main>
+      <aside class="toc-panel" aria-label="本讲目录">
+        <div class="toc-title"><span>本讲大纲导览</span></div>
+        <ul class="toc-list"><li><a class="toc-link lv-2" href="#一-本讲坐标">一、本讲坐标</a></li>
+<li><a class="toc-link lv-2" href="#二-先诊断-你现在的状态到底缺什么">二、先诊断：你现在的状态到底缺什么</a></li>
+<li><a class="toc-link lv-2" href="#三-第一层认知-四科不是四门课-是一条栈">三、第一层认知：四科不是四门课，是一条栈</a></li>
+<li><a class="toc-link lv-3" href="#3-1-把它们摞起来">3.1 把它们摞起来</a></li>
+<li><a class="toc-link lv-3" href="#3-2-为什么这个图比教材目录有用">3.2 为什么这个图比教材目录有用</a></li>
+<li><a class="toc-link lv-3" href="#3-3-一个示范-拿-一次访存-走完全栈">3.3 一个示范：拿&quot;一次访存&quot;走完全栈</a></li>
+<li><a class="toc-link lv-2" href="#四-第二层认知-ds-是横向的-形状语言">四、第二层认知：DS 是横向的&quot;形状语言&quot;</a></li>
+<li><a class="toc-link lv-2" href="#五-第三层认知-八条母题">五、第三层认知：八条母题</a></li>
+<li><a class="toc-link lv-3" href="#m1-抽象与分层">M1 抽象与分层</a></li>
+<li><a class="toc-link lv-3" href="#m2-命名与间接">M2 命名与间接</a></li>
+<li><a class="toc-link lv-3" href="#m3-局部性">M3 局部性</a></li>
+<li><a class="toc-link lv-3" href="#m4-有序性">M4 有序性</a></li>
+<li><a class="toc-link lv-3" href="#m5-容量有限与替换">M5 容量有限与替换</a></li>
+<li><a class="toc-link lv-3" href="#m6-并发与互斥">M6 并发与互斥</a></li>
+<li><a class="toc-link lv-3" href="#m7-冗余与可靠性">M7 冗余与可靠性</a></li>
+<li><a class="toc-link lv-3" href="#m8-量化与守恒">M8 量化与守恒</a></li>
+<li><a class="toc-link lv-2" href="#六-元结构-整个-408-其实只有一个套路">六、元结构：整个 408 其实只有一个套路</a></li>
+<li><a class="toc-link lv-3" href="#6-1-防过拟合的最终答案">6.1 防过拟合的最终答案</a></li>
+<li><a class="toc-link lv-2" href="#七-三级标注-怎么保证-吃透黑书-但不-超纲">七、三级标注：怎么保证&quot;吃透黑书&quot;但不&quot;超纲&quot;</a></li>
+<li><a class="toc-link lv-2" href="#八-反过拟合演练-三个-命题人可能的新问法">八、反过拟合演练：三个&quot;命题人可能的新问法&quot;</a></li>
+<li><a class="toc-link lv-2" href="#九-考前贯通自问自答-老师问-老师答-3-分钟打通全栈直觉">九、考前贯通自问自答（老师问、老师答，3 分钟打通全栈直觉）</a></li>
+<li><a class="toc-link lv-2" href="#十-考前不看教材使用路线与下讲钩子">十、考前不看教材使用路线与下讲钩子</a></li>
+<li><a class="toc-link lv-2" href="#附-本讲用到的标注">附：本讲用到的标注</a></li></ul>
+      </aside>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="search-backdrop" role="dialog" aria-modal="true" aria-label="全库检索">
+  <div class="search-modal">
+    <div class="search-input-row">
+      <span>🔍</span>
+      <input id="search-input" type="text" placeholder="输入真题号（如 2020 Q46）、考点（如 VIPT / 红黑树 / 零窗口）或关键词…" autocomplete="off">
+      <span class="kbd">ESC</span>
+    </div>
+    <div class="search-tabs">
+      <button type="button" class="pill-btn active" data-search-tab="all">全部结果</button>
+      <button type="button" class="pill-btn" data-search-tab="question">真题锚点</button>
+      <button type="button" class="pill-btn" data-search-tab="mistake">🔥 个人踩坑</button>
+      <button type="button" class="pill-btn" data-search-tab="heading">小节标题</button>
+    </div>
+    <div class="search-results" id="search-results"></div>
+  </div>
+</div>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="图表放大查看">
+  <div class="lightbox-bar">
+    <span class="lightbox-title" id="lightbox-title">图表全屏查看</span>
+    <div class="lightbox-controls">
+      <button type="button" id="lb-zoom-out">−</button>
+      <button type="button" id="lb-zoom-reset"><span id="lightbox-zoom-label">100%</span></button>
+      <button type="button" id="lb-zoom-in">+</button>
+      <button type="button" id="lb-close">✕ 关闭 (Esc)</button>
+    </div>
+  </div>
+  <div class="lightbox-stage" id="lightbox-stage">
+    <div class="lightbox-inner" id="lightbox-inner"></div>
+  </div>
+</div>
+
+<script src="assets/search-index.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

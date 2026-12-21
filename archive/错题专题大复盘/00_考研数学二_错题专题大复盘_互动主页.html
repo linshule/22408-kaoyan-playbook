@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>考研数学二 · 错题专题大复盘互动主页</title>
+<link rel="stylesheet" href="_assets/katex/katex.min.css">
+<style>
+:root {
+  --bg: #f6f8fb;
+  --surface: #ffffff;
+  --surface-2: #f1f5f9;
+  --text: #1e293b;
+  --muted: #64748b;
+  --border: #e2e8f0;
+  --primary: #2563eb;
+  --primary-soft: #eff6ff;
+  --danger: #dc2626;
+  --danger-soft: #fef2f2;
+  --success: #16a34a;
+  --success-soft: #f0fdf4;
+  --warn: #d97706;
+  --warn-soft: #fffbeb;
+  --purple: #7c3aed;
+  --purple-soft: #f5f3ff;
+  --shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+  --radius: 12px;
+}
+[data-theme="dark"] {
+  --bg: #0f172a;
+  --surface: #1e293b;
+  --surface-2: #273449;
+  --text: #e2e8f0;
+  --muted: #94a3b8;
+  --border: #334155;
+  --primary: #60a5fa;
+  --primary-soft: #1e3a5f;
+  --danger: #f87171;
+  --danger-soft: #3b1d24;
+  --success: #4ade80;
+  --success-soft: #153425;
+  --warn: #fbbf24;
+  --warn-soft: #3b2e14;
+  --purple: #c084fc;
+  --purple-soft: #2e1d44;
+  --shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.75;
+  font-size: 15.5px;
+}
+a { color: var(--primary); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* Layout */
+.layout { display: flex; min-height: 100vh; }
+.sidebar {
+  width: 260px;
+  flex-shrink: 0;
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  padding: 20px 16px;
+}
+.sidebar h2 { font-size: 15px; margin: 0 0 12px; color: var(--text); }
+.nav-link {
+  display: block;
+  padding: 7px 10px;
+  border-radius: 8px;
+  color: var(--text);
+  font-size: 13.5px;
+  margin-bottom: 4px;
+  transition: background 0.15s;
+}
+.nav-link:hover { background: var(--surface-2); text-decoration: none; }
+.nav-link.home { background: var(--primary-soft); color: var(--primary); font-weight: 600; margin-bottom: 12px; }
+.nav-sep { height: 1px; background: var(--border); margin: 12px 0; }
+.nav-meta { font-size: 12.5px; color: var(--muted); padding: 0 6px; }
+
+.main { flex: 1; min-width: 0; padding: 0 28px 64px; max-width: 1080px; margin: 0 auto; }
+
+/* Sticky Toolbar */
+.toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+  padding: 10px 16px;
+  margin: 0 -28px 22px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+}
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.btn {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  padding: 5px 11px;
+  border-radius: 8px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.15s;
+  font-weight: 500;
+}
+.btn:hover { border-color: var(--primary); color: var(--primary); }
+.btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+.btn.primary { background: var(--primary-soft); color: var(--primary); border-color: transparent; }
+.progress-pill {
+  font-size: 13px;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--success-soft);
+  color: var(--success);
+}
+
+/* Header & Guide Card */
+.hero {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px 26px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow);
+}
+.hero h1 { margin: 0 0 10px; font-size: 24px; line-height: 1.35; }
+.hero-meta { display: flex; flex-wrap: wrap; gap: 10px; font-size: 13.5px; color: var(--muted); }
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: var(--surface-2);
+  padding: 4px 10px;
+  border-radius: 999px;
+  color: var(--text);
+}
+
+.guide-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--primary);
+  border-radius: var(--radius);
+  padding: 18px 22px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow);
+}
+.guide-card h2 { margin-top: 0; font-size: 18px; }
+.syllabus-warn {
+  background: var(--warn-soft);
+  border-left: 3px solid var(--warn);
+  padding: 10px 14px;
+  border-radius: 6px;
+  margin: 12px 0;
+  font-size: 14px;
+}
+
+/* Tier Heading */
+.tier-heading {
+  margin: 30px 0 14px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--border);
+  font-size: 19px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Question Card */
+.q-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px 22px;
+  margin-bottom: 18px;
+  box-shadow: var(--shadow);
+  transition: border-color 0.2s, opacity 0.2s;
+}
+.q-card.done { border-left: 4px solid var(--success); }
+.q-card.tier-T1_SAN { border-top: 3px solid var(--danger); }
+.q-card.tier-SUPP { border-top: 3px solid var(--purple); }
+.q-card.hidden { display: none; }
+
+.q-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px dashed var(--border);
+}
+.q-title-wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.q-num {
+  font-weight: 700;
+  font-size: 14px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  padding: 2px 9px;
+  border-radius: 6px;
+}
+.q-card.tier-T1_SAN .q-num { background: var(--danger-soft); color: var(--danger); }
+.q-card.tier-SUPP .q-num { background: var(--purple-soft); color: var(--purple); }
+.q-title { font-weight: 700; font-size: 15.5px; }
+.q-badge {
+  font-size: 12px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--muted);
+}
+.check-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  cursor: pointer;
+  user-select: none;
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: var(--surface-2);
+}
+.check-label input { width: 16px; height: 16px; cursor: pointer; accent-color: var(--success); }
+
+.q-statement {
+  font-size: 15.5px;
+  padding: 4px 2px 10px;
+  overflow-x: auto;
+}
+.q-statement > p:first-child { margin-top: 0; }
+.q-statement > p:last-child { margin-bottom: 0; }
+
+/* Real Collapsible Details Panel */
+details.fold-panel {
+  margin-top: 10px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface-2);
+  overflow: hidden;
+}
+details.fold-panel[open] {
+  background: var(--surface);
+  border-color: color-mix(in srgb, var(--primary) 40%, var(--border));
+}
+details.fold-panel > summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 11px 16px;
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  user-select: none;
+  background: var(--surface-2);
+}
+details.fold-panel > summary::-webkit-details-marker { display: none; }
+details.fold-panel > summary::before {
+  content: "▶";
+  font-size: 11px;
+  transition: transform 0.18s ease;
+  display: inline-block;
+}
+details.fold-panel[open] > summary::before { transform: rotate(90deg); }
+details.fold-panel > summary:hover { filter: brightness(0.97); }
+.fold-body {
+  padding: 16px 20px;
+  border-top: 1px solid var(--border);
+  overflow-x: auto;
+}
+.fold-body h4, .fold-body h5, .fold-body h6 { margin: 16px 0 8px; color: var(--text); }
+.fold-body blockquote {
+  margin: 10px 0;
+  padding: 8px 14px;
+  border-left: 3px solid var(--primary);
+  background: var(--surface-2);
+  border-radius: 0 6px 6px 0;
+}
+.fold-body table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 12px 0;
+  font-size: 13.5px;
+}
+.fold-body th, .fold-body td {
+  border: 1px solid var(--border);
+  padding: 7px 10px;
+  text-align: left;
+}
+.fold-body th { background: var(--surface-2); }
+.fold-body pre {
+  background: #0f172a;
+  color: #e2e8f0;
+  padding: 12px 14px;
+  border-radius: 8px;
+  overflow-x: auto;
+  font-size: 13px;
+}
+.fold-body code {
+  background: var(--surface-2);
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-size: 0.92em;
+}
+.fold-body pre code { background: transparent; padding: 0; }
+.katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
+
+/* Overview grid */
+.topic-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  gap: 16px;
+  margin-top: 18px;
+}
+.topic-tile {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+}
+.topic-tile h3 { margin: 0 0 6px; font-size: 16.5px; }
+.tile-pages { font-size: 13px; color: var(--muted); }
+.tile-stats { font-size: 13px; display: flex; flex-wrap: wrap; gap: 6px; }
+.tile-bar { height: 7px; background: var(--surface-2); border-radius: 999px; overflow: hidden; }
+.tile-bar > div { height: 100%; background: var(--success); width: 0%; transition: width 0.25s; }
+.tile-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.tile-actions a {
+  font-size: 12.5px;
+  padding: 5px 10px;
+  border-radius: 7px;
+  font-weight: 600;
+  border: 1px solid var(--border);
+}
+.tile-actions a.primary-btn {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+}
+
+@media (max-width: 900px) {
+  .sidebar { display: none; }
+  .main { padding: 0 14px 48px; }
+  .toolbar { margin: 0 -14px 16px; }
+}
+
+.topic-tile.featured {
+  border: 1px solid color-mix(in srgb, var(--danger) 35%, var(--border));
+  border-left: 5px solid var(--danger);
+  margin-bottom: 18px;
+}
+</style>
+<script defer src="_assets/katex/katex.min.js"></script>
+<script defer src="_assets/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="main" style="max-width:1180px;padding-top:24px;">
+  <section class="hero">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;">
+      <div>
+        <h1>🎯 考研数学二 · 全量错题专题大复盘互动主页</h1>
+        <p style="margin:6px 0 12px;color:var(--muted);">100% 离线可用 · 原生折叠防剧透 · 一/二/三刷全挂接 · 自动保存打卡进度</p>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <span class="progress-pill" id="global-progress">总进度 0 / 303</span>
+        <button class="btn" onclick="toggleTheme()">🌓 暗/浅</button>
+      </div>
+    </div>
+    <div class="hero-meta">
+      <span class="hero-badge" id="exam-countdown">⏳ 初试倒计时：3 天（2026-12-16 → 2026-12-19）</span>
+      <span class="hero-badge">📕 历史错题 189 项（🔴三刷 17 / 📗真题 66 / 📘超越 84 / 💡扩展 22）</span>
+      <span class="hero-badge">🌟 精选模拟 60 题</span>
+      <span class="hero-badge" style="background:var(--danger-soft);color:var(--danger);font-weight:600;">🔥 12月模拟卷集中复盘 54 题（6套 · 不分章节）</span>
+      <a class="hero-badge" href="#" title="商业强化讲义未上传，请自备正版" target="_blank">📗 打开武忠祥高数讲义（PDF=书页+11）</a>
+      <a class="hero-badge" href="#" title="商业强化讲义未上传，请自备正版" target="_blank">📘 打开夜雨线代讲义（PDF=书页+4）</a>
+    </div>
+  </section>
+
+  <div class="topic-tile featured" data-tid="DEC26">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:12px;">
+      <div>
+        <h3 style="font-size:18px;margin:0 0 6px;">🔥 2026 年 12 月模拟卷 · 错题集中复盘（不分章节 · 6 套全集中）</h3>
+        <div class="tile-pages">覆盖：27李六·三（112）｜27李六·四（136）｜26张四·一（109）｜26张四·二（选填80+带做）｜26李四·二（选填70+带做）｜27张四·一（选填60+带做）</div>
+        <div class="tile-stats" style="margin-top:8px;">
+          <span class="q-badge" style="background:var(--danger-soft);color:var(--danger);">🔴 实质错题 21</span>
+          <span class="q-badge" style="background:var(--warn-soft);color:var(--warn);">🟠 隐患/耗时 8</span>
+          <span class="q-badge" style="background:var(--primary-soft);color:var(--primary);">📝 规范备忘 7</span>
+          <span class="q-badge" style="background:var(--purple-soft);color:var(--purple);">⭐ 带做大题 18</span>
+          <span class="q-badge">📎 追问沉淀与自查附录 2 份</span>
+        </div>
+      </div>
+      <div class="tile-actions" style="align-items:center;">
+        <a class="primary-btn" style="background:var(--danger);border-color:var(--danger);padding:8px 16px;font-size:13.5px;" href="13_2026%E5%B9%B412%E6%9C%88%E6%A8%A1%E6%8B%9F%E5%8D%B7%E9%94%99%E9%A2%98%E9%9B%86%E4%B8%AD%E5%A4%8D%E7%9B%98/03_13_2026%E5%B9%B412%E6%9C%88%E6%A8%A1%E6%8B%9F%E5%8D%B7%E9%94%99%E9%A2%98%E9%9B%86%E4%B8%AD%E5%A4%8D%E7%9B%98_%E6%8A%98%E5%8F%A0%E4%BA%92%E5%8A%A8%E5%88%B7%E9%A2%98%E7%89%88.html">🚀 打开 12 月错题集中刷题版</a>
+      </div>
+    </div>
+    <div>
+      <div style="display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted);margin-bottom:5px;">
+        <span>📅 12.03 ～ 12.10 新做 6 套模拟卷集中收口</span>
+        <span class="tile-prog-txt">已完成 0 / 54</span>
+      </div>
+      <div class="tile-bar"><div class="tile-bar-fill"></div></div>
+    </div>
+  </div>
+
+  <div class="topic-grid">
+    
+<div class="topic-tile" data-tid="T01">
+  <div>
+    <h3>T01 · 高数专题一：函数、极限与连续</h3>
+    <div class="tile-pages"><p>第一章 全章 · 书页 <strong>P1–P52</strong>（PDF 实际页码 <strong>P12–P63</strong>，偏移 <code>+11</code>）</p>
+</div>
+    <div class="tile-stats" style="margin-top:8px;">
+      <span class="q-badge">🔴 三刷 2</span>
+      <span class="q-badge">📗 真题 5</span>
+      <span class="q-badge">📘 超越 11</span>
+      <span class="q-badge">💡 扩展 3</span>
+      <span class="q-badge">🌟 补充 5</span>
+    </div>
+  </div>
+  <div>
+    <div style="display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted);margin-bottom:5px;">
+      <span>📅 Day 1（11月28日）</span>
+      <span class="tile-prog-txt">已完成 0 / 26</span>
+    </div>
+    <div class="tile-bar"><div class="tile-bar-fill"></div></div>
+    <div class="tile-actions" style="margin-top:12px;">
+      <a class="primary-btn" href="01_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E4%B8%80_%E5%87%BD%E6%95%B0%E6%9E%81%E9%99%90%E4%B8%8E%E8%BF%9E%E7%BB%AD/03_01_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E4%B8%80_%E5%87%BD%E6%95%B0%E6%9E%81%E9%99%90%E4%B8%8E%E8%BF%9E%E7%BB%AD_%E6%8A%98%E5%8F%A0%E4%BA%92%E5%8A%A8%E5%88%B7%E9%A2%98%E7%89%88.html">🌐 打开折叠互动刷题版</a>
+      <a href="01_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E4%B8%80_%E5%87%BD%E6%95%B0%E6%9E%81%E9%99%90%E4%B8%8E%E8%BF%9E%E7%BB%AD/01_01_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E4%B8%80_%E5%87%BD%E6%95%B0%E6%9E%81%E9%99%90%E4%B8%8E%E8%BF%9E%E7%BB%AD_%E7%BA%AF%E9%A2%98%E7%9B%B2%E5%88%B7%E6%9C%AC.md">📝 Typora 纯题本</a>
+      <a href="01_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E4%B8%80_%E5%87%BD%E6%95%B0%E6%9E%81%E9%99%90%E4%B8%8E%E8%BF%9E%E7%BB%AD/02_01_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E4%B8%80_%E5%87%BD%E6%95%B0%E6%9E%81%E9%99%90%E4%B8%8E%E8%BF%9E%E7%BB%AD_%E5%AE%8C%E6%95%B4%E8%A7%A3%E6%9E%90%E6%9C%AC.md">📖 Typora 解析本</a>
+    </div>
+  </div>
+</div>
+<div class="topic-tile" data-tid="T02">
+  <div>
+    <h3>T02 · 高数专题二：一元微分概念、计算与几何性态</h3>
+    <div class="tile-pages"><p>第二章 第一节 ＋ 第二节（题型一～二）· 书页 <strong>P53–P79</strong>（PDF 实际页码 <strong>P64–P90</strong>，偏移 <code>+11</code>）</p>
+</div>
+    <div class="tile-stats" style="margin-top:8px;">
+      <span class="q-badge">🔴 三刷 2</span>
+      <span class="q-badge">📗 真题 8</span>
+      <span class="q-badge">📘 超越 11</span>
+      <span class="q-badge">💡 扩展 7</span>
+      <span class="q-badge">🌟 补充 5</span>
+    </div>
+  </div>
+  <div>
+    <div style="display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted);margin-bottom:5px;">
+      <span>📅 Day 2（11月29日）</span>
+      <span class="tile-prog-txt">已完成 0 / 33</span>
+    </div>
+    <div class="tile-bar"><div class="tile-bar-fill"></div></div>
+    <div class="tile-actions" style="margin-top:12px;">
+      <a class="primary-btn" href="02_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E4%BA%8C_%E4%B8%80%E5%85%83%E5%BE%AE%E5%88%86%E6%A6%82%E5%BF%B5%E8%AE%A1%E7%AE%97%E4%B8%8E%E5%87%A0%E4%BD%95%E6%80%A7%E6%80%81/03_02_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E4%BA%8C_%E4%B8%80%E5%85%83%E5%BE%AE%E5%88%86%E6%A6%82%E5%BF%B5%E8%AE%A1%E7%AE%97%E4%B8%8E%E5%87%A0%E4%BD%95%E6%80%A7%E6%80%81_%E6%8A%98%E5%8F%A0%E4%BA%92%E5%8A%A8%E5%88%B7%E9%A2%98%E7%89%88.html">🌐 打开折叠互动刷题版</a>
+      <a href="02_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E4%BA%8C_%E4%B8%80%E5%85%83%E5%BE%AE%E5%88%86%E6%A6%82%E5%BF%B5%E8%AE%A1%E7%AE%97%E4%B8%8E%E5%87%A0%E4%BD%95%E6%80%A7%E6%80%81/01_02_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E4%BA%8C_%E4%B8%80%E5%85%83%E5%BE%AE%E5%88%86%E6%A6%82%E5%BF%B5%E8%AE%A1%E7%AE%97%E4%B8%8E%E5%87%A0%E4%BD%95%E6%80%A7%E6%80%81_%E7%BA%AF%E9%A2%98%E7%9B%B2%E5%88%B7%E6%9C%AC.md">📝 Typora 纯题本</a>
+      <a href="02_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E4%BA%8C_%E4%B8%80%E5%85%83%E5%BE%AE%E5%88%86%E6%A6%82%E5%BF%B5%E8%AE%A1%E7%AE%97%E4%B8%8E%E5%87%A0%E4%BD%95%E6%80%A7%E6%80%81/02_02_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E4%BA%8C_%E4%B8%80%E5%85%83%E5%BE%AE%E5%88%86%E6%A6%82%E5%BF%B5%E8%AE%A1%E7%AE%97%E4%B8%8E%E5%87%A0%E4%BD%95%E6%80%A7%E6%80%81_%E5%AE%8C%E6%95%B4%E8%A7%A3%E6%9E%90%E6%9C%AC.md">📖 Typora 解析本</a>
+    </div>
+  </div>
+</div>
+<div class="topic-tile" data-tid="T03">
+  <div>
+    <h3>T03 · 高数专题三：中值定理、不等式与导数证明</h3>
+    <div class="tile-pages"><p>第二章 第二节（题型三～五）· 书页 <strong>P80–P96</strong>（PDF 实际页码 <strong>P91–P107</strong>，偏移 <code>+11</code>）</p>
+</div>
+    <div class="tile-stats" style="margin-top:8px;">
+      <span class="q-badge">🔴 三刷 5</span>
+      <span class="q-badge">📗 真题 10</span>
+      <span class="q-badge">📘 超越 4</span>
+      <span class="q-badge">💡 扩展 2</span>
+      <span class="q-badge">🌟 补充 5</span>
+    </div>
+  </div>
+  <div>
+    <div style="display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted);margin-bottom:5px;">
+      <span>📅 Day 3（11月30日）</span>
+      <span class="tile-prog-txt">已完成 0 / 26</span>
+    </div>
+    <div class="tile-bar"><div class="tile-bar-fill"></div></div>
+    <div class="tile-actions" style="margin-top:12px;">
+      <a class="primary-btn" href="03_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E4%B8%89_%E4%B8%AD%E5%80%BC%E5%AE%9A%E7%90%86%E4%B8%8D%E7%AD%89%E5%BC%8F%E4%B8%8E%E5%AF%BC%E6%95%B0%E8%AF%81%E6%98%8E/03_03_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E4%B8%89_%E4%B8%AD%E5%80%BC%E5%AE%9A%E7%90%86%E4%B8%8D%E7%AD%89%E5%BC%8F%E4%B8%8E%E5%AF%BC%E6%95%B0%E8%AF%81%E6%98%8E_%E6%8A%98%E5%8F%A0%E4%BA%92%E5%8A%A8%E5%88%B7%E9%A2%98%E7%89%88.html">🌐 打开折叠互动刷题版</a>
+      <a href="03_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E4%B8%89_%E4%B8%AD%E5%80%BC%E5%AE%9A%E7%90%86%E4%B8%8D%E7%AD%89%E5%BC%8F%E4%B8%8E%E5%AF%BC%E6%95%B0%E8%AF%81%E6%98%8E/01_03_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E4%B8%89_%E4%B8%AD%E5%80%BC%E5%AE%9A%E7%90%86%E4%B8%8D%E7%AD%89%E5%BC%8F%E4%B8%8E%E5%AF%BC%E6%95%B0%E8%AF%81%E6%98%8E_%E7%BA%AF%E9%A2%98%E7%9B%B2%E5%88%B7%E6%9C%AC.md">📝 Typora 纯题本</a>
+      <a href="03_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E4%B8%89_%E4%B8%AD%E5%80%BC%E5%AE%9A%E7%90%86%E4%B8%8D%E7%AD%89%E5%BC%8F%E4%B8%8E%E5%AF%BC%E6%95%B0%E8%AF%81%E6%98%8E/02_03_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E4%B8%89_%E4%B8%AD%E5%80%BC%E5%AE%9A%E7%90%86%E4%B8%8D%E7%AD%89%E5%BC%8F%E4%B8%8E%E5%AF%BC%E6%95%B0%E8%AF%81%E6%98%8E_%E5%AE%8C%E6%95%B4%E8%A7%A3%E6%9E%90%E6%9C%AC.md">📖 Typora 解析本</a>
+    </div>
+  </div>
+</div>
+<div class="topic-tile" data-tid="T04">
+  <div>
+    <h3>T04 · 高数专题四：一元积分计算与变限积分</h3>
+    <div class="tile-pages"><p>第三章 第一节 ＋ 第二节 · 书页 <strong>P97–P126</strong>（PDF 实际页码 <strong>P108–P137</strong>，偏移 <code>+11</code>）</p>
+</div>
+    <div class="tile-stats" style="margin-top:8px;">
+      <span class="q-badge">🔴 三刷 0</span>
+      <span class="q-badge">📗 真题 3</span>
+      <span class="q-badge">📘 超越 10</span>
+      <span class="q-badge">💡 扩展 1</span>
+      <span class="q-badge">🌟 补充 5</span>
+    </div>
+  </div>
+  <div>
+    <div style="display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted);margin-bottom:5px;">
+      <span>📅 Day 4（12月1日）</span>
+      <span class="tile-prog-txt">已完成 0 / 19</span>
+    </div>
+    <div class="tile-bar"><div class="tile-bar-fill"></div></div>
+    <div class="tile-actions" style="margin-top:12px;">
+      <a class="primary-btn" href="04_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E5%9B%9B_%E4%B8%80%E5%85%83%E7%A7%AF%E5%88%86%E8%AE%A1%E7%AE%97%E4%B8%8E%E5%8F%98%E9%99%90%E7%A7%AF%E5%88%86/03_04_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E5%9B%9B_%E4%B8%80%E5%85%83%E7%A7%AF%E5%88%86%E8%AE%A1%E7%AE%97%E4%B8%8E%E5%8F%98%E9%99%90%E7%A7%AF%E5%88%86_%E6%8A%98%E5%8F%A0%E4%BA%92%E5%8A%A8%E5%88%B7%E9%A2%98%E7%89%88.html">🌐 打开折叠互动刷题版</a>
+      <a href="04_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E5%9B%9B_%E4%B8%80%E5%85%83%E7%A7%AF%E5%88%86%E8%AE%A1%E7%AE%97%E4%B8%8E%E5%8F%98%E9%99%90%E7%A7%AF%E5%88%86/01_04_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E5%9B%9B_%E4%B8%80%E5%85%83%E7%A7%AF%E5%88%86%E8%AE%A1%E7%AE%97%E4%B8%8E%E5%8F%98%E9%99%90%E7%A7%AF%E5%88%86_%E7%BA%AF%E9%A2%98%E7%9B%B2%E5%88%B7%E6%9C%AC.md">📝 Typora 纯题本</a>
+      <a href="04_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E5%9B%9B_%E4%B8%80%E5%85%83%E7%A7%AF%E5%88%86%E8%AE%A1%E7%AE%97%E4%B8%8E%E5%8F%98%E9%99%90%E7%A7%AF%E5%88%86/02_04_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E5%9B%9B_%E4%B8%80%E5%85%83%E7%A7%AF%E5%88%86%E8%AE%A1%E7%AE%97%E4%B8%8E%E5%8F%98%E9%99%90%E7%A7%AF%E5%88%86_%E5%AE%8C%E6%95%B4%E8%A7%A3%E6%9E%90%E6%9C%AC.md">📖 Typora 解析本</a>
+    </div>
+  </div>
+</div>
+<div class="topic-tile" data-tid="T05">
+  <div>
+    <h3>T05 · 高数专题五：反常积分与定积分几何物理应用</h3>
+    <div class="tile-pages"><p>第三章 第三节 ＋ 第四节 · 书页 <strong>P127–P137</strong>（PDF 实际页码 <strong>P138–P148</strong>，偏移 <code>+11</code>）</p>
+</div>
+    <div class="tile-stats" style="margin-top:8px;">
+      <span class="q-badge">🔴 三刷 2</span>
+      <span class="q-badge">📗 真题 8</span>
+      <span class="q-badge">📘 超越 7</span>
+      <span class="q-badge">💡 扩展 2</span>
+      <span class="q-badge">🌟 补充 5</span>
+    </div>
+  </div>
+  <div>
+    <div style="display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted);margin-bottom:5px;">
+      <span>📅 Day 5（12月2日）</span>
+      <span class="tile-prog-txt">已完成 0 / 24</span>
+    </div>
+    <div class="tile-bar"><div class="tile-bar-fill"></div></div>
+    <div class="tile-actions" style="margin-top:12px;">
+      <a class="primary-btn" href="05_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E4%BA%94_%E5%8F%8D%E5%B8%B8%E7%A7%AF%E5%88%86%E4%B8%8E%E5%AE%9A%E7%A7%AF%E5%88%86%E5%87%A0%E4%BD%95%E7%89%A9%E7%90%86%E5%BA%94%E7%94%A8/03_05_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E4%BA%94_%E5%8F%8D%E5%B8%B8%E7%A7%AF%E5%88%86%E4%B8%8E%E5%AE%9A%E7%A7%AF%E5%88%86%E5%87%A0%E4%BD%95%E7%89%A9%E7%90%86%E5%BA%94%E7%94%A8_%E6%8A%98%E5%8F%A0%E4%BA%92%E5%8A%A8%E5%88%B7%E9%A2%98%E7%89%88.html">🌐 打开折叠互动刷题版</a>
+      <a href="05_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E4%BA%94_%E5%8F%8D%E5%B8%B8%E7%A7%AF%E5%88%86%E4%B8%8E%E5%AE%9A%E7%A7%AF%E5%88%86%E5%87%A0%E4%BD%95%E7%89%A9%E7%90%86%E5%BA%94%E7%94%A8/01_05_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E4%BA%94_%E5%8F%8D%E5%B8%B8%E7%A7%AF%E5%88%86%E4%B8%8E%E5%AE%9A%E7%A7%AF%E5%88%86%E5%87%A0%E4%BD%95%E7%89%A9%E7%90%86%E5%BA%94%E7%94%A8_%E7%BA%AF%E9%A2%98%E7%9B%B2%E5%88%B7%E6%9C%AC.md">📝 Typora 纯题本</a>
+      <a href="05_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E4%BA%94_%E5%8F%8D%E5%B8%B8%E7%A7%AF%E5%88%86%E4%B8%8E%E5%AE%9A%E7%A7%AF%E5%88%86%E5%87%A0%E4%BD%95%E7%89%A9%E7%90%86%E5%BA%94%E7%94%A8/02_05_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E4%BA%94_%E5%8F%8D%E5%B8%B8%E7%A7%AF%E5%88%86%E4%B8%8E%E5%AE%9A%E7%A7%AF%E5%88%86%E5%87%A0%E4%BD%95%E7%89%A9%E7%90%86%E5%BA%94%E7%94%A8_%E5%AE%8C%E6%95%B4%E8%A7%A3%E6%9E%90%E6%9C%AC.md">📖 Typora 解析本</a>
+    </div>
+  </div>
+</div>
+<div class="topic-tile" data-tid="T06">
+  <div>
+    <h3>T06 · 高数专题六：常微分方程与几何综合应用</h3>
+    <div class="tile-pages"><p>第四章 全章（跳过数一专属项）· 书页 <strong>P143–P156</strong>（PDF 实际页码 <strong>P154–P167</strong>，偏移 <code>+11</code>）</p>
+</div>
+    <div class="tile-stats" style="margin-top:8px;">
+      <span class="q-badge">🔴 三刷 1</span>
+      <span class="q-badge">📗 真题 7</span>
+      <span class="q-badge">📘 超越 4</span>
+      <span class="q-badge">💡 扩展 2</span>
+      <span class="q-badge">🌟 补充 5</span>
+    </div>
+  </div>
+  <div>
+    <div style="display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted);margin-bottom:5px;">
+      <span>📅 Day 6（12月3日）</span>
+      <span class="tile-prog-txt">已完成 0 / 19</span>
+    </div>
+    <div class="tile-bar"><div class="tile-bar-fill"></div></div>
+    <div class="tile-actions" style="margin-top:12px;">
+      <a class="primary-btn" href="06_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E5%85%AD_%E5%B8%B8%E5%BE%AE%E5%88%86%E6%96%B9%E7%A8%8B%E4%B8%8E%E5%87%A0%E4%BD%95%E7%BB%BC%E5%90%88%E5%BA%94%E7%94%A8/03_06_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E5%85%AD_%E5%B8%B8%E5%BE%AE%E5%88%86%E6%96%B9%E7%A8%8B%E4%B8%8E%E5%87%A0%E4%BD%95%E7%BB%BC%E5%90%88%E5%BA%94%E7%94%A8_%E6%8A%98%E5%8F%A0%E4%BA%92%E5%8A%A8%E5%88%B7%E9%A2%98%E7%89%88.html">🌐 打开折叠互动刷题版</a>
+      <a href="06_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E5%85%AD_%E5%B8%B8%E5%BE%AE%E5%88%86%E6%96%B9%E7%A8%8B%E4%B8%8E%E5%87%A0%E4%BD%95%E7%BB%BC%E5%90%88%E5%BA%94%E7%94%A8/01_06_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E5%85%AD_%E5%B8%B8%E5%BE%AE%E5%88%86%E6%96%B9%E7%A8%8B%E4%B8%8E%E5%87%A0%E4%BD%95%E7%BB%BC%E5%90%88%E5%BA%94%E7%94%A8_%E7%BA%AF%E9%A2%98%E7%9B%B2%E5%88%B7%E6%9C%AC.md">📝 Typora 纯题本</a>
+      <a href="06_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E5%85%AD_%E5%B8%B8%E5%BE%AE%E5%88%86%E6%96%B9%E7%A8%8B%E4%B8%8E%E5%87%A0%E4%BD%95%E7%BB%BC%E5%90%88%E5%BA%94%E7%94%A8/02_06_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E5%85%AD_%E5%B8%B8%E5%BE%AE%E5%88%86%E6%96%B9%E7%A8%8B%E4%B8%8E%E5%87%A0%E4%BD%95%E7%BB%BC%E5%90%88%E5%BA%94%E7%94%A8_%E5%AE%8C%E6%95%B4%E8%A7%A3%E6%9E%90%E6%9C%AC.md">📖 Typora 解析本</a>
+    </div>
+  </div>
+</div>
+<div class="topic-tile" data-tid="T07">
+  <div>
+    <h3>T07 · 高数专题七：多元函数微分学与偏微分方程</h3>
+    <div class="tile-pages"><p>第五章 全章 · 书页 <strong>P157–P187</strong>（PDF 实际页码 <strong>P168–P198</strong>，偏移 <code>+11</code>）</p>
+</div>
+    <div class="tile-stats" style="margin-top:8px;">
+      <span class="q-badge">🔴 三刷 1</span>
+      <span class="q-badge">📗 真题 5</span>
+      <span class="q-badge">📘 超越 10</span>
+      <span class="q-badge">💡 扩展 2</span>
+      <span class="q-badge">🌟 补充 5</span>
+    </div>
+  </div>
+  <div>
+    <div style="display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted);margin-bottom:5px;">
+      <span>📅 Day 7（12月4日）</span>
+      <span class="tile-prog-txt">已完成 0 / 23</span>
+    </div>
+    <div class="tile-bar"><div class="tile-bar-fill"></div></div>
+    <div class="tile-actions" style="margin-top:12px;">
+      <a class="primary-btn" href="07_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E4%B8%83_%E5%A4%9A%E5%85%83%E5%87%BD%E6%95%B0%E5%BE%AE%E5%88%86%E5%AD%A6%E4%B8%8E%E5%81%8F%E5%BE%AE%E5%88%86%E6%96%B9%E7%A8%8B/03_07_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E4%B8%83_%E5%A4%9A%E5%85%83%E5%87%BD%E6%95%B0%E5%BE%AE%E5%88%86%E5%AD%A6%E4%B8%8E%E5%81%8F%E5%BE%AE%E5%88%86%E6%96%B9%E7%A8%8B_%E6%8A%98%E5%8F%A0%E4%BA%92%E5%8A%A8%E5%88%B7%E9%A2%98%E7%89%88.html">🌐 打开折叠互动刷题版</a>
+      <a href="07_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E4%B8%83_%E5%A4%9A%E5%85%83%E5%87%BD%E6%95%B0%E5%BE%AE%E5%88%86%E5%AD%A6%E4%B8%8E%E5%81%8F%E5%BE%AE%E5%88%86%E6%96%B9%E7%A8%8B/01_07_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E4%B8%83_%E5%A4%9A%E5%85%83%E5%87%BD%E6%95%B0%E5%BE%AE%E5%88%86%E5%AD%A6%E4%B8%8E%E5%81%8F%E5%BE%AE%E5%88%86%E6%96%B9%E7%A8%8B_%E7%BA%AF%E9%A2%98%E7%9B%B2%E5%88%B7%E6%9C%AC.md">📝 Typora 纯题本</a>
+      <a href="07_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E4%B8%83_%E5%A4%9A%E5%85%83%E5%87%BD%E6%95%B0%E5%BE%AE%E5%88%86%E5%AD%A6%E4%B8%8E%E5%81%8F%E5%BE%AE%E5%88%86%E6%96%B9%E7%A8%8B/02_07_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E4%B8%83_%E5%A4%9A%E5%85%83%E5%87%BD%E6%95%B0%E5%BE%AE%E5%88%86%E5%AD%A6%E4%B8%8E%E5%81%8F%E5%BE%AE%E5%88%86%E6%96%B9%E7%A8%8B_%E5%AE%8C%E6%95%B4%E8%A7%A3%E6%9E%90%E6%9C%AC.md">📖 Typora 解析本</a>
+    </div>
+  </div>
+</div>
+<div class="topic-tile" data-tid="T08">
+  <div>
+    <h3>T08 · 高数专题八：二重积分计算与综合应用</h3>
+    <div class="tile-pages"><p>第六章 全章 · 书页 <strong>P188–P204</strong>（PDF 实际页码 <strong>P199–P215</strong>，偏移 <code>+11</code>）</p>
+</div>
+    <div class="tile-stats" style="margin-top:8px;">
+      <span class="q-badge">🔴 三刷 2</span>
+      <span class="q-badge">📗 真题 5</span>
+      <span class="q-badge">📘 超越 6</span>
+      <span class="q-badge">💡 扩展 1</span>
+      <span class="q-badge">🌟 补充 5</span>
+    </div>
+  </div>
+  <div>
+    <div style="display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted);margin-bottom:5px;">
+      <span>📅 Day 8（12月5日）</span>
+      <span class="tile-prog-txt">已完成 0 / 19</span>
+    </div>
+    <div class="tile-bar"><div class="tile-bar-fill"></div></div>
+    <div class="tile-actions" style="margin-top:12px;">
+      <a class="primary-btn" href="08_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E5%85%AB_%E4%BA%8C%E9%87%8D%E7%A7%AF%E5%88%86%E8%AE%A1%E7%AE%97%E4%B8%8E%E7%BB%BC%E5%90%88%E5%BA%94%E7%94%A8/03_08_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E5%85%AB_%E4%BA%8C%E9%87%8D%E7%A7%AF%E5%88%86%E8%AE%A1%E7%AE%97%E4%B8%8E%E7%BB%BC%E5%90%88%E5%BA%94%E7%94%A8_%E6%8A%98%E5%8F%A0%E4%BA%92%E5%8A%A8%E5%88%B7%E9%A2%98%E7%89%88.html">🌐 打开折叠互动刷题版</a>
+      <a href="08_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E5%85%AB_%E4%BA%8C%E9%87%8D%E7%A7%AF%E5%88%86%E8%AE%A1%E7%AE%97%E4%B8%8E%E7%BB%BC%E5%90%88%E5%BA%94%E7%94%A8/01_08_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E5%85%AB_%E4%BA%8C%E9%87%8D%E7%A7%AF%E5%88%86%E8%AE%A1%E7%AE%97%E4%B8%8E%E7%BB%BC%E5%90%88%E5%BA%94%E7%94%A8_%E7%BA%AF%E9%A2%98%E7%9B%B2%E5%88%B7%E6%9C%AC.md">📝 Typora 纯题本</a>
+      <a href="08_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E5%85%AB_%E4%BA%8C%E9%87%8D%E7%A7%AF%E5%88%86%E8%AE%A1%E7%AE%97%E4%B8%8E%E7%BB%BC%E5%90%88%E5%BA%94%E7%94%A8/02_08_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E5%85%AB_%E4%BA%8C%E9%87%8D%E7%A7%AF%E5%88%86%E8%AE%A1%E7%AE%97%E4%B8%8E%E7%BB%BC%E5%90%88%E5%BA%94%E7%94%A8_%E5%AE%8C%E6%95%B4%E8%A7%A3%E6%9E%90%E6%9C%AC.md">📖 Typora 解析本</a>
+    </div>
+  </div>
+</div>
+<div class="topic-tile" data-tid="T09">
+  <div>
+    <h3>T09 · 线代专题一：行列式与初等变换、矩阵综合</h3>
+    <div class="tile-pages"><p>行列式 ＋ 初等变换与矩阵/秩 · 书页 <strong>P1–P11</strong>（PDF <strong>P5–P15</strong>）＋ <strong>P28–P54</strong>（PDF <strong>P32–P58</strong>），偏移 <code>+4</code></p>
+</div>
+    <div class="tile-stats" style="margin-top:8px;">
+      <span class="q-badge">🔴 三刷 0</span>
+      <span class="q-badge">📗 真题 6</span>
+      <span class="q-badge">📘 超越 8</span>
+      <span class="q-badge">💡 扩展 0</span>
+      <span class="q-badge">🌟 补充 5</span>
+    </div>
+  </div>
+  <div>
+    <div style="display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted);margin-bottom:5px;">
+      <span>📅 Day 9（12月6日）</span>
+      <span class="tile-prog-txt">已完成 0 / 19</span>
+    </div>
+    <div class="tile-bar"><div class="tile-bar-fill"></div></div>
+    <div class="tile-actions" style="margin-top:12px;">
+      <a class="primary-btn" href="09_%E7%BA%BF%E4%BB%A3%E4%B8%93%E9%A2%98%E4%B8%80_%E8%A1%8C%E5%88%97%E5%BC%8F%E4%B8%8E%E5%88%9D%E7%AD%89%E5%8F%98%E6%8D%A2%E7%9F%A9%E9%98%B5%E7%BB%BC%E5%90%88/03_09_%E7%BA%BF%E4%BB%A3%E4%B8%93%E9%A2%98%E4%B8%80_%E8%A1%8C%E5%88%97%E5%BC%8F%E4%B8%8E%E5%88%9D%E7%AD%89%E5%8F%98%E6%8D%A2%E7%9F%A9%E9%98%B5%E7%BB%BC%E5%90%88_%E6%8A%98%E5%8F%A0%E4%BA%92%E5%8A%A8%E5%88%B7%E9%A2%98%E7%89%88.html">🌐 打开折叠互动刷题版</a>
+      <a href="09_%E7%BA%BF%E4%BB%A3%E4%B8%93%E9%A2%98%E4%B8%80_%E8%A1%8C%E5%88%97%E5%BC%8F%E4%B8%8E%E5%88%9D%E7%AD%89%E5%8F%98%E6%8D%A2%E7%9F%A9%E9%98%B5%E7%BB%BC%E5%90%88/01_09_%E7%BA%BF%E4%BB%A3%E4%B8%93%E9%A2%98%E4%B8%80_%E8%A1%8C%E5%88%97%E5%BC%8F%E4%B8%8E%E5%88%9D%E7%AD%89%E5%8F%98%E6%8D%A2%E7%9F%A9%E9%98%B5%E7%BB%BC%E5%90%88_%E7%BA%AF%E9%A2%98%E7%9B%B2%E5%88%B7%E6%9C%AC.md">📝 Typora 纯题本</a>
+      <a href="09_%E7%BA%BF%E4%BB%A3%E4%B8%93%E9%A2%98%E4%B8%80_%E8%A1%8C%E5%88%97%E5%BC%8F%E4%B8%8E%E5%88%9D%E7%AD%89%E5%8F%98%E6%8D%A2%E7%9F%A9%E9%98%B5%E7%BB%BC%E5%90%88/02_09_%E7%BA%BF%E4%BB%A3%E4%B8%93%E9%A2%98%E4%B8%80_%E8%A1%8C%E5%88%97%E5%BC%8F%E4%B8%8E%E5%88%9D%E7%AD%89%E5%8F%98%E6%8D%A2%E7%9F%A9%E9%98%B5%E7%BB%BC%E5%90%88_%E5%AE%8C%E6%95%B4%E8%A7%A3%E6%9E%90%E6%9C%AC.md">📖 Typora 解析本</a>
+    </div>
+  </div>
+</div>
+<div class="topic-tile" data-tid="T10">
+  <div>
+    <h3>T10 · 线代专题二：向量组与线性方程组</h3>
+    <div class="tile-pages"><p>向量 ＋ 数字/抽象线性方程组 · 书页 <strong>P12–P27</strong>（PDF <strong>P16–P31</strong>）＋ <strong>P64–P88</strong>（PDF <strong>P68–P92</strong>），偏移 <code>+4</code></p>
+</div>
+    <div class="tile-stats" style="margin-top:8px;">
+      <span class="q-badge">🔴 三刷 1</span>
+      <span class="q-badge">📗 真题 1</span>
+      <span class="q-badge">📘 超越 5</span>
+      <span class="q-badge">💡 扩展 1</span>
+      <span class="q-badge">🌟 补充 5</span>
+    </div>
+  </div>
+  <div>
+    <div style="display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted);margin-bottom:5px;">
+      <span>📅 Day 10（12月7日）</span>
+      <span class="tile-prog-txt">已完成 0 / 13</span>
+    </div>
+    <div class="tile-bar"><div class="tile-bar-fill"></div></div>
+    <div class="tile-actions" style="margin-top:12px;">
+      <a class="primary-btn" href="10_%E7%BA%BF%E4%BB%A3%E4%B8%93%E9%A2%98%E4%BA%8C_%E5%90%91%E9%87%8F%E7%BB%84%E4%B8%8E%E7%BA%BF%E6%80%A7%E6%96%B9%E7%A8%8B%E7%BB%84/03_10_%E7%BA%BF%E4%BB%A3%E4%B8%93%E9%A2%98%E4%BA%8C_%E5%90%91%E9%87%8F%E7%BB%84%E4%B8%8E%E7%BA%BF%E6%80%A7%E6%96%B9%E7%A8%8B%E7%BB%84_%E6%8A%98%E5%8F%A0%E4%BA%92%E5%8A%A8%E5%88%B7%E9%A2%98%E7%89%88.html">🌐 打开折叠互动刷题版</a>
+      <a href="10_%E7%BA%BF%E4%BB%A3%E4%B8%93%E9%A2%98%E4%BA%8C_%E5%90%91%E9%87%8F%E7%BB%84%E4%B8%8E%E7%BA%BF%E6%80%A7%E6%96%B9%E7%A8%8B%E7%BB%84/01_10_%E7%BA%BF%E4%BB%A3%E4%B8%93%E9%A2%98%E4%BA%8C_%E5%90%91%E9%87%8F%E7%BB%84%E4%B8%8E%E7%BA%BF%E6%80%A7%E6%96%B9%E7%A8%8B%E7%BB%84_%E7%BA%AF%E9%A2%98%E7%9B%B2%E5%88%B7%E6%9C%AC.md">📝 Typora 纯题本</a>
+      <a href="10_%E7%BA%BF%E4%BB%A3%E4%B8%93%E9%A2%98%E4%BA%8C_%E5%90%91%E9%87%8F%E7%BB%84%E4%B8%8E%E7%BA%BF%E6%80%A7%E6%96%B9%E7%A8%8B%E7%BB%84/02_10_%E7%BA%BF%E4%BB%A3%E4%B8%93%E9%A2%98%E4%BA%8C_%E5%90%91%E9%87%8F%E7%BB%84%E4%B8%8E%E7%BA%BF%E6%80%A7%E6%96%B9%E7%A8%8B%E7%BB%84_%E5%AE%8C%E6%95%B4%E8%A7%A3%E6%9E%90%E6%9C%AC.md">📖 Typora 解析本</a>
+    </div>
+  </div>
+</div>
+<div class="topic-tile" data-tid="T11">
+  <div>
+    <h3>T11 · 线代专题三：特征值、特征向量与相似对角化</h3>
+    <div class="tile-pages"><p>相似的所有考法 · 书页 <strong>P55–P63</strong>（PDF 实际页码 <strong>P59–P67</strong>，偏移 <code>+4</code>）</p>
+</div>
+    <div class="tile-stats" style="margin-top:8px;">
+      <span class="q-badge">🔴 三刷 1</span>
+      <span class="q-badge">📗 真题 4</span>
+      <span class="q-badge">📘 超越 5</span>
+      <span class="q-badge">💡 扩展 1</span>
+      <span class="q-badge">🌟 补充 5</span>
+    </div>
+  </div>
+  <div>
+    <div style="display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted);margin-bottom:5px;">
+      <span>📅 Day 11（12月8日）</span>
+      <span class="tile-prog-txt">已完成 0 / 16</span>
+    </div>
+    <div class="tile-bar"><div class="tile-bar-fill"></div></div>
+    <div class="tile-actions" style="margin-top:12px;">
+      <a class="primary-btn" href="11_%E7%BA%BF%E4%BB%A3%E4%B8%93%E9%A2%98%E4%B8%89_%E7%89%B9%E5%BE%81%E5%80%BC%E7%89%B9%E5%BE%81%E5%90%91%E9%87%8F%E4%B8%8E%E7%9B%B8%E4%BC%BC%E5%AF%B9%E8%A7%92%E5%8C%96/03_11_%E7%BA%BF%E4%BB%A3%E4%B8%93%E9%A2%98%E4%B8%89_%E7%89%B9%E5%BE%81%E5%80%BC%E7%89%B9%E5%BE%81%E5%90%91%E9%87%8F%E4%B8%8E%E7%9B%B8%E4%BC%BC%E5%AF%B9%E8%A7%92%E5%8C%96_%E6%8A%98%E5%8F%A0%E4%BA%92%E5%8A%A8%E5%88%B7%E9%A2%98%E7%89%88.html">🌐 打开折叠互动刷题版</a>
+      <a href="11_%E7%BA%BF%E4%BB%A3%E4%B8%93%E9%A2%98%E4%B8%89_%E7%89%B9%E5%BE%81%E5%80%BC%E7%89%B9%E5%BE%81%E5%90%91%E9%87%8F%E4%B8%8E%E7%9B%B8%E4%BC%BC%E5%AF%B9%E8%A7%92%E5%8C%96/01_11_%E7%BA%BF%E4%BB%A3%E4%B8%93%E9%A2%98%E4%B8%89_%E7%89%B9%E5%BE%81%E5%80%BC%E7%89%B9%E5%BE%81%E5%90%91%E9%87%8F%E4%B8%8E%E7%9B%B8%E4%BC%BC%E5%AF%B9%E8%A7%92%E5%8C%96_%E7%BA%AF%E9%A2%98%E7%9B%B2%E5%88%B7%E6%9C%AC.md">📝 Typora 纯题本</a>
+      <a href="11_%E7%BA%BF%E4%BB%A3%E4%B8%93%E9%A2%98%E4%B8%89_%E7%89%B9%E5%BE%81%E5%80%BC%E7%89%B9%E5%BE%81%E5%90%91%E9%87%8F%E4%B8%8E%E7%9B%B8%E4%BC%BC%E5%AF%B9%E8%A7%92%E5%8C%96/02_11_%E7%BA%BF%E4%BB%A3%E4%B8%93%E9%A2%98%E4%B8%89_%E7%89%B9%E5%BE%81%E5%80%BC%E7%89%B9%E5%BE%81%E5%90%91%E9%87%8F%E4%B8%8E%E7%9B%B8%E4%BC%BC%E5%AF%B9%E8%A7%92%E5%8C%96_%E5%AE%8C%E6%95%B4%E8%A7%A3%E6%9E%90%E6%9C%AC.md">📖 Typora 解析本</a>
+    </div>
+  </div>
+</div>
+<div class="topic-tile" data-tid="T12">
+  <div>
+    <h3>T12 · 线代专题四：二次型与合同、正定性</h3>
+    <div class="tile-pages"><p>二次型的所有考法 · 书页 <strong>P89–P99</strong>（PDF 实际页码 <strong>P93–P103</strong>，偏移 <code>+4</code>）</p>
+</div>
+    <div class="tile-stats" style="margin-top:8px;">
+      <span class="q-badge">🔴 三刷 0</span>
+      <span class="q-badge">📗 真题 4</span>
+      <span class="q-badge">📘 超越 3</span>
+      <span class="q-badge">💡 扩展 0</span>
+      <span class="q-badge">🌟 补充 5</span>
+    </div>
+  </div>
+  <div>
+    <div style="display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted);margin-bottom:5px;">
+      <span>📅 Day 12（12月9日）</span>
+      <span class="tile-prog-txt">已完成 0 / 12</span>
+    </div>
+    <div class="tile-bar"><div class="tile-bar-fill"></div></div>
+    <div class="tile-actions" style="margin-top:12px;">
+      <a class="primary-btn" href="12_%E7%BA%BF%E4%BB%A3%E4%B8%93%E9%A2%98%E5%9B%9B_%E4%BA%8C%E6%AC%A1%E5%9E%8B%E4%B8%8E%E5%90%88%E5%90%8C%E6%AD%A3%E5%AE%9A%E6%80%A7/03_12_%E7%BA%BF%E4%BB%A3%E4%B8%93%E9%A2%98%E5%9B%9B_%E4%BA%8C%E6%AC%A1%E5%9E%8B%E4%B8%8E%E5%90%88%E5%90%8C%E6%AD%A3%E5%AE%9A%E6%80%A7_%E6%8A%98%E5%8F%A0%E4%BA%92%E5%8A%A8%E5%88%B7%E9%A2%98%E7%89%88.html">🌐 打开折叠互动刷题版</a>
+      <a href="12_%E7%BA%BF%E4%BB%A3%E4%B8%93%E9%A2%98%E5%9B%9B_%E4%BA%8C%E6%AC%A1%E5%9E%8B%E4%B8%8E%E5%90%88%E5%90%8C%E6%AD%A3%E5%AE%9A%E6%80%A7/01_12_%E7%BA%BF%E4%BB%A3%E4%B8%93%E9%A2%98%E5%9B%9B_%E4%BA%8C%E6%AC%A1%E5%9E%8B%E4%B8%8E%E5%90%88%E5%90%8C%E6%AD%A3%E5%AE%9A%E6%80%A7_%E7%BA%AF%E9%A2%98%E7%9B%B2%E5%88%B7%E6%9C%AC.md">📝 Typora 纯题本</a>
+      <a href="12_%E7%BA%BF%E4%BB%A3%E4%B8%93%E9%A2%98%E5%9B%9B_%E4%BA%8C%E6%AC%A1%E5%9E%8B%E4%B8%8E%E5%90%88%E5%90%8C%E6%AD%A3%E5%AE%9A%E6%80%A7/02_12_%E7%BA%BF%E4%BB%A3%E4%B8%93%E9%A2%98%E5%9B%9B_%E4%BA%8C%E6%AC%A1%E5%9E%8B%E4%B8%8E%E5%90%88%E5%90%8C%E6%AD%A3%E5%AE%9A%E6%80%A7_%E5%AE%8C%E6%95%B4%E8%A7%A3%E6%9E%90%E6%9C%AC.md">📖 Typora 解析本</a>
+    </div>
+  </div>
+</div>
+  </div>
+</div>
+<script>
+const TOPIC_UIDS = {"T01": ["MATH-28", "MATH-70", "MATH-11", "MATH-17", "MATH-24", "MATH-61", "REAL-2024-06", "CY25-M3-Q18", "CY25-M4-03", "CY25-M4-04", "CY25-M5-X05", "CY25-M6-07", "CY25-M9-01", "CY25-M9-08", "CY25-M10-01", "CY25-M10-03", "CY25-M10-06", "CY24-M3-01", "REAL-2020-Q16", "REAL-2024-QA02", "CY25-M5-D01", "T01-SUPP-01", "T01-SUPP-02", "T01-SUPP-03", "T01-SUPP-04", "T01-SUPP-05"], "T02": ["MATH-57", "MATH-69", "MATH-09", "MATH-10", "MATH-12", "MATH-62", "MATH-65", "REAL-2024-08", "REAL-2025-01", "REAL-2025-02", "CY25-M1-01", "CY25-M2-X01", "CY25-M4-01", "CY25-M6-01", "CY25-M6-02", "CY25-M6-08", "CY25-M10-02", "CY24-M1-01", "CY24-M1-10", "CY24-M2-06", "CY24-M3-02", "REAL-2024-QA01", "REAL-2024-QA04", "REAL-2024-QA05", "REAL-2025-QA01", "REAL-2025-QA02", "REAL-2025-QA04", "CY24-M3-EXTRA01", "T02-SUPP-01", "T02-SUPP-02", "T02-SUPP-03", "T02-SUPP-04", "T02-SUPP-05"], "T03": ["MATH-14", "MATH-19", "MATH-23", "MATH-33", "MATH-53", "MATH-05", "MATH-27", "MATH-31", "MATH-37", "MATH-41", "MATH-43", "MATH-46", "MATH-64", "REAL-2024-05", "REAL-2025-04", "CY25-M1-03", "CY25-M2-D04", "CY25-M3-Q21", "CY25-M6-03", "CY25-M5-D05", "CY24-M2-EXTRA02", "T03-SUPP-01", "T03-SUPP-02", "T03-SUPP-03", "T03-SUPP-04", "T03-SUPP-05"], "T04": ["MATH-01", "MATH-45", "MATH-50", "CY25-M2-X05", "CY25-M4-02", "CY25-M4-05", "CY25-M6-06", "CY25-M7-03", "CY25-M8-01", "CY25-M9-05", "CY25-M9-07", "CY25-M10-05", "CY24-M3-04", "REAL-2021-Q14", "T04-SUPP-01", "T04-SUPP-02", "T04-SUPP-03", "T04-SUPP-04", "T04-SUPP-05"], "T05": ["MATH-52", "MATH-56", "MATH-08", "MATH-21", "MATH-29", "MATH-34", "MATH-40", "MATH-66", "REAL-2024-03", "REAL-2024-04", "CY25-M2-D01", "CY25-M5-X01", "CY25-M6-04", "CY25-M8-03", "CY24-M1-02", "CY24-M1-03", "CY24-M2-05", "REAL-2024-QA03", "REAL-2025-QA03", "T05-SUPP-01", "T05-SUPP-02", "T05-SUPP-03", "T05-SUPP-04", "T05-SUPP-05"], "T06": ["MATH-04", "MATH-18", "MATH-20", "MATH-39", "MATH-44", "MATH-67", "REAL-2024-02", "REAL-2025-03", "CY25-M2-X02", "CY25-M7-02", "CY25-M10-07", "CY24-M1-08", "CY25-M5-D02", "CY24-M2-EXTRA01", "T06-SUPP-01", "T06-SUPP-02", "T06-SUPP-03", "T06-SUPP-04", "T06-SUPP-05"], "T07": ["MATH-63", "MATH-02", "MATH-13", "MATH-32", "MATH-47", "REAL-2024-07", "CY25-M1-02", "CY25-M2-D02", "CY25-M2-X06", "CY25-M2-X07", "CY25-M9-02", "CY25-M9-06", "CY24-M1-04", "CY24-M1-09", "CY24-M2-01", "CY24-M2-03", "REAL-2020-Q5-LUCKY", "CY25-M5-D03", "T07-SUPP-01", "T07-SUPP-02", "T07-SUPP-03", "T07-SUPP-04", "T07-SUPP-05"], "T08": ["MATH-03", "MATH-51", "MATH-16", "MATH-22", "MATH-26", "MATH-36", "MATH-68", "CY25-M2-D03", "CY25-M2-X03", "CY25-M3-Q20", "CY25-M3-Q6", "CY24-M2-02", "CY24-M2-04", "CY25-M5-D04", "T08-SUPP-01", "T08-SUPP-02", "T08-SUPP-03", "T08-SUPP-04", "T08-SUPP-05"], "T09": ["MATH-15", "MATH-25", "MATH-38", "MATH-42", "MATH-49", "MATH-58", "CY25-M3-Q10", "CY25-M5-X02", "CY25-M8-02", "CY25-M9-03", "CY25-M10-04", "CY24-M1-05", "CY24-M1-06", "CY24-M3-05", "T09-SUPP-01", "T09-SUPP-02", "T09-SUPP-03", "T09-SUPP-04", "T09-SUPP-05"], "T10": ["MATH-06", "REAL-2025-05", "CY25-M2-X04", "CY25-M5-X03", "CY25-M5-X06", "CY25-M9-04", "CY24-M3-03", "REAL-2024-QA06", "T10-SUPP-01", "T10-SUPP-02", "T10-SUPP-03", "T10-SUPP-04", "T10-SUPP-05"], "T11": ["MATH-55", "MATH-35", "MATH-54", "MATH-60", "REAL-2024-01", "CY25-M2-D05", "CY25-M3-Q22", "CY25-M6-05", "CY25-M8-04", "CY25-M10-08", "CY25-M5-D06", "T11-SUPP-01", "T11-SUPP-02", "T11-SUPP-03", "T11-SUPP-04", "T11-SUPP-05"], "T12": ["MATH-07", "MATH-30", "MATH-48", "MATH-59", "CY25-M1-04", "CY25-M5-X04", "CY24-M1-07", "T12-SUPP-01", "T12-SUPP-02", "T12-SUPP-03", "T12-SUPP-04", "T12-SUPP-05"], "DEC26": ["DEC26-LL6-3-Q01", "DEC26-LL6-3-Q04", "DEC26-LL6-3-Q09", "DEC26-LL6-3-Q11", "DEC26-LL6-3-Q17", "DEC26-LL6-3-Q21", "DEC26-LL6-3-Q22", "DEC26-LL6-4-Q04", "DEC26-LL6-4-Q18", "DEC26-ZY4-1-Q04", "DEC26-ZY4-1-Q14", "DEC26-ZY4-1-Q15", "DEC26-ZY4-1-Q19", "DEC26-ZY4-1-Q20", "DEC26-ZY4-1-Q22", "DEC26-LL4-2-Q07", "DEC26-LL4-2-Q09", "DEC26-ZY27-1-Q13", "DEC26-ZY27-1-Q14", "DEC26-ZY27-1-Q15", "DEC26-ZY27-1-Q16", "DEC26-LL6-4-Q05", "DEC26-ZY4-2-Q02", "DEC26-ZY4-2-Q04", "DEC26-ZY4-2-Q11", "DEC26-ZY4-2-Q13", "DEC26-LL4-2-Q01", "DEC26-LL4-2-Q05", "DEC26-ZY27-1-Q02", "DEC26-LL6-3-Q18", "DEC26-LL6-3-Q20", "DEC26-LL6-4-Q17", "DEC26-LL6-4-Q21", "DEC26-LL6-4-Q22", "DEC26-ZY4-1-Q18", "DEC26-ZY4-1-Q21", "DEC26-ZY4-2-Q17", "DEC26-ZY4-2-Q18", "DEC26-ZY4-2-Q19", "DEC26-ZY4-2-Q20", "DEC26-ZY4-2-Q21", "DEC26-ZY4-2-Q22", "DEC26-LL4-2-Q17", "DEC26-LL4-2-Q18", "DEC26-LL4-2-Q19", "DEC26-LL4-2-Q20", "DEC26-LL4-2-Q21", "DEC26-LL4-2-Q22", "DEC26-ZY27-1-Q17", "DEC26-ZY27-1-Q18", "DEC26-ZY27-1-Q19", "DEC26-ZY27-1-Q20", "DEC26-ZY27-1-Q21", "DEC26-ZY27-1-Q22"]};
+const STORAGE_KEY = "kaoyan_math2_review_done_v1";
+function toggleTheme() {
+  const cur = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+  document.documentElement.setAttribute("data-theme", cur);
+  try { localStorage.setItem("kaoyan_math2_theme", cur); } catch {}
+}
+document.addEventListener("DOMContentLoaded", () => {
+  try {
+    if (localStorage.getItem("kaoyan_math2_theme") === "dark") document.documentElement.setAttribute("data-theme", "dark");
+  } catch {}
+  let map = {};
+  try { map = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); } catch {}
+  let gDone = 0, gTot = 0;
+  document.querySelectorAll(".topic-tile").forEach(tile => {
+    const tid = tile.dataset.tid;
+    const uids = TOPIC_UIDS[tid] || [];
+    const d = uids.filter(u => map[u]).length;
+    gDone += d; gTot += uids.length;
+    tile.querySelector(".tile-prog-txt").textContent = `已完成 ${d} / ${uids.length}`;
+    tile.querySelector(".tile-bar-fill").style.width = (uids.length ? Math.round(d * 100 / uids.length) : 0) + "%";
+  });
+  const cdEl = document.getElementById("exam-countdown");
+  if (cdEl) {
+    const now = new Date();
+    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const exam = new Date(2026, 11, 19);
+    const days = Math.max(0, Math.round((exam - today) / 86400000));
+    const pad = n => String(n).padStart(2, "0");
+    cdEl.textContent = `⏳ 初试倒计时：${days} 天（${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())} → 2026-12-19）`;
+  }
+  const elDone = document.getElementById("global-progress");
+  elDone.textContent = `总进度 ${gDone} / ${gTot} (${gTot ? Math.round(gDone*100/gTot) : 0}%)`;
+  if (typeof renderMathInElement === "function") {
+    renderMathInElement(document.body, {
+      delimiters: [{left:"$$",right:"$$",display:true},{left:"$",right:"$",display:false}],
+      throwOnError: false
+    });
+  }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,3586 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>高数专题二：一元微分概念、计算与几何性态 · 折叠互动刷题版</title>
+<link rel="stylesheet" href="../_assets/katex/katex.min.css">
+<style>
+:root {
+  --bg: #f6f8fb;
+  --surface: #ffffff;
+  --surface-2: #f1f5f9;
+  --text: #1e293b;
+  --muted: #64748b;
+  --border: #e2e8f0;
+  --primary: #2563eb;
+  --primary-soft: #eff6ff;
+  --danger: #dc2626;
+  --danger-soft: #fef2f2;
+  --success: #16a34a;
+  --success-soft: #f0fdf4;
+  --warn: #d97706;
+  --warn-soft: #fffbeb;
+  --purple: #7c3aed;
+  --purple-soft: #f5f3ff;
+  --shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+  --radius: 12px;
+}
+[data-theme="dark"] {
+  --bg: #0f172a;
+  --surface: #1e293b;
+  --surface-2: #273449;
+  --text: #e2e8f0;
+  --muted: #94a3b8;
+  --border: #334155;
+  --primary: #60a5fa;
+  --primary-soft: #1e3a5f;
+  --danger: #f87171;
+  --danger-soft: #3b1d24;
+  --success: #4ade80;
+  --success-soft: #153425;
+  --warn: #fbbf24;
+  --warn-soft: #3b2e14;
+  --purple: #c084fc;
+  --purple-soft: #2e1d44;
+  --shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.75;
+  font-size: 15.5px;
+}
+a { color: var(--primary); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* Layout */
+.layout { display: flex; min-height: 100vh; }
+.sidebar {
+  width: 260px;
+  flex-shrink: 0;
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  padding: 20px 16px;
+}
+.sidebar h2 { font-size: 15px; margin: 0 0 12px; color: var(--text); }
+.nav-link {
+  display: block;
+  padding: 7px 10px;
+  border-radius: 8px;
+  color: var(--text);
+  font-size: 13.5px;
+  margin-bottom: 4px;
+  transition: background 0.15s;
+}
+.nav-link:hover { background: var(--surface-2); text-decoration: none; }
+.nav-link.home { background: var(--primary-soft); color: var(--primary); font-weight: 600; margin-bottom: 12px; }
+.nav-sep { height: 1px; background: var(--border); margin: 12px 0; }
+.nav-meta { font-size: 12.5px; color: var(--muted); padding: 0 6px; }
+
+.main { flex: 1; min-width: 0; padding: 0 28px 64px; max-width: 1080px; margin: 0 auto; }
+
+/* Sticky Toolbar */
+.toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+  padding: 10px 16px;
+  margin: 0 -28px 22px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+}
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.btn {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  padding: 5px 11px;
+  border-radius: 8px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.15s;
+  font-weight: 500;
+}
+.btn:hover { border-color: var(--primary); color: var(--primary); }
+.btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+.btn.primary { background: var(--primary-soft); color: var(--primary); border-color: transparent; }
+.progress-pill {
+  font-size: 13px;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--success-soft);
+  color: var(--success);
+}
+
+/* Header & Guide Card */
+.hero {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px 26px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow);
+}
+.hero h1 { margin: 0 0 10px; font-size: 24px; line-height: 1.35; }
+.hero-meta { display: flex; flex-wrap: wrap; gap: 10px; font-size: 13.5px; color: var(--muted); }
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: var(--surface-2);
+  padding: 4px 10px;
+  border-radius: 999px;
+  color: var(--text);
+}
+
+.guide-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--primary);
+  border-radius: var(--radius);
+  padding: 18px 22px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow);
+}
+.guide-card h2 { margin-top: 0; font-size: 18px; }
+.syllabus-warn {
+  background: var(--warn-soft);
+  border-left: 3px solid var(--warn);
+  padding: 10px 14px;
+  border-radius: 6px;
+  margin: 12px 0;
+  font-size: 14px;
+}
+
+/* Tier Heading */
+.tier-heading {
+  margin: 30px 0 14px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--border);
+  font-size: 19px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Question Card */
+.q-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px 22px;
+  margin-bottom: 18px;
+  box-shadow: var(--shadow);
+  transition: border-color 0.2s, opacity 0.2s;
+}
+.q-card.done { border-left: 4px solid var(--success); }
+.q-card.tier-T1_SAN { border-top: 3px solid var(--danger); }
+.q-card.tier-SUPP { border-top: 3px solid var(--purple); }
+.q-card.hidden { display: none; }
+
+.q-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px dashed var(--border);
+}
+.q-title-wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.q-num {
+  font-weight: 700;
+  font-size: 14px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  padding: 2px 9px;
+  border-radius: 6px;
+}
+.q-card.tier-T1_SAN .q-num { background: var(--danger-soft); color: var(--danger); }
+.q-card.tier-SUPP .q-num { background: var(--purple-soft); color: var(--purple); }
+.q-title { font-weight: 700; font-size: 15.5px; }
+.q-badge {
+  font-size: 12px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--muted);
+}
+.check-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  cursor: pointer;
+  user-select: none;
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: var(--surface-2);
+}
+.check-label input { width: 16px; height: 16px; cursor: pointer; accent-color: var(--success); }
+
+.q-statement {
+  font-size: 15.5px;
+  padding: 4px 2px 10px;
+  overflow-x: auto;
+}
+.q-statement > p:first-child { margin-top: 0; }
+.q-statement > p:last-child { margin-bottom: 0; }
+
+/* Real Collapsible Details Panel */
+details.fold-panel {
+  margin-top: 10px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface-2);
+  overflow: hidden;
+}
+details.fold-panel[open] {
+  background: var(--surface);
+  border-color: color-mix(in srgb, var(--primary) 40%, var(--border));
+}
+details.fold-panel > summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 11px 16px;
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  user-select: none;
+  background: var(--surface-2);
+}
+details.fold-panel > summary::-webkit-details-marker { display: none; }
+details.fold-panel > summary::before {
+  content: "▶";
+  font-size: 11px;
+  transition: transform 0.18s ease;
+  display: inline-block;
+}
+details.fold-panel[open] > summary::before { transform: rotate(90deg); }
+details.fold-panel > summary:hover { filter: brightness(0.97); }
+.fold-body {
+  padding: 16px 20px;
+  border-top: 1px solid var(--border);
+  overflow-x: auto;
+}
+.fold-body h4, .fold-body h5, .fold-body h6 { margin: 16px 0 8px; color: var(--text); }
+.fold-body blockquote {
+  margin: 10px 0;
+  padding: 8px 14px;
+  border-left: 3px solid var(--primary);
+  background: var(--surface-2);
+  border-radius: 0 6px 6px 0;
+}
+.fold-body table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 12px 0;
+  font-size: 13.5px;
+}
+.fold-body th, .fold-body td {
+  border: 1px solid var(--border);
+  padding: 7px 10px;
+  text-align: left;
+}
+.fold-body th { background: var(--surface-2); }
+.fold-body pre {
+  background: #0f172a;
+  color: #e2e8f0;
+  padding: 12px 14px;
+  border-radius: 8px;
+  overflow-x: auto;
+  font-size: 13px;
+}
+.fold-body code {
+  background: var(--surface-2);
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-size: 0.92em;
+}
+.fold-body pre code { background: transparent; padding: 0; }
+.katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
+
+/* Overview grid */
+.topic-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  gap: 16px;
+  margin-top: 18px;
+}
+.topic-tile {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+}
+.topic-tile h3 { margin: 0 0 6px; font-size: 16.5px; }
+.tile-pages { font-size: 13px; color: var(--muted); }
+.tile-stats { font-size: 13px; display: flex; flex-wrap: wrap; gap: 6px; }
+.tile-bar { height: 7px; background: var(--surface-2); border-radius: 999px; overflow: hidden; }
+.tile-bar > div { height: 100%; background: var(--success); width: 0%; transition: width 0.25s; }
+.tile-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.tile-actions a {
+  font-size: 12.5px;
+  padding: 5px 10px;
+  border-radius: 7px;
+  font-weight: 600;
+  border: 1px solid var(--border);
+}
+.tile-actions a.primary-btn {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+}
+
+@media (max-width: 900px) {
+  .sidebar { display: none; }
+  .main { padding: 0 14px 48px; }
+  .toolbar { margin: 0 -14px 16px; }
+}
+</style>
+<script defer src="../_assets/katex/katex.min.js"></script>
+<script defer src="../_assets/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar">
+    <h2>📚 T02 专题导航</h2>
+    <a class="nav-link home" href="../00_考研数学二_错题专题大复盘_互动主页.html">🏠 返回 12 专题互动主页</a><a class="nav-link" href="#sec-guide">📖 强化讲义页码与病灶</a><a class="nav-link" href="#sec-T1_SAN">🔴 第一梯队 (2)</a><a class="nav-link" href="#sec-T2_REAL">📗 第二梯队 (8)</a><a class="nav-link" href="#sec-T3_MOCK">📘 第三梯队 (11)</a><a class="nav-link" href="#sec-T4_EXTRA">💡 第四梯队 (7)</a><a class="nav-link" href="#sec-SUPP">🌟 精选补充模拟题 (5)</a><div class="nav-sep"></div><div class="nav-meta">快速切换其他专题</div><a class="nav-link" href="../01_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E4%B8%80_%E5%87%BD%E6%95%B0%E6%9E%81%E9%99%90%E4%B8%8E%E8%BF%9E%E7%BB%AD/03_01_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E4%B8%80_%E5%87%BD%E6%95%B0%E6%9E%81%E9%99%90%E4%B8%8E%E8%BF%9E%E7%BB%AD_%E6%8A%98%E5%8F%A0%E4%BA%92%E5%8A%A8%E5%88%B7%E9%A2%98%E7%89%88.html">T01 函数、极限与连续</a><a class="nav-link" href="../02_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E4%BA%8C_%E4%B8%80%E5%85%83%E5%BE%AE%E5%88%86%E6%A6%82%E5%BF%B5%E8%AE%A1%E7%AE%97%E4%B8%8E%E5%87%A0%E4%BD%95%E6%80%A7%E6%80%81/03_02_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E4%BA%8C_%E4%B8%80%E5%85%83%E5%BE%AE%E5%88%86%E6%A6%82%E5%BF%B5%E8%AE%A1%E7%AE%97%E4%B8%8E%E5%87%A0%E4%BD%95%E6%80%A7%E6%80%81_%E6%8A%98%E5%8F%A0%E4%BA%92%E5%8A%A8%E5%88%B7%E9%A2%98%E7%89%88.html">👉 T02 一元微分概念、计算与几何性态</a><a class="nav-link" href="../03_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E4%B8%89_%E4%B8%AD%E5%80%BC%E5%AE%9A%E7%90%86%E4%B8%8D%E7%AD%89%E5%BC%8F%E4%B8%8E%E5%AF%BC%E6%95%B0%E8%AF%81%E6%98%8E/03_03_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E4%B8%89_%E4%B8%AD%E5%80%BC%E5%AE%9A%E7%90%86%E4%B8%8D%E7%AD%89%E5%BC%8F%E4%B8%8E%E5%AF%BC%E6%95%B0%E8%AF%81%E6%98%8E_%E6%8A%98%E5%8F%A0%E4%BA%92%E5%8A%A8%E5%88%B7%E9%A2%98%E7%89%88.html">T03 中值定理、不等式与导数证明</a><a class="nav-link" href="../04_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E5%9B%9B_%E4%B8%80%E5%85%83%E7%A7%AF%E5%88%86%E8%AE%A1%E7%AE%97%E4%B8%8E%E5%8F%98%E9%99%90%E7%A7%AF%E5%88%86/03_04_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E5%9B%9B_%E4%B8%80%E5%85%83%E7%A7%AF%E5%88%86%E8%AE%A1%E7%AE%97%E4%B8%8E%E5%8F%98%E9%99%90%E7%A7%AF%E5%88%86_%E6%8A%98%E5%8F%A0%E4%BA%92%E5%8A%A8%E5%88%B7%E9%A2%98%E7%89%88.html">T04 一元积分计算与变限积分</a><a class="nav-link" href="../05_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E4%BA%94_%E5%8F%8D%E5%B8%B8%E7%A7%AF%E5%88%86%E4%B8%8E%E5%AE%9A%E7%A7%AF%E5%88%86%E5%87%A0%E4%BD%95%E7%89%A9%E7%90%86%E5%BA%94%E7%94%A8/03_05_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E4%BA%94_%E5%8F%8D%E5%B8%B8%E7%A7%AF%E5%88%86%E4%B8%8E%E5%AE%9A%E7%A7%AF%E5%88%86%E5%87%A0%E4%BD%95%E7%89%A9%E7%90%86%E5%BA%94%E7%94%A8_%E6%8A%98%E5%8F%A0%E4%BA%92%E5%8A%A8%E5%88%B7%E9%A2%98%E7%89%88.html">T05 反常积分与定积分几何物理应用</a><a class="nav-link" href="../06_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E5%85%AD_%E5%B8%B8%E5%BE%AE%E5%88%86%E6%96%B9%E7%A8%8B%E4%B8%8E%E5%87%A0%E4%BD%95%E7%BB%BC%E5%90%88%E5%BA%94%E7%94%A8/03_06_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E5%85%AD_%E5%B8%B8%E5%BE%AE%E5%88%86%E6%96%B9%E7%A8%8B%E4%B8%8E%E5%87%A0%E4%BD%95%E7%BB%BC%E5%90%88%E5%BA%94%E7%94%A8_%E6%8A%98%E5%8F%A0%E4%BA%92%E5%8A%A8%E5%88%B7%E9%A2%98%E7%89%88.html">T06 常微分方程与几何综合应用</a><a class="nav-link" href="../07_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E4%B8%83_%E5%A4%9A%E5%85%83%E5%87%BD%E6%95%B0%E5%BE%AE%E5%88%86%E5%AD%A6%E4%B8%8E%E5%81%8F%E5%BE%AE%E5%88%86%E6%96%B9%E7%A8%8B/03_07_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E4%B8%83_%E5%A4%9A%E5%85%83%E5%87%BD%E6%95%B0%E5%BE%AE%E5%88%86%E5%AD%A6%E4%B8%8E%E5%81%8F%E5%BE%AE%E5%88%86%E6%96%B9%E7%A8%8B_%E6%8A%98%E5%8F%A0%E4%BA%92%E5%8A%A8%E5%88%B7%E9%A2%98%E7%89%88.html">T07 多元函数微分学与偏微分方程</a><a class="nav-link" href="../08_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E5%85%AB_%E4%BA%8C%E9%87%8D%E7%A7%AF%E5%88%86%E8%AE%A1%E7%AE%97%E4%B8%8E%E7%BB%BC%E5%90%88%E5%BA%94%E7%94%A8/03_08_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E5%85%AB_%E4%BA%8C%E9%87%8D%E7%A7%AF%E5%88%86%E8%AE%A1%E7%AE%97%E4%B8%8E%E7%BB%BC%E5%90%88%E5%BA%94%E7%94%A8_%E6%8A%98%E5%8F%A0%E4%BA%92%E5%8A%A8%E5%88%B7%E9%A2%98%E7%89%88.html">T08 二重积分计算与综合应用</a><a class="nav-link" href="../09_%E7%BA%BF%E4%BB%A3%E4%B8%93%E9%A2%98%E4%B8%80_%E8%A1%8C%E5%88%97%E5%BC%8F%E4%B8%8E%E5%88%9D%E7%AD%89%E5%8F%98%E6%8D%A2%E7%9F%A9%E9%98%B5%E7%BB%BC%E5%90%88/03_09_%E7%BA%BF%E4%BB%A3%E4%B8%93%E9%A2%98%E4%B8%80_%E8%A1%8C%E5%88%97%E5%BC%8F%E4%B8%8E%E5%88%9D%E7%AD%89%E5%8F%98%E6%8D%A2%E7%9F%A9%E9%98%B5%E7%BB%BC%E5%90%88_%E6%8A%98%E5%8F%A0%E4%BA%92%E5%8A%A8%E5%88%B7%E9%A2%98%E7%89%88.html">T09 行列式与初等变换、矩阵综合</a><a class="nav-link" href="../10_%E7%BA%BF%E4%BB%A3%E4%B8%93%E9%A2%98%E4%BA%8C_%E5%90%91%E9%87%8F%E7%BB%84%E4%B8%8E%E7%BA%BF%E6%80%A7%E6%96%B9%E7%A8%8B%E7%BB%84/03_10_%E7%BA%BF%E4%BB%A3%E4%B8%93%E9%A2%98%E4%BA%8C_%E5%90%91%E9%87%8F%E7%BB%84%E4%B8%8E%E7%BA%BF%E6%80%A7%E6%96%B9%E7%A8%8B%E7%BB%84_%E6%8A%98%E5%8F%A0%E4%BA%92%E5%8A%A8%E5%88%B7%E9%A2%98%E7%89%88.html">T10 向量组与线性方程组</a><a class="nav-link" href="../11_%E7%BA%BF%E4%BB%A3%E4%B8%93%E9%A2%98%E4%B8%89_%E7%89%B9%E5%BE%81%E5%80%BC%E7%89%B9%E5%BE%81%E5%90%91%E9%87%8F%E4%B8%8E%E7%9B%B8%E4%BC%BC%E5%AF%B9%E8%A7%92%E5%8C%96/03_11_%E7%BA%BF%E4%BB%A3%E4%B8%93%E9%A2%98%E4%B8%89_%E7%89%B9%E5%BE%81%E5%80%BC%E7%89%B9%E5%BE%81%E5%90%91%E9%87%8F%E4%B8%8E%E7%9B%B8%E4%BC%BC%E5%AF%B9%E8%A7%92%E5%8C%96_%E6%8A%98%E5%8F%A0%E4%BA%92%E5%8A%A8%E5%88%B7%E9%A2%98%E7%89%88.html">T11 特征值、特征向量与相似对角化</a><a class="nav-link" href="../12_%E7%BA%BF%E4%BB%A3%E4%B8%93%E9%A2%98%E5%9B%9B_%E4%BA%8C%E6%AC%A1%E5%9E%8B%E4%B8%8E%E5%90%88%E5%90%8C%E6%AD%A3%E5%AE%9A%E6%80%A7/03_12_%E7%BA%BF%E4%BB%A3%E4%B8%93%E9%A2%98%E5%9B%9B_%E4%BA%8C%E6%AC%A1%E5%9E%8B%E4%B8%8E%E5%90%88%E5%90%8C%E6%AD%A3%E5%AE%9A%E6%80%A7_%E6%8A%98%E5%8F%A0%E4%BA%92%E5%8A%A8%E5%88%B7%E9%A2%98%E7%89%88.html">T12 二次型与合同、正定性</a>
+  </aside>
+  <main class="main">
+    <div class="toolbar">
+      <div class="toolbar-group">
+        <button class="btn primary" onclick="foldAll(false)">📂 全部折叠</button>
+        <button class="btn" onclick="foldAll(true)">📖 全部展开</button>
+        <button class="btn filter-btn active" data-filter="ALL" onclick="applyFilter('ALL')">全部</button>
+        <button class="btn filter-btn" data-filter="T1_SAN" onclick="applyFilter('T1_SAN')">🔴 三刷高危</button>
+        <button class="btn filter-btn" data-filter="T2_REAL" onclick="applyFilter('T2_REAL')">📗 真题</button>
+        <button class="btn filter-btn" data-filter="T3_MOCK" onclick="applyFilter('T3_MOCK')">📘 超越</button>
+        <button class="btn filter-btn" data-filter="SUPP" onclick="applyFilter('SUPP')">🌟 补充题</button>
+        <button class="btn filter-btn" data-filter="UNDONE" onclick="applyFilter('UNDONE')">⬜ 仅未打卡</button>
+      </div>
+      <div class="toolbar-group">
+        <span class="progress-pill" id="progress-pill">已打卡 0 / 33</span>
+        <button class="btn" onclick="toggleTheme()">🌓 暗/浅</button>
+      </div>
+    </div>
+
+    <section class="hero">
+      <h1>📘 高数专题二：一元微分概念、计算与几何性态</h1>
+      <div class="hero-meta">
+        <span class="hero-badge">📅 建议排期：Day 2（11月29日）</span>
+        <span class="hero-badge">📕 历史错题 28 项（🔴2 / 📗8 / 📘11 / 💡7）</span>
+        <span class="hero-badge">🌟 精选模拟 5 题</span>
+        <a class="hero-badge" href="#" title="商业强化讲义未上传，请自备正版" target="_blank">📖 直达强化讲义 PDF（第 64 页）</a>
+      </div>
+    </section>
+
+    <section class="guide-card" id="sec-guide">
+      <h2>📖 复习前必读：强化讲义精准页码与病灶聚焦</h2>
+      <p><strong>对应讲义</strong>：<a href="#" title="商业强化讲义未上传，请自备正版" target="_blank">26武忠祥《高等数学辅导讲义》.pdf</a>（点击新标签页直达 PDF 第 64 页）</p>
+      <div><p>第二章 第一节 ＋ 第二节（题型一～二）· 书页 <strong>P53–P79</strong>（PDF 实际页码 <strong>P64–P90</strong>，偏移 <code>+11</code>）</p>
+</div>
+      <ul>
+<li><strong>第一节 导数与微分</strong>：书页 <code>P53–P70</code>（PDF <code>P64–P81</code>）
+<ul>
+<li>导数与微分的概念（含左右导数、绝对值与分段可导）：书页 <code>P53–P62</code>（PDF <code>P64–P73</code>）</li>
+<li>导数的几何意义（切线/法线）：书页 <code>P63</code>（PDF <code>P74</code>）</li>
+<li>导数与微分的计算（反函数/参数/隐函数/高阶导数与莱布尼茨公式）：书页 <code>P64–P70</code>（PDF <code>P75–P81</code>）</li>
+</ul>
+</li>
+<li><strong>第二节 导数应用（前半：性态与几何）</strong>：书页 <code>P71–P79</code>（PDF <code>P82–P90</code>）
+<ul>
+<li>函数的单调性、极值与最值：书页 <code>P71–P76</code>（PDF <code>P82–P87</code>）</li>
+<li>曲线的凹向、拐点、渐近线及曲率：书页 <code>P77–P79</code>（PDF <code>P88–P90</code>）</li>
+</ul>
+</li>
+</ul>
+
+      <div class="syllabus-warn"><strong>数二考纲与跳读提示：</strong><p>本专题覆盖第二章计算与几何性态（含数二必考曲率与曲率圆）；第二章后半（方程根、不等式、中值定理证明，书页 P80–P96）独立归入专题三。</p>
+</div>
+      <h3>🎯 本考生本专题历史高频失分病灶 TOP 3</h3>
+      <ol>
+<li><strong>反函数/参数/隐函数高阶求导</strong>（如三刷独有母题 <code>MATH-69</code> 恒等式 $f(g(x))=x$ 连求两次导、<code>MATH-12</code> 参数二阶导漏除 $dx/dt$、<code>2024 Q14</code> 乘积高阶导）</li>
+<li><strong>极值点、拐点、凹凸性概念反例与严格判别</strong>（如 <code>MATH-62</code>/<code>MATH-65</code>/<code>25超越模十 Q3</code>/<code>24超越模二 Q4</code>：单点导数推不出邻域单调、$f'=f''=0$ 震荡反例既非极值也非拐点）</li>
+<li><strong>斜渐近线高阶截距极限与负无穷漏查</strong>（如 <code>MATH-57</code> 幂指函数截距泰勒展开、<code>2025 Q12</code> 斜渐近线规范、<code>25超越模四 Q1</code> 漏检 $x\to -\infty$）</li>
+</ol>
+
+    </section>
+
+    <h2 class="tier-heading" id="sec-T1_SAN"><span>🔴 第一梯队：三刷攻坚 &amp; 二刷失分核心顽疾题（最高优先级）</span><span class="q-badge">2 项</span></h2>
+<article class="q-card tier-T1_SAN" data-tier="T1_SAN" id="q-MATH-57">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">【01】</span>
+      <span class="q-title">MATH-57｜2020年 第 15 题</span>
+      <span class="q-badge">🔴 三刷高危攻坚</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="MATH-57"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><p>求曲线 $y=\dfrac{x^{1+x}}{(1+x)^x}\ (x&gt;0)$ 的斜渐近线方程。</p>
+</div>
+  <details class="fold-panel">
+    <summary>👉 闭卷做完后，点击展开：原错题集完整表述（含错误还原、错因诊断、标准解答与二/三刷原录）</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>原错题集原标题</strong>：📌 【MATH-57】2020 年数二 第 15 题：幂指函数无穷远斜渐近线斜率与截距极限</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th style="text-align:center">题目唯一编号</th>
+<th style="text-align:center">考查科目板块</th>
+<th style="text-align:center">题型与满分</th>
+<th style="text-align:center">历史实得分</th>
+<th style="text-align:center">考场失分</th>
+<th style="text-align:center">核心病灶标签</th>
+<th style="text-align:center">专题分类归属</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center"><strong><code>MATH-57</code></strong></td>
+<td style="text-align:center">高等数学 · 渐近线</td>
+<td style="text-align:center">第 15 题 (10分 / 实得 4分)</td>
+<td style="text-align:center">实得 4分</td>
+<td style="text-align:center"><strong>失 6 分</strong></td>
+<td style="text-align:center"><code>[求斜渐近线截距b时泰勒二阶展开漏项伪证]</code></td>
+<td style="text-align:center">专题六：极限与导数极值</td>
+</tr>
+</tbody>
+</table>
+<h5>2. ❌ 考场手写作答与思维还原</h5>
+<p>$k$ 部分完全正确（$k=\frac1e$）。$b$ 部分：</p>
+<p>$$\lim_{x\to+\infty}(y-e^{-1}x)=\lim_{x\to+\infty}\left(e^{(1+x)\ln x-x\ln(1+x)}-e^{-1}x\right)\overset{\text{✘}}{=}\lim_{x\to+\infty}\left(e^{-1}e^{\ln x}-e^{-1}x\right)=0$$</p>
+<p>于是断言 $b=0$，渐近线 $y=\frac1ex$。</p>
+<h5>3. 🎯 错因病理解剖与失分诊断</h5>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">层次</th>
+<th style="text-align:left">内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>表层</strong></td>
+<td style="text-align:left">把指数差 $(1+x)\ln x-x\ln(1+x)$ 直接&quot;拆&quot;成 $-1+\ln x$，从而 $e^{(\cdot)}=e^{-1}\cdot x$，与 $e^{-1}x$ 恰好相消得 0</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>中层</strong></td>
+<td style="text-align:left">这是<strong>把 $\lim(A-B)$ 当成 $\lim A-\lim B$ 之外的第三种非法运算</strong>：$e^{A(x)}-e^{B(x)}$ 中 $A,B$ 都发散时，<strong>必须先提出公因子</strong> $e^{B}\left(e^{A-B}-1\right)$，再泰勒处理 $A-B$</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>底层</strong></td>
+<td style="text-align:left">结论方向被&quot;希望 $b=0$&quot;的直觉绑架：若 $b=0$ 则曲线与 $y=\frac xe$ 靠得极近，但 $e(\frac{x}{1+x})^x-1\sim\frac{1}{2x}$ <strong>恒正</strong>，说明曲线永远在渐近线上方且间距 $\to\frac{1}{2e}\ne0$——<strong>数量级直觉缺失</strong></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>元认知</strong></td>
+<td style="text-align:left">没有做&quot;量级校验&quot;：$b$ 若为 0，则 $x\left[e(\frac{x}{1+x})^x-1\right]\to0$，但该表达式是 $\infty\cdot\frac1x$ 型，落点必为非零常数——<strong>这层直觉本可以当场救回 6 分</strong></td>
+</tr>
+</tbody>
+</table>
+<h5>4. ✅ 官方标准规范解答（分步采分）</h5>
+<ul>
+<li>$k=\lim\limits_{x\to+\infty}\frac{y}{x}=\lim\left(\frac{x}{1+x}\right)^x=\lim\left(1+\frac1x\right)^{-x}=\frac1e$ …… <strong>【4 分】</strong></li>
+<li>$b=\lim\limits_{x\to+\infty}\left(y-\frac xe\right)=\frac1e\lim\limits_{x\to+\infty}x\left[e\left(\frac{x}{1+x}\right)^x-1\right]$ …… <strong>【2 分】</strong></li>
+<li>令 $t=\frac1x\to0^+$：$e\left(\frac{x}{1+x}\right)^x=e\cdot(1+t)^{-\frac1t}=\exp\left(1-\frac{\ln(1+t)}{t}\right)$，而 $1-\frac{\ln(1+t)}{t}=\frac t2+o(t)$，故方括号 $\sim\frac t2$ …… <strong>【2 分】</strong></li>
+<li>$b=\frac1e\cdot\frac12=\frac{1}{2e}$ …… <strong>【1 分】</strong></li>
+<li>渐近线：$y=\dfrac1ex+\dfrac{1}{2e}=\dfrac{2x+1}{2e}$ …… <strong>【1 分】</strong></li>
+</ul>
+<h5>5. 🔑 提分避坑口诀与核心心法</h5>
+<blockquote>
+<p><strong>「$b$ 里出现 $e^{\text{发散}}-e^{\text{发散}}$，一律提公因子 + 泰勒，禁止拆指数」</strong>；
+<strong>「$b$ 是 $\infty\cdot 0$ 型，只要 $b$ 存在就必为非零常数——若算出 0，先怀疑自己」</strong>。</p>
+</blockquote>
+<h5>6. 🚀 变式拓展与举一反三</h5>
+<ul>
+<li>[ ] 第 1 次：闭卷重做（限时 8 分钟）——日期：<code>____</code>，结果：<code>____</code></li>
+<li>[ ] 第 2 次：对照 2019 Q15 同类题——日期：<code>____</code>，结果：<code>____</code></li>
+</ul>
+<hr />
+<h5>🎯 二刷实战打卡与闭环自测</h5>
+<ul>
+<li>[x] <strong>二刷记录（MATH-57）</strong>：完成日期 <code>2026年11月06日</code> ｜ 订正得分 <code>10 / 10分</code> ｜ 判定：<code>🟢满分闭环</code> ｜ [01批改报告](../../批改与错题库/考研数学二_错题二刷_第6批/01_批改报告_考研数学二_错题二刷_第6批.md)</li>
+<li><strong>复做卡点与反思记录</strong>：________________________________________________</li>
+</ul>
+<hr />
+<hr />
+<h5>🔁 二刷批改原录（第 1～7 批追踪实况）</h5>
+<ul>
+<li><strong>二刷第 6 批成绩总表原行</strong>：
+<blockquote>
+<p>| <strong><code>MATH-57</code></strong> | 2020 第 15 题 | 高等数学 · 渐近线 | 解答题 (10分) | 4分 | <strong>10分</strong> 🟢 | +6 | <strong>满分闭环</strong>（斜率 $a=e^{-1}$ 与截距 $b=\frac{1}{2e}$ 泰勒二阶展开严密规范，斜渐近线方程完全正确） |</p>
+</blockquote>
+</li>
+</ul>
+<p><strong>【二刷第 6 批逐题批改原录】</strong></p>
+<h6>🏷️ 【MATH-57】2020 年第 15 题：幂指函数无穷远斜渐近线方程（满分 10分 ｜ 实得 10分 🟢）</h6>
+<ul>
+<li><strong>考查考点</strong>：斜渐近线定义、对数复合指数极限、泰勒二阶展开消去低阶项。</li>
+<li><strong>考生答卷表现</strong>：
+<ul>
+<li>准确计算斜率：
+$$a = \lim_{x\to +\infty} \frac{y}{x} = \lim_{x\to +\infty} \left(\frac{x}{1+x}\right)^x = e^{\lim_{x\to +\infty} x\ln(1 - \frac{1}{x+1})} = e^{-1} = \frac{1}{e}$$</li>
+<li>计算截距 $b = \lim_{x\to +\infty} (y - ax)$：
+$$b = e^{-1} \lim_{x\to +\infty} x\left[e\left(\frac{x}{1+x}\right)^x - 1\right] = e^{-1} \lim_{t\to 0^+} \frac{e^{1 - \frac{1}{t}\ln(1+t)} - 1}{t}$$</li>
+<li>极其熟练地使用等价无穷小代换与泰勒展开：
+$$1 - \frac{1}{t}\ln(1+t) = \frac{t - \ln(1+t)}{t} = \frac{t - (t - \frac{1}{2}t^2 + o(t^2))}{t} = \frac{1}{2}t + o(t)$$
+代入得出 $b = \frac{1}{2e}$；</li>
+<li>最终写出斜渐近线方程：$y = \frac{1}{e}x + \frac{1}{2e}$，全过程规范严谨，满分收工！</li>
+</ul>
+</li>
+<li><strong>采分点评定</strong>：
+<ul>
+<li>斜率 $a = \frac{1}{e}$ 推导：4 分</li>
+<li>截距 $b$ 列式与泰勒公式二阶展开：4 分</li>
+<li>截距计算结果 $b = \frac{1}{2e}$ 与斜渐近线方程：2 分</li>
+<li><strong>实得分</strong>：<strong>10 / 10 分（满分闭环）</strong>。</li>
+</ul>
+</li>
+</ul>
+<hr />
+<hr />
+<h5>🎯 三刷攻坚本原录（考前终极封箱病理解剖与破局心法）</h5>
+<table>
+<thead>
+<tr>
+<th style="text-align:center">题目唯一编号</th>
+<th style="text-align:center">考查科目板块</th>
+<th style="text-align:center">题型与满分</th>
+<th style="text-align:center">二刷实得分</th>
+<th style="text-align:center">二刷失分项</th>
+<th style="text-align:center">入选三刷标签</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center"><strong><code>MATH-57</code></strong></td>
+<td style="text-align:center">高等数学 · 渐近线</td>
+<td style="text-align:center">解答题 (10分)</td>
+<td style="text-align:center">实得 10分</td>
+<td style="text-align:center"><strong>失 0 分</strong></td>
+<td style="text-align:center"><code>[技巧进阶·考生主动加练]</code></td>
+</tr>
+</tbody>
+</table>
+<h6>1. 📝 考场纯净无提示盲写题干</h6>
+<blockquote>
+<p><strong>【2020年数二 第15题】</strong><br />
+求曲线 $y = x\left(\frac{x}{1+x}\right)^x \quad (x &gt; 0)$ 的斜渐近线方程。</p>
+</blockquote>
+<h6>2. 🚨 考场破局第一心法（不踩坑锦囊）</h6>
+<ul>
+<li><strong>斜率 $a$ 破局</strong>：
+$$a = \lim_{x\to +\infty} \frac{y}{x} = \lim_{x\to +\infty} \left(\frac{x}{1+x}\right)^x = \lim_{x\to +\infty} \left(1 - \frac{1}{1+x}\right)^x = e^{-1} = \frac{1}{e}$$</li>
+<li><strong>截距 $b$ 破局三大件（疑难极限的标准 SOP）</strong>：
+<ul>
+<li><strong>第一件：提取极限常数，变出 $e^u - 1$</strong>！
+$$b = \lim_{x\to +\infty} \left[ x\left(\frac{x}{1+x}\right)^x - \frac{x}{e} \right] = \frac{1}{e} \lim_{x\to +\infty} x \left[ e\left(\frac{x}{1+x}\right)^x - 1 \right]$$</li>
+<li><strong>第二件：倒数换元，把 $x \to +\infty$ 转化为 $t = \frac{1}{x} \to 0^+$</strong>！
+$$e\left(\frac{x}{1+x}\right)^x = \exp\left( 1 + x\ln\frac{x}{1+x} \right) = \exp\left( 1 - \frac{1}{t}\ln(1+t) \right)$$
+截距式变为：$b = \frac{1}{e} \lim_{t\to 0^+} \frac{e^{\frac{t - \ln(1+t)}{t}} - 1}{t}$。</li>
+<li><strong>第三件：泰勒展开到二阶，消去一次项</strong>！
+因 $\ln(1+t) = t - \frac{1}{2}t^2 + o(t^2)$，分子指数为：
+$$\frac{t - \ln(1+t)}{t} = \frac{t - (t - \frac{1}{2}t^2 + o(t^2))}{t} = \frac{1}{2}t + o(t) \to 0$$
+由等价无穷小 $e^u - 1 \sim u$：
+$$e^{\frac{1}{2}t + o(t)} - 1 \sim \frac{1}{2}t$$
+代入分母直接对消：$b = \frac{1}{e} \lim_{t\to 0^+} \frac{\frac{1}{2}t}{t} = \frac{1}{2e}$！</li>
+<li>最终渐近线方程为：$y = \frac{1}{e}x + \frac{1}{2e}$。</li>
+</ul>
+</li>
+</ul>
+<h6>3. ⚡ 考场极速秒杀心法</h6>
+<p>遇到 $x(f(x) - A)$ 型极限，永远不要直接对分子洛必达！提常数 $A$ 变出 $A \cdot x \left(\frac{f(x)}{A} - 1\right)$，指对化令 $f(x)/A = e^u$，换元 $t = 1/x \to 0$，对指数做二阶泰勒展开，1 分钟秒出答案！</p>
+<h6>4. ✅ 官方标准规范解答</h6>
+<p><strong>👉 盲写完成后，点击展开官方采点与标准答案对账</strong></p>
+<p><strong>【解】</strong><br />
+设斜渐近线方程为 $y = ax + b$。<br />
+由斜渐近线定义：<br />
+$$a = \lim_{x\to +\infty} \frac{y}{x} = \lim_{x\to +\infty} \left(\frac{x}{1+x}\right)^x = \lim_{x\to +\infty} \left(1 + \frac{1}{x}\right)^{-x} = e^{-1} = \frac{1}{e}\quad (\text{4分})$$<br />
+计算截距 $b$：<br />
+$$b = \lim_{x\to +\infty} (y - ax) = \lim_{x\to +\infty} \left[ x\left(\frac{x}{1+x}\right)^x - \frac{x}{e} \right] = \frac{1}{e} \lim_{x\to +\infty} x \left[ e\left(\frac{x}{1+x}\right)^x - 1 \right]\quad (\text{2分})$$<br />
+令 $t = \frac{1}{x}$，当 $x \to +\infty$ 时 $t \to 0^+$：<br />
+$$e\left(\frac{x}{1+x}\right)^x = e \cdot (1+t)^{-\frac{1}{t}} = e^{1 - \frac{\ln(1+t)}{t}}$$<br />
+因为当 $t \to 0$ 时，$\ln(1+t) = t - \frac{1}{2}t^2 + o(t^2)$，所以：<br />
+$$1 - \frac{\ln(1+t)}{t} = \frac{t - \ln(1+t)}{t} = \frac{\frac{1}{2}t^2 + o(t^2)}{t} = \frac{1}{2}t + o(t)\quad (\text{2分})$$<br />
+当 $t \to 0$ 时，$e^{\frac{1}{2}t + o(t)} - 1 \sim \frac{1}{2}t$，故：<br />
+$$b = \frac{1}{e} \lim_{t\to 0^+} \frac{e^{\frac{1}{2}t + o(t)} - 1}{t} = \frac{1}{e} \lim_{t\to 0^+} \frac{\frac{1}{2}t}{t} = \frac{1}{2e}\quad (\text{1分})$$<br />
+所以，所求曲线的斜渐近线方程为 $y = \frac{1}{e}x + \frac{1}{2e}$。（1分）</p>
+<h6>🎯 三刷实战打卡与闭环自测</h6>
+<ul>
+<li>[ ] <strong>三刷记录（MATH-57）</strong>：完成日期 <code>2026年12月__日</code> ｜ 独立手写耗时 <code>____</code> 分钟 ｜ 订正得分 <code>____ / 10分</code> ｜ 判定：<code>🟢彻底歼灭封箱 / 🔴仍有疑点需单独盯防</code></li>
+</ul>
+<hr />
+</div>
+  </details>
+</article>
+<article class="q-card tier-T1_SAN" data-tier="T1_SAN" id="q-MATH-69">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">【02】</span>
+      <span class="q-title">MATH-69｜三刷攻坚本独有母题（MATH-69）</span>
+      <span class="q-badge">🔴 三刷高危攻坚</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="MATH-69"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><blockquote>
+<p><strong>【反函数高阶导数经典母题】</strong><br />
+设 $f(x) = 2x + \sin x$，$g(x)$ 是 $f(x)$ 的反函数，求 $g''(\pi + 1)$。</p>
+</blockquote>
+</div>
+  <details class="fold-panel">
+    <summary>👉 闭卷做完后，点击展开：原错题集完整表述（含错误还原、错因诊断、标准解答与二/三刷原录）</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>原错题集原标题</strong>：📌 【MATH-69】经典高数高频核心母题：反函数高阶导数恒等式求导法</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th style="text-align:center">题目唯一编号</th>
+<th style="text-align:center">考查科目板块</th>
+<th style="text-align:center">题型与满分</th>
+<th style="text-align:center">二刷实得分</th>
+<th style="text-align:center">二刷失分项</th>
+<th style="text-align:center">入选三刷标签</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center"><strong><code>MATH-69</code></strong></td>
+<td style="text-align:center">高等数学 · 一元微分求导</td>
+<td style="text-align:center">填空/解答 (10分)</td>
+<td style="text-align:center">实得 10分</td>
+<td style="text-align:center"><strong>失 0 分</strong></td>
+<td style="text-align:center"><code>[模型进阶·考生主动加练·反函数高阶导]</code></td>
+</tr>
+</tbody>
+</table>
+<h5>2. 🚨 考场破局第一心法（防晕绝招与变量解耦）</h5>
+<ul>
+<li>
+<p><strong>致命痛点剖析（为什么这类题最坑最容易翻车？）</strong>：
+在原函数 $y = f(x)$ 中，$x$ 代表输入（自变量），$y$ 代表输出（因变量）；但在反函数 $x = g(y)$ 或习惯写成 $y = g(x)$ 时，$x$ 又代表反函数的输入（即原函数的输出）！同一个字母 $x$ 在两套体系里扮演了截然不同的角色，考场上一旦紧张，代入数值和使用链式法则极易彻底错位！<br />
+若死背反函数二阶导公式：
+$$\frac{d^2 x}{dy^2} = -\frac{\frac{d^2 y}{dx^2}}{\left(\frac{dy}{dx}\right)^3}$$
+考场上遇到题目写成 $g''(x)$，分不清哪个是分子哪个是分母、自变量代入点到底代 $x_0$ 还是 $y_0$，极其容易算错符号或漏代！</p>
+</li>
+<li>
+<p><strong>防晕绝招（核心第一性原理）</strong>：
+<strong>不要把 $x$ 和 $y$ 混着看，直接写出反函数唯一的核心恒等式</strong>：
+$$f(g(x)) = x$$
+然后直接对这个恒等式两边关于 $x$ 连续利用复合函数求导法则（链式法则 + 乘法法则）求导两次，彻底避开所有易错的反函数高阶导公式与变量混淆！</p>
+</li>
+</ul>
+<h5>3. ⚡ 考场极速秒杀心法与反函数分类决策口诀</h5>
+<blockquote>
+<p><strong>下次做反函数求导，先看题目长什么样，直接套对应策略：</strong></p>
+<ol>
+<li><strong>题目给出 $x$ 和 $y$ 的具体方程（不管是 $y = \dots$ 还是 $x = \dots$）</strong>：<br />
+<strong>分母是谁，两边就对谁求导，把另一个变量当成它的函数</strong>（求 $\frac{dx}{dy}$ 两边就对 $y$ 求导；求 $\frac{dy}{dx}$ 两边就对 $x$ 求导）。</li>
+<li><strong>题目给出 $f(x)$ 和反函数 $g(x)$ 或 $f^{-1}(x)$</strong>：<br />
+<strong>立刻写出 $f(g(x)) = x$，直接用复合函数求导法则对 $x$ 连续求两次导</strong>，永远不会搞混自变量和因变量！</li>
+</ol>
+</blockquote>
+<h5>4. ✅ 官方标准规范解答</h5>
+<p><strong>👉 盲写完成后，点击展开官方采点与标准答案对账</strong></p>
+<p><strong>【解】</strong><br />
+<strong>第一步：求反函数在待求点处的函数值 $g(\pi + 1)$：</strong><br />
+令 $g(\pi + 1) = t$。<br />
+由反函数定义，等价于：<br />
+$$f(t) = \pi + 1 \implies 2t + \sin t = \pi + 1$$<br />
+观察（瞪眼法/试根法）易得：$t = \frac{\pi}{2}$。<br />
+故：<br />
+$$g(\pi + 1) = \frac{\pi}{2}\quad (\text{2分})$$</p>
+<p><strong>第二步：对恒等式 $f(g(x)) = x$ 关于 $x$ 求一阶导数（链式法则）：</strong><br />
+$$f'(g(x)) \cdot g'(x) = 1\quad (\text{2分})$$<br />
+将 $x = \pi + 1$ 代入，注意此时 $g(\pi + 1) = \frac{\pi}{2}$：<br />
+$$f'\left(\frac{\pi}{2}\right) \cdot g'(\pi + 1) = 1$$<br />
+因为 $f(t) = 2t + \sin t$，所以 $f'(t) = 2 + \cos t$。<br />
+在 $t = \frac{\pi}{2}$ 处：$f'\left(\frac{\pi}{2}\right) = 2 + \cos\frac{\pi}{2} = 2 + 0 = 2$。<br />
+代入得：<br />
+$$2 \cdot g'(\pi + 1) = 1 \implies g'(\pi + 1) = \frac{1}{2}\quad (\text{2分})$$</p>
+<p><strong>第三步：对一阶导等式 $f'(g(x)) \cdot g'(x) = 1$ 两边继续关于 $x$ 求导（乘积法则 + 链式法则）：</strong><br />
+$$\frac{d}{dx}[f'(g(x))] \cdot g'(x) + f'(g(x)) \cdot g''(x) = 0$$<br />
+即：<br />
+$$f''(g(x)) \cdot [g'(x)]^2 + f'(g(x)) \cdot g''(x) = 0\quad (\text{2分})$$<br />
+将 $x = \pi + 1$ 代入（已知 $g(\pi + 1) = \frac{\pi}{2}$，$g'(\pi + 1) = \frac{1}{2}$）：<br />
+$$f''\left(\frac{\pi}{2}\right) \cdot \left(\frac{1}{2}\right)^2 + f'\left(\frac{\pi}{2}\right) \cdot g''(\pi + 1) = 0$$<br />
+因为 $f''(t) = -\sin t$，所以 $f''\left(\frac{\pi}{2}\right) = -\sin\frac{\pi}{2} = -1$。<br />
+代入得：<br />
+$$(-1) \cdot \frac{1}{4} + 2 \cdot g''(\pi + 1) = 0 \implies g''(\pi + 1) = \frac{1}{8}\quad (\text{2分})$$</p>
+<p>综上所述，所求二阶导数为：<br />
+$$g''(\pi + 1) = \frac{1}{8}$$</p>
+<h5>🎯 三刷实战打卡与闭环自测</h5>
+<ul>
+<li>[ ] <strong>三刷记录（MATH-69）</strong>：完成日期 <code>2026年12月__日</code> ｜ 独立手写耗时 <code>____</code> 分钟 ｜ 订正得分 <code>____ / 10分</code> ｜ 判定：<code>🟢彻底歼灭封箱 / 🔴仍有疑点需单独盯防</code></li>
+</ul>
+<hr />
+</div>
+  </details>
+</article><h2 class="tier-heading" id="sec-T2_REAL"><span>📗 第二梯队：历年真题历史错题（2009～2026）</span><span class="q-badge">8 项</span></h2>
+<article class="q-card tier-T2_REAL" data-tier="T2_REAL" id="q-MATH-09">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">【03】</span>
+      <span class="q-title">MATH-09｜2010年 第 11 题</span>
+      <span class="q-badge">🟢 一刷错 / 二刷：4分 🟢</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="MATH-09"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><p>函数 $y = \ln(1-2x)$ 在 $x=0$ 处的 $n$ 阶导数 $y^{(n)}(0) = \underline{\hspace{2cm}}$。</p>
+</div>
+  <details class="fold-panel">
+    <summary>👉 闭卷做完后，点击展开：原错题集完整表述（含错误还原、错因诊断、标准解答与二/三刷原录）</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>原错题集原标题</strong>：📌 【MATH-09】2010 年数二 第 11 题：函数高阶麦克劳林导数值 (填空)</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th style="text-align:center">题目唯一编号</th>
+<th style="text-align:center">考查科目板块</th>
+<th style="text-align:center">题型与满分</th>
+<th style="text-align:center">历史实得分</th>
+<th style="text-align:center">考场失分</th>
+<th style="text-align:center">核心病灶标签</th>
+<th style="text-align:center">专题分类归属</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center"><strong><code>MATH-09</code></strong></td>
+<td style="text-align:center">高等数学 · 导数应用</td>
+<td style="text-align:center">第 11 题 (4分 / 实得 0分)</td>
+<td style="text-align:center">实得 0分</td>
+<td style="text-align:center"><strong>失 4 分</strong></td>
+<td style="text-align:center"><code>[展开式系数与导数值关系漏符号]</code></td>
+<td style="text-align:center">专题七：概念选择辨析</td>
+</tr>
+</tbody>
+</table>
+<h5>2. ❌ 考场手写作答与思维还原</h5>
+<ul>
+<li><strong>手写作答</strong>：$(-2)^n (n-1)! x^n$。</li>
+<li><strong>当时思维盲区</strong>：
+<ol>
+<li>混淆了“在 $x=0$ 处的导数值 $y^{(n)}(0)$”与“函数导数式/泰勒展开单项”。$y^{(n)}(0)$ 是代入 $x=0$ 后的数值，绝不能出现自变量 $x$！</li>
+<li>在泰勒展开时，草稿写出 $\ln(1-2x) = -2x - 2x^2 - \dots - \frac{1}{n}(-2)^n x^n$，符号和系数彻底混乱，将展开式的符号多乘了负号。</li>
+</ol>
+</li>
+</ul>
+<h5>3. 🎯 错因病理解剖与失分诊断</h5>
+<ul>
+<li><strong>错因分类</strong>：<code>[概念混淆·符号失误]</code></li>
+<li><strong>扣分环节</strong>：填空题答案错误，得 0 分。</li>
+</ul>
+<h5>4. ✅ 官方标准规范解答（分步采分）</h5>
+<p><strong>解法一（麦克劳林级数展开法·最推荐）</strong>：
+由标准展开式：
+$$\ln(1-u) = - \sum_{n=1}^\infty \frac{u^n}{n} = -u - \frac{u^2}{2} - \frac{u^3}{3} - \dots - \frac{u^n}{n} - \dots$$
+令 $u = 2x$，得：
+$$\ln(1-2x) = - \sum_{n=1}^\infty \frac{(2x)^n}{n} = - \sum_{n=1}^\infty \frac{2^n}{n} x^n$$
+根据泰勒级数展开定理，麦克劳林级数中 $x^n$ 的系数为 $\frac{y^{(n)}(0)}{n!}$：
+$$\frac{y^{(n)}(0)}{n!} = - \frac{2^n}{n}$$
+$$y^{(n)}(0) = - \frac{2^n}{n} \cdot n! = -2^n (n-1)!$$</p>
+<p><strong>解法二（逐次求导找规律归纳法）</strong>：
+$$y = \ln(1-2x)$$
+$$y' = \frac{-2}{1-2x} = -2(1-2x)^{-1}$$
+$$y'' = (-2)(-1)(1-2x)^{-2}(-2) = -2^2 \cdot 1! (1-2x)^{-2}$$
+$$y''' = -2^2 \cdot 1! \cdot (-2)(1-2x)^{-3}(-2) = -2^3 \cdot 2! (1-2x)^{-3}$$
+归纳可知：
+$$y^{(n)}(x) = -2^n (n-1)! (1-2x)^{-n}$$
+代入 $x=0$，得：
+$$y^{(n)}(0) = -2^n (n-1)!$$</p>
+<h5>5. 🔑 提分避坑口诀与核心心法</h5>
+<blockquote>
+<p>🔑 <strong>核心记忆法</strong>：</p>
+<ol>
+<li>“求 $y^{(n)}(0)$，展开找系数，系数乘 $n!$ 便是答案”；</li>
+<li>“导数值在原点，纯数无 $x$，带 $x$ 即死”。</li>
+</ol>
+</blockquote>
+<hr />
+<h5>🎯 二刷实战打卡与闭环自测</h5>
+<ul>
+<li>[x] <strong>二刷记录（MATH-09）</strong>：完成日期 <code>2026年11月01日</code> ｜ 订正得分 <code>4分</code> ｜ 判定：<code>🟢</code> ｜ [01批改报告](../../批改与错题库/考研数学二_错题二刷_第1批/01_批改报告_考研数学二_错题二刷_第1批.md)</li>
+<li><strong>复做卡点与反思记录</strong>：________________________________________________</li>
+</ul>
+<hr />
+<hr />
+<h5>🔁 二刷批改原录（第 1～7 批追踪实况）</h5>
+<ul>
+<li><strong>二刷第 1 批成绩总表原行</strong>：
+<blockquote>
+<p>| <strong><code>MATH-09</code></strong> | 2010 第11题 | 高数 · 导数应用 | 4分 | 0分 | <strong>4分</strong> | 满分！麦克劳林展开系数与 $n$ 阶导数值关系严密对应（$-2^n(n-1)!$） | 🟢 <strong>满分闭环</strong> |</p>
+</blockquote>
+</li>
+</ul>
+<p><strong>【二刷第 1 批逐题批改原录】</strong></p>
+<h6>🏷️ 【MATH-09】2010 年第 11 题：函数高阶麦克劳林导数值 (填空)（满分 4分 ｜ 实得 4分 🟢）</h6>
+<ul>
+<li><strong>考查考点</strong>：基础函数麦克劳林级数展开式、泰勒展开系数与高阶导数值的对应关系 $\frac{y^{(n)}(0)}{n!} = a_n$。</li>
+<li><strong>考生答卷表现</strong>：
+<ul>
+<li>准确写出 $\ln(1-2x) = -\sum_{n=1}^\infty \frac{(2x)^n}{n}$；</li>
+<li>提取 $x^n$ 系数为 $-\frac{2^n}{n}$，两边同乘 $n!$ 得 $y^{(n)}(0) = -2^n (n-1)!$。</li>
+</ul>
+</li>
+<li><strong>采分点评定</strong>：
+<ul>
+<li>答案完全正确，符号、阶乘无任何遗漏。</li>
+<li><strong>实得分</strong>：<strong>4 / 4 分（满分闭环）</strong>。</li>
+</ul>
+</li>
+</ul>
+<hr />
+</div>
+  </details>
+</article>
+<article class="q-card tier-T2_REAL" data-tier="T2_REAL" id="q-MATH-10">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">【04】</span>
+      <span class="q-title">MATH-10｜2010年 第 15 题</span>
+      <span class="q-badge">🟢 一刷错 / 二刷：10分 🟢</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="MATH-10"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><p>求函数 $f(x) = \int_1^{x^2} (x^2 - t) e^{-t^2} dt$ 的单调区间与极值。</p>
+</div>
+  <details class="fold-panel">
+    <summary>👉 闭卷做完后，点击展开：原错题集完整表述（含错误还原、错因诊断、标准解答与二/三刷原录）</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>原错题集原标题</strong>：📌 【MATH-10】2010 年数二 第 15 题：变限积分函数单调区间与极值</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th style="text-align:center">题目唯一编号</th>
+<th style="text-align:center">考查科目板块</th>
+<th style="text-align:center">题型与满分</th>
+<th style="text-align:center">历史实得分</th>
+<th style="text-align:center">考场失分</th>
+<th style="text-align:center">核心病灶标签</th>
+<th style="text-align:center">专题分类归属</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center"><strong><code>MATH-10</code></strong></td>
+<td style="text-align:center">高等数学 · 导数与极值</td>
+<td style="text-align:center">第 15 题 (10分 / 实得 8分)</td>
+<td style="text-align:center">实得 8分</td>
+<td style="text-align:center"><strong>失 2 分</strong></td>
+<td style="text-align:center"><code>[变限积分求导链式法则漏外层]</code></td>
+<td style="text-align:center">专题六：极限与导数极值</td>
+</tr>
+</tbody>
+</table>
+<h5>2. ❌ 考场手写作答与思维还原</h5>
+<ul>
+<li><strong>手写作答</strong>：
+拆项求导完全正确：
+$$f(x) = x^2 \int_1^{x^2} e^{-t^2} dt - \int_1^{x^2} t e^{-t^2} dt \implies f'(x) = 2x \int_1^{x^2} e^{-t^2} dt$$
+但在令 $f'(x) = 0$ 时，草稿和卷面写道：“$x = 0$ 或 $x = 1$”。
+求二阶导判断极值：$f''(0) &lt; 0 \implies x=0$ 为极大值点，极值 $f(0) = \frac{1}{2} - \frac{1}{2e}$（算对）；$f''(1) &gt; 0 \implies x=1$ 为极小值点，极值 $f(1) = 0$（算对）。
+单调区间写为：增区间 $(-\infty, 0), (1, +\infty)$，减区间 $(0, 1)$。</li>
+<li><strong>当时思维盲区</strong>：
+<strong>解偶次幂方程时粗心遗漏负根</strong>！由 $\int_1^{x^2} e^{-t^2} dt = 0$，因为被积函数严格为正，积分值为 0 只能由上下限重合产生，即 $x^2 = 1$。
+考生在推导时顺理成章只写了 $x = 1$，<strong>漏掉了负对称根 $x = -1$</strong>！
+因为漏掉 $x = -1$，导致：
+<ol>
+<li>漏掉了极小值点 $x = -1$ 及其极小值 $f(-1) = 0$；</li>
+<li>误以为在 $(-\infty, 0)$ 内导数恒正（单调递增），完全忽视了当 $x &lt; -1$ 时 $x^2 &gt; 1$，此时 $2x &lt; 0$ 且 $\int_1^{x^2} &gt; 0$，导数其实小于 0（单调递减）。</li>
+</ol>
+</li>
+</ul>
+<h5>3. 🎯 错因病理解剖与失分诊断</h5>
+<ul>
+<li><strong>错因分类</strong>：<code>[解方程漏负根·遗漏区间]</code></li>
+<li><strong>扣分环节</strong>：拆项求导过程给满 4 分；极大值与极小值 $f(1)$ 给 4 分；漏解 $x=-1$ 连带导致单调区间残缺与极值点缺失，扣 2 分（实得 8 分）。</li>
+</ul>
+<h5>4. ✅ 官方标准规范解答（分步采分）</h5>
+<ol>
+<li>
+<p><strong>分离参变量与求导</strong>：
+$$f(x) = x^2 \int_1^{x^2} e^{-t^2} dt - \int_1^{x^2} t e^{-t^2} dt$$
+对 $x$ 求导：
+$$f'(x) = 2x \int_1^{x^2} e^{-t^2} dt + x^2 e^{-(x^2)^2} \cdot 2x - x^2 e^{-(x^2)^2} \cdot 2x = 2x \int_1^{x^2} e^{-t^2} dt$$</p>
+</li>
+<li>
+<p><strong>求驻点</strong>：
+令 $f'(x) = 0$。
+因为被积函数 $e^{-t^2} &gt; 0$ 恒成立，故 $\int_1^{x^2} e^{-t^2} dt = 0 \iff x^2 = 1 \iff x = \pm 1$。
+结合 $2x = 0 \iff x = 0$。
+函数的全部驻点为：$x = -1, \quad x = 0, \quad x = 1$。</p>
+</li>
+<li>
+<p><strong>单调性分析与区间划分</strong>：</p>
+<ul>
+<li>当 $x &lt; -1$ 时：$2x &lt; 0$，$x^2 &gt; 1 \implies \int_1^{x^2} e^{-t^2} dt &gt; 0$，故 $f'(x) &lt; 0$；</li>
+<li>当 $-1 &lt; x &lt; 0$ 时：$2x &lt; 0$，$x^2 &lt; 1 \implies \int_1^{x^2} e^{-t^2} dt &lt; 0$，故 $f'(x) &gt; 0$；</li>
+<li>当 $0 &lt; x &lt; 1$ 时：$2x &gt; 0$，$x^2 &lt; 1 \implies \int_1^{x^2} e^{-t^2} dt &lt; 0$，故 $f'(x) &lt; 0$；</li>
+<li>当 $x &gt; 1$ 时：$2x &gt; 0$，$x^2 &gt; 1 \implies \int_1^{x^2} e^{-t^2} dt &gt; 0$，故 $f'(x) &gt; 0$；</li>
+</ul>
+<p><strong>单调区间结论</strong>：</p>
+<ul>
+<li><strong>单调递减区间</strong>：$(-\infty, -1]$ 和 $[0, 1]$；</li>
+<li><strong>单调递增区间</strong>：$[-1, 0]$ 和 $[1, +\infty)$。</li>
+</ul>
+</li>
+<li>
+<p><strong>极值判定与极值计算</strong>：</p>
+<ul>
+<li>在 $x = 0$ 处，$f'(x)$ 由正变负，取得<strong>极大值</strong>：
+$$f(0) = \int_1^0 (0 - t)e^{-t^2} dt = \int_0^1 t e^{-t^2} dt = -\frac{1}{2} e^{-t^2} \Big|_0^1 = \frac{1}{2}(1 - e^{-1})$$</li>
+<li>在 $x = -1$ 和 $x = 1$ 处，$f'(x)$ 由负变正，取得<strong>极小值</strong>：
+$$f(-1) = f(1) = \int_1^1 (1 - t)e^{-t^2} dt = 0$$</li>
+</ul>
+</li>
+</ol>
+<h5>5. 🔑 提分避坑口诀与核心心法</h5>
+<blockquote>
+<p>🔑 <strong>核心记忆法</strong>：</p>
+<ol>
+<li>“上限带平方，驻点必有双；$x^2=1$，正负不能忘”；</li>
+<li>“偶函数求导是奇函数，导数零点必关于原点对称；发现正数有驻点而负数没有，必是漏根”。</li>
+</ol>
+</blockquote>
+<h5>6. 🚀 变式拓展与举一反三</h5>
+<ul>
+<li><strong>检验技巧（奇偶性反查）</strong>：
+注意到 $f(-x) = \int_1^{(-x)^2} [(-x)^2 - t] e^{-t^2} dt = \int_1^{x^2} (x^2 - t) e^{-t^2} dt = f(x)$，原函数是标准偶函数！
+偶函数的图像关于 $y$ 轴对称，因此其极值点和单调区间必然关于 $y$ 轴对称分布：
+若 $x = 1$ 是极小值点，则 $x = -1$ 必然同为极小值点；若 $(0, 1)$ 是减区间，则 $(-1, 0)$ 必然是对称的增区间。利用这一几何直观，考场上 3 秒就能识破是否漏根。</li>
+</ul>
+<hr />
+<h5>🎯 二刷实战打卡与闭环自测</h5>
+<ul>
+<li>[x] <strong>二刷记录（MATH-10）</strong>：完成日期 <code>2026年11月01日</code> ｜ 订正得分 <code>10分</code> ｜ 判定：<code>🟢</code> ｜ [01批改报告](../../批改与错题库/考研数学二_错题二刷_第1批/01_批改报告_考研数学二_错题二刷_第1批.md)</li>
+<li><strong>复做卡点与反思记录</strong>：________________________________________________</li>
+</ul>
+<hr />
+<hr />
+<h5>🔁 二刷批改原录（第 1～7 批追踪实况）</h5>
+<ul>
+<li><strong>二刷第 1 批成绩总表原行</strong>：
+<blockquote>
+<p>| <strong><code>MATH-10</code></strong> | 2010 第15题 | 高数 · 导数与极值 | 10分 | 8分 | <strong>10分</strong> | 满分！变限积分分离变量+莱布尼茨求导外层复合+极值点计算完全正确 | 🟢 <strong>满分闭环</strong> |</p>
+</blockquote>
+</li>
+</ul>
+<p><strong>【二刷第 1 批逐题批改原录】</strong></p>
+<h6>🏷️ 【MATH-10】2010 年第 15 题：变限积分函数单调区间与极值（满分 10分 ｜ 实得 10分 🟢）</h6>
+<ul>
+<li><strong>考查考点</strong>：含参变量变限积分求导（莱布尼茨公式）、复合求导链式法则、驻点判定、单调区间与极值计算。</li>
+<li><strong>考生答卷表现</strong>：
+<ul>
+<li>熟练将变限积分拆项：$f(x) = x^2 \int_1^{x^2} e^{-t^2} dt - \int_1^{x^2} t e^{-t^2} dt$；</li>
+<li>正确求导 $f'(x) = 2x \int_1^{x^2} e^{-t^2} dt$（初次失误的外层求导本次完全克服）；</li>
+<li>判定驻点 $x = -1, 0, 1$，准确划定 4 个单调区间；</li>
+<li>算出极小值 $f(-1) = f(1) = 0$ 与极大值 $f(0) = \frac{1-e^{-1}}{2}$。</li>
+</ul>
+</li>
+<li><strong>采分点评定</strong>：
+<ul>
+<li>拆项求导与链式法则：3 分</li>
+<li>驻点求取与符号判定：3 分</li>
+<li>单调区间划分与极小值、极大值计算：4 分</li>
+<li><strong>实得分</strong>：<strong>10 / 10 分（满分闭环）</strong>。</li>
+</ul>
+</li>
+</ul>
+<hr />
+</div>
+  </details>
+</article>
+<article class="q-card tier-T2_REAL" data-tier="T2_REAL" id="q-MATH-12">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">【05】</span>
+      <span class="q-title">MATH-12｜2010年 第 17 题</span>
+      <span class="q-badge">🟢 一刷错 / 二刷：10分 🟢</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="MATH-12"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><p>设 $y=f(x)$ 由 $\begin{cases}x = 2t + t^2 \\ y = \psi(t)\end{cases}$ 确定，$\psi(1)=\frac{5}{2}, \psi'(1)=6$。已知 $\frac{d^2y}{dx^2} = \frac{3}{4(1+t)}$，求 $\psi(t)$。</p>
+</div>
+  <details class="fold-panel">
+    <summary>👉 闭卷做完后，点击展开：原错题集完整表述（含错误还原、错因诊断、标准解答与二/三刷原录）</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>原错题集原标题</strong>：📌 【MATH-12】2010 年数二 第 17 题：参数方程二阶求导化简漏倍数</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th style="text-align:center">题目唯一编号</th>
+<th style="text-align:center">考查科目板块</th>
+<th style="text-align:center">题型与满分</th>
+<th style="text-align:center">历史实得分</th>
+<th style="text-align:center">考场失分</th>
+<th style="text-align:center">核心病灶标签</th>
+<th style="text-align:center">专题分类归属</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center"><strong><code>MATH-12</code></strong></td>
+<td style="text-align:center">高等数学 · 导数应用</td>
+<td style="text-align:center">第 17 题 (10分 / 实得 7分)</td>
+<td style="text-align:center">实得 7分</td>
+<td style="text-align:center"><strong>失 3 分</strong></td>
+<td style="text-align:center"><code>[参数方程二阶求导漏除以dx/dt]</code></td>
+<td style="text-align:center">专题三：多元微分学</td>
+</tr>
+</tbody>
+</table>
+<h5>2. ❌ 考场手写作答与思维还原</h5>
+<ul>
+<li><strong>手写作答</strong>：
+求得 $\frac{d^2y}{dx^2} = \frac{\psi''(t)(2+2t) - 2\psi'(t)}{(2+2t)^2} \cdot \frac{1}{2+2t}$。
+令 $y = \psi'(t)$ 时，分子展开写成了：
+$$y'(2+2t) - y = \frac{3}{4(1+t)} \cdot 8(1+t)^3$$
+漏掉了 $-2\psi'(t)$ 中的系数 $2$。导致微分方程变为 $y' - \frac{1}{2(1+t)}y = 3(1+t)$。</li>
+<li><strong>当时思维盲区</strong>：
+代数去括号与换元书写时粗心，漏看了前面由商求导法则带来的常数因子 $2$。</li>
+</ul>
+<h5>3. 🎯 错因病理解剖与失分诊断</h5>
+<ul>
+<li><strong>错因分类</strong>：<code>[计算失误·漏乘系数]</code></li>
+<li><strong>扣分环节</strong>：方程形式错误扣 2 分，连带最终解析式错误扣 1 分，共扣 3 分。</li>
+</ul>
+<h5>4. ✅ 官方标准规范解答（分步采分）</h5>
+<p>$$\frac{dx}{dt} = 2 + 2t = 2(1+t), \quad \frac{dy}{dx} = \frac{\psi'(t)}{2(1+t)}$$
+$$\frac{d^2y}{dx^2} = \frac{d}{dt}\left(\frac{\psi'(t)}{2(1+t)}\right) \cdot \frac{1}{\frac{dx}{dt}} = \frac{2(1+t)\psi''(t) - 2\psi'(t)}{4(1+t)^2} \cdot \frac{1}{2(1+t)} = \frac{(1+t)\psi''(t) - \psi'(t)}{4(1+t)^3}$$
+由题意：
+$$\frac{(1+t)\psi''(t) - \psi'(t)}{4(1+t)^3} = \frac{3}{4(1+t)}$$
+$$(1+t)\psi''(t) - \psi'(t) = 3(1+t)^2$$
+设 $p(t) = \psi'(t)$，整理为一阶线性微分方程：
+$$p' - \frac{1}{1+t}p = 3(1+t)$$
+通解为：
+$$p(t) = e^{\int \frac{1}{1+t}dt} \left( \int 3(1+t) e^{-\int \frac{1}{1+t}dt} dt + C \right) = (1+t)(3t + C)$$
+代入 $\psi'(1) = 6$：
+$$2(3 + C) = 6 \implies C = 0 \implies \psi'(t) = 3t^2 + 3t$$
+两边积分：
+$$\psi(t) = \int (3t^2 + 3t) dt = t^3 + \frac{3}{2}t^2 + C_1$$
+代入 $\psi(1) = \frac{5}{2}$：
+$$1 + \frac{3}{2} + C_1 = \frac{5}{2} \implies C_1 = 0$$
+所求函数为：
+$$\psi(t) = t^3 + \frac{3}{2}t^2$$</p>
+<hr />
+<h5>🎯 二刷实战打卡与闭环自测</h5>
+<ul>
+<li>[x] <strong>二刷记录（MATH-12）</strong>：完成日期 <code>2026年11月02日</code> ｜ 订正得分 <code>10分</code> ｜ 判定：<code>🟢满分闭环</code> ｜ [01批改报告](../../批改与错题库/考研数学二_错题二刷_第2批/01_批改报告_考研数学二_错题二刷_第2批.md)</li>
+<li><strong>复做卡点与反思记录</strong>：________________________________________________</li>
+</ul>
+<hr />
+<hr />
+<h5>🔁 二刷批改原录（第 1～7 批追踪实况）</h5>
+<ul>
+<li><strong>二刷第 2 批成绩总表原行</strong>：
+<blockquote>
+<p>| <strong><code>MATH-12</code></strong> | 2010 第17题 | 高数 · 参数求导 | 10分 | 7分 | <strong>10分</strong> | 满分！二阶求导链式法则分子分母倍数零失误，一阶线性方程求解与初值完全正确 | 🟢 <strong>满分闭环</strong> |</p>
+</blockquote>
+</li>
+</ul>
+<p><strong>【二刷第 2 批逐题批改原录】</strong></p>
+<h6>🏷️ 【MATH-12】2010 年第 17 题：参数方程二阶求导化简漏倍数（满分 10分 ｜ 实得 10分 🟢）</h6>
+<ul>
+<li><strong>考查考点</strong>：参数方程一阶与二阶求导、可降阶/一阶线性常微分方程求解、初始条件定特解。</li>
+<li><strong>考生答卷表现</strong>：
+<ol>
+<li>准确求得 $\frac{dy}{dx} = \frac{\psi'(t)}{2(1+t)}$；</li>
+<li>二阶求导时准确应用链式法则乘以 $\frac{dt}{dx} = \frac{1}{2(1+t)}$，得到分母 $8(1+t)^3$；</li>
+<li>与已知 $\frac{3}{4(1+t)}$ 联立，化简得一阶线性方程 $p'(t) - \frac{1}{1+t} p(t) = 3(1+t)$；</li>
+<li>通解公式求出 $p(t) = 3t(1+t) + C_1(1+t)$，由 $\psi'(1)=6$ 定出 $C_1 = 0$；</li>
+<li>积分得 $\psi(t) = t^3 + \frac{3}{2}t^2 + C_2$，由 $\psi(1)=\frac{5}{2}$ 定出 $C_2 = 0$，最终得 $\psi(t) = t^3 + \frac{3}{2}t^2$。初刷丢掉的常数倍数本次完全攻克！</li>
+</ol>
+</li>
+<li><strong>采分点评定</strong>：
+<ul>
+<li>参数方程一阶、二阶导数规范表达：3 分</li>
+<li>导出常微分方程并求解通解：4 分</li>
+<li>代入双初值定解 $\psi(t)$：3 分</li>
+<li><strong>实得分</strong>：<strong>10 / 10 分（满分闭环）</strong>。</li>
+</ul>
+</li>
+</ul>
+<hr />
+</div>
+  </details>
+</article>
+<article class="q-card tier-T2_REAL" data-tier="T2_REAL" id="q-MATH-62">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">【06】</span>
+      <span class="q-title">MATH-62｜2026年 第 5 题</span>
+      <span class="q-badge">🟢 一刷错 / 二刷：5分 🟢</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="MATH-62"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><p>设函数 $f(x)$ 在区间 $[-1, 1]$ 上有定义，则（　）。<br />
+(A) 当 $f(x)$ 在 $(-1, 0)$ 单调递减，在 $(0, 1)$ 单调递增时，$f(0)$ 是极小值<br />
+(B) 当 $f(0)$ 是极小值时，$f(x)$ 在 $(-1, 0)$ 单调递减，在 $(0, 1)$ 单调递增<br />
+(C) 当 $f(x)$ 的图形在 $[-1, 1]$ 是凹的时，$\dfrac{f(x) - f(1)}{x - 1}$ 在 $[-1, 1)$ 单调递增<br />
+(D) 当 $\dfrac{f(x) - f(1)}{x - 1}$ 在 $[-1, 1)$ 单调递增时，$f(x)$ 的图形在 $[-1, 1]$ 是凹的<br />
+<strong>【正确答案】(C)</strong></p>
+</div>
+  <details class="fold-panel">
+    <summary>👉 闭卷做完后，点击展开：原错题集完整表述（含错误还原、错因诊断、标准解答与二/三刷原录）</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>原错题集原标题</strong>：📌 【MATH-62】2026 年数二 第 5 题：极值定义与凹凸性割线单调性辨析 (选择/猜对回炉)</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th style="text-align:center">题目唯一编号</th>
+<th style="text-align:center">考查科目板块</th>
+<th style="text-align:center">题型与满分</th>
+<th style="text-align:center">历史实得分</th>
+<th style="text-align:center">考场失分</th>
+<th style="text-align:center">核心病灶标签</th>
+<th style="text-align:center">专题分类归属</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center"><strong><code>MATH-62</code></strong></td>
+<td style="text-align:center">高等数学 · 导数与极值</td>
+<td style="text-align:center">第 5 题 (5分 / 猜对回炉)</td>
+<td style="text-align:center">猜对回炉</td>
+<td style="text-align:center"><strong>回炉重炼</strong></td>
+<td style="text-align:center"><code>[凹凸割线单调充要条件与邻域非单调反例盲区]</code></td>
+<td style="text-align:center">专题七：概念选择辨析</td>
+</tr>
+</tbody>
+</table>
+<h5>2. ❌ 考场手写作答与思维还原</h5>
+<ul>
+<li><strong>考场还原</strong>：虽然在答题纸上画了 U 型下凹曲线，直觉判断出割线斜率不断旋转增加选了 (C)，但属于“半猜半蒙”，无法确凿排除 (A)、(B)、(D)，尤其对 (D) 为何不能作为凹函数的充要判定心存疑虑。</li>
+</ul>
+<h5>3. 🎯 错因病理解剖与失分诊断</h5>
+<ul>
+<li><strong>❌ (A) 错因：缺少连续性</strong><br />
+极值定义只看周围邻域的高低，题设未给连续性。<br />
+<strong>反例</strong>：$f(x) = |x|\,(x \ne 0)$，但 $f(0) = 100$。左右两边单调递减、递增，但 $f(0)$ 反而是严格极大值。</li>
+<li><strong>❌ (B) 错因：极值点两侧无需单调</strong><br />
+极值点邻域内可以无限震荡。<br />
+<strong>反例</strong>：$f(x) = x^2(2 + \sin\frac{1}{x})\,(x \ne 0)$，$f(0) = 0$。$f(0)$ 是严格极小值，但在 $0$ 的任意小邻域内无限变号震荡，绝不单调。</li>
+<li><strong>✅ (C) 正确：下凹曲线割线斜率的单调性</strong><br />
+下凸函数（凹图形）的弦永远浮在弧上方。将右端点 $(1, f(1))$ 钉死，动点 $(x, f(x))$ 从左向右滑，割线不断逆时针旋转，斜率 $k(x) = \frac{f(x)-f(1)}{x-1}$ 必严格单调递增。</li>
+<li><strong>❌ (D) 错因：单点割线单调无法约束全局局部凹凸</strong><br />
+(D) 仅限制了向端点 $(1, f(1))$ 的视线不被遮挡，无法阻止局部向上拱起。<br />
+<strong>反例</strong>：设割线斜率 $k(x) = e^{10x}$（在 $[-1, 1)$ 上单调递增），令 $f(1)=0$，则 $f(x) = (x-1)e^{10x}$。其二阶导数 $f''(x) = (100x - 80)e^{10x}$。在 $x=0$ 处 $f''(0) = -80 &lt; 0$，在 $[-1, 0.8)$ 上图形完全是凸的（上凸），不是凹的！</li>
+</ul>
+<h5>4. ✅ 官方标准规范解答（分步采分）</h5>
+<ol>
+<li><strong>看到极值</strong>：先查有没有给“连续”；没给连续，跳跃点直接推翻单调性。</li>
+<li><strong>看到凹凸性割线</strong>：凹函数对<strong>任意两点</strong>割线斜率都单调；但如果逆命题<strong>只钉死一个点</strong>（如端点 1），必然管不住局部的反向弯曲，绝对不能选！</li>
+</ol>
+<hr />
+<h5>💎 全卷高阶技巧与思想沉淀</h5>
+<h6>技法 1：变上限积分两段式求导与连续性闭环（Q18）</h6>
+<ul>
+<li><strong>核心难点</strong>：被积式含参数 $xt$，积分上限含 $x^2$。</li>
+<li><strong>高分标准范式</strong>：
+<ol>
+<li><strong>必须首先换元解耦</strong>：令 $u = xt$ 剥离外层变量，转化为 $f(x) = \frac{1}{x}\int_0^{x^3} g(u)du$；</li>
+<li><strong>端点必须用定义</strong>：$x = 0$ 处不能直接套商的求导法则，必须用导数定义 $f'(0) = \lim\limits_{x\to 0}\frac{f(x)-f(0)}{x}$；</li>
+<li><strong>连续性必须验证极限等于函数值</strong>：$\lim\limits_{x\to 0} f'(x) = f'(0)$。</li>
+</ol>
+</li>
+</ul>
+<h6>技法 2：几何非规则图形旋转体体积的拼接思维（Q20）</h6>
+<ul>
+<li><strong>核心难点</strong>：拐点前是线段 $OM$，拐点后是无界曲线 $y = \frac{1}{1+x^2}$。</li>
+<li><strong>高分标准范式</strong>：
+<ol>
+<li>求拐点找分界点：$y'' = \frac{2(3x^2-1)}{(1+x^2)^3} = 0 \implies x_0 = \frac{\sqrt{3}}{3}, y_0 = \frac{3}{4}$；</li>
+<li>面积/体积拼接拆分：$V = V_{\text{圆锥}} + V_{\text{曲线无界体}}$；</li>
+<li>曲线段借助三角换元 $x = \tan\theta$ 快速积分出 $\pi(\frac{\pi}{6} - \frac{\sqrt{3}}{8})$。</li>
+</ol>
+</li>
+</ul>
+<h6>技法 3：二阶非线性可降阶方程的齐次代换法（Q21）</h6>
+<ul>
+<li><strong>核心难点</strong>：方程 $x^2 y'' - 2xy' - (y')^2 = 0$ 缺 $y$，且关于 $y'$ 是二次非线性。</li>
+<li><strong>高分标准范式</strong>：
+<ol>
+<li>降阶：设 $p = y'$ 得 $x^2 p' - 2xp - p^2 = 0$；</li>
+<li>敏锐识别为<strong>关于 $p, x$ 的齐次微分方程</strong>：两边同除以 $x^2$ 得 $p' - 2\frac{p}{x} - (\frac{p}{x})^2 = 0$；</li>
+<li>令 $u = \frac{p}{x}$ 分离变量求解，比伯努利法更流畅，积分常数代入一气呵成。</li>
+</ol>
+</li>
+</ul>
+<h6>技法 4：大矩阵方幂的 $A = GH$ 秩分解降维打击（Q22）</h6>
+<ul>
+<li><strong>核心难点</strong>：求 $4 \times 4$ 矩阵的 10 次方幂 $A^{10}$。</li>
+<li><strong>高分标准范式</strong>：
+<ol>
+<li>利用极大线性无关组实现列分解：$A = GH$（$G$ 为 $4 \times 2$，$H$ 为 $2 \times 4$）；</li>
+<li>结合律转移降维：$A^{10} = (GH)^{10} = G (HG)^9 H$；</li>
+<li>核心计算转移到 $2 \times 2$ 小矩阵 $HG = \begin{pmatrix} 1 &amp; -1 \\ 0 &amp; 1 \end{pmatrix} = E + B$（其中 $B^2 = 0$）；</li>
+<li>利用二项式定理秒出 $(HG)^9 = E + 9B = \begin{pmatrix} 1 &amp; -9 \\ 0 &amp; 1 \end{pmatrix}$，彻底避免了 4 阶矩阵对角化的繁复计算。</li>
+</ol>
+</li>
+</ul>
+<h5>🎯 二刷实战打卡与闭环自测</h5>
+<ul>
+<li>[x] <strong>二刷记录（MATH-62）</strong>：完成日期 <code>2026年11月07日</code> ｜ 独立手写耗时 <code>掐表实战</code> 分钟 ｜ 订正得分 <code>5 / 5分</code> ｜ 判定：<code>🟢满分闭环</code></li>
+<li><strong>复做卡点与反思记录</strong>：________________________________________________</li>
+</ul>
+<hr />
+<hr />
+<hr />
+<h5>🔁 二刷批改原录（第 1～7 批追踪实况）</h5>
+<ul>
+<li><strong>二刷第 7 批成绩总表原行</strong>：
+<blockquote>
+<p>| <strong><code>MATH-62</code></strong> | 2026 第 5 题 | 高等数学 · 概念选择 | 选择题 (5分) | 5分 | <strong>5分</strong> 🟢 | 0 | <strong>满分闭环</strong>（准确命中选项 C，草稿纸逐一剖析 A无连续反例、B邻域震荡不单调、D单点割线单调不保区间凹凸，认知彻底通透） |</p>
+</blockquote>
+</li>
+</ul>
+<p><strong>【二刷第 7 批逐题批改原录】</strong></p>
+<h6>🏷️ 【MATH-62】2026 年第 5 题：极值定义与凹凸性割线单调性辨析（满分 5分 ｜ 实得 5分 🟢）</h6>
+<ul>
+<li><strong>考查考点</strong>：极值定义、导数局部性质与全局单调、凹凸函数割线单调性。</li>
+<li><strong>考生答卷表现</strong>：
+<ul>
+<li>准确选出 <strong>(C)</strong>；</li>
+<li>考生在草稿纸上逐一写出排除理由：
+<ul>
+<li>A 选项：有定义推不出连续，给出跳跃反例；</li>
+<li>B 选项：极值点两侧可以剧烈振荡（如 $x^2(2+\sin(1/x))$），推不出单调；</li>
+<li>C 选项：画出下凹 U 型曲线，固定右端点，动点向右滑动割线斜率必严格单调递增；</li>
+<li>D 选项：单点割线单调无法限制区间内部局部凸起。</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong>采分点评定</strong>：
+<ul>
+<li>选择题选项正确：5 分</li>
+<li><strong>实得分</strong>：<strong>5 / 5 分（满分闭环）</strong>。</li>
+</ul>
+</li>
+</ul>
+<hr />
+</div>
+  </details>
+</article>
+<article class="q-card tier-T2_REAL" data-tier="T2_REAL" id="q-MATH-65">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">【07】</span>
+      <span class="q-title">MATH-65｜2022年 Q3</span>
+      <span class="q-badge">🟢 一刷错 / 二刷：5分 🟢</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="MATH-65"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><p>设 $f(x)$ 在 $x=x_0$ 处有二阶导数，则（ ）
+(A) 当 $f(x)$ 在 $x_0$ 的某邻域内单调增加时，$f'(x_0) &gt; 0$.
+(B) 当 $f'(x_0) &gt; 0$ 时，$f(x)$ 在 $x_0$ 的某邻域内单调增加.
+(C) 当 $f(x)$ 在 $x_0$ 的某邻域内是凹函数时，$f''(x_0) &gt; 0$.
+(D) 当 $f''(x_0) &gt; 0$ 时，$f(x)$ 在 $x_0$ 的某邻域内是凹函数.</p>
+<p><strong>官方标准答案：B</strong></p>
+</div>
+  <details class="fold-panel">
+    <summary>👉 闭卷做完后，点击展开：原错题集完整表述（含错误还原、错因诊断、标准解答与二/三刷原录）</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>原错题集原标题</strong>：📌 【MATH-65】2022 年数二 Q3：二阶导数定义与单调性/极值/凹凸性命题辨析 (选择)</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th style="text-align:center">题目唯一编号</th>
+<th style="text-align:center">考查科目板块</th>
+<th style="text-align:center">题型与满分</th>
+<th style="text-align:center">历史实得分</th>
+<th style="text-align:center">考场失分</th>
+<th style="text-align:center">核心病灶标签</th>
+<th style="text-align:center">专题分类归属</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center"><strong><code>MATH-65</code></strong></td>
+<td style="text-align:center">高等数学 · 导数定义</td>
+<td style="text-align:center">Q3 (5分 / 实得 0分)</td>
+<td style="text-align:center">实得 0分</td>
+<td style="text-align:center"><strong>失 5 分</strong></td>
+<td style="text-align:center"><code>[在点可导推不出邻域单调/概念混淆蒙猜]</code></td>
+<td style="text-align:center">专题七：概念选择辨析</td>
+</tr>
+</tbody>
+</table>
+<h5>2. ❌ 考场手写作答与思维还原</h5>
+<ul>
+<li><strong>考场心结</strong>：考生牢记了微积分中的一条著名经验法则——<strong>“单点的性质一般推不出区间的性质”</strong>（例如单点可导不能推区间连续，单点一阶导大于 0 不能推邻域单调）。</li>
+<li><strong>推演受阻</strong>：
+<ul>
+<li>A 选项：单调增加反推 $f'(x_0) \ge 0$，可能有 $f'=0$（如 $x^3$），排除 A；</li>
+<li>C 选项：凹函数反推 $f''(x_0) \ge 0$，可能有 $f''=0$（如 $x^4$），排除 C；</li>
+<li>B 选项：按照“单点不能推区间”，误以为单点 $f'(x_0)&gt;0$ 也推不出邻域单调增，排除了 B；</li>
+<li>D 选项：同样按照“单点不能推区间”，排除了 D；</li>
+<li><strong>最终结果</strong>：四个选项全部被排除，最终属于考场“四选一蒙对”。</li>
+</ul>
+</li>
+</ul>
+<hr />
+<h5>3. 🎯 错因病理解剖与失分诊断</h5>
+<pre><code class="language-mermaid">flowchart TD
+    Rule[&quot;常规经验法则：单点导数 &gt; 0 ⇏ 邻域单调 (如 x + 2x²sin(1/x))&quot;]
+    Cheat[&quot;破局机关：题设给的是『在 x₀ 处有二阶导数』！&quot;]
+    
+    Cheat --&gt; S1[&quot;f''(x₀) 存在 意味着 f'(x) 在 x₀ 处可导&quot;]
+    S1 --&gt; S2[&quot;可导必连续！f'(x) 在 x₀ 处被强行赋予了『连续性』！&quot;]
+    S2 --&gt; S3[&quot;连续函数享有『局部保号权』：f'(x₀) &gt; 0 ⇒ 邻域内恒有 f'(x) &gt; 0&quot;]
+    S3 --&gt; Win[&quot;导数在邻域内恒为正 ⇒ 邻域内严格单调增加！(B 成立！)&quot;]
+    
+    Cheat -.-&gt;|&quot;但注意！&quot;| S4[&quot;题目只给了一次二阶导数，并没有给『二阶导连续』&quot;]
+    S4 --&gt; Fail[&quot;f''(x) 本身并不连续，没有保号权！所以 (D) 依然推不出区间凹凸！&quot;]
+    
+    style Win fill:#e8f5e9,stroke:#2e7d32
+    style Fail fill:#ffebee,stroke:#c62828
+</code></pre>
+
+<ul>
+<li><strong>核心盲区</strong>：<strong>忽略了“高一阶导数的存在性，会为其低一阶导函数买下一份『连续性保险』”</strong>！
+<ul>
+<li>如果题目只给“$f(x)$ 一阶可导，且 $f'(x_0)&gt;0$”，B 确实彻底错误（经典反例 $x+2x^2\sin\frac{1}{x}$，振荡破坏单调）；</li>
+<li>但本题给的是**“有二阶导数”<strong>！这意味着 $f'$ 在 $x_0$ 可导，进而 $f'$ 在 $x_0$ 必定</strong>连续**！连续函数的保号性直接生效，使 B 成为真命题。</li>
+<li>与之对比，D 选项涉及的是 $f''(x)$ 本身，题干未给“三阶导”或“二阶导连续”，所以 $f''$ 并没有连续性保险，依然遵守“单点推不出区间”的规律。</li>
+</ul>
+</li>
+</ul>
+<hr />
+<h5>4. ✅ 官方标准规范解答（分步采分）</h5>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">命题判断</th>
+<th style="text-align:left">常见错误直觉</th>
+<th style="text-align:left">破防反例</th>
+<th style="text-align:left">正确理论边界</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>单调 $\implies f'&gt;0$ (A错)</strong></td>
+<td style="text-align:left">以为单调就必须一直有坡度</td>
+<td style="text-align:left">$f(x)=x^3$ 在 $x=0$ 处单调增加，但 $f'(0)=0$</td>
+<td style="text-align:left">单调增加 $\iff f'(x)\ge 0$ 且驻点不构成区间</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>凹函数 $\implies f''&gt;0$ (C错)</strong></td>
+<td style="text-align:left">以为凹函数就必须一直弯曲</td>
+<td style="text-align:left">$f(x)=x^4$ 在 $x=0$ 处是凹函数，但 $f''(0)=0$</td>
+<td style="text-align:left">凹函数 $\iff f''(x)\ge 0$（在区间上有二阶导时）</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>一阶可导且 $f'&gt;0 \implies$ 邻域单调 (错)</strong></td>
+<td style="text-align:left">以为在一点往上冲，旁边肯定也往上冲</td>
+<td style="text-align:left">$f(x)=x+2x^2\sin\frac{1}{x}$，$f'(0)=1&gt;0$，但在原点旁疯狂振荡变号</td>
+<td style="text-align:left">必须追加“$f'$ 在该点连续”（如存在二阶导）才成立</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>单点 $f''&gt;0 \implies$ 邻域凹 (D错)</strong></td>
+<td style="text-align:left">以为单点二阶导正，邻域就凹</td>
+<td style="text-align:left">$f(x)=x^4\sin\frac{1}{x}+\frac{x^2}{4}$，$f''(0)=\frac{1}{2}&gt;0$，邻域内二阶导振荡变号</td>
+<td style="text-align:left">必须追加“$f''$ 在邻域内连续”或“在区间内恒有 $f''\ge 0$”</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h5>5. 🔑 提分避坑口诀与核心心法</h5>
+<ul>
+<li>[ ] <strong>D+1（10-30）</strong>：向自己讲清楚“为什么存在二阶导能保一阶导连续，却保不住二阶导连续”。</li>
+<li>[ ] <strong>D+3（11-01）</strong>：默写四大金刚反例（$x^3, x^4, x+2x^2\sin(1/x), x^4\sin(1/x)+x^2/4$）。</li>
+</ul>
+<h5>🎯 二刷实战打卡与闭环自测</h5>
+<ul>
+<li>[x] <strong>二刷记录（MATH-65）</strong>：完成日期 <code>2026年11月07日</code> ｜ 独立手写耗时 <code>掐表实战</code> 分钟 ｜ 订正得分 <code>5 / 5分</code> ｜ 判定：<code>🟢满分闭环</code></li>
+<li><strong>复做卡点与反思记录</strong>：________________________________________________</li>
+</ul>
+<hr />
+<hr />
+<hr />
+<h5>🔁 二刷批改原录（第 1～7 批追踪实况）</h5>
+<ul>
+<li><strong>二刷第 7 批成绩总表原行</strong>：
+<blockquote>
+<p>| <strong><code>MATH-65</code></strong> | 2022 第 3 题 | 高等数学 · 导数定义 | 选择题 (5分) | 0分 | <strong>5分</strong> 🟢 | +5 | <strong>满分翻盘</strong>（准确命中选项 B！彻底吃透“点二阶导存在赋予了一阶导在点连续性，从而在邻域内享有保号权”的核心考点） |</p>
+</blockquote>
+</li>
+</ul>
+<p><strong>【二刷第 7 批逐题批改原录】</strong></p>
+<h6>🏷️ 【MATH-65】2022 年第 3 题：二阶导数定义与单调性命题辨析（满分 5分 ｜ 实得 5分 🟢）</h6>
+<ul>
+<li><strong>考查考点</strong>：导数定义、可导必连续、局部保号性与区间单调性。</li>
+<li><strong>考生答卷表现</strong>：
+<ul>
+<li>准确选出 <strong>(B)</strong>！</li>
+<li>深刻领会“点处有二阶导数 $f''(x_0)$ 存在，意味着一阶导数 $f'(x)$ 在点 $x_0$ 可导，因而 $f'(x)$ 在 $x_0$ 处连续！连续函数具有保号权，故 $f'(x_0) &gt; 0$ 能保住邻域内 $f'(x) &gt; 0$，从而保证邻域内严格单调增加”。彻底摆脱初刷盲区！</li>
+</ul>
+</li>
+<li><strong>采分点评定</strong>：
+<ul>
+<li>选择题选项正确：5 分</li>
+<li><strong>实得分</strong>：<strong>5 / 5 分（满分闭环）</strong>。</li>
+</ul>
+</li>
+</ul>
+<hr />
+</div>
+  </details>
+</article>
+<article class="q-card tier-T2_REAL" data-tier="T2_REAL" id="q-REAL-2024-08">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">【08】</span>
+      <span class="q-title">2024年真题 第 14 题（`REAL-2024-08`）</span>
+      <span class="q-badge">📗 真题一刷错题</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="REAL-2024-08"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><p>(14) 函数 $f(x) = x^2(e^x + 1)$，求 $f^{(5)}(x) = \underline{\hspace{4em}}$（注：试卷版印 $f^{(5)}(x)$，官方试题标准答案考查 $f^{(5)}(1)$）。</p>
+</div>
+  <details class="fold-panel">
+    <summary>👉 闭卷做完后，点击展开：原错题集完整表述（含错误还原、错因诊断、标准解答与二/三刷原录）</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>原错题集原标题</strong>：📌 错题八：第 14 题（乘积高阶导数 · ⚠️卷面对但考场硬算耗时高风险 / 莱布尼茨公式与高阶导数三剑客体系升级）</p>
+</blockquote>
+<h5>2. 考生考场作答与“硬算”病灶排查</h5>
+<ul>
+<li><strong>考场作答</strong>：$31e$（卷面实得 5 分，但考生复盘主动申报：考场对莱布尼茨公式不熟练，采用连续逐阶求导硬算得出）。</li>
+<li><strong>思维误区与考场风险解剖</strong>：
+<ul>
+<li>❓ <strong>考生自述与复盘卡点</strong>：“第十四题那个公式我不是很熟练，加入错题本，我是硬算的。”</li>
+<li>🔍 <strong>数学机理与考场风险诊断（硬算的代价与致命弱点）</strong>：
+<ol>
+<li><strong>硬算过程还原</strong>：
+考生面对 $x^2 e^x$，连续求导 5 次：
+<ul>
+<li>一阶导：$(x^2 + 2x)e^x$</li>
+<li>二阶导：$(x^2 + 4x + 2)e^x$</li>
+<li>三阶导：$(x^2 + 6x + 6)e^x$</li>
+<li>四阶导：$(x^2 + 8x + 12)e^x$</li>
+<li>五阶导：$(x^2 + 10x + 20)e^x$
+最后代入 $x=1$ 得 $(1 + 10 + 20)e = 31e$。</li>
+</ul>
+</li>
+<li><strong>为什么硬算在考场上属于“高危动作”？</strong>：
+<ul>
+<li><strong>耗时巨大</strong>：连续 5 次乘积求导合并同类项，耗时 2~3 分钟以上，严重侵占大题时间；</li>
+<li><strong>容错率极低</strong>：中间任何一阶的系数（如 $2+4=6$、$6+6=12$）发生笔误，后续所有阶数全部报废，5 分瞬间化为乌有；</li>
+<li><strong>无法应对高阶变式</strong>：如果题目改成求 10 阶导 $f^{(10)}(x)$ 或 100 阶导 $f^{(100)}(0)$，硬算法彻底瘫痪！</li>
+</ul>
+</li>
+<li><strong>莱布尼茨公式的本质——披着微积分外衣的二项式定理</strong>：
+<ul>
+<li>高中牛顿二项式：$(a+b)^n = \sum_{k=0}^n C_n^k a^{n-k} b^k$；</li>
+<li>莱布尼茨公式：$(uv)^{(n)} = \sum_{k=0}^n C_n^k u^{(n-k)} v^{(k)}$；</li>
+<li><strong>“有限截断杀手”机制</strong>：永远把<strong>低次多项式分配给 $v$</strong>！
+令 $v = x^2$（求导 3 次即归零：$v'=2x, v''=2, v'''=0$），$u = e^x$（求导任意次都是 $e^x$）。
+展开式在 $k \ge 3$ 之后全部截断消失，只留前 3 项：
+$$(x^2 e^x)^{(5)} = \underbrace{C_5^0}_{1} \cdot e^x \cdot (x^2) + \underbrace{C_5^1}_{5} \cdot e^x \cdot (2x) + \underbrace{C_5^2}_{10} \cdot e^x \cdot (2) = (x^2 + 10x + 20)e^x$$
+<strong>整道题动笔写这一行只需 10 秒钟！</strong></li>
+</ul>
+</li>
+</ol>
+</li>
+</ul>
+</li>
+</ul>
+<h5>3. 教育部官方标准解答</h5>
+<ol>
+<li>函数拆分：$f(x) = x^2 e^x + x^2$。由于 2 次多项式求 5 阶导数恒为 0，即 $(x^2)^{(5)} = 0$，故：
+$$f^{(5)}(x) = (x^2 e^x)^{(5)}$$</li>
+<li>设 $u = e^x, v = x^2$，由 Leibniz 乘积求导公式：
+$$(uv)^{(5)} = C_5^0 u^{(5)}v + C_5^1 u^{(4)}v' + C_5^2 u^{(3)}v'' + 0$$
+代入导数与组合数 $C_5^0 = 1, C_5^1 = 5, C_5^2 = 10$：
+$$f^{(5)}(x) = 1 \cdot e^x \cdot x^2 + 5 \cdot e^x \cdot 2x + 10 \cdot e^x \cdot 2 = (x^2 + 10x + 20)e^x$$</li>
+<li>代入考查点 $x = 1$：
+$$f^{(5)}(1) = (1 + 10 + 20)e = 31e$$</li>
+</ol>
+<h5>4. 核心避坑口诀与长效防御</h5>
+<blockquote>
+<p>🔑 <strong>避坑口诀</strong>：<br />
+“乘积高阶莫硬求，莱布尼茨显神威；多项式设为 $v$，三次归零留三项；组合系数 $1, 5, 10$，十秒秒杀不费力！”</p>
+</blockquote>
+</div>
+  </details>
+</article>
+<article class="q-card tier-T2_REAL" data-tier="T2_REAL" id="q-REAL-2025-01">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">【09】</span>
+      <span class="q-title">2025年真题 第 7 题（`REAL-2025-01`）</span>
+      <span class="q-badge">📗 真题一刷错题</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="REAL-2025-01"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><p>设函数 $f(x)$ 连续，给出下列四个条件：<br />
+① $\lim_{x\to 0} \frac{|f(x)| - f(0)}{x}$ 存在；<br />
+② $\lim_{x\to 0} \frac{f(x) - |f(0)|}{x}$ 存在；<br />
+③ $\lim_{x\to 0} \frac{|f(x)|}{x}$ 存在；<br />
+④ $\lim_{x\to 0} \frac{|f(x)| - |f(0)|}{x}$ 存在；<br />
+其中能得到“$f(x)$ 在 $x=0$ 处可导”的条件个数是（ ）.<br />
+(A) 1<br />
+(B) 2<br />
+(C) 3<br />
+(D) 4</p>
+</div>
+  <details class="fold-panel">
+    <summary>👉 闭卷做完后，点击展开：原错题集完整表述（含错误还原、错因诊断、标准解答与二/三刷原录）</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>原错题集原标题</strong>：📌 错题一：第 7 题（绝对值函数在连续条件下的可导性充要判别）</p>
+</blockquote>
+<h5>2. 考生考场作答与思维误区还原</h5>
+<ul>
+<li><strong>考场作答</strong>：选 <strong>C</strong>（失 5 分，实得 0 分）</li>
+<li><strong>错误还原与病因解剖</strong>：
+考生在答题卡上手选为 <strong>C</strong>（判定只有 3 个条件能推出可导）。
+考生的思维卡点通常出现在条件 ④ 或条件 ① 与 ③ 的绝对值处理上：
+<ol>
+<li>考生可能误以为条件 ④ 中分子两项都带绝对值，当 $f(0) &lt; 0$ 时容易误判为无法推导，或者误将条件 ④ 联想到了非对称导数的经典不可导反例（例如误以为像 $\lim_{x\to 0}\frac{f(x)-f(-x)}{x}$ 那样不能推出可导）；</li>
+<li>忽略了题目给出的<strong>大前提是“$f(x)$ 连续”</strong>！由极限存在的必要条件，分母 $x \to 0$，若比值极限存在，则分子极限必为 0，这直接锁定了 $f(0)$ 的符号特征；再结合连续函数的保号性，局部去心邻域内可直接脱去绝对值，使四个条件全部严密退化为标准导数定义！</li>
+</ol>
+</li>
+</ul>
+<h5>3. 教育部官方标准解答</h5>
+<p>已知 $f(x)$ 在 $x=0$ 处连续，即 $\lim_{x\to 0}f(x) = f(0)$。四个分式的分母当 $x \to 0$ 时均为 0，若极限存在，分子极限必为 0。</p>
+<ol>
+<li>
+<p><strong>条件 ①：</strong> $\lim_{x\to 0} \frac{|f(x)| - f(0)}{x}$ 存在</p>
+<ul>
+<li>由分子极限为 0 得 $|f(0)| - f(0) = 0 \iff |f(0)| = f(0) \iff f(0) \ge 0$。</li>
+<li>若 $f(0) &gt; 0$，由连续性保号性知，在 $x=0$ 的去心邻域内恒有 $f(x) &gt; 0$，故 $|f(x)| = f(x)$。原极限即为 $\lim_{x\to 0} \frac{f(x) - f(0)}{x}$ 存在，由导数定义知 $f'(0)$ 存在，可导；</li>
+<li>若 $f(0) = 0$，原极限为 $\lim_{x\to 0} \frac{|f(x)|}{x} = A$ 存在。
+考查单侧极限：当 $x \to 0^+$ 时，$\frac{|f(x)|}{x} \ge 0 \implies A \ge 0$；当 $x \to 0^-$ 时，$x &lt; 0$ 且 $|f(x)| \ge 0 \implies \frac{|f(x)|}{x} \le 0 \implies A \le 0$。
+故必须有 $A = 0$！进而 $\left|\frac{f(x)}{x}\right| = \frac{|f(x)|}{|x|} = \left|\frac{|f(x)|}{x}\right| \to 0 \implies \lim_{x\to 0}\frac{f(x) - 0}{x - 0} = 0$，即 $f'(0) = 0$ 存在，可导！</li>
+<li>故条件 ① <strong>能</strong>推出可导。</li>
+</ul>
+</li>
+<li>
+<p><strong>条件 ②：</strong> $\lim_{x\to 0} \frac{f(x) - |f(0)|}{x}$ 存在</p>
+<ul>
+<li>分子极限为 0 $\implies f(0) - |f(0)| = 0 \iff f(0) = |f(0)| \ge 0$。</li>
+<li>将 $|f(0)|$ 替换为 $f(0)$，原式直接变为 $\lim_{x\to 0} \frac{f(x) - f(0)}{x}$ 存在，这正是导数定义！</li>
+<li>故条件 ② <strong>能</strong>推出可导。</li>
+</ul>
+</li>
+<li>
+<p><strong>条件 ③：</strong> $\lim_{x\to 0} \frac{|f(x)|}{x}$ 存在</p>
+<ul>
+<li>分子极限为 0 $\implies |f(0)| = 0 \implies f(0) = 0$。</li>
+<li>同条件 ① 中 $f(0) = 0$ 的分析，分母变号而分子非负，极限存在必为 0，从而 $\lim_{x\to 0} \frac{f(x)-f(0)}{x-0} = 0$ 存在。</li>
+<li>故条件 ③ <strong>能</strong>推出可导。</li>
+</ul>
+</li>
+<li>
+<p><strong>条件 ④：</strong> $\lim_{x\to 0} \frac{|f(x)| - |f(0)|}{x}$ 存在</p>
+<ul>
+<li>分子极限为 0 恒成立（$|f(0)| - |f(0)| = 0$）。</li>
+<li>若 $f(0) &gt; 0$，局部保号 $f(x) &gt; 0$，原式即 $\lim_{x\to 0} \frac{f(x) - f(0)}{x}$ 存在，可导；</li>
+<li>若 $f(0) = 0$，原式化为条件 ③ $\lim_{x\to 0} \frac{|f(x)|}{x}$ 存在，由③知可导；</li>
+<li>若 $f(0) &lt; 0$，由连续性保号性知，在 $x=0$ 的去心邻域内恒有 $f(x) &lt; 0$。
+因此 $|f(x)| = -f(x)$ 且 $|f(0)| = -f(0)$。
+原式化为：
+$$\lim_{x\to 0} \frac{-f(x) - (-f(0))}{x} = -\lim_{x\to 0} \frac{f(x) - f(0)}{x}$$
+此极限存在，意味着 $\lim_{x\to 0} \frac{f(x) - f(0)}{x}$ 亦必存在，故 $f'(0)$ 存在，可导！</li>
+<li>综上，不论 $f(0)$ 正、负、零，条件 ④ 均能推出可导。</li>
+</ul>
+</li>
+<li>
+<p><strong>结论</strong>：四个条件均能得到 $f(x)$ 在 $x=0$ 处可导，个数为 4，正确答案为 <strong>(D)</strong>。</p>
+</li>
+</ol>
+<h5>4. 核心避坑口诀与长效防御</h5>
+<blockquote>
+<p>🔑 <strong>避坑口诀</strong>：连续分母趋于零，分子必零把号定；非负比值看异号，唯一归宿导为零；正负保号绝对脱，四路全通选大 D！</p>
+</blockquote>
+</div>
+  </details>
+</article>
+<article class="q-card tier-T2_REAL" data-tier="T2_REAL" id="q-REAL-2025-02">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">【10】</span>
+      <span class="q-title">2025年真题 第 12 题（`REAL-2025-02`）</span>
+      <span class="q-badge">📗 真题一刷错题</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="REAL-2025-02"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><p>曲线 $y = \sqrt[3]{x^3 - 3x^2 + 1}$ 的渐近线方程为 $\underline{\hspace{2cm}}$。</p>
+</div>
+  <details class="fold-panel">
+    <summary>👉 闭卷做完后，点击展开：原错题集完整表述（含错误还原、错因诊断、标准解答与二/三刷原录）</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>原错题集原标题</strong>：📌 错题二：第 12 题（曲线斜渐近线方程求解与审题规范）</p>
+</blockquote>
+<h5>2. 考生考场作答与思维误区还原</h5>
+<ul>
+<li><strong>考场作答</strong>：填入 <strong>$-\frac{1}{9}$</strong>（失 5 分，实得 0 分）</li>
+<li><strong>错误还原与病因解剖</strong>：
+<ol>
+<li><strong>答题形式致命偏差</strong>：题目问的是“<strong>渐近线方程</strong>”，结果形式必须是一条直线方程（即带等号的关系式，形如 $y = ax + b$ 或 $x = c$）。考生写成了单一常数标量 $-\frac{1}{9}$，考场阅卷直接零分；</li>
+<li><strong>思维干扰分析</strong>：$-\frac{1}{9}$ 极可能是考生在草稿纸上计算三阶导数、曲率、或者是展开式二次项系数 $\frac{\frac{1}{3}(-\frac{2}{3})}{2} = -\frac{1}{9}$ 时，误把某项展开系数当成了最终答案填入答题卡，或者在紧张中抄错了草稿行。</li>
+</ol>
+</li>
+</ul>
+<h5>3. 教育部官方标准解答</h5>
+<h6>方法一：极速泰勒展开法（秒杀法）</h6>
+<p>当 $x \to \infty$ 时，提最高次幂 $x$：
+$$y = \sqrt[3]{x^3 - 3x^2 + 1} = x \left(1 - \frac{3}{x} + \frac{1}{x^3}\right)^{\frac{1}{3}}$$
+利用广义二项式展开公式 $(1+u)^\alpha = 1 + \alpha u + o(u)$（其中 $u = -\frac{3}{x} + \frac{1}{x^3} \to 0$）：
+$$y = x \left[ 1 + \frac{1}{3}\left(-\frac{3}{x} + \frac{1}{x^3}\right) + o\left(\frac{1}{x}\right) \right] = x \left[ 1 - \frac{1}{x} + o\left(\frac{1}{x}\right) \right] = x - 1 + o(1)$$
+因此：
+$$\lim_{x\to \infty} [y - (x - 1)] = 0$$
+即曲线当 $x \to \pm\infty$ 时均存在斜渐近线，其方程为：
+$$y = x - 1$$</p>
+<h6>方法二：极限定义法（考场保底通法）</h6>
+<ol>
+<li><strong>求斜率 $k$</strong>：
+$$k = \lim_{x\to \infty} \frac{y}{x} = \lim_{x\to \infty} \sqrt[3]{1 - \frac{3}{x} + \frac{1}{x^3}} = 1$$</li>
+<li><strong>求截距 $b$</strong>：
+$$b = \lim_{x\to \infty} (y - kx) = \lim_{x\to \infty} \left(\sqrt[3]{x^3 - 3x^2 + 1} - x\right)$$
+利用立方差公式 $A - B = \frac{A^3 - B^3}{A^2 + AB + B^2}$：
+$$b = \lim_{x\to \infty} \frac{-3x^2 + 1}{(x^3 - 3x^2 + 1)^{\frac{2}{3}} + x(x^3 - 3x^2 + 1)^{\frac{1}{3}} + x^2} = \frac{-3}{1 + 1 + 1} = -1$$</li>
+<li><strong>渐近线方程</strong>：
+$$y = x - 1$$</li>
+</ol>
+<h5>4. 核心避坑口诀与长效防御</h5>
+<blockquote>
+<p>🔑 <strong>避坑口诀</strong>：渐近线是直线线，必带 $y=$ 方程现；高次开方提最高，泰勒展开截距到！</p>
+</blockquote>
+<h5>5. 💡 考生复盘深度追问与导师精髓小结：倒代换 $t = 1/x \to 0$ 替代立方差公式求截距 $b$</h5>
+<ul>
+<li>❓ <strong>考生真实提问记录</strong>：“这个题用立方差公式技巧性好强，有没有通法，比如我的第一想法是换成 $x$ 趋于 0”</li>
+<li>🔍 <strong>数学机理定论与通法解析（考生的直觉非常敏锐，完全正确！）</strong>：
+考生的第一想法“换成趋于 0”（即考研数学经典的<strong>倒代换</strong> $t = \frac{1}{x} \to 0$）不仅完全行得通，而且是<strong>比立方差公式更通用、更保底、计算量更小的真·考场通法</strong>！
+在考研中，立方差公式 $A - B = \frac{A^3 - B^3}{A^2 + AB + B^2}$ 展开项长、容易抄错漏项，遇到四次方根 $\sqrt[4]{\dots}$ 时有理化更是直接报废。而倒代换通杀任意 $n$ 次方根！
+<ul>
+<li><strong>倒代换标准四步走</strong>：
+<ol>
+<li>令 $t = \frac{1}{x}$。当 $x \to +\infty$ 时，$t \to 0^+$（$x = \frac{1}{t}$）；</li>
+<li>代入截距极限：
+$$b = \lim_{x \to +\infty} \left( \sqrt[3]{x^3 - 3x^2 + 1} - x \right) = \lim_{t \to 0^+} \left( \sqrt[3]{\frac{1}{t^3} - \frac{3}{t^2} + 1} - \frac{1}{t} \right)$$</li>
+<li>根号内通分并提取 $\frac{1}{t}$：
+$$= \lim_{t \to 0^+} \frac{\sqrt[3]{1 - 3t + t^3} - 1}{t}$$
+瞬间化为了标准的 $\frac{0}{0}$ 型未定式！</li>
+<li><strong>应用等价无穷小 $(1+u)^\alpha - 1 \sim \alpha u$（其中 $u = -3t + t^3 \to 0$）</strong>：
+$$(1 - 3t + t^3)^{\frac{1}{3}} - 1 \sim \frac{1}{3}(-3t + t^3) \sim -t$$
+代回分式：
+$$b = \lim_{t \to 0^+} \frac{-t}{t} = \mathbf{-1}！$$</li>
+</ol>
+</li>
+<li><strong>导数定义法（秒杀版）</strong>：
+注意到 $\lim_{t \to 0} \frac{\sqrt[3]{1 - 3t + t^3} - 1}{t}$ 本质上就是函数 $g(t) = \sqrt[3]{1 - 3t + t^3}$ 在 $t = 0$ 处的导数 $g'(0)$！
+$$g'(t) = \frac{1}{3}(1 - 3t + t^3)^{-\frac{2}{3}} (-3 + 3t^2) \implies g'(0) = \frac{1}{3} \times (-3) = -1$$
+一行即出 $b = -1$！</li>
+</ul>
+</li>
+<li>🔑 <strong>一句话避坑金句</strong>：
+<blockquote>
+<p><strong>无穷根式倒代换，通分提 $t$ 零比零；等价无穷 $\alpha u$ 现，何须立方差费心！</strong></p>
+</blockquote>
+</li>
+</ul>
+</div>
+  </details>
+</article><h2 class="tier-heading" id="sec-T3_MOCK"><span>📘 第三梯队：合工大超越模拟卷错题（2025 模 1～10 &amp; 2024 模 1～3）</span><span class="q-badge">11 项</span></h2>
+<article class="q-card tier-T3_MOCK" data-tier="T3_MOCK" id="q-CY25-M1-01">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">【11】</span>
+      <span class="q-title">2025超越模拟一 第 17 题（`CY25-M1-01`）</span>
+      <span class="q-badge">📘 模拟卷一刷错题</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="CY25-M1-01"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><p>设连续函数 $y=f(x)$ 在点 $x=1$ 处可导，且它的图形在点 $(1, f(1))$ 处的切线方程为 $y=x-1$，求极限
+$$\lim_{x\to 0} \frac{\displaystyle\int_0^{x^2} e^t \cdot f(1+e^{x^2}-e^t) \, dt}{x^2 \cdot \ln\cos x}.$$</p>
+</div>
+  <details class="fold-panel">
+    <summary>👉 闭卷做完后，点击展开：原错题集完整表述（含错误还原、错因诊断、标准解答与二/三刷原录）</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>原错题集原标题</strong>：🔴 错题 1：第 17 题（变限积分求导链式法则笔误导致导数定义失效）</p>
+</blockquote>
+<h5>2. 【考生考场手写作答痕迹诊断】</h5>
+<ul>
+<li><strong>手写切片存证</strong>：<code>手写试卷/25超越1_8.jpg</code>*（手写/截图原图（本地留档未上传））*</li>
+<li><strong>考场真实笔迹复现</strong>：
+考生前置推导完全正确：由切线方程求得 $f(1) = 0, f'(1) = 1$；分母等价无穷小处理为 $-\frac{1}{2}x^4$；令 $u = e^{x^2} - e^t$ 将分子成功化为 $\int_0^{e^{x^2}-1} f(1+u) \, du$。
+<strong>致命病灶发生于洛必达法则求导一步</strong>：
+$$\frac{d}{dx} \left[ \int_0^{e^{x^2}-1} f(1+u) \, du \right] \quad \text{考生写成了} \quad 2x(e^{x^2}-1) f(e^{x^2})$$
+并在后文写道：
+$$= \lim_{x\to 0} \frac{2x \cdot x^2 f(e^{x^2})}{-2x^3} = \lim_{x\to 0} (-f(e^{x^2})) = -f(1) = 0.$$</li>
+<li><strong>考场病理根因剖析</strong>：
+对变限积分 $\Phi(x) = \int_0^{v(x)} g(u) \, du$ 求导公式为 $\Phi'(x) = g(v(x)) \cdot v'(x)$。这里上限为 $v(x) = e^{x^2}-1$，其对 $x$ 求导仅为 $v'(x) = 2x e^{x^2}$。考生在草稿纸上把上限函数 $v(x)$ 本身与导数 $v'(x)$ 重复乘在了一起，凭空制造了一个因子 $(e^{x^2}-1)$！正是这个多余的因子等价于 $x^2$，使得分子分母的 $x^3$ 被提前约掉，彻底破坏了本该由 $\frac{f(e^{x^2})-f(1)}{x^2}$ 拼凑出的导数定义结构，导致惨丢 4 分！</li>
+</ul>
+<h5>3. 【官方标准分步解答与采分点】</h5>
+<p>由切线方程 $y = x - 1$ 知：
+$$f(1) = 0, \quad f'(1) = 1. \quad \text{[2分]}$$
+对分子变限积分换元：令 $u = 1 + e^{x^2} - e^t$，则 $du = -e^t \, dt \implies e^t \, dt = -du$。<br />
+当 $t = 0$ 时 $u = e^{x^2}$；当 $t = x^2$ 时 $u = 1$。故：
+$$\int_0^{x^2} e^t f(1+e^{x^2}-e^t) \, dt = \int_{e^{x^2}}^1 f(u) (-du) = \int_1^{e^{x^2}} f(u) \, du. \quad \text{[4分]}$$
+分母等价无穷小：$x^2 \ln\cos x = x^2 \ln(1 + \cos x - 1) \sim x^2 (\cos x - 1) \sim -\frac{1}{2} x^4$。<br />
+原式化为：
+$$\lim_{x\to 0} \frac{\displaystyle\int_1^{e^{x^2}} f(u) \, du}{-\frac{1}{2} x^4}. \quad \text{[6分]}$$
+由微积分基本定理与洛必达法则：
+$$\lim_{x\to 0} \frac{f(e^{x^2}) \cdot e^{x^2} \cdot 2x}{-2x^3} = \lim_{x\to 0} \frac{f(e^{x^2}) e^{x^2}}{-x^2}. \quad \text{[8分]}$$
+因为 $x \to 0$ 时 $e^{x^2} \to 1$ 且 $f(1) = 0$，由导数定义：
+$$\lim_{x\to 0} \frac{f(e^{x^2}) e^{x^2}}{-x^2} = - \lim_{x\to 0} \frac{f(e^{x^2}) - f(1)}{e^{x^2} - 1} \cdot \frac{e^{x^2} - 1}{x^2} \cdot e^{x^2} = - f'(1) \cdot 1 \cdot 1 = -1. \quad \text{[10分]}$$</p>
+<h5>4. 🔑 【核心避坑口诀】</h5>
+<blockquote>
+<p><strong>变限求导看上限，上限求导乘在外；代入被积只换元，切莫自添原上限！</strong></p>
+</blockquote>
+</div>
+  </details>
+</article>
+<article class="q-card tier-T3_MOCK" data-tier="T3_MOCK" id="q-CY25-M2-X01">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">【12】</span>
+      <span class="q-title">2025超越模拟二（选填） 第 2 题（`CY25-M2-X01`）</span>
+      <span class="q-badge">📘 模拟卷一刷错题</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="CY25-M2-X01"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><ul>
+<li><strong>【原题重现】</strong>：<br />
+设 $f(x)$ 在 $(-\infty, +\infty)$ 连续，$F(x) = \displaystyle\int_0^x \left(\arctan x - \arctan t - \frac{t}{1+t^2}\right) f(t) \, dt$。下列说法正确的个数为 ( )<br />
+① 若 $f(x)$ 为奇函数，则 $F(x)$ 为奇函数；<br />
+② 若 $f(x)$ 为偶函数，则 $F(x)$ 为偶函数；<br />
+③ 若 $f(x)$ 为单调递增函数，则 $F(x)$ 为单调递增函数；<br />
+④ 若 $f(x)$ 为单调递增函数，则 $F(x)$ 为单调递减函数。<br />
+(A) 1 \quad (B) 2 \quad (C) 3 \quad (D) 4</li>
+</ul>
+</div>
+  <details class="fold-panel">
+    <summary>👉 闭卷做完后，点击展开：原错题集完整表述（含错误还原、错因诊断、标准解答与二/三刷原录）</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>原错题集原标题</strong>：🔴 错题 1：第 2 题（选择题 · 5分）</p>
+</blockquote>
+<ul>
+<li><strong>【官方答案】</strong>：<strong>(C)</strong>（①、②、④ 正确）</li>
+<li><strong>【考生作答】</strong>：<strong>(B)</strong></li>
+<li><strong>【考生草稿真迹诊断】</strong>：
+考生成功推导出 $F'(x) = \frac{h(x)}{1+x^2}$，其中 $h(x) = \int_0^x f(t)dt - xf(x)$，$h'(x) = -xf'(x)$。
+但在草稿纸上写道：
+<pre><code>  x &lt; 0 =&gt; h'(x) &gt; 0
+  x &lt; 0 =&gt; h(x) &gt; h(0) = 0   &lt;--- 致命笔误！
+</code></pre>
+
+误以为函数在 $x&lt;0$ 侧导数大于 0，从而误判 $F(x)$ 不是单调函数。</li>
+<li><strong>【正解与破局关键】</strong>：
+在 $x&lt;0$ 上 $h'(x) &gt; 0$，说明函数在 $(-\infty, 0]$ 上单调递增。由单调递增性质，在 $x &lt; 0$ 时必有 $h(x) &lt; h(0) = 0$！
+因此全局恒有 $h(x) \le 0 \implies F'(x) \le 0$，故 $F(x)$ 必为单调递减函数（④ 正确）。</li>
+<li><strong>【避坑金规】</strong>：在负区间利用导数判断函数正负时，必须以终点 $x=0$ 为基准：增函数爬向 0，故 0 之前必为负！</li>
+</ul>
+</div>
+  </details>
+</article>
+<article class="q-card tier-T3_MOCK" data-tier="T3_MOCK" id="q-CY25-M4-01">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">【13】</span>
+      <span class="q-title">2025超越模拟四 第 1 题（`CY25-M4-01`）</span>
+      <span class="q-badge">📘 模拟卷一刷错题</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="CY25-M4-01"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><p>曲线 $y = -x\left[\frac{1}{x}\right] + \frac{x^2}{\sqrt{1+x^2}}$ 有 ( ) 条渐近线，其中 $[\cdot]$ 表示取整函数。<br />
+(A) 0<br />
+(B) 1<br />
+(C) 2<br />
+(D) 3</p>
+</div>
+  <details class="fold-panel">
+    <summary>👉 闭卷做完后，点击展开：原错题集完整表述（含错误还原、错因诊断、标准解答与二/三刷原录）</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>原错题集原标题</strong>：🔴 错题 1：第 1 题（选择题 · 丢失 5 分）</p>
+</blockquote>
+<h5>2. 【考生作答痕迹与思维盲区】</h5>
+<ul>
+<li><strong>考生原卷痕迹</strong>：
+<ul>
+<li>在草稿中利用夹逼准则检验了 $x \to 0$，得到 $\lim_{x\to 0} x[\frac{1}{x}] = 1 \implies \lim_{x\to 0} y(x) = -1$，正确排除了 $x = 0$ 处的铅直渐近线；</li>
+<li>紧接着检验了 $x \to +\infty$，由 $0 &lt; \frac{1}{x} &lt; 1 \implies [\frac{1}{x}] = 0$，得到 $y \approx \frac{x^2}{\sqrt{1+x^2}} \to x$，求出斜渐近线 $y = x$；</li>
+<li><strong>但直接停止了探索，漏算了 $x \to -\infty$</strong>！认为只有一条斜渐近线，选了 <strong>(B)</strong>。</li>
+</ul>
+</li>
+<li><strong>致命思维盲区</strong>：
+<ul>
+<li>求解曲线渐近线时，当自变量趋向无穷时，<strong>正无穷（$x \to +\infty$）与负无穷（$x \to -\infty$）必须无条件独立排查</strong>！</li>
+<li>特别是含有绝对值、开方根号、指数函数 $e^x$、反三角函数 $\arctan x$ 以及<strong>取整函数 $[t]$</strong> 的函数，正负两侧的性态通常完全不对称！</li>
+</ul>
+</li>
+</ul>
+<h5>3. 【标准解法与破局】</h5>
+<ul>
+<li><strong>正确选项</strong>：<strong>(C)</strong>（共有 2 条渐近线：$y = 0$ 与 $y = x$）。</li>
+<li><strong>考场排查三部曲</strong>：
+<ol>
+<li><strong>铅直渐近线（检查可能间断点 $x = 0$）</strong>：
+由 $t - 1 &lt; [t] \le t$（令 $t = \frac{1}{x}$），两侧乘 $x$ 夹逼可得 $\lim_{x\to 0} x[\frac{1}{x}] = 1$。
+故 $\lim_{x\to 0} y(x) = -1 + 0 = -1 \ne \infty$，无铅直渐近线。</li>
+<li><strong>正无穷方向（$x \to +\infty$）</strong>：
+当 $x &gt; 1$ 时，$0 &lt; \frac{1}{x} &lt; 1 \implies [\frac{1}{x}] = 0$。
+此时函数退化为 $y = \frac{x^2}{\sqrt{1+x^2}}$。
+易得斜渐近线：$k = \lim \frac{y}{x} = 1, \; b = \lim (y - x) = 0 \implies \mathbf{y = x}$（第 1 条）。</li>
+<li><strong>负无穷方向（$x \to -\infty$）—— 考生的遗漏点</strong>：
+当 $x &lt; -1$ 时，$-1 &lt; \frac{1}{x} &lt; 0$。
+由取整函数“不超过自身的最大整数”定义，此时恒有：
+$$\left[\frac{1}{x}\right] = -1$$
+代入函数解析式：
+$$y(x) = -x(-1) + \frac{x^2}{\sqrt{1+x^2}} = x + \frac{x^2}{\sqrt{1+x^2}}$$
+当 $x \to -\infty$ 时（令 $x = -u, u \to +\infty$）：
+$$\lim_{x\to -\infty} y(x) = \lim_{u\to +\infty} \left( -u + \frac{u^2}{\sqrt{1+u^2}} \right) = \lim_{u\to +\infty} \frac{-u\sqrt{1+u^2} + u^2}{\sqrt{1+u^2}} = \lim_{u\to +\infty} \frac{-u^2}{\sqrt{1+u^2}(u + \sqrt{1+u^2})} = 0$$
+因此，直线 $\mathbf{y = 0}$ 是当 $x \to -\infty$ 时的<strong>水平渐近线</strong>（第 2 条）！</li>
+</ol>
+</li>
+<li>综上，共有 2 条渐近线。</li>
+</ul>
+</div>
+  </details>
+</article>
+<article class="q-card tier-T3_MOCK" data-tier="T3_MOCK" id="q-CY25-M6-01">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">【14】</span>
+      <span class="q-title">2025超越模拟六（选填） 第 1 题（`CY25-M6-01`）</span>
+      <span class="q-badge">📘 模拟卷一刷错题</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="CY25-M6-01"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><p>设函数 $y = y(x)$ 在点 $x = 0$ 附近由方程 $y + 2y^2 + y^3 = e^{-x} + x - 1$ 所确定，且当 $x \to 0$ 时，$y = ax^2 + bx^3 + o(x^3)$，则 $a + b = (\quad)$
+(A) $1$<br />
+(B) $\frac{1}{2}$<br />
+(C) $\frac{1}{3}$<br />
+(D) $\frac{1}{6}$</p>
+</div>
+  <details class="fold-panel">
+    <summary>👉 闭卷做完后，点击展开：原错题集完整表述（含错误还原、错因诊断、标准解答与二/三刷原录）</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>原错题集原标题</strong>：📌 错题 1：第 1 题 · 隐函数泰勒展开高阶系数对应</p>
+</blockquote>
+<h5>2. 【考生原卷痕迹与草稿深度诊断】</h5>
+<ul>
+<li><strong>考生考场记录</strong>：卷面选 <code>B</code>，草稿纸写有：
+$$\lim_{x\to 0}\frac{y+2y^2+y^3}{e^{-x}+x-1} = 1 \implies a=\frac{1}{2}, b=0 \implies a+b=\frac{1}{2}$$</li>
+<li><strong>失分病灶</strong>：展开阶数不严谨！考生虽然由一阶主部对比出了 $a=\frac{1}{2}$，但在考察 $x^3$ 项系数时，草率地认为 $b=0$。事实上，$e^{-x}$ 在展开到三阶时有 $-\frac{1}{6}x^3$ 项，它必须与左侧的 $y$ 的三阶系数严格平衡！</li>
+</ul>
+<h5>3. 【官方标准答案与规范推演】</h5>
+<ul>
+<li><strong>正确答案</strong>：<strong>选 (C)</strong></li>
+<li><strong>严谨推导</strong>：
+已知 $x \to 0$ 时，$y = ax^2 + bx^3 + o(x^3)$。
+则：
+$$y^2 = (ax^2 + bx^3 + o(x^3))^2 = a^2 x^4 + \dots = o(x^3)$$
+$$y^3 = o(x^3)$$
+代入方程左边：
+$$y + 2y^2 + y^3 = ax^2 + bx^3 + o(x^3)$$
+再将方程右边展开到 $x^3$ 阶：
+$$e^{-x} + x - 1 = \left(1 - x + \frac{1}{2!}x^2 - \frac{1}{3!}x^3 + o(x^3)\right) + x - 1 = \frac{1}{2}x^2 - \frac{1}{6}x^3 + o(x^3)$$
+由于两边在 $x \to 0$ 附近恒等：
+$$ax^2 + bx^3 + o(x^3) = \frac{1}{2}x^2 - \frac{1}{6}x^3 + o(x^3)$$
+对比同阶幂次系数，立得：
+$$a = \frac{1}{2}, \quad b = -\frac{1}{6}$$
+所以：
+$$a + b = \frac{1}{2} + \left(-\frac{1}{6}\right) = \frac{1}{3}$$</li>
+</ul>
+<h5>4. 【🔑 核心避坑军规】</h5>
+<blockquote>
+<p><strong>代数展开“按需截断、对位齐整”</strong>：
+求 $n$ 阶渐近展开式的待定系数，必须把方程两边每一项都统一展开到 $o(x^n)$！不要靠感觉猜高阶项为 0。</p>
+</blockquote>
+<h5>5. 【🏋️ 变式训练 · 答案直出】</h5>
+<ul>
+<li><strong>变式</strong>：设 $y(x)$ 满足 $y + y^2 = \sin x - x$，且 $x\to 0$ 时 $y = cx^3 + o(x^3)$，求常数 $c$。</li>
+<li><strong>解析</strong>：$\sin x - x = -\frac{1}{6}x^3 + o(x^3)$。因 $y \sim cx^3$，则 $y^2 = O(x^6) = o(x^3)$，故 $y + y^2 = cx^3 + o(x^3) = -\frac{1}{6}x^3 + o(x^3)$，直接得 $c = -\frac{1}{6}$。</li>
+</ul>
+</div>
+  </details>
+</article>
+<article class="q-card tier-T3_MOCK" data-tier="T3_MOCK" id="q-CY25-M6-02">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">【15】</span>
+      <span class="q-title">2025超越模拟六（选填） 第 2 题（`CY25-M6-02`）</span>
+      <span class="q-badge">📘 模拟卷一刷错题</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="CY25-M6-02"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><p>设函数 $f(x)$ 在 $\mathbb{R}$ 上二阶连续可导，满足 $x^2 f''(x) - 3x f'(x) = e^x - x - 1$，且 $f'(x_0) = 0, x_0 \in \mathbb{R}$，则下列说法正确的是 $(\quad)$
+(A) $f(x_0)$ 是 $f(x)$ 的极小值<br />
+(B) $f(x_0)$ 是 $f(x)$ 的极大值<br />
+(C) $f(x_0)$ 可能是 $f(x)$ 的极大值也可能是极小值<br />
+(D) $(x_0, f(x_0))$ 是 $f(x)$ 的拐点</p>
+</div>
+  <details class="fold-panel">
+    <summary>👉 闭卷做完后，点击展开：原错题集完整表述（含错误还原、错因诊断、标准解答与二/三刷原录）</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>原错题集原标题</strong>：📌 错题 2：第 2 题 · 微分方程驻点退化与极限求二阶导</p>
+</blockquote>
+<h5>2. 【考生原卷痕迹与草稿深度诊断】</h5>
+<ul>
+<li><strong>考生考场记录</strong>：卷面选 <code>A</code>，草稿纸写有：
+$$x_0^2 f''(x_0) = e^{x_0} - x_0 - 1 \implies f''(x_0) = \frac{e^{x_0}-x_0-1}{x_0^2} &gt; 0 \quad (x_0 \neq 0)$$
+对于 $x_0 = 0$，草稿写了“$f''(x_0)=0, x_0=0$”。</li>
+<li><strong>失分病灶</strong>：<strong>致命分类讨论遗漏！</strong> 当 $x_0 \neq 0$ 时，$x_0^2 \neq 0$，可以除过去得到 $f''(x_0) &gt; 0$（极小值）；但题目只说 $x_0 \in \mathbb{R}$，完全可能 $x_0 = 0$！在 $x_0 = 0$ 处，方程退化为 $0 = 0$，不能直接代入。考生误认为此时 $f''(0)=0$，而没有通过两边除以 $x^2$ 取极限求 $f''(0)$！</li>
+</ul>
+<h5>3. 【官方标准答案与规范推演】</h5>
+<ul>
+<li>
+<p><strong>正确答案</strong>：<strong>选 (C)</strong></p>
+</li>
+<li>
+<p><strong>严谨推导</strong>：
+① <strong>情形一：$x_0 \neq 0$</strong>
+此时 $x_0^2 &gt; 0$。代入 $f'(x_0) = 0$：
+$$x_0^2 f''(x_0) - 0 = e^{x_0} - x_0 - 1 \implies f''(x_0) = \frac{e^{x_0} - x_0 - 1}{x_0^2}$$
+设 $g(x) = e^x - x - 1$，则 $g'(x) = e^x - 1$，在 $x=0$ 处取得严格极小值 $g(0)=0$。
+当 $x_0 \neq 0$ 时，$g(x_0) &gt; 0$，所以 $f''(x_0) &gt; 0$。由极值第二充分条件，$f(x_0)$ 是严格极小值。</p>
+<p>② <strong>情形二：$x_0 = 0$</strong>
+若驻点在原点，即 $f'(0) = 0$。
+在原方程两边除以 $x^2$（当 $x \neq 0$ 时）：
+$$f''(x) - 3 \frac{f'(x)}{x} = \frac{e^x - x - 1}{x^2}$$
+由于 $f(x)$ 二阶连续可导，当 $x \to 0$ 时，利用导数定义：
+$$\lim_{x\to 0}\frac{f'(x)}{x} = \lim_{x\to 0}\frac{f'(x)-f'(0)}{x} = f''(0)$$
+右边极限为：
+$$\lim_{x\to 0}\frac{e^x - x - 1}{x^2} = \lim_{x\to 0}\frac{1+x+\frac{1}{2}x^2 + o(x^2) - x - 1}{x^2} = \frac{1}{2}$$
+两边同时取 $x \to 0$ 极限：
+$$f''(0) - 3 f''(0) = \frac{1}{2} \implies -2 f''(0) = \frac{1}{2} \implies f''(0) = -\frac{1}{4} &lt; 0！$$
+因为 $f'(0)=0$ 且 $f''(0) = -\frac{1}{4} &lt; 0$，根据极值充分条件，$f(0)$ 是严格<strong>极大值</strong>！</p>
+<p>综上所述，$f(x_0)$ 可能是极大值（当 $x_0=0$），也可能是极小值（当 $x_0\neq 0$）。</p>
+</li>
+</ul>
+<h5>4. 【🔑 核心避坑军规】</h5>
+<blockquote>
+<p><strong>系数含 $x^k$ 的微分方程，必防 $x=0$ 奇异退化点！</strong>
+凡是看到 $x^2 y'' + x y'$ 形式的方程给驻点 $x_0$，第一反应就要分 $x_0 \neq 0$ 和 $x_0 = 0$。$x_0=0$ 处永远用“除以 $x^2$ 取极限 + 导数定义”求出真实的 $f''(0)$！</p>
+</blockquote>
+</div>
+  </details>
+</article>
+<article class="q-card tier-T3_MOCK" data-tier="T3_MOCK" id="q-CY25-M6-08">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">【16】</span>
+      <span class="q-title">2025超越模拟六（选填） 第 13 题（`CY25-M6-08`）</span>
+      <span class="q-badge">📘 模拟卷一刷错题</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="CY25-M6-08"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><p>设 $y = y(x)$ 是由方程 $e^y + 6xy + x^2 - 1 = 0$ 所确定的隐函数，则 $\left.\frac{d^2 y}{dx^2}\right|_{x=0} = \underline{\quad\quad}$</p>
+</div>
+  <details class="fold-panel">
+    <summary>👉 闭卷做完后，点击展开：原错题集完整表述（含错误还原、错因诊断、标准解答与二/三刷原录）</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>原错题集原标题</strong>：📌 错题 8：第 13 题 · 隐函数二阶导与草稿抄错符号</p>
+</blockquote>
+<h5>2. 【考生原卷痕迹与草稿深度诊断】</h5>
+<ul>
+<li><strong>考生考场记录</strong>：卷面填 <code>2</code>。草稿纸记录：
+$$y''e^y + y'^2 e^y + 6y' + 6y' + 6xy'' - 2 = 0 \implies y'' = 2$$</li>
+<li><strong>失分病灶</strong>：<strong>纯抄错原题符号！</strong> 原题是 $+x^2$，求一次导是 $+2x$，求二次导必定是 $+2$！考生在草稿纸不知为何笔误写成了 $-2$，直接求出 $y'' - 2 = 0 \implies y'' = 2$。真正的方程是 $y'' + 2 = 0 \implies y'' = -2$！白白送掉 5 分！</li>
+</ul>
+<h5>3. 【官方标准答案与规范推演】</h5>
+<ul>
+<li><strong>正确答案</strong>：<strong>$-2$</strong></li>
+<li><strong>严谨推导</strong>：
+<ol>
+<li>代入 $x=0$：$e^y - 1 = 0 \implies y(0) = 0$；</li>
+<li>对 $x$ 求一阶导：
+$$e^y y' + 6y + 6xy' + 2x = 0$$
+代入 $x=0, y=0 \implies 1 \cdot y'(0) + 0 + 0 + 0 = 0 \implies y'(0) = 0$；</li>
+<li>对 $x$ 再次求导：
+$$e^y (y')^2 + e^y y'' + 6y' + 6y' + 6xy'' + 2 = 0$$
+代入 $x=0, y=0, y'=0$：
+$$0 + 1 \cdot y''(0) + 0 + 0 + 0 + 2 = 0 \implies y''(0) + 2 = 0 \implies y''(0) = -2$$</li>
+</ol>
+</li>
+</ul>
+</div>
+  </details>
+</article>
+<article class="q-card tier-T3_MOCK" data-tier="T3_MOCK" id="q-CY25-M10-02">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">【17】</span>
+      <span class="q-title">2025超越模拟十（选填） Q3（`CY25-M10-02`）</span>
+      <span class="q-badge">📘 模拟卷一刷错题</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="CY25-M10-02"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><p>设 $f(x)$ 在点 $x=1$ 处二阶可导，且 $f(1) \neq 0$。若 $\displaystyle\lim_{x \to 0} \left[\frac{f(\cos x)}{f(1)}\right]^{\frac{1}{x^4}} = e$，则下列说法错误的是（　　）<br />
+(A) $f'(1) = 0$<br />
+(B) 若 $f(1) &gt; 0$，则 $f(1)$ 是极大值<br />
+(C) 若 $f(1) &lt; 0$，则 $f(1)$ 是极大值<br />
+(D) $(1, f(1))$ 一定不是曲线 $y=f(x)$ 的拐点</p>
+</div>
+  <details class="fold-panel">
+    <summary>👉 闭卷做完后，点击展开：原错题集完整表述（含错误还原、错因诊断、标准解答与二/三刷原录）</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>原错题集原标题</strong>：📌 错题二：Q3 · 泰勒展开与极值第二充分条件（混淆极大与极小）</p>
+</blockquote>
+<h5>2. 考场真实草稿痕迹诊断</h5>
+<ul>
+<li><strong>考生草稿</strong>：
+推导出了 $\lim_{x \to 0} \frac{f(\cos x)-f(1)}{x^4} = f(1)$，并得出 $f'(1)=0$。
+但在判断二阶导数符号与极值关系时，考生在草稿纸上画了凸凹开口，但最终选了 C。</li>
+<li><strong>致命病根</strong>：
+没有严格列出泰勒展开式计算 $f''(1)$ 与 $f(1)$ 的比例常数！</li>
+</ul>
+<hr />
+<h5>3. 通俗彻底讲透</h5>
+<ol>
+<li><strong>取对数化为“$\frac{0}{0}$”型</strong>：
+$$\lim_{x \to 0} \frac{1}{x^4}\left[\frac{f(\cos x)}{f(1)} - 1\right] = 1 \implies \lim_{x \to 0} \frac{f(\cos x) - f(1)}{x^4} = f(1)$$</li>
+<li><strong>在点 $1$ 处将 $f(\cos x)$ 泰勒展开</strong>：
+$$\cos x - 1 = -\frac{1}{2}x^2 + \frac{1}{24}x^4 + o(x^4)$$
+$$f(\cos x) - f(1) = f'(1)(\cos x - 1) + \frac{1}{2}f''(1)(\cos x - 1)^2 + o(x^4)$$
+$$= f'(1)\left(-\frac{1}{2}x^2 + \frac{1}{24}x^4\right) + \frac{1}{2}f''(1)\left(\frac{1}{4}x^4\right) + o(x^4)$$
+$$= -\frac{1}{2}f'(1)x^2 + \left[\frac{1}{24}f'(1) + \frac{1}{8}f''(1)\right]x^4 + o(x^4)$$</li>
+<li><strong>对比分母 $x^4$</strong>：
+<ul>
+<li>为使极限存在，$x^2$ 项系数必须为 0：$-\frac{1}{2}f'(1) = 0 \implies \mathbf{f'(1) = 0}$（选项 A 正确）。</li>
+<li>$x^4$ 项系数必须等于极限值 $f(1)$：
+$$\frac{1}{8}f''(1) = f(1) \implies \mathbf{f''(1) = 8f(1)}$$</li>
+</ul>
+</li>
+<li><strong>二阶充分条件检验极值</strong>：
+<ul>
+<li>若 $f(1) &gt; 0$，则 $f''(1) = 8f(1) &gt; 0$。一阶导等于 0，二阶导大于 0，曲线在 $x=1$ 处凹（开向上），$f(1)$ 必须是<strong>极小值</strong>！选项 (B) 说是“极大值”，故 <strong>(B) 错误</strong>！</li>
+<li>若 $f(1) &lt; 0$，则 $f''(1) = 8f(1) &lt; 0$。一阶导等于 0，二阶导小于 0，曲线在 $x=1$ 处凸（开向下），$f(1)$ 确实是<strong>极大值</strong>，选项 (C) 正确！</li>
+<li>因为 $f''(1) = 8f(1) \neq 0$，二阶导恒不为 0，绝对不可能是拐点，选项 (D) 正确。</li>
+</ul>
+</li>
+</ol>
+<ul>
+<li><strong>官方正确答案</strong>：<strong>(B)</strong>。</li>
+</ul>
+<hr />
+<h5>4. 💡 考生复盘高频追问与导师精髓小结（2026-11-20 实时沉淀）</h5>
+<h6>❓ 考生真实追问一：</h6>
+<blockquote>
+<p>“我的做法是第一步取对数化为 $\lim_{x \to 0} \frac{f(\cos x)-f(1)}{x^4} = f(1)$ 完成后，直接用洛必达求导 $\frac{-\sin x f'(\cos x)}{4x^3} = \frac{-f'(\cos x)}{4x^2} = f(1)$，然后进行判断的。为什么不行？如果可以，接下来该怎么继续？”</p>
+</blockquote>
+<h6>🔍 导师定论与底层诊断：</h6>
+<ul>
+<li><strong>【判定】</strong>：<strong>你的做法不仅完全可行，而且第一步求导与等价代换极其漂亮！你绝对没有做错，你只是在‘临门一脚’断片了，没有把它写完！</strong></li>
+<li><strong>【草稿卡壳病根诊断】</strong>：
+你在草稿纸上算到：
+$$\lim_{x \to 0} \frac{-f'(\cos x)}{4x^2} = f(1)$$
+并由此推得分子必须趋于 0 $\implies f'(1) = 0$（选项 A 正确）。
+<strong>到这里为止 100% 满分！</strong>
+但下一步，你卡在了**“怎么把 $f'(\cos x)$ 与二阶导数 $f''(1)$ 挂上钩”**！因为题目只给出了“在点 $x=1$ 处二阶可导”，不能对分子再次粗暴洛必达（二阶导不一定在邻域内存在），于是你试图在草稿纸上画图凭空猜极值，最终被正负号带偏选了 C。</li>
+</ul>
+<h6>⚡ 你的解法接下来如何一步完成绝杀？（手把手补齐最后一步）</h6>
+<p>既然 $f'(1) = 0$，我们要抓出二阶导 $f''(1)$，必须调用<strong>二阶导数的本质定义</strong>：
+$$f''(1) = \lim_{u \to 1} \frac{f'(u) - f'(1)}{u - 1}$$
+现在你的极限式是：
+$$\lim_{x \to 0} -\frac{1}{4} \cdot \frac{f'(\cos x)}{x^2} = f(1)$$
+因为 $f'(1) = 0$，分子无痛减去 $f'(1)$：
+$$\lim_{x \to 0} -\frac{1}{4} \cdot \frac{f'(\cos x) - f'(1)}{x^2} = f(1)$$
+<strong>绝杀动作：分子分母同时凑出增量 $(\cos x - 1)$！</strong>
+$$\lim_{x \to 0} -\frac{1}{4} \cdot \left[ \frac{f'(\cos x) - f'(1)}{\cos x - 1} \cdot \frac{\cos x - 1}{x^2} \right] = f(1)$$
+看括号里的两项：</p>
+<ol>
+<li><strong>第一项</strong>：令 $u = \cos x \to 1$，根据<strong>导数定义</strong>，$\lim_{x \to 0} \frac{f'(\cos x) - f'(1)}{\cos x - 1} = \mathbf{f''(1)}$！</li>
+<li><strong>第二项</strong>：经典极限 $\lim_{x \to 0} \frac{\cos x - 1}{x^2} = \mathbf{-\frac{1}{2}}$！</li>
+</ol>
+<p>将两项乘起来：
+$$-\frac{1}{4} \cdot f''(1) \cdot \left(-\frac{1}{2}\right) = f(1) \implies \frac{1}{8}f''(1) = f(1) \implies \mathbf{f''(1) = 8f(1)}$$！</p>
+<h6>🔑 3 秒选出正确选项：</h6>
+<ul>
+<li>因为 $f''(1) = 8f(1)$，说明 <strong>$f''(1)$ 与 $f(1)$ 严格同号</strong>！</li>
+<li>由极值第二充分条件（已证 $f'(1)=0$）：
+<ul>
+<li>若 $f(1) &gt; 0$，则 $f''(1) &gt; 0$，曲线在 $x=1$ 处凹（开向上），$f(1)$ 必须是<strong>极小值</strong>！<br />
+选项 B 赫然写着“若 $f(1)&gt;0$ 则为极大值”，<strong>B 必然错误，秒选 B！</strong></li>
+<li>若 $f(1) &lt; 0$，则 $f''(1) &lt; 0$，开向下，$f(1)$ 为极大值，选项 C 正确。</li>
+</ul>
+</li>
+</ul>
+<blockquote>
+<p>🔑 <strong>一句话避坑金句</strong>：<br />
+<strong>极限里看到 $f'(g(x))$ 且 $f'(x_0)=0$，别画图瞎猜，直接除以增量 $g(x)-x_0$ 凑导数定义，二阶导系数秒出！</strong></p>
+</blockquote>
+<hr />
+<h6>❓ 考生真实追问二：</h6>
+<blockquote>
+<p>“我写到 $\lim_{x \to 0} \frac{-f'(\cos x)}{4x^2} = f(1)$ 的时候，我是这样判断的：由极限的保号性，分母 $4x^2 &gt; 0$，如果 $f(1) &gt; 0$，那分子 $-f'(\cos x) &gt; 0 \implies f'(\cos x) &lt; 0$。然后我就推断出一阶导恒大于或小于 0，导数不变号怎么会有极值？然后我彻底不知道怎么选了。”</p>
+</blockquote>
+<h6>🔍 导师定论与底层数学诊断（为什么保号性会得出“一阶导恒负”？）：</h6>
+<ul>
+<li>
+<p><strong>【致命盲区定位】</strong>：你掉进了一个考研命题人最喜欢挖的高阶陷阱——<strong>“单侧探测陷阱（余弦的单向性）”</strong>！</p>
+</li>
+<li>
+<p><strong>【还原你当时的思维卡点】</strong>：</p>
+<ol>
+<li>你看到 $\lim_{x \to 0} \frac{-f'(\cos x)}{4x^2} = f(1) &gt; 0$；</li>
+<li>因为分母 $4x^2 &gt; 0$（当 $x \neq 0$ 时），由极限局部保号性，分子必须大于 0：
+$$-f'(\cos x) &gt; 0 \implies f'(\cos x) &lt; 0$$</li>
+<li>这时候你心里想：“无论 $x$ 从左边趋于 0（$x &lt; 0$），还是从右边趋于 0（$x &gt; 0$），这个不等式都成立！那不就是说在 1 的附近，$f'$ 恒小于 0 吗？一阶导恒小于 0，函数不是单调递减吗？单调函数哪来的极值啊？！那 B 和 C 都不可能成立啊！”</li>
+</ol>
+</li>
+<li>
+<p><strong>【为什么这个推论是错的？余弦函数的“单向探针”陷阱】</strong>：</p>
+<ul>
+<li>请看自变量：你代入到 $f'$ 里面的变量不是 $x$，而是 <strong>$u = \cos x$</strong>！</li>
+<li>关键常识：<strong>对任意实数 $x \neq 0$，永远有 $\cos x &lt; 1$！</strong></li>
+<li>这意味着：当 $x \to 0$ 时（无论 $x &gt; 0$ 还是 $x &lt; 0$），$u = \cos x$ 的取值范围只能是 <strong>$(1 - \delta, 1)$</strong>！</li>
+<li><strong>$\cos x$ 的物理天花板就是 1，它根本不可能取到大于 1 的任何数（$u &gt; 1$）！</strong></li>
+<li>所以，$f'(\cos x) &lt; 0$ <strong>仅仅证明了在点 $x=1$ 的【左侧邻域】（$u &lt; 1$ 时），$f'(u) &lt; 0$（函数在左边单调递减）</strong>！</li>
+<li><strong>它根本没有、也物理上不可能探测到点 $x=1$ 的【右侧邻域】（$u &gt; 1$ 时）$f'(u)$ 的任何符号！</strong></li>
+<li>你误以为 $x$ 的正负代表了 $1$ 的左右，但实际上：<strong>无论是 $x &gt; 0$ 还是 $x &lt; 0$，映射到 $\cos x$ 上，全都被死死压缩在 $1$ 的左侧！</strong></li>
+</ul>
+</li>
+<li>
+<p><strong>【破局之道：如何拿到右侧的信息？】</strong>：
+既然 $\cos x$ 探不到右侧，为什么我们还能判定极值？
+因为题干给了：<strong>$f(x)$ 在点 $x=1$ 处二阶可导！</strong>
+二阶导数 $f''(1)$ 是一个<strong>双侧</strong>都有定义的极限：
+$$\lim_{u \to 1} \frac{f'(u) - f'(1)}{u - 1} = f''(1) = 8f(1)$$
+现在对这个<strong>真正的双侧差商</strong>使用保号性（若 $f(1) &gt; 0 \implies f''(1) &gt; 0$）：
+$$\frac{f'(u) - 0}{u - 1} &gt; 0$$</p>
+<ul>
+<li><strong>在左侧（$u &lt; 1$）</strong>：分母 $u - 1 &lt; 0 \implies$ 分子 <strong>$f'(u) &lt; 0$</strong>（递减，这正是你用 $\cos x$ 算出来的结果！）；</li>
+<li><strong>在右侧（$u &gt; 1$）</strong>：分母 $u - 1 &gt; 0 \implies$ 分子 <strong>$f'(u) &gt; 0$</strong>（递增！这才是右侧真正的面貌！）。</li>
+<li><strong>左减右增</strong> $\implies x=1$ 处必须取得<strong>极小值</strong>！</li>
+<li>选项 B 却说“若 $f(1) &gt; 0$ 则为极大值”，直接抓获叛徒，<strong>B 选项必错，秒选 B！</strong></li>
+</ul>
+</li>
+</ul>
+<blockquote>
+<p>🔑 <strong>一句话避坑金句</strong>：<br />
+<strong>复合函数极限保号性切忌把外层自变量当成了原自变量！$\cos x \le 1$ 只能探测左侧，遇到极值判定必须凑出 $f''(x_0)$ 才能统管左右两侧！</strong></p>
+</blockquote>
+<hr />
+<h6>❓ 考生真实追问三：</h6>
+<blockquote>
+<p>“看到什么形式和条件，要第一反应出‘凑导数定义’？”</p>
+</blockquote>
+<h6>🔍 导师定论：考场识别凑导数定义的“三大雷达指纹”（见招拆招）</h6>
+<p>考研数学中，极限式与导数定义是命题人最经典的结合方式。只要在卷面上捕捉到以下<strong>三大特征指纹</strong>之一，脑海中必须无条件亮起“凑导数定义”的警报：</p>
+<ol>
+<li>
+<p>🎯 <strong>指纹一【抠门条件】：题干只给“在点 $x_0$ 处可导 / 二阶可导”（单点可导陷阱）</strong></p>
+<ul>
+<li><strong>识别信号</strong>：如果题干写的是“$f(x)$ 在区间或邻域内有二阶连续导数”，命题人是在允许你反复洛必达、随便泰勒；如果题干抠抠搜搜只写**“在某点 $x=x_0$ 处可导”<strong>或</strong>“在 $x=x_0$ 处二阶可导”**，这 100% 是命题人的【反洛必达警报】！</li>
+<li><strong>底层逻辑</strong>：单点可导不能保证邻域可导，洛必达法则的“求导后极限存在”前提被彻底破坏，<strong>再洛必达必死，唯有导数定义能救命</strong>！</li>
+<li><strong>考场动作</strong>：只要题目给出抽象函数单点可导，且极限式子继续卡住，立刻写下 $f'(x_0) = \lim_{x \to x_0} \frac{f(x)-f(x_0)}{x-x_0}$ 或 $f''(x_0) = \lim_{x \to x_0} \frac{f'(x)-f'(x_0)}{x-x_0}$！</li>
+</ul>
+</li>
+<li>
+<p>🔍 <strong>指纹二【结构特征】：分子出现复合函数增量 $f(g(x)) - f(x_0)$，且 $g(x) \to x_0$</strong></p>
+<ul>
+<li><strong>识别信号</strong>：极限形如 $\lim \frac{f(g(x)) - f(x_0)}{\text{某分母}}$，或者内层包着函数（如 $f(\cos x)$、$f(1+\sin x)$、$f'(e^x)$）。</li>
+<li><strong>底层逻辑</strong>：内层函数 $g(x)$ 正在向目标点 $x_0$ 靠近，这是标准的<strong>自变量增量</strong>！</li>
+<li><strong>考场肌肉记忆动作（乘除配凑法）</strong>：
+看到 $f(g(x)) - f(x_0)$，分母强制除以并乘以 $[g(x) - x_0]$：
+$$\frac{f(g(x)) - f(x_0)}{\text{分母}} = \underbrace{\frac{f(g(x)) - f(x_0)}{g(x) - x_0}}_{\to f'(x_0)} \cdot \frac{g(x) - x_0}{\text{分母}}$$
+直接将复杂的抽象函数部分“剥离”成已知导数 $f'(x_0)$，剩下的 $\frac{g(x)-x_0}{\text{分母}}$ 变成具体初等函数的纯极限计算！</li>
+</ul>
+</li>
+<li>
+<p>⚡ <strong>指纹三【隐形配平】：分子只剩孤零零的一个 $f(g(x))$ 或 $f'(g(x))$，但已算出 $f(x_0)=0$ 或 $f'(x_0)=0$</strong></p>
+<ul>
+<li><strong>识别信号</strong>：比如本题化简出的 $\lim_{x \to 0} \frac{-f'(\cos x)}{4x^2}$，分子看似没有减号、没有增量形式。但前置步骤已经推出极限存在必有 $f'(1) = 0$！</li>
+<li><strong>底层逻辑</strong>：<strong>“0 可以随时无痛补在任何地方”</strong>！</li>
+<li><strong>考场动作</strong>：
+因为 $f'(1) = 0$，直接强行改写为：
+$$-f'(\cos x) = -[f'(\cos x) - \mathbf{f'(1)}]$$
+减号和导数定义立刻浮出水面，接着套用指纹二除以 $(\cos x - 1)$ 即可秒杀！</li>
+</ul>
+</li>
+</ol>
+<blockquote>
+<p>🔑 <strong>考场肌肉记忆口诀</strong>：<br />
+<strong>单点可导不能洛，导数定义是唯一；</strong><br />
+<strong>内层趋零配增量，零值随手补减号！</strong></p>
+</blockquote>
+</div>
+  </details>
+</article>
+<article class="q-card tier-T3_MOCK" data-tier="T3_MOCK" id="q-CY24-M1-01">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">【18】</span>
+      <span class="q-title">2024超越模拟一（选填） Q1（`CY24-M1-01`）</span>
+      <span class="q-badge">📘 模拟卷一刷错题</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="CY24-M1-01"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><p>设函数 $f(x) = \begin{cases} x^2, &amp; x \le 0, \\ \ln x, &amp; x &gt; 0, \end{cases}$ 则函数 $f[f(x)]$ ( )<br />
+(A) 无极值点<br />
+(B) 有一个极小值点，无极大值点<br />
+(C) 有一个极大值点，无极小值点<br />
+(D) 有一个极小值点和一个极大值点</p>
+</div>
+  <details class="fold-panel">
+    <summary>👉 闭卷做完后，点击展开：原错题集完整表述（含错误还原、错因诊断、标准解答与二/三刷原录）</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>原错题集原标题</strong>：📌 错题 01 · Q1（选择）：分段复合函数 $f[f(x)]$ 极值点判别</p>
+</blockquote>
+<h5>2. 卡点定位与错因标签</h5>
+<ul>
+<li><strong>卡点标签</strong>：<code>[复合分段漏拆 x=1]</code> <code>[误把间断处左减右增当极小值]</code></li>
+<li><strong>核心病根</strong>：没有把内层输出 $u = f(x)$ 的正负分界点 $x = 1$（$\ln 1 = 0$）拆出来；在 $x = 1$ 处只看到左边导数 $&lt; 0$、右边导数 $&gt; 0$，忘了先检查 $x = 1$ 左右两边函数值的真实正负（左 $&gt; 0$、$g(1) = 0$、右 $&lt; 0$，一高一低穿过 $0$，根本不是极值点）。</li>
+</ul>
+<h5>3. 标准解答（不跳步）</h5>
+<ol>
+<li>拆 $g(x) = f[f(x)]$ 成 4 段（看内层 $u=f(x)$ 是 $\le 0$ 还是 $&gt; 0$）：
+$$g(x) = \begin{cases} \ln(x^2), &amp; x &lt; 0, \\ 0, &amp; x = 0, \\ (\ln x)^2, &amp; 0 &lt; x \le 1, \\ \ln(\ln x), &amp; x &gt; 1. \end{cases}$$</li>
+<li>各开区间求导：
+<ul>
+<li>$x &lt; 0$：$g'(x) = \frac{2}{x} &lt; 0$（递减，无驻点）；</li>
+<li>$0 &lt; x &lt; 1$：$g'(x) = \frac{2\ln x}{x} &lt; 0$（递减，无驻点）；</li>
+<li>$x &gt; 1$：$g'(x) = \frac{1}{x\ln x} &gt; 0$（递增，无驻点）。</li>
+</ul>
+</li>
+<li>检查全部两个分界点：
+<ul>
+<li>在 $x = 0$：$g(0) = 0$，左侧 $\to -\infty$（负数），右侧 $\to +\infty$（正数），非极值点；</li>
+<li>在 $x = 1$：$g(1) = 0$，左侧 $(0, 1)$ 上 $(\ln x)^2 &gt; 0$，右侧 $(1, e)$ 上 $\ln(\ln x) &lt; 0$（且 $x\to 1^+$ 时 $\to -\infty$），左正右负穿过 $0$，非极值点。</li>
+</ul>
+</li>
+<li><strong>正确答案</strong>：<strong>(A)</strong>。对照静态高清图像：Q1_分段复合函数图像对照.png*（手写/截图原图（本地留档未上传））*</li>
+</ol>
+<blockquote>
+<p>🔑 <strong>避坑口诀</strong>：复合分段先看内层正负零，分界点一定代左右数值比高低；<strong>间断处“左减右增”未必极小！</strong></p>
+</blockquote>
+</div>
+  </details>
+</article>
+<article class="q-card tier-T3_MOCK" data-tier="T3_MOCK" id="q-CY24-M1-10">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">【19】</span>
+      <span class="q-title">2024超越模拟一（选填） Q15（`CY24-M1-10`）</span>
+      <span class="q-badge">📘 模拟卷一刷错题</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="CY24-M1-10"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><p>设函数 $f(x)$ 可导，$f(0) = 0$，且 $f(x) = \sin x^2 + 2x \displaystyle\int_0^1 x f(x) \, dx - x \lim_{x\to 0} \frac{f(x)}{x}$，则 $\displaystyle\int_0^1 x f(x) \, dx = \underline{\hspace{2cm}}.$</p>
+</div>
+  <details class="fold-panel">
+    <summary>👉 闭卷做完后，点击展开：原错题集完整表述（含错误还原、错因诊断、标准解答与二/三刷原录）</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>原错题集原标题</strong>：📌 错题 10 · Q15（填空）：含定积分与定点极限的函数方程</p>
+</blockquote>
+<h5>2. 卡点定位与错因标签</h5>
+<ul>
+<li><strong>卡点标签</strong>：<code>[被积分内部哑变量 x 吓住]</code> <code>[凑微分算 cos 0 忘掉 1]</code></li>
+<li><strong>核心病根</strong>：定积分 $\int_0^1 x f(x)\,dx$ 和定点极限 $\lim_{x\to 0}\frac{f(x)}{x}$ 虽然也写了字母 $x$，但本质都是<strong>常数</strong>，各自设成 $A, B$ 即可破解。</li>
+</ul>
+<h5>3. 标准解答</h5>
+<ol>
+<li>设 $A = \int_0^1 x f(x)\,dx$，$B = \lim_{x\to 0}\frac{f(x)}{x} = f'(0)$，则 $f(x) = \sin(x^2) + (2A - B)x$。</li>
+<li>两边除以 $x$ 令 $x \to 0$：$B = 0 + 2A - B \implies B = A$，故 $f(x) = \sin(x^2) + Ax$。</li>
+<li>两边同乘 $x$ 并在 $[0, 1]$ 上积分：
+$$A = \int_0^1 x\sin(x^2)\,dx + A\int_0^1 x^2\,dx = \frac{1}{2}(1 - \cos 1) + \frac{1}{3}A$$
+解得 $\frac{2}{3}A = \frac{1}{2}(1 - \cos 1) \implies A = \frac{3}{4}(1 - \cos 1)$。</li>
+<li><strong>正确答案</strong>：<strong>$\dfrac{3}{4}(1 - \cos 1)$</strong>。</li>
+</ol>
+<blockquote>
+<p>🔑 <strong>避坑口诀</strong>：数字上下限的定积分、定点极限全是常数，设成 $A, B$ 当参数算；算 $\int_0^1 x\sin(x^2)\,dx$ 盯紧符号为正（$\cos 0 = 1$）。</p>
+</blockquote>
+</div>
+  </details>
+</article>
+<article class="q-card tier-T3_MOCK" data-tier="T3_MOCK" id="q-CY24-M2-06">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">【20】</span>
+      <span class="q-title">2024超越模拟二（选填） Q4（`CY24-M2-06`）</span>
+      <span class="q-badge">📘 模拟卷一刷错题</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="CY24-M2-06"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><p>已知 $f(x)$ 为可导函数，$g(x)$ 为连续函数，且 $f'(x) = e^{x^2} - 1 + \displaystyle\int_0^x g(x-t)\,dt,\;\lim_{x\to 0}\frac{g(x)}{x} = -3$，则 ( )<br />
+(A) $x=0$ 为 $f(x)$ 的极大值点<br />
+(B) $x=0$ 为 $f(x)$ 的极小值点<br />
+(C) $(0, f(0))$ 为曲线 $y=f(x)$ 的拐点<br />
+(D) $x=0$ 不是 $f(x)$ 的极值点，$(0, f(0))$ 也不是曲线 $y=f(x)$ 的拐点</p>
+</div>
+  <details class="fold-panel">
+    <summary>👉 闭卷做完后，点击展开：原错题集完整表述（含错误还原、错因诊断、标准解答与二/三刷原录）</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>原错题集原标题</strong>：📌 错题 06 · Q4（选择 · 主动收录重刷）：变限求导链、极值拐点与“既非极值也非拐点”判定</p>
+</blockquote>
+<h5>2. 考场草稿还原与隐伤/盲区定位</h5>
+<ul>
+<li><strong>手写草稿</strong>：在 <code>24超越2_0.jpg</code> 做了正确的换元 $\int_0^x g(x-t)dt=\int_0^x g(u)du$ 并算出 $f''(0)=0$、选对 (C)；但最后一行写了 $f'''(x)=2e^{x^2}+4x^2 e^{x^2}+g'(x)$ 再代 $0$，预设了 $g$ 在 $0$ 附近可导。</li>
+<li><strong>追问暴露出的核心考点链</strong>：
+<ol>
+<li><strong>怎么推出 $f$ 二阶可导</strong>：换元把内参 $x$ 移出积分号后，$f'(x)=(e^{x^2}-1)+\int_0^x g(u)\,du$；由 $g$ <strong>连续</strong> + <strong>变上限积分求导定理</strong>，$\int_0^x g(u)\,du$ 处处可导，故 $f''(x)=2xe^{x^2}+g(x)$ 处处存在且连续；而三阶导只凭 $\lim_{x\to 0}\frac{g(x)}{x}=-3$ 保证<strong>单点</strong> $g'(0)=-3$ 存在，大题必须改用单点定义求 $f'''(0)=-1$。</li>
+<li><strong>若 $f'(0)=f''(0)=0$，是不是非极即拐</strong>：<strong>不是！</strong> 反例 <strong>$f(x)=x^5\sin\frac{1}{x}\;(x\ne 0),\;f(0)=0$</strong> 处处二阶连续可导且 $f'(0)=f''(0)=0$，但 $0$ 附近函数值正负穿插（非极值）、$f''$ 左右两侧各自无穷变号（非拐点）。</li>
+</ol>
+</li>
+</ul>
+<h5>3. 考场通法：如何判定一个点“既不是极值点，也不是拐点”？</h5>
+<ol>
+<li><strong>先查连续性与一阶导</strong>：若 $x_0$ 处<strong>不连续</strong>（绝不是拐点），且去心邻域内函数值既有 $&gt;f(x_0)$ 又有 $&lt;f(x_0)$（不是极值点）$\implies$ 两者都不是；若 $f'(x_0)\ne 0$（直接排除极值点）且 $f''(x)$ 在两侧同号（排除拐点）$\implies$ 两者都不是（如 $y=x^2+x$ 在 $x=0$）。</li>
+<li><strong>再查分段/单调穿过</strong>：若某点在左、右两侧各有一段单调且不改变凹凸性（或一边有极值一边无拐点，注意像 $x^3$ 那样单调穿过 $f'=0$ 却变凹凸的<strong>是拐点</strong>）。</li>
+<li><strong>高阶抽象/含震荡项题（$f'(x_0)=f''(x_0)=0$）</strong>：
+<ul>
+<li><strong>一步找非零高阶导</strong>：若存在 $f^{(n)}(x_0)\ne 0$（或 $f''(x)/(x-x_0)^k\to A\ne 0$），则“奇阶必拐点、偶阶必极值点”，<strong>绝不会两者都不是</strong>；</li>
+<li><strong>若想判它“既非极值也非拐点”</strong>（常为具体震荡函数或条件不足的“必有”选择题）：
+<ul>
+<li><strong>否极值</strong>：在趋近 $x_0$ 的点列中找一列使 $f(a_k)&gt;f(x_0)$、另一列使 $f(b_k)&lt;f(x_0)$；</li>
+<li><strong>否拐点</strong>：只要证明<strong>在某同一侧</strong> $(x_0, x_0+\delta)$（或左侧）内就能找到两列趋于 $x_0$ 的点使 $f''(c_k)&gt;0$ 且 $f''(d_k)&lt;0$（该侧本身就凹凸交替、不保号，违背拐点“一侧纯凹一侧纯凸”定义）。</li>
+</ul>
+</li>
+</ul>
+</li>
+</ol>
+<h5>4. 本题规范标准解答（不预设 $g$ 邻域可导）</h5>
+<ol>
+<li>令 $u=x-t$，得 $f'(x)=e^{x^2}-1+\int_0^x g(u)\,du$，代入 $x=0$ 得 $f'(0)=0$。</li>
+<li>因 $g$ 连续，由变上限积分求导定理，$f(x)$ 二阶可导且 $f''(x)=2xe^{x^2}+g(x)$。</li>
+<li>由 $g$ 连续及 $\lim_{x\to 0}\frac{g(x)}{x}=-3$，知 $g(0)=0$，从而 $f''(0)=0$，且单点三阶导存在：
+$$f'''(0) = \lim_{x\to 0}\frac{f''(x)-f''(0)}{x} = \lim_{x\to 0}\left(2e^{x^2}+\frac{g(x)}{x}\right) = 2-3 = -1 \ne 0$$</li>
+<li>由局部保号性，在 $x=0$ 左右两侧 $f''(x)$ 异号，故 $(0,f(0))$ 是拐点（非极值点）。<strong>选 (C)</strong>。</li>
+</ol>
+<blockquote>
+<p>🔑 <strong>避坑口诀</strong>：<strong>积分含 $x$ 先换元，连续推出二阶导；$f'=f''=0$ 别大意，震荡反例 $x^5\sin\frac{1}{x}$ 既非极值也非拐！</strong></p>
+</blockquote>
+</div>
+  </details>
+</article>
+<article class="q-card tier-T3_MOCK" data-tier="T3_MOCK" id="q-CY24-M3-02">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">【21】</span>
+      <span class="q-title">2024超越模拟三（选填） Q5（`CY24-M3-02`）</span>
+      <span class="q-badge">📘 模拟卷一刷错题</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="CY24-M3-02"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><p>设函数 $y=y(x)$ 由参数方程
+$$\begin{cases} x = \displaystyle\lim_{n\to\infty}\sqrt[n]{t^n+t^{2n}} + e^{t-1} \\ y = \ln(1+t^2) \end{cases} \quad (t&gt;0)$$
+所确定，则函数 $y=y(x)$ 在点 $x=2$ 处 ( )<br />
+(A) 左导数不存在　(B) 右导数不存在　(C) 左导数和右导数均存在但不相等　(D) 可导</p>
+</div>
+  <details class="fold-panel">
+    <summary>👉 闭卷做完后，点击展开：原错题集完整表述（含错误还原、错因诊断、标准解答与二/三刷原录）</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>原错题集原标题</strong>：📌 错题 02 · Q5（选择）：含极限的参数方程求左右导数</p>
+</blockquote>
+<h5>2. 考场草稿还原与错因剖析</h5>
+<ul>
+<li><strong>手写草稿</strong>（<code>24超越3_1.jpg</code>）：
+<ol>
+<li>你写出了 $\lim_{n\to\infty}(t^n+t^{2n})^{1/n} = e^{\lim_{n\to\infty}\frac{1}{n}\ln(t^n+t^{2n})}$；</li>
+<li>紧接着下一行<strong>把底数 $e$ 写丢了</strong>，直接算成了 <code>= \lim_{n\to\infty}\frac{2n\ln t + \ln(t^{-n}+1)}{n} = 2\ln t + \frac{t^{-n}}{n}</code>；</li>
+<li>进而误判 $t\to 1^+$ 时结果为 $2\ln t = 0$（其实 $e^{2\ln t} = t^2 = 1$！），把 $x$ 的表达式错当成 $0 + e^{t-1}$，结果代回导数定义算出分母 $e^{t-1}-2 \to -1 \ne 0$，得出 <code>= 0</code> 误选 <strong>(D)</strong>！</li>
+<li><strong>第二处暗错</strong>：当 $0 &lt; t &lt; 1$ 时，$t^{-n} = \left(\frac{1}{t}\right)^n \to +\infty$，根本<strong>不是无穷小</strong>，绝对不能写 $\ln(t^{-n}+1) \sim t^{-n}$！</li>
+</ol>
+</li>
+</ul>
+<pre><code class="language-mermaid">flowchart TD
+    A[&quot;遇到 lim_{n-&gt;∞} (A^n + B^n)^{1/n} (A,B&gt;0)&quot;] --&gt; B[&quot;考场最快：直接抓大头夹逼 max(A,B)！&quot;]
+    A --&gt; C[&quot;若要取对数 e^{(1/n)ln(...)}&quot;]
+    C --&gt; D[&quot;禁忌1：算指数时绝对不能扔掉外面的底数 e&quot;]
+    C --&gt; E[&quot;禁忌2：ln(1+u)~u 仅限 u-&gt;0，0&lt;t&lt;1 时 t^{-n}-&gt;+∞ 不能代！&quot;]
+</code></pre>
+
+<h5>3. 考场保底标准做法（夹逼“抓大头”秒化分段函数）</h5>
+<ol>
+<li><strong>先用基本不等式把 $n$ 次根号剥掉（只需 10 秒）</strong>：<br />
+对任意 $a, b &gt; 0$，恒有 $\max(a,b) &lt; \sqrt[n]{a^n+b^n} &lt; \sqrt[n]{2}\max(a,b)$，令 $n\to\infty$ 夹逼立刻得 <strong>$\lim_{n\to\infty}\sqrt[n]{a^n+b^n} = \max(a,b)$</strong>。
+<ul>
+<li>当 $0 &lt; t &lt; 1$ 时，$t &gt; t^2$，所以极限为 $t \implies x(t) = t + e^{t-1}$；</li>
+<li>当 $t \ge 1$ 时，$t^2 \ge t$，所以极限为 $t^2 \implies x(t) = t^2 + e^{t-1}$。</li>
+</ul>
+</li>
+<li><strong>锁定断点与单调性</strong>：<br />
+无论 $t\in(0,1)$ 还是 $t\ge 1$，$x(t)$ 均严格递增，且 $t=1$ 时 $x(1) = 1 + e^0 = 2$。故 $x\to 2^- \iff t\to 1^-$，$x\to 2^+ \iff t\to 1^+$。</li>
+<li><strong>分别求左右导数</strong>：
+<ul>
+<li><strong>左导数（$0&lt;t&lt;1$ 段）</strong>：$x'(1^-) = \left.(1+e^{t-1})\right|_{t=1} = 2$，$y'(1) = \left.\frac{2t}{1+t^2}\right|_{t=1} = 1 \implies y'_-(2) = \dfrac{1}{2}$；</li>
+<li><strong>右导数（$t\ge 1$ 段）</strong>：$x'(1^+) = \left.(2t+e^{t-1})\right|_{t=1} = 3$，$y'(1) = 1 \implies y'_+(2) = \dfrac{1}{3}$。
+两者存在且不相等（$\frac{1}{2} \ne \frac{1}{3}$），<strong>选 (C)</strong>。</li>
+</ul>
+</li>
+</ol>
+<blockquote>
+<p>🔑 <strong>避坑口诀</strong>：<strong>正项和开 $n$ 次方，别取对数绕远路，直接夹逼抓大头 $\max(a,b)$；若取对数保底数 $e$！</strong></p>
+</blockquote>
+</div>
+  </details>
+</article><h2 class="tier-heading" id="sec-T4_EXTRA"><span>💡 第四梯队：考后专项追问、准错题与未做带做大题</span><span class="q-badge">7 项</span></h2>
+<article class="q-card tier-T4_EXTRA" data-tier="T4_EXTRA" id="q-REAL-2024-QA01">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">【22】</span>
+      <span class="q-title">2024年真题专项追问｜专项追问：选择题第 2 题（参数方程求导与导数定义极限）</span>
+      <span class="q-badge">💡 专项追问 / 准错题</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="REAL-2024-QA01"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><p style="color:var(--muted);">📌 专项追问 / 考后防坑备忘笔记（点击下方折叠条展开全文）</p></div>
+  <details class="fold-panel">
+    <summary>👉 点击展开：专项追问 / 备忘完整原录</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>原错题集原标题</strong>：📌 专项追问：选择题第 2 题（参数方程求导与导数定义极限）</p>
+</blockquote>
+<ul>
+<li>
+<p>❓ <strong>考生真实提问记录</strong>：“选择题第二题能用洛必达法则吗？”</p>
+</li>
+<li>
+<p>🔍 <strong>数学/机理定论</strong>：<strong>数学上能用（结果正确），但考场坚决严禁使用！</strong></p>
+<ul>
+<li><strong>若非要用洛必达法则的推导过程</strong>：
+将待求极限改写为 $\frac{0}{0}$ 型分式：
+$$\lim_{x\to +\infty} \frac{f(2+\frac{2}{x}) - f(2)}{\frac{1}{x}}$$
+分子、分母分别关于 $x$ 求导：
+<ul>
+<li>分子对 $x$ 链式求导：$\frac{d}{dx}\left[f\left(2+\frac{2}{x}\right) - f(2)\right] = f'\left(2+\frac{2}{x}\right) \cdot \left(-\frac{2}{x^2}\right)$；</li>
+<li>分母对 $x$ 求导：$\frac{d}{dx}\left(\frac{1}{x}\right) = -\frac{1}{x^2}$；</li>
+<li>上下相比抵消公因子 $-\frac{1}{x^2}$：
+$$\lim_{x\to +\infty} \frac{f'\left(2+\frac{2}{x}\right) \cdot \left(-\frac{2}{x^2}\right)}{-\frac{1}{x^2}} = \lim_{x\to +\infty} 2 f'\left(2+\frac{2}{x}\right)$$
+由于该参数方程确定的导函数 $f'(x) = \frac{2e^{t^2}}{3t} = \frac{2e^{(\sqrt[3]{x-1})^2}}{3\sqrt[3]{x-1}}$ 在 $x=2$ 的邻域内连续，极限可以直接代入得 $2 f'(2)$。
+再由参数方程代入 $t=1$ 算得 $f'(2) = \frac{2}{3}e$，最终算出 $2 \times \frac{2}{3}e = \frac{4}{3}e$。</li>
+</ul>
+</li>
+<li><strong>为什么考场坚决不能用？三大死穴</strong>：
+<ol>
+<li><strong>负重前行，自增计算失误风险</strong>：明明直接利用导数定义令 $h = \frac{2}{x} \to 0^+$，一眼看出是 $2 \lim_{h\to 0^+} \frac{f(2+h)-f(2)}{h} = 2f'(2)$，耗时 1 秒。而洛必达需要复合外层与内层链式求导、约去分母负平方项，考场一紧张漏掉负号或漏掉内层系数 2，极易误选 C；</li>
+<li><strong>使用条件越级（解答大题中属于严重逻辑扣分点）</strong>：导数定义只要求 $f(x)$ 在点 $x=2$ 处<strong>单点可导</strong>；而洛必达法则必须要求 $f(x)$ 在 $x=2$ 的<strong>去心邻域内可导且导函数极限存在（即要求导函数连续）</strong>。若大题只给单点可导条件，盲目用洛必达直接判定为逻辑错误扣完步骤分；</li>
+<li><strong>自变量混乱陷阱</strong>：极限外层自变量是 $x \to +\infty$，参数 $t$ 只是中介。若试图对参数 $t$ 洛必达，会导致变量依赖彻底混乱。</li>
+</ol>
+</li>
+</ul>
+</li>
+<li>
+<p>⚡ <strong>考场正确操作与正反例对比</strong>：</p>
+<ul>
+<li><strong>正例（保底秒杀通法）</strong>：看到 $\lim_{x\to +\infty} x[f(a+\frac{k}{x}) - f(a)]$，立即将其转化为 $k \cdot \lim_{\Delta x \to 0^+} \frac{f(a+\Delta x)-f(a)}{\Delta x} = k f'(a)$，1 秒锁定目标，随后只需求参数导数代入即可。</li>
+<li><strong>反例（负重前行洛必达）</strong>：化为分式后使用外层链式求导，计算链条过长，极易发生符号抵消失误。</li>
+</ul>
+</li>
+<li>
+<p>🔑 <strong>一句话避坑金句</strong>：</p>
+<blockquote>
+<p><strong>“见到增量凑微商，系数倍数放身旁；杀鸡切莫用牛刀，定义秒杀胜洛包！”</strong></p>
+</blockquote>
+</li>
+<li>
+<p>❓ <strong>追问 2（先换元趋于 0 再洛必达，数学上成立吗？）</strong>：“我是先换成 $x\to 0$（即令新变量 $u = \frac{1}{x} \to 0^+$）再洛必达的，数学上正确吗？”</p>
+</li>
+<li>
+<p>🔍 <strong>数学机理定论</strong>：<strong>对本题而言，数学上 100% 完全正确、严谨成立！</strong></p>
+<ul>
+<li><strong>严密推导过程</strong>：
+令 $u = \frac{1}{x}$，当 $x \to +\infty$ 时，$u \to 0^+$。原式转化为右极限：
+$$\lim_{u\to 0^+} \frac{f(2+2u) - f(2)}{u}$$
+此时分子分母均为关于 $u$ 的函数，在 $u \to 0^+$ 时为 $\frac{0}{0}$ 型。
+分子对 $u$ 求导：$[f(2+2u) - f(2)]' = f'(2+2u) \cdot 2$；
+分母对 $u$ 求导：$(u)' = 1$；
+由洛必达法则：
+$$\lim_{u\to 0^+} \frac{2f'(2+2u)}{1} = 2 \lim_{u\to 0^+} f'(2+2u) = 2f'(2)$$
+<strong>成立的前提完全满足</strong>：因为由参数方程确定的函数 $f(x)$ 是光滑可微的初等函数复合，在 $x=2$ 的邻域内不仅可导，而且导函数连续，因此洛必达法则的所有严苛条件（邻域可导、分母导数非零、导数商极限存在）在此完全满足，<strong>数学上无可挑剔</strong>！</li>
+<li><strong>但为什么是“临门一脚却又倒车入库”？</strong>：
+当你成功令 $u = \frac{1}{x} \to 0^+$ 这一步时，你的式子已经变成了 $\lim_{u\to 0^+} \frac{f(2+2u) - f(2)}{u}$。
+这<strong>本来就是导数定义的标准形态</strong>！只要分子分母配一个系数 2：
+$$\lim_{u\to 0^+} \frac{f(2+2u) - f(2)}{2u} \cdot 2 = 2 f'_+(2) = 2f'(2)$$
+在这一步，你<strong>连求导都不需要求，直接秒出 $2f'(2)$</strong>！
+换言之：你换元的这一步极其漂亮，但换元后你已经站在球门线上了，轻轻一推球就进了，而你选择在球门线上后退两步大力抽射（洛必达求导）。</li>
+<li><strong>重要警示（抽象函数千万别这么做）</strong>：
+若题干改为“已知抽象函数 $f(x)$ 在 $x=2$ 处<strong>可导</strong>”，那么换元后写成导数定义是<strong>唯一正确的解法</strong>；若在此时用洛必达法则，则会因“无法保证邻域可导与导函数连续”而直接被阅卷组判为<strong>逻辑越级错误，一分不得</strong>！</li>
+</ul>
+</li>
+</ul>
+</div>
+  </details>
+</article>
+<article class="q-card tier-T4_EXTRA" data-tier="T4_EXTRA" id="q-REAL-2024-QA04">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">【23】</span>
+      <span class="q-title">2024年真题专项追问｜专项追问：填空题第 11 题（考研高数何时必须切换“反函数/对调自变量”视角？）</span>
+      <span class="q-badge">💡 专项追问 / 准错题</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="REAL-2024-QA04"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><p style="color:var(--muted);">📌 专项追问 / 考后防坑备忘笔记（点击下方折叠条展开全文）</p></div>
+  <details class="fold-panel">
+    <summary>👉 点击展开：专项追问 / 备忘完整原录</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>原错题集原标题</strong>：📌 专项追问：填空题第 11 题（考研高数何时必须切换“反函数/对调自变量”视角？）</p>
+</blockquote>
+<ul>
+<li>
+<p>❓ <strong>考生真实提问记录</strong>：“第十一题要从反函数角度做的题目有什么特征？”</p>
+</li>
+<li>
+<p>🔍 <strong>数学机理定论（三大核心识别指纹 ＆ 四大必考场景）</strong>：
+把 $x$ 与 $y$ 的角色互换，几何上只是将图形沿直线 $y=x$ 作对称翻转，<strong>曲线本身的曲率、切线垂直关系、弧长、面积等内蕴几何属性完全不变</strong>！但在微积分运算中，却能把“分母为 0 的未定型绝境”一举化解为“分子为 0 的极简平原”！</p>
+<p>📊 <strong>考场三大核心识别指纹（见此信号，立即对调 $x, y$ 角色）</strong>：</p>
+<ol>
+<li><strong>【指纹一：考察点处切线竖直 · 导数发散无穷大】</strong>：
+<ul>
+<li><strong>信号</strong>：在切点处计算 $\frac{dy}{dx}$ 时分母为 0，导数 $\to \infty$（如抛物线顶点、椭圆左右顶点、圆左右极值点）；</li>
+<li><strong>考场痛点</strong>：曲率公式 $K = \frac{|y''|}{(1+y'^2)^{3/2}}$ 沦为 $\frac{\infty}{\infty}$ 无法代入，甚至误以为“曲率不存在”；</li>
+<li><strong>反函数破局</strong>：立刻切换为求 $\frac{dx}{dy} = \frac{1}{\infty} = 0$！无穷大瞬间变成极简的 0，反函数曲率公式 $K = \frac{|x''|}{(1+x'^2)^{3/2}}$ 畅行无阻秒杀！</li>
+</ul>
+</li>
+<li><strong>【指纹二：方程形式天生以 $x$ 为主，反解 $y$ 冗长恶心带根号】</strong>：
+<ul>
+<li><strong>信号</strong>：题目给出的曲线方程本身就是 $x = g(y)$（如 $y^2 = x$、$x = y^3 + y$、$x = y + \sin y$）；</li>
+<li><strong>考场痛点</strong>：若硬以 $x$ 为自变量，需要反解出 $y = \pm\sqrt{x}$，不仅带正负号还要复合链式求导，极易算错；</li>
+<li><strong>反函数破局</strong>：顺应出题人意图，直接以 $y$ 为自变量求导，几秒钟算出 $x'(y), x''(y)$！</li>
+</ul>
+</li>
+<li><strong>【指纹三：积分区域横向（$Y$ 型）切片比纵向（$X$ 型）简单十倍】</strong>：
+<ul>
+<li><strong>信号</strong>：旋转体体积、弧长、面积计算时，沿 $x$ 轴积需要分段、开方，而沿 $y$ 轴积被积函数是单项整式。</li>
+</ul>
+</li>
+</ol>
+<p>🎯 <strong>考研高数四大必考战场</strong>：</p>
+<ul>
+<li><strong>战场 1（曲率与曲率圆 · 本题原型）</strong>：切线坚直时用 $K = \frac{|x''_{yy}|}{(1 + (x'_y)^2)^{3/2}}$；</li>
+<li><strong>战场 2（高阶反函数求导）</strong>：利用恒等式 $\frac{d^2 x}{dy^2} = -\frac{y''}{(y')^3}$；</li>
+<li><strong>战场 3（反常积分利用反函数旋转审敛）</strong>：将 $x$ 轴无穷积分转为 $y$ 轴有界瑕积分；</li>
+<li><strong>战场 4（原函数与反函数几何割补法）</strong>：$\int_0^a f(x)dx + \int_0^{f(a)} f^{-1}(y)dy = a f(a)$。</li>
+</ul>
+</li>
+<li>
+<p>🔑 <strong>一句话避坑金句</strong>：</p>
+<blockquote>
+<p><strong>“切线坚直导数崩，对调轴线海阔空；方程已写 $x$ 为主，顺水推舟算 $y$ 功！”</strong></p>
+</blockquote>
+</li>
+<li>
+<p>❓ <strong>追问 2（曲率公式物理本质推导与 $x$ 视角为什么会“崩”？）</strong>：“这个题如何理解从 $x$ 视角的曲率，我以前只会死记硬背那个曲率公式，变一下我就有点懵”</p>
+</li>
+<li>
+<p>🔍 <strong>数学机理定论（开车转方向盘直觉 ＆ 勾股微元推导 ＆ $x$ 视角极限硬算）</strong>：</p>
+<ol>
+<li><strong>【曲率的物理本质：开车转方向盘模型】</strong>：
+<ul>
+<li>想象在平地上开车：车子往前开了多少米是<strong>弧长 $s$</strong>；车头切线方向转过了多少度是<strong>转角 $\alpha$</strong>。</li>
+<li><strong>曲率的真正公理定义只有一个</strong>：
+$$K = \left| \frac{d\alpha}{ds} \right| = \lim_{\Delta s \to 0} \left| \frac{\Delta \alpha}{\Delta s} \right|$$
+大白话就是：<strong>“你车子每开 1 米（弧长），方向盘转了多少度（角度）”</strong>！
+<ul>
+<li>直线：方向盘不转，$\Delta \alpha = 0 \implies K = 0$；</li>
+<li>急弯：开 0.1 米猛打 90 度，$\Delta \alpha / \Delta s$ 极大，曲率极大；</li>
+<li>半径为 $R$ 的圆：跑一整圈走了 $2\pi R$，车头正好转了 $2\pi$ 弧度，故 $K = \frac{2\pi}{2\pi R} = \frac{1}{R}$（曲率半径 $R = \frac{1}{K}$ 由此而来）。</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong>【为什么公式长成 $\frac{|y''|}{(1+y'^2)^{3/2}}$ 那个鬼样子？（30秒极简推导）】</strong>：
+<ul>
+<li>因为平时用 $(x, y)$ 坐标，需要把 $d\alpha$ 和 $ds$ 都换成关于 $x$ 的表达式：
+<ul>
+<li><strong>弧长 $ds$</strong>（勾股定理斜边）：$ds = \sqrt{dx^2 + dy^2} = \sqrt{1 + y'^2} dx$；</li>
+<li><strong>角度 $d\alpha$</strong>（斜率求导）：因为 $\tan\alpha = y'$，两边微分得 $\sec^2\alpha d\alpha = y'' dx$。而 $\sec^2\alpha = 1 + \tan^2\alpha = 1 + y'^2$，所以 $d\alpha = \frac{y''}{1+y'^2} dx$；</li>
+<li><strong>两者相除</strong>：
+$$K = \frac{|d\alpha|}{ds} = \frac{\frac{|y''|}{1+y'^2} dx}{\sqrt{1+y'^2} dx} = \frac{|y''|}{(1+y'^2) \cdot \sqrt{1+y'^2}} = \frac{|y''|}{(1+y'^2)^{3/2}}$$</li>
+<li><strong>分母的 $\frac{3}{2}$ 次方怎么来的？</strong> 它就是角度变化的代价 $(1+y'^2)^1$（1次方）乘以弧长伸缩因子 $(1+y'^2)^{1/2}$（0.5次方）！</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong>【从 $x$ 视角看本题到底发生了什么？】</strong>：
+<ul>
+<li>抛物线 $y^2 = x$ 在原点 $(0,0)$ 处，切线是竖直的 $y$ 轴（倾角 $\alpha = 90^\circ$）；</li>
+<li>当 $\alpha = 90^\circ$ 时，斜率 $\tan\alpha = y' \to \infty$。这意味着以 $x$ 为投影底边的直角三角形在这个点被“压扁成了一条坚线”，投影坐标失效；</li>
+<li><strong>强行在 $x$ 视角下求极限（极限可算，但极累）</strong>：
+取上半支 $y = \sqrt{x}$：$y' = \frac{1}{2\sqrt{x}}, y'' = -\frac{1}{4x\sqrt{x}}$。
+代入公式：
+$$K = \lim_{x\to 0^+} \frac{\frac{1}{4x\sqrt{x}}}{\left(1 + \frac{1}{4x}\right)^{3/2}} = \lim_{x\to 0^+} \frac{\frac{1}{4x\sqrt{x}}}{\frac{(4x+1)^{3/2}}{8x\sqrt{x}}} = \lim_{x\to 0^+} \frac{8}{4(4x+1)^{3/2}} = \frac{2}{(0+1)^{3/2}} = 2$$
+同样能算出 $K=2$！但需要对 $\frac{\infty}{\infty}$ 式子进行繁琐的代数通分和约分；</li>
+</ul>
+</li>
+<li><strong>【反函数视角的本质对称性】</strong>：
+<ul>
+<li>把坐标纸顺时针转 90 度（对调 $x, y$ 轴），公式里的每个字母对调：$K = \frac{|x''|}{(1+x'^2)^{3/2}}$；</li>
+<li>$x=y^2$ 在 $y=0$ 处切线水平，$x'(0)=0, x''(0)=2$，直接代入得 $K = \frac{2}{(1+0)^{3/2}} = 2$。无需任何极限，一步直出！</li>
+</ul>
+</li>
+</ol>
+</li>
+<li>
+<p>🔑 <strong>一句话避坑金句</strong>：</p>
+<blockquote>
+<p><strong>“曲率本质转角率，勾股斜率拼公式；竖直切线投影死，对调轴线瞬间活；强求极限亦得二，反置坐标一步过！”</strong></p>
+</blockquote>
+</li>
+<li>
+<p>❓ <strong>追问 3（曲率圆方程中的圆心 $(x_0, y_0)$ 到底怎么确定？向左向右怎么选？）</strong>：“这个曲率圆方程中的 $x$ 和 $y$ 怎么确定？”</p>
+</li>
+<li>
+<p>🔍 <strong>数学机理定论（两步定圆心：法线定向 ＋ 凹侧怀抱）</strong>：
+圆的标准方程为 $(x - x_0)^2 + (y - y_0)^2 = R^2$。半径已算得 $R = 1/2$，确定方程的<strong>唯一卡点是找圆心 $(x_0, y_0)$</strong>：</p>
+<ol>
+<li><strong>【第一步：圆心必落在法线上（垂于切线）】</strong>：
+<ul>
+<li>在切点 $(0,0)$ 处，切线是竖直的 $y$ 轴（方程 $x=0$）；</li>
+<li>法线垂直于切线，所以<strong>法线就是 $x$ 轴（方程 $y=0$）</strong>！</li>
+<li>因为曲率圆在切点处与曲线相切，圆心必定落在法线上，所以<strong>圆心的纵坐标直接锁死：$y_0 = 0$</strong>！</li>
+</ul>
+</li>
+<li><strong>【第二步：到底向左还是向右？看“曲线怀抱”（凹侧）】</strong>：
+<ul>
+<li><strong>公理铁律</strong>：曲率圆永远长在曲线的**“凹侧”（即内侧 / 怀抱里）**！</li>
+<li>抛物线 $x = y^2$ 开口朝向正 $x$ 轴（向右），它的内凹“怀抱”朝向右边；</li>
+<li>所以曲率圆必须被抛物线抱在怀里，圆心必须从原点 $(0,0)$ 沿着法线<strong>向右（正 $x$ 方向）跨出距离 $R = 1/2$</strong>！</li>
+<li>因此横坐标：$x_0 = 0 + R = \frac{1}{2}$；</li>
+<li>圆心坐标确认为 $(\frac{1}{2}, 0)$！</li>
+</ul>
+</li>
+<li><strong>【写方程：横坐标减 $x_0$，纵坐标减 $y_0$】</strong>：
+$$(x - \frac{1}{2})^2 + (y - 0)^2 = \left(\frac{1}{2}\right)^2 \implies \left(x - \frac{1}{2}\right)^2 + y^2 = \frac{1}{4}$$</li>
+</ol>
+</li>
+<li>
+<p>🔑 <strong>一句话避坑金句</strong>：</p>
+<blockquote>
+<p><strong>“圆心必在法线上，凹侧怀中定方向；开口朝右向右跨，减去圆心等于方！”</strong></p>
+</blockquote>
+</li>
+<li>
+<p>❓ <strong>追问 4（这里为什么能直接 $+R$？和我记的代数公式为什么不一样？）</strong>：“这里是直接 $+R$ 吗？怎么和我记的公式不一样，R的表达式带进去也不对啊”</p>
+</li>
+<li>
+<p>🔍 <strong>数学机理定论（代数公式 vs 几何向量步长本质）</strong>：</p>
+<ol>
+<li><strong>为什么你记的公式带进去会错？（坐标系选错导致公式爆炸）</strong>：
+<ul>
+<li>同学记忆中的教科书公式：$\alpha = x - \frac{y'(1+y'^2)}{y''}, \beta = y + \frac{1+y'^2}{y''}$；</li>
+<li>这个公式的适用前提是：<strong>$y = y(x)$ 是以 $x$ 为自变量显式表示的函数</strong>！</li>
+<li>但本题切线是坚直的，$x=0$ 处 $y' \to \infty$。把无穷大代入教科书公式，分子分母全成无穷大（$\frac{\infty}{\infty}$ 瘫痪），根本代不进去；</li>
+</ul>
+</li>
+<li><strong>如果用反函数代数公式翻译，它到底是什么？</strong>：
+<ul>
+<li>视 $x = x(y) = y^2$ 为反函数，角色对调后：
+$$x_0 = x + \frac{1+(x')^2}{x''}, \quad y_0 = y - \frac{x'(1+(x')^2)}{x''}$$</li>
+<li>代入本题原点 $(0,0)$ 处 $x=0, y=0, x'=0, x''=2$：
+$$x_0 = 0 + \frac{1+0}{2} = \frac{1}{2}, \quad y_0 = 0 - \frac{0}{2} = 0$$
+<strong>代数公式算出的结果恰恰就是 $x_0 = 0 + \frac{1}{2}$！丝毫不差！</strong></li>
+</ul>
+</li>
+<li><strong>为什么几何上可以直接“$+R$”？（沿轴法线的终极红利）</strong>：
+<ul>
+<li>圆心的几何定义：从切点 $(x, y)$ 出发，<strong>沿着内法线方向走出一段长度为 $R$ 的路程</strong>（向量公式 $\vec{C} = \vec{P}_0 + R \cdot \vec{n}_0$）；</li>
+<li>一般情况下法线是倾斜的，圆心坐标必须按 $\cos\theta, \sin\theta$ 分配增量；</li>
+<li><strong>但在本题中，法线刚好与 $x$ 轴完全重合（水平方向）</strong>！
+在水平轴上从 $0$ 向右走距离 $R$，纵坐标纹丝不动（$y_0=0$），横坐标的变化自然就是最纯粹的数字加法：$x_0 = 0 + R = \frac{1}{2}$！</li>
+</ul>
+</li>
+</ol>
+</li>
+<li>
+<p>🔑 <strong>一句话避坑金句</strong>：</p>
+<blockquote>
+<p><strong>“法线若在轴线上，圆心直接加减 $R$；斜向法线才分解，反向公式亦等价！”</strong></p>
+</blockquote>
+</li>
+</ul>
+</div>
+  </details>
+</article>
+<article class="q-card tier-T4_EXTRA" data-tier="T4_EXTRA" id="q-REAL-2024-QA05">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">【24】</span>
+      <span class="q-title">2024年真题专项追问｜专项追问：填空题第 12 题（极值点、极值、拐点答题规范全景对照）</span>
+      <span class="q-badge">💡 专项追问 / 准错题</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="REAL-2024-QA05"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><p style="color:var(--muted);">📌 专项追问 / 考后防坑备忘笔记（点击下方折叠条展开全文）</p></div>
+  <details class="fold-panel">
+    <summary>👉 点击展开：专项追问 / 备忘完整原录</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>原错题集原标题</strong>：📌 专项追问：填空题第 12 题（极值点、极值、拐点答题规范全景对照）</p>
+</blockquote>
+<ul>
+<li>
+<p>❓ <strong>考生真实提问记录</strong>：“第十二题，这种极值点问题的填空题怎么回答，我回答的方式在规范上有问题吗？因为我记得极值点不是点，拐点是点，分别讲讲一元和多元的规范”</p>
+</li>
+<li>
+<p>🔍 <strong>数学机理定论与阅卷采分标准（一元 vs 多元答题红线）</strong>：</p>
+<ol>
+<li><strong>【考卷定性：你的作答 100% 满分，完全规范】</strong>：
+<ul>
+<li>2024 年第 12 题原题：“设 $f(x,y)=...$ 的极值点是 $\underline{\hspace{4em}}$”；</li>
+<li>官方教育部《大纲解析》与评卷标准答案明确给出：<strong>$(1, 1)$</strong>；</li>
+<li>考生在答题卡上填写 <code>(1, 1)</code> 或 <code>(x, y) = (1, 1)</code>，均属于完全等价的满分作答，<strong>实得 5 分满分，绝无任何扣分风险</strong>！</li>
+</ul>
+</li>
+<li><strong>【追根溯源：为什么你脑海中会牢记“极值点不是点，拐点是点”？】</strong>：
+<ul>
+<li>这句话是<strong>一元微积分</strong>中极度经典的铁律口诀！考生的记忆非常准确！</li>
+<li><strong>在一元函数 $y = f(x)$ 中</strong>：
+<ul>
+<li><strong>自变量</strong> $x \in \mathbb{R}$ 处于一维实数轴上。</li>
+<li><strong>极值点</strong>（Extremum Point）：数学定义为使函数在局部邻域取得极值的<strong>自变量的数值</strong>！它位于横轴上，不是平面直角坐标系中的点，答题只能写 $x = x_0$ 或直接写数值 $x_0$；若写成平面坐标 $(x_0, f(x_0))$，阅卷老师可能会认为你概念混淆！</li>
+<li><strong>极值</strong>（Extremum Value）：指<strong>因变量的函数值</strong> $y = f(x_0)$，是一个纯数值；</li>
+<li><strong>拐点</strong>（Inflection Point）：定义为曲线凹凸性发生改变的<strong>分界几何点</strong>！它位于二维平面曲线 $y=f(x)$ 上，因此<strong>必须写成二维坐标 $(x_0, f(x_0))$</strong>！在一元填空题中若只写 $x = x_0$，阅卷一律扣分！</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong>【维度跃迁：多元函数 $z = f(x,y)$ 为什么极值点“变成点”了？】</strong>：
+<ul>
+<li><strong>自变量空间维度的本质转变</strong>：
+在多元函数中，自变量本身就不再是单一标量，而是平面区域内的<strong>点 $P(x,y) \in \mathbb{R}^2$</strong>！</li>
+<li><strong>多元极值点</strong>：定义域内的自变量点 $(x_0, y_0)$。因此在多元微积分中，<strong>极值点本身就是一个二维（或多维）坐标点</strong>！答题必须写成坐标形式 $(x_0, y_0)$ 或 $(x, y) = (x_0, y_0)$；</li>
+<li><strong>多元极值</strong>：依然指因变量（函数值），即标量数值 $z_0 = f(x_0, y_0)$；</li>
+<li><strong>多元拐点</strong>：考研大纲<strong>不考、未定义</strong>多元函数的拐点（多元曲面的空间弯曲属于微分几何的主曲率/高斯曲率范畴）。</li>
+</ul>
+</li>
+</ol>
+<p>📊 <strong>一元 vs 多元【极值点 / 极值 / 拐点】考场答题规范终极对照表</strong>：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">概念</th>
+<th style="text-align:left">一元函数 $y = f(x)$（自变量是实数 $x$）</th>
+<th style="text-align:left">二元函数 $z = f(x, y)$（自变量是平面点 $(x, y)$）</th>
+<th style="text-align:left">考场正确答题示范</th>
+<th style="text-align:left">考场致命扣分避坑指南</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>极值点</strong></td>
+<td style="text-align:left"><strong>数轴上的自变量值</strong></td>
+<td style="text-align:left"><strong>平面定义域内的坐标点</strong></td>
+<td style="text-align:left">一元：$x = 1$（或直接填 $1$）<br>二元：$(1, 1)$ 或 $(x, y) = (1, 1)$</td>
+<td style="text-align:left">🔴 一元极值点<strong>千万别写坐标 $(1, 3)$</strong>，会被阅卷视为概念混淆！<br>🔴 二元极值点<strong>千万别只写 $x=1$ 或 $y=1$</strong>！必须给出两维完整坐标！</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>极值</strong></td>
+<td style="text-align:left"><strong>因变量函数值（实数）</strong></td>
+<td style="text-align:left"><strong>因变量函数值（实数）</strong></td>
+<td style="text-align:left">一元：极小值 $3$ 或 $f(1)=3$<br>二元：极小值 $5$ 或 $f(1, 1)=5$</td>
+<td style="text-align:left">🔴 问“极值是多少”时，<strong>绝对不能填自变量点</strong>！极值是数，必须代入算函数值！</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>拐点</strong></td>
+<td style="text-align:left"><strong>曲线上的二维坐标点</strong></td>
+<td style="text-align:left"><strong>考纲未定义 / 不考</strong></td>
+<td style="text-align:left">必须写成坐标：$(1, 3)$ 或 $(x_0, f(x_0))$</td>
+<td style="text-align:left">🔴 一元拐点<strong>只写 $x=1$ 必扣分</strong>！必须带上纵坐标！</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>驻点</strong></td>
+<td style="text-align:left">导数为零的点：$f'(x)=0$（仍是自变量数值）</td>
+<td style="text-align:left">一阶偏导全为零的点：$f'_x=0, f'_y=0$（仍是自变量平面点）</td>
+<td style="text-align:left">一元：$x = 2$<br>二元：$(2, 1)$</td>
+<td style="text-align:left">驻点只是极值的可疑点，必须经过充分条件验证（排除鞍点）。</td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>
+<p>🔑 <strong>一句话避坑金句</strong>：</p>
+<blockquote>
+<p><strong>“一元自变量是数，极值点填横坐标，拐点必须写坐标；多元自变量是点，极值点必写坐标，极值统统填数值！”</strong></p>
+</blockquote>
+</li>
+</ul>
+</div>
+  </details>
+</article>
+<article class="q-card tier-T4_EXTRA" data-tier="T4_EXTRA" id="q-REAL-2025-QA01">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">【25】</span>
+      <span class="q-title">2025年真题深度追问｜针对第 2 题深度追问：函数的拐点和极值点能否是同一个点？</span>
+      <span class="q-badge">💡 专项追问 / 准错题</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="REAL-2025-QA01"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><p style="color:var(--muted);">📌 专项追问 / 考后防坑备忘笔记（点击下方折叠条展开全文）</p></div>
+  <details class="fold-panel">
+    <summary>👉 点击展开：专项追问 / 备忘完整原录</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>原错题集原标题</strong>：📌 针对第 2 题深度追问：函数的拐点和极值点能否是同一个点？</p>
+</blockquote>
+<ul>
+<li>❓ <strong>考生真实提问记录</strong>：“函数的拐点和极值点不可能是同一个点，这句话对吗？”</li>
+<li>🔍 <strong>数学/机理定论</strong>：
+<strong>这句话是错的（表述过于绝对，命题不成立）！</strong><br />
+准确结论必须严格区分函数是否光滑（可导）：
+<ol>
+<li><strong>若函数在点 $x_0$ 处可导（或存在切线）</strong>：极值点与拐点<strong>绝对不可能重合</strong>！</li>
+<li><strong>若函数在点 $x_0$ 处不可导（如尖点、分段点）</strong>：同一个点<strong>完全可以既是极值点，又是曲线的拐点</strong>！</li>
+</ol>
+</li>
+<li>⚡ <strong>考场正确操作与正反例对比</strong>：
+<ul>
+<li><strong>为什么可导点不可能重合？</strong><br />
+若 $x_0$ 是可导极值点，由费马引理 $f'(x_0) = 0$，切线为水平线 $y = f(x_0)$，曲线在邻域内全部位于切线的同一侧（同大或同小）；但若 $(x_0, f(x_0))$ 是拐点，切线必须<strong>穿过曲线</strong>（一侧高于切线，一侧低于切线）。两者在几何上完全矛盾，绝不可能共存！高阶导数判别法亦说明：极值的首个非零导为偶数阶，拐点首个非零导为奇数阶。</li>
+<li><strong>经典不可导反例（既是极小值点又是拐点）</strong>：<br />
+构造分段连续函数：
+$$f(x) = \begin{cases} x^2, &amp; x \le 0 \\ \sqrt{x}, &amp; x &gt; 0 \end{cases}$$
+① <strong>极值性</strong>：$f(0)=0$。当 $x &lt; 0$ 时 $f(x)=x^2 &gt; 0$；当 $x &gt; 0$ 时 $f(x)=\sqrt{x} &gt; 0$。在原点去心邻域内恒有 $f(x) &gt; f(0)$，所以 $x=0$ 是严格<strong>极小值点</strong>！<br />
+② <strong>拐点性</strong>：$x &lt; 0$ 时 $f''(x) = 2 &gt; 0$（曲线向上凹）；$x &gt; 0$ 时 $f''(x) = -\frac{1}{4}x^{-3/2} &lt; 0$（曲线向上凸）。原点左右凹凸性严格相反，且函数在原点连续，根据同济教材官方定义，$(0,0)$ 是实打实的<strong>曲线拐点</strong>！</li>
+<li><strong>概念形式细节（考场答题严谨度）</strong>：<br />
+严格来说，“极值点”是一个数 $x_0$（横坐标），“拐点”是一个平面坐标点 $(x_0, y_0)$。</li>
+</ul>
+</li>
+<li>🔑 <strong>一句话避坑金句</strong>：
+<blockquote>
+<p><strong>可导光滑不共戴天，尖点折线两者皆全；判断正误看清条件，不提可导必定有诈！</strong></p>
+</blockquote>
+</li>
+</ul>
+</div>
+  </details>
+</article>
+<article class="q-card tier-T4_EXTRA" data-tier="T4_EXTRA" id="q-REAL-2025-QA02">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">【26】</span>
+      <span class="q-title">2025年真题深度追问｜针对第 2 题深度追问二：在无定义或不连续的点，可能是拐点或极值点吗？</span>
+      <span class="q-badge">💡 专项追问 / 准错题</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="REAL-2025-QA02"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><p style="color:var(--muted);">📌 专项追问 / 考后防坑备忘笔记（点击下方折叠条展开全文）</p></div>
+  <details class="fold-panel">
+    <summary>👉 点击展开：专项追问 / 备忘完整原录</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>原错题集原标题</strong>：📌 针对第 2 题深度追问二：在无定义或不连续的点，可能是拐点或极值点吗？</p>
+</blockquote>
+<ul>
+<li>❓ <strong>考生真实提问记录</strong>：“在无定义的点可能是拐点或者极值点吗？在不连续的点呢？”</li>
+<li>🔍 <strong>数学/机理定论</strong>：
+必须分清楚“无定义”和“不连续（有定义但间断）”两类情况：
+<ol>
+<li><strong>在无定义的点</strong>：<strong>绝对不可能是极值点，也绝对不可能是拐点！</strong>（双否定）
+<ul>
+<li><strong>极值</strong>：没有 $f(x_0)$，根本无法在邻域内与周围比大小；</li>
+<li><strong>拐点</strong>：曲线上根本不存在点 $(x_0, f(x_0))$，直接一票否决。</li>
+</ul>
+</li>
+<li><strong>在不连续的点（间断点，但有定义）</strong>：
+<ul>
+<li><strong>极值点</strong>：<strong>完全可以！</strong>（极值只看“局部比大小”，定义不要求连续性！孤立下沉点即极小值，孤立拔高点即极大值）</li>
+<li><strong>拐点</strong>：<strong>绝对不可以！</strong>（同济教材与考纲官方定义铁律：拐点的前提大前提是<strong>曲线在该点处连续</strong>！断开的点绝不能叫拐点）</li>
+</ul>
+</li>
+</ol>
+</li>
+<li>⚡ <strong>考场经典正反例</strong>：
+<ul>
+<li><strong>无定义非极值非拐点</strong>：$y = \frac{1}{x}$，在 $x=0$ 左右凹凸性改变，但 $x=0$ 无定义，$(0,0)$ 绝非拐点；$y = -\frac{1}{x^2}$，两侧皆趋于 $-\infty$，但 $x=0$ 无定义，绝非极大值点。</li>
+<li><strong>不连续极值点反例</strong>：$f(x) = \begin{cases} x^2, &amp; x \neq 0 \\ -1, &amp; x = 0 \end{cases}$。$f(0)=-1$，而去心邻域内恒有 $f(x)=x^2 &gt; 0 &gt; -1 = f(0)$，故 $x=0$ 是实打实的严格极小值点！</li>
+<li><strong>不连续非拐点反例</strong>：$f(x) = \begin{cases} -x^2, &amp; x &lt; 0 \\ 1 + x^2, &amp; x \ge 0 \end{cases}$。左凸右凹，二阶导变号，但 $x=0$ 处发生跳跃间断，$(0,1)$ 绝非拐点！</li>
+</ul>
+</li>
+<li>🔑 <strong>一句话避坑金句</strong>：
+<blockquote>
+<p><strong>无定义万事皆休（非极非拐）；极值只管比大小（不连续也能成极值）；拐点必须连成线（不连续一票否决）！</strong></p>
+</blockquote>
+</li>
+</ul>
+</div>
+  </details>
+</article>
+<article class="q-card tier-T4_EXTRA" data-tier="T4_EXTRA" id="q-REAL-2025-QA04">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">【27】</span>
+      <span class="q-title">2025年真题深度追问｜针对第 7 题深度追问：绝对值极限证明细节与【$f$ 可导 $\implies |f|$ 可导】充要条件</span>
+      <span class="q-badge">💡 专项追问 / 准错题</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="REAL-2025-QA04"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><p style="color:var(--muted);">📌 专项追问 / 考后防坑备忘笔记（点击下方折叠条展开全文）</p></div>
+  <details class="fold-panel">
+    <summary>👉 点击展开：专项追问 / 备忘完整原录</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>原错题集原标题</strong>：📌 针对第 7 题深度追问：绝对值极限证明细节与【$f$ 可导 $\implies |f|$ 可导】充要条件</p>
+</blockquote>
+<ul>
+<li>❓ <strong>考生真实提问记录</strong>：“$\lim_{x\to 0}\left|\frac{f(x)}{x}\right| = \lim_{x\to 0}\frac{|f(x)|}{|x|} = 0$ 是怎么出现的，为什么分母直接打上绝对值，为什么绝对值可以直接去掉？什么时候 $f$ 可导可以推出 $f$ 的绝对值可导？”</li>
+<li>🔍 <strong>数学/机理定论</strong>：
+<ol>
+<li><strong>分母绝对值是怎么来的</strong>：已知条件是 $\lim_{x\to 0}\frac{|f(x)|}{x} = 0$。根据实数极限性质，若变量 $u \to 0$，则其绝对值必然 $|u| \to 0$。对原分式整体取绝对值：$\left|\frac{|f(x)|}{x}\right| = \frac{||f(x)||}{(|x|)} = \frac{|f(x)|}{|x|} \to |0| = 0$。这是整体取模后的自然展开，并非主观无端给分母加绝对值。</li>
+<li><strong>为什么极限等于 0 时绝对值可以直接脱掉</strong>：根据实数绝对值不等式：$-|g(x)| \le g(x) \le |g(x)|$。当两头皆趋向于 0 时（$-0 = +0 = 0$），由<strong>夹逼定理（三明治定理）</strong>，中间的 $g(x)$ 被死死夹住，必然 $\lim g(x) = 0$！<strong>充要定理：$\lim g(x) = 0 \iff \lim |g(x)| = 0$</strong>（唯独极限为 0 时可以直接脱，非零极限不可乱脱）。</li>
+<li><strong>什么时候 $f$ 可导 $\implies |f|$ 可导？</strong><br />
+充要条件是：<strong>$f(x_0) \neq 0$ 或 $f'(x_0) = 0$</strong>！
+<ul>
+<li>若 $f(x_0) \neq 0$：由连续保号性，邻域内符号不变，直接脱绝对值 $|f| = \pm f$，处处光滑可导；</li>
+<li>若 $f(x_0) = 0$ 且 $f'(x_0) = 0$：切线水平贴着轴，翻折后左右导数皆为 0（$-0 = +0 = 0$），圆滑过渡，依然可导；</li>
+<li><strong>唯一不可导的反例</strong>：零点且斜穿轴（$f(x_0) = 0$ 且 $f'(x_0) \neq 0$），翻折后必然形成左右导数相反的尖角（如 $f(x)=x \implies |x|$ 在原点不可导）。</li>
+</ul>
+</li>
+</ol>
+</li>
+<li>🔑 <strong>一句话避坑金句</strong>：
+<blockquote>
+<p><strong>极限为零脱绝对（夹逼定理两头锁）；水平相切与非零，$f$ 导 $|f|$ 导必然妥！</strong></p>
+</blockquote>
+</li>
+</ul>
+<h5>📌 针对物理应用深度追问：考研数学二到底考不考“转动惯量”？试卷会不会给公式？</h5>
+<ul>
+<li>❓ <strong>考生真实提问记录</strong>：“转动惯量这个知识点是我的盲区，考研有没有给公式直接考过吗？”</li>
+<li>🔍 <strong>考研大纲与真题命题事实定论</strong>：
+<ol>
+<li><strong>试卷会不会给公式？</strong><br />
+<strong>绝对不会给！零概率！</strong> 考研数学所有几何、物理题目，试卷上绝不会附赠任何物理公式，全凭考生自主建模列式。</li>
+<li><strong>数学二历年真题到底考过没有？</strong><br />
+<strong>从 1987 年全国统考至今 38 年，数学二真题从未考过哪怕一次“转动惯量”！一次都没有！</strong><br />
+在教育部最新《数学考试大纲》中，物理应用明文要求为：<strong>功、引力、压力、质心</strong>。转动惯量仅在数学一偶尔涉及（如二重、三重积分求旋转体转动惯量），数学二历年真题从来没有出现过计算转动惯量的真题。</li>
+<li><strong>即使考到了，如何 10 秒彻底拿下（秒破盲区）？</strong><br />
+转动惯量一点都不神秘，物理本质就是**“转动版的质量”**（动能 $\frac{1}{2}mv^2 = \frac{1}{2}m(\omega r)^2 = \frac{1}{2}(mr^2)\omega^2$）：
+$$\text{微元定义：} dI = r^2 dm = r^2 \rho(x) dx$$
+细杆 $[a,b]$ 绕原点转，半径 $r = x$，微元即 $x^2 \rho(x)dx$。<br />
+<strong>它和算总质量 $\int \rho(x)dx$ 相比，仅仅是里面多乘了一个距离平方 $x^2$ 而言！</strong></li>
+<li><strong>数二真正该盯死的物理三大天王</strong>：<br />
+① <strong>变力做功</strong>（引力投影、弹簧、抽水提升）；<br />
+② <strong>液体静压力</strong>（垂直水坝横切片）；<br />
+③ <strong>形心与质心坐标</strong>（平面薄板与巴普斯定理）。</li>
+</ol>
+</li>
+<li>🔑 <strong>一句话避坑金句</strong>：
+<blockquote>
+<p><strong>数二考功压质心，转动惯量三十八年未曾临；半径平方乘质量，遇上一眼秒平心！</strong></p>
+</blockquote>
+</li>
+</ul>
+<hr />
+<h5>📌 针对线性代数深度追问：副对角线公式大全 ＆ 主副对角线全景对照（彻底终结混淆）</h5>
+<ul>
+<li>❓ <strong>考生真实提问记录</strong>：“给我讲讲副对角线上的公式大全，我感觉我很容易记混，和主对角线对比一下”</li>
+<li>🔍 <strong>数学机理定论与四大对照体系</strong>：
+<ol>
+<li><strong>符号因子的底层几何来源（为什么副对角线总多正负号？）</strong>：
+<ul>
+<li><strong>主对角线（从左上到右下）</strong>：列标排列是自然序 $(1, 2, \dots, n)$，逆序数为 0，符号永远为 $+1$；</li>
+<li><strong>副对角线（从右上到左下）</strong>：列标排列是完全倒序 $(n, n-1, \dots, 2, 1)$，其逆序数为 $\tau = \frac{n(n-1)}{2}$，因此符号因子永远为 <strong>$(-1)^{\frac{n(n-1)}{2}}$</strong>！</li>
+<li><strong>考场速算正负号口诀</strong>：“两负两正循环走”：
+<ul>
+<li>$n=2 \implies (-1)^1 = -1$（负）</li>
+<li>$n=3 \implies (-1)^3 = -1$（负）</li>
+<li>$n=4 \implies (-1)^6 = +1$（正）</li>
+<li>$n=5 \implies (-1)^{10} = +1$（正）</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong>数值副对角线行列式</strong>：
+$$\begin{vmatrix} &amp; &amp; &amp; c_1 \\ &amp; &amp; c_2 &amp; \\ &amp; \dots &amp; &amp; \\ c_n &amp; &amp; &amp; \end{vmatrix} = (-1)^{\frac{n(n-1)}{2}} c_1 c_2 \dots c_n$$
+主对角线无符号直接相乘；副对角线必须乘上 $(-1)^{\frac{n(n-1)}{2}}$。</li>
+<li><strong>分块准副对角矩阵的行列式（拉普拉斯定理）</strong>：
+$$\begin{vmatrix} O &amp; A_{m \times m} \\ B_{n \times n} &amp; O \end{vmatrix} = (-1)^{mn} |A| |B|$$
+<ul>
+<li>⚠️ <strong>切记易混点</strong>：分块副对角符号是 <strong>$(-1)^{mn}$</strong>（$A$ 的阶数乘 $B$ 的阶数），而不是 $\frac{n(n-1)}{2}$！因为是 $n$ 行跨过 $m$ 行，进行了 $mn$ 次相邻行交换！</li>
+</ul>
+</li>
+<li><strong>纯副对角矩阵的求逆（位置翻转倒数律）</strong>：
+<ul>
+<li>主对角阵求逆：$\operatorname{diag}(a_1, a_2, \dots, a_n)^{-1} = \operatorname{diag}\left(\frac{1}{a_1}, \frac{1}{a_2}, \dots, \frac{1}{a_n}\right)$（位置不变，元素各自取倒数）；</li>
+<li>副对角阵求逆：<strong>元素取倒数，且位置首尾镜像翻转颠倒</strong>！
+$$\begin{pmatrix} &amp; &amp; &amp; a_1 \\ &amp; &amp; a_2 &amp; \\ &amp; \dots &amp; &amp; \\ a_n &amp; &amp; &amp; \end{pmatrix}^{-1} = \begin{pmatrix} &amp; &amp; &amp; \frac{1}{a_n} \\ &amp; &amp; \dots &amp; \\ &amp; \frac{1}{a_2} &amp; &amp; \\ \frac{1}{a_1} &amp; &amp; &amp; \end{pmatrix}$$
+（右上角的 $a_1$ 跑到左下角变成 $\frac{1}{a_1}$；左下角的 $a_n$ 跑到右上角变成 $\frac{1}{a_n}$）。</li>
+</ul>
+</li>
+<li><strong>分块副对角矩阵的求逆（交叉对调求逆律）</strong>：
+$$\begin{pmatrix} O &amp; A \\ B &amp; O \end{pmatrix}^{-1} = \begin{pmatrix} O &amp; B^{-1} \\ A^{-1} &amp; O \end{pmatrix}$$
+<ul>
+<li>乘积验证：$\begin{pmatrix} O &amp; A \\ B &amp; O \end{pmatrix} \begin{pmatrix} O &amp; B^{-1} \\ A^{-1} &amp; O \end{pmatrix} = \begin{pmatrix} A A^{-1} &amp; O \\ O &amp; B B^{-1} \end{pmatrix} = \begin{pmatrix} I &amp; O \\ O &amp; I \end{pmatrix}$，严丝合缝，绝无额外负号！</li>
+</ul>
+</li>
+</ol>
+</li>
+<li>🔑 <strong>一句话避坑金句</strong>：
+<blockquote>
+<p><strong>副对行列负负正正看逆序，分块拉氏负一 $mn$ 次方移；求逆分块对角互换位，纯副元素颠倒取倒奇！</strong></p>
+</blockquote>
+</li>
+</ul>
+<hr />
+<h5>📌 针对线性代数深度追问：矩阵秩与分块矩阵秩的不等式大全（六大家族通透全景）</h5>
+<ul>
+<li>❓ <strong>考生真实提问记录</strong>：“给我讲讲这个不等式大全（根据分块矩阵秩的基本不等式）”</li>
+<li>🔍 <strong>数学第一性原理与六大不等式家族体系</strong>：
+<ol>
+<li><strong>第一家族：分块拼接（行拼 / 列拼）基本不等式</strong>：
+<ul>
+<li><strong>列拼接（同行矩阵）</strong>：$\max\{r(A), r(B)\} \le r(A, B) \le r(A) + r(B)$；
+<ul>
+<li>下界逻辑：多了列向量，线性无关组容量绝不可能比单个子块少；</li>
+<li>上界逻辑：$(A, B)$ 的列空间是两子块列空间的和空间 $\operatorname{Col}(A) + \operatorname{Col}(B)$，维数 $\le \dim \operatorname{Col}(A) + \dim \operatorname{Col}(B)$。当且仅当两列空间为直和（交集为零向量）时取等号。</li>
+</ul>
+</li>
+<li><strong>行拼接（同列矩阵）</strong>：$\max\{r(A), r(C)\} \le r\begin{pmatrix} A \\ C \end{pmatrix} \le r(A) + r(C)$；
+<ul>
+<li>Q10 中利用此不等式锁死上限：$r\begin{pmatrix} ABA \\ BAB \end{pmatrix} \le r(ABA) + r(BAB) \le 2 r(BA) \le 2 &lt; 3$。</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong>第二家族：矩阵加法（和的秩）不等式</strong>：
+$$|r(A) - r(B)| \le r(A \pm B) \le r(A) + r(B)$$
+<ul>
+<li>本质：$A+B$ 的每一列都是 $(A, B)$ 的线性组合，即 $\operatorname{Col}(A+B) \subseteq \operatorname{Col}(A, B)$，故 $r(A+B) \le r(A, B) \le r(A) + r(B)$。</li>
+</ul>
+</li>
+<li><strong>第三家族：矩阵乘法（乘积的秩与因子压制律）</strong>：
+$$r(AB) \le \min\{r(A), r(B)\}$$
+<ul>
+<li>本质：矩阵乘法是空间投影压缩器，秩只能降不能升。中间任何因子不满秩，整体必不满秩。</li>
+<li>推广：$r(P A Q) = r(A)$（$P, Q$ 可逆，可逆矩阵不改变秩）。</li>
+</ul>
+</li>
+<li><strong>第四家族：西尔维斯特（Sylvester）秩不等式（乘积的下界）</strong>：
+设 $A_{m \times n}, B_{n \times s}$（中间对接维数为 $n$）：
+$$r(AB) \ge r(A) + r(B) - n$$
+<ul>
+<li><strong>黄金特例（零乘积定理）</strong>：若 $AB = O$，则 $r(AB) = 0 \implies r(A) + r(B) \le n$（考研证明题最高频神器！）。</li>
+</ul>
+</li>
+<li><strong>第五家族：分块准对角矩阵的秩公式（带等号与带伴随项）</strong>：
+<ul>
+<li><strong>纯准对角分块（严格等号）</strong>：$r\begin{pmatrix} A &amp; O \\ O &amp; B \end{pmatrix} = r\begin{pmatrix} O &amp; A \\ B &amp; O \end{pmatrix} = r(A) + r(B)$；</li>
+<li><strong>带交叉非零项的分块（考研高频陷阱）</strong>：
+$$r\begin{pmatrix} A &amp; C \\ O &amp; B \end{pmatrix} \ge r(A) + r(B), \quad r\begin{pmatrix} C &amp; A \\ B &amp; O \end{pmatrix} \ge r(A) + r(B)$$
+<ul>
+<li>⚠️ <strong>切记易错</strong>：行列式展开与 $C$ 无关（$\det = |A||B|$），但<strong>矩阵的秩会被非零块 $C$ 撑大或维持</strong>，绝对不等于，必须是 $\ge$！</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong>第六家族：弗罗贝尼乌斯（Frobenius）三乘积不等式</strong>：
+$$r(ABC) \ge r(AB) + r(BC) - r(B)$$
+<ul>
+<li>（当 $B = I_n$ 时，直接退化为西尔维斯特不等式）。</li>
+</ul>
+</li>
+</ol>
+</li>
+<li>🔑 <strong>一句话避坑金句</strong>：
+<blockquote>
+<p><strong>行拼列拼加法上界和相加，乘积压缩不超因子任何家；西氏乘积两相加减中间项，分块零块两对角秩为和！</strong></p>
+</blockquote>
+</li>
+</ul>
+</div>
+  </details>
+</article>
+<article class="q-card tier-T4_EXTRA" data-tier="T4_EXTRA" id="q-CY24-M3-EXTRA01">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">【28】</span>
+      <span class="q-title">2024超越模拟三（草稿严密性备忘）｜三、已做对题目的草稿严密性备忘（大题防扣分）</span>
+      <span class="q-badge">💡 专项追问 / 准错题</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="CY24-M3-EXTRA01"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><p style="color:var(--muted);">📌 专项追问 / 考后防坑备忘笔记（点击下方折叠条展开全文）</p></div>
+  <details class="fold-panel">
+    <summary>👉 点击展开：专项追问 / 备忘完整原录</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>原错题集原标题</strong>：⚠️ 三、已做对题目的草稿严密性备忘（大题防扣分）</p>
+</blockquote>
+<ol>
+<li><strong>Q1（选 B ✅）</strong>：写 $\lim_{x\to+\infty}\frac{f(x)}{x}=0$ 只是斜率为 $0$，<strong>不能凭它直接说有水平渐近线 $y=0$</strong>（比如 $y=\sqrt{x}$）；真正要写的是当 $x&gt;2$ 时 $f(x)\equiv 0$ 故 $\lim_{x\to+\infty}f(x)=0$。另外 $x\to 0^-$ 时，取整不等式同乘 $x&lt;0$ 记得翻转不等号方向。</li>
+<li><strong>Q6（选 B ✅）</strong>：草稿只写了 $f'_x(0,0)=f'_y(0,0)=0$，未把<strong>连续性夹逼步骤</strong>写出（二元函数偏导存在推不出连续，考场大题/严格推导必须补 $\left|\frac{bx^2y}{x^2+y^2}\right|\le\frac{|bx|}{2}\to 0$）。</li>
+</ol>
+</div>
+  </details>
+</article><h2 class="tier-heading" id="sec-SUPP"><span>🌟 精选高质量补充模拟题（迁移检验）</span><span class="q-badge">5 题</span></h2>
+<article class="q-card tier-SUPP" data-tier="SUPP" id="q-T02-SUPP-01">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">补充 1</span>
+      <span class="q-title">精选模拟题 1（出处：李林六套卷）</span>
+      <span class="q-badge">🌟 精选补充模拟题</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="T02-SUPP-01"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><p>设 $f(x)$ 满足 $f(0)=0$，则 $f'(0)$ 存在的充分必要条件是（　　）。</p>
+<p>(A) $\lim_{x\to 0}\dfrac{f(2x)-f(x)}{x}$ 存在<br />
+(B) $\lim_{x\to 0}\dfrac{f(x)-f(-x)}{2x}$ 存在<br />
+(C) $\lim_{x\to 0}\dfrac{f(e^x-1)}{x}$ 存在<br />
+(D) $\lim_{x\to 0}\dfrac{|f(x)|}{x}$ 存在</p>
+</div>
+  <details class="fold-panel">
+    <summary>👉 闭卷试做后，点击展开：标准答案、完整解析与名师避坑提醒</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>完整考点标题</strong>：🌟 补充题 1：导数定义的充要条件与四大经典陷阱（出处：李林六套卷）</p>
+</blockquote>
+<blockquote>
+<p><strong>入选理由</strong>：一题集齐“双动点不稳、对称差分抵消、脱壳广义定义等价、绝对值仅充分不必要”四大导数定义经典陷阱，直击一元微分概念题最高频失分点。</p>
+</blockquote>
+<p><strong>【标准答案】</strong>：(C)</p>
+<p><strong>【详细解析】</strong>：</p>
+<ol>
+<li>
+<p><strong>验证 (C) 为充要条件</strong>：
+令 $u=e^x-1$，当 $x\to 0$ 时，$u\to 0$ 且 $u$ 与 $x$ 是一一对应（严格单调递增的双射，能从 $0$ 的左右两侧趋近于 $0$），同时 $\lim_{x\to 0}\frac{e^x-1}{x}=1\neq 0$。</p>
+<ul>
+<li><strong>必要性</strong>：若 $f'(0)$ 存在，则由 $f(0)=0$ 得
+$$\lim_{x\to 0}\frac{f(e^x-1)}{x}=\lim_{x\to 0}\frac{f(e^x-1)-f(0)}{e^x-1}\cdot\frac{e^x-1}{x}=f'(0)\cdot 1=f'(0),$$
+故极限存在。</li>
+<li><strong>充分性</strong>：若 $\lim_{x\to 0}\frac{f(e^x-1)}{x}$ 存在，记为 $A$，令 $u=e^x-1\iff x=\ln(1+u)$，则
+$$\lim_{u\to 0}\frac{f(u)-f(0)}{u}=\lim_{x\to 0}\frac{f(e^x-1)}{e^x-1}=\lim_{x\to 0}\frac{f(e^x-1)}{x}\cdot\frac{x}{e^x-1}=A\cdot 1=A,$$
+即 $f'(0)=A$ 存在。故 (C) 正确。</li>
+</ul>
+</li>
+<li>
+<p><strong>逐项拆解 (A)、(B)、(D) 的陷阱</strong>：</p>
+<ul>
+<li><strong>选项 (A)（双动点陷阱，仅必要不充分）</strong>：分子未锚定定点 $f(0)$。取反例
+$$f(x)=\begin{cases}1, &amp; x\neq 0,\\ 0, &amp; x=0,\end{cases}$$
+则 $f(x)$ 在 $x=0$ 处不连续从而不可导，但 $\lim_{x\to 0}\frac{f(2x)-f(x)}{x}=\lim_{x\to 0}\frac{1-1}{x}=0$ 存在。</li>
+<li><strong>选项 (B)（对称差分陷阱，仅必要不充分）</strong>：即使拆成
+$$\lim_{x\to 0}\frac{f(x)-f(-x)}{2x}=\lim_{x\to 0}\left[\frac{f(x)-f(0)}{x}\cdot\frac{1}{2}+\frac{f(-x)-f(0)}{-x}\cdot\frac{1}{2}\right],$$
+整体极限存在并不能推得两项各自极限存在。取反例 $f(x)=|x|$，在 $x=0$ 处不可导，但 $\lim_{x\to 0}\frac{|x|-|{-x}|}{2x}=0$ 存在。</li>
+<li><strong>选项 (D)（加绝对值陷阱，仅充分不必要）</strong>：
+<ul>
+<li><strong>充分性成立</strong>：若 $\lim_{x\to 0}\frac{|f(x)|}{x}$ 存在，则 $\lim_{x\to 0}\left|\frac{f(x)}{x}\right|$ 也存在。分别取左右极限：
+$$\lim_{x\to 0^-}\frac{|f(x)|}{x}=-\lim_{x\to 0^-}\left|\frac{f(x)}{x}\right|=-\lim_{x\to 0}\left|\frac{f(x)}{x}\right|,\qquad \lim_{x\to 0^+}\frac{|f(x)|}{x}=\lim_{x\to 0^+}\left|\frac{f(x)}{x}\right|=\lim_{x\to 0}\left|\frac{f(x)}{x}\right|.$$
+由双侧极限存在得 $-\lim_{x\to 0}\left|\frac{f(x)}{x}\right|=\lim_{x\to 0}\left|\frac{f(x)}{x}\right|$，故 $\lim_{x\to 0}\left|\frac{f(x)}{x}\right|=0\implies \lim_{x\to 0}\frac{f(x)-f(0)}{x}=0$，即 $f'(0)=0$ 存在。</li>
+<li><strong>必要性不成立</strong>：取反例 $f(x)=x$，满足 $f(0)=0$ 且 $f'(0)=1$ 存在，但 $\lim_{x\to 0}\frac{|f(x)|}{x}=\lim_{x\to 0}\frac{|x|}{x}$ 左右极限分别为 $1$ 和 $-1$，极限不存在！</li>
+</ul>
+</li>
+</ul>
+</li>
+</ol>
+<p><strong>【名师避坑提醒】</strong>：</p>
+<ol>
+<li><strong>广义导数定义三要素（一动一定 + 双向保号 + 同阶等价）</strong>：判断 $\lim_{x\to 0}\frac{f(\varphi(x))-f(0)}{x}$ 能否等价于 $f'(0)$，必须核查 $\varphi(x)\to 0$ 时能否<strong>同时从正负两侧取遍 $0$ 的去心邻域</strong>（例如把 $e^x-1$ 换成 $x^2$ 或 $1-\cos x$ 就只能反映右导数！）。</li>
+<li>选项 (D) 是极高阶的易错选项：$\lim_{x\to 0}\frac{|f(x)|}{x}$ 存在等价于 <strong>$f'(0)$ 存在且 $f'(0)=0$</strong>，它比“$f'(0)$ 存在”条件更强（充分不必要）。</li>
+</ol>
+</div>
+  </details>
+</article>
+<article class="q-card tier-SUPP" data-tier="SUPP" id="q-T02-SUPP-02">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">补充 2</span>
+      <span class="q-title">精选模拟题 2（出处：李擂八套卷）</span>
+      <span class="q-badge">🌟 精选补充模拟题</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="T02-SUPP-02"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><p>设函数 $y=f(x)$ 由参数方程
+$$\begin{cases}
+x=\arctan t,\\
+e^y+y+\displaystyle\int_{0}^{y-t}\cos u^2\,\mathrm{d}u=\cos t
+\end{cases}$$
+确定，则 $\left.\dfrac{\mathrm{d}^2 y}{\mathrm{d}x^2}\right|_{x=0}=$ ______。</p>
+</div>
+  <details class="fold-panel">
+    <summary>👉 闭卷试做后，点击展开：标准答案、完整解析与名师避坑提醒</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>完整考点标题</strong>：🌟 补充题 2：参数方程、隐函数与变限积分综合求二阶导（出处：李擂八套卷）</p>
+</blockquote>
+<blockquote>
+<p><strong>入选理由</strong>：一道填空题串联“参数方程求二阶导公式 + 隐函数连续求导 + 含参变限积分求导”三大计算核心，专治二阶导漏除 $x'(t)$ 及变限积分复合求导漏乘内层导数的计算失误。</p>
+</blockquote>
+<p><strong>【标准答案】</strong>：$-\dfrac{10}{27}$</p>
+<p><strong>【详细解析】</strong>：</p>
+<ol>
+<li>
+<p><strong>先推导参数方程的二阶导数公式并化简</strong>：
+由 $x=\arctan t$ 得 $x'(t)=\dfrac{1}{1+t^2}$。于是
+$$\frac{\mathrm{d}y}{\mathrm{d}x}=\frac{y'(t)}{x'(t)}=y'(t)(1+t^2).$$
+两边再对 $x$ 求导（切记对 $t$ 求导后还要除以 $x'(t)$）：
+$$\frac{\mathrm{d}^2 y}{\mathrm{d}x^2}=\frac{\dfrac{\mathrm{d}}{\mathrm{d}t}\!\left[y'(t)(1+t^2)\right]}{x'(t)}=\frac{y''(t)(1+t^2)+2t\,y'(t)}{\dfrac{1}{1+t^2}}=\left[y''(t)(1+t^2)+2t\,y'(t)\right](1+t^2).$$
+当 $x=0$ 时，由 $\arctan t=0$ 得 $t=0$，代入上式瞬间化简为
+$$\left.\frac{\mathrm{d}^2 y}{\mathrm{d}x^2}\right|_{x=0}=\left.\left[y''(t)(1+t^2)+2t\,y'(t)\right](1+t^2)\right|_{t=0}=y''(0).$$</p>
+</li>
+<li>
+<p><strong>隐函数求导依次求出 $y(0)$、$y'(0)$、$y''(0)$</strong>：</p>
+<ul>
+<li><strong>求 $y(0)$</strong>：将 $t=0$ 代入隐式方程，得
+$$e^y+y+\int_{0}^{y}\cos u^2\,\mathrm{d}u=1.$$
+观察到 $y=0$ 满足方程，且在 $y=0$ 附近左侧导数为 $e^y+1+\cos y^2&gt;0$，故 $y(0)=0$。</li>
+<li><strong>求 $y'(0)$</strong>：在方程 $e^y+y+\int_{0}^{y-t}\cos u^2\,\mathrm{d}u=\cos t$ 两边同时对 $t$ 求导（注意上限 $y-t$ 是 $t$ 的函数，需链式求导）：
+$$e^y y'+y'+\cos\big((y-t)^2\big)\cdot(y'-1)=-\sin t.\qquad ①$$
+将 $t=0, y=0$ 代入 ① 式得
+$$y'+y'+1\cdot(y'-1)=0\implies 3y'(0)-1=0\implies y'(0)=\frac{1}{3}.$$</li>
+<li><strong>求 $y''(0)$</strong>：对 ① 式两边再同时对 $t$ 求导：
+$$e^y(y')^2+e^y y''+y''+y''\cos\big((y-t)^2\big)-\sin\big((y-t)^2\big)\cdot 2(y-t)(y'-1)^2=-\cos t.\qquad ②$$
+将 $t=0, y=0, y'(0)=\frac{1}{3}$ 代入 ② 式（注意 $\sin 0=0$，$\cos 0=1$，最繁杂的项直接归零！）：
+$$1\cdot\left(\frac{1}{3}\right)^2+y''(0)+y''(0)+y''(0)\cdot 1-0=-1\implies 3y''(0)=-1-\frac{1}{9}=-\frac{10}{9},$$
+解得 $y''(0)=-\dfrac{10}{27}$。</li>
+</ul>
+<p>因此，$\left.\dfrac{\mathrm{d}^2 y}{\mathrm{d}x^2}\right|_{x=0}=y''(0)=-\dfrac{10}{27}$。</p>
+</li>
+</ol>
+<p><strong>【名师避坑提醒】</strong>：</p>
+<ol>
+<li><strong>参数方程求二阶导第一铁律</strong>：$\frac{\mathrm{d}^2 y}{\mathrm{d}x^2}=\frac{\mathrm{d}}{\mathrm{d}t}\left(\frac{\mathrm{d}y}{\mathrm{d}x}\right)\cdot\frac{1}{x'(t)}$，切忌误算成 $\frac{y''(t)}{x''(t)}$！</li>
+<li><strong>先代点再求导会出错，先求导再代点是王道</strong>：只在求完导后的方程中代入 $t=0, y=0$，千万不要在求二阶导之前把 $t=0$ 代进 ① 式里。</li>
+</ol>
+</div>
+  </details>
+</article>
+<article class="q-card tier-SUPP" data-tier="SUPP" id="q-T02-SUPP-03">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">补充 3</span>
+      <span class="q-title">精选模拟题 3（出处：汤家凤八套卷）</span>
+      <span class="q-badge">🌟 精选补充模拟题</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="T02-SUPP-03"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><p>设函数 $f(x)$ 二阶可导且 $\lim_{x\to 0}\dfrac{f(x)-x}{x^2}=-2$，令 $g(x)=|f(x)|$，则下列结论正确的是（　　）。</p>
+<p>(A) $x=0$ 不是函数 $g(x)$ 的极值点，$(0,g(0))$ 也不是曲线 $y=g(x)$ 的拐点<br />
+(B) $x=0$ 不是函数 $g(x)$ 的极值点，$(0,g(0))$ 是曲线 $y=g(x)$ 的拐点<br />
+(C) $x=0$ 是函数 $g(x)$ 的极值点，$(0,g(0))$ 不是曲线 $y=g(x)$ 的拐点<br />
+(D) $x=0$ 是函数 $g(x)$ 的极值点，$(0,g(0))$ 也是曲线 $y=g(x)$ 的拐点</p>
+</div>
+  <details class="fold-panel">
+    <summary>👉 闭卷试做后，点击展开：标准答案、完整解析与名师避坑提醒</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>完整考点标题</strong>：🌟 补充题 3：极限挖信息与定义法判断不可导点处的极值点兼拐点（出处：汤家凤八套卷）</p>
+</blockquote>
+<blockquote>
+<p><strong>入选理由</strong>：通过二阶导数极限反推局部泰勒性态，并聚焦绝对值套壳函数 $g(x)=|f(x)|$ 在不可导尖点处“既是极小值点又是拐点”的反直觉结论，彻底打破“极值点与拐点互斥”的误区。</p>
+</blockquote>
+<p><strong>【标准答案】</strong>：(D)</p>
+<p><strong>【详细解析】</strong>：</p>
+<ol>
+<li>
+<p><strong>从已知极限中挖掘 $f(0),f'(0),f''(0)$</strong>：</p>
+<ul>
+<li>因为 $\lim_{x\to 0}\frac{f(x)-x}{x^2}=-2$ 存在且分母趋于 $0$，分子必趋于 $0$；又 $f(x)$ 二阶可导（从而连续），故 $f(0)=\lim_{x\to 0}f(x)=0$。</li>
+<li>再求一阶导数与二阶导数（利用带佩亚诺余项的二阶泰勒公式，或洛必达法则配合导数定义）：
+因为 $f(x)$ 在 $x=0$ 处二阶可导，展开得
+$$f(x)=f(0)+f'(0)x+\frac{1}{2}f''(0)x^2+o(x^2)=f'(0)x+\frac{1}{2}f''(0)x^2+o(x^2).$$
+代入极限式得
+$$\lim_{x\to 0}\frac{\big(f'(0)-1\big)x+\frac{1}{2}f''(0)x^2+o(x^2)}{x^2}=-2.$$
+由此必有 $f'(0)-1=0\implies f'(0)=1$，且 $\frac{1}{2}f''(0)=-2\implies f''(0)=-4$。</li>
+</ul>
+</li>
+<li>
+<p><strong>用定义判断 $x=0$ 是否为 $g(x)=|f(x)|$ 的极值点</strong>：
+由 $f(0)=0$，$f'(0)=\lim_{x\to 0}\frac{f(x)-f(0)}{x}=1&gt;0$，根据极限局部保号性，存在 $\delta&gt;0$，使得：</p>
+<ul>
+<li>当 $x\in(-\delta,0)$ 时，$\frac{f(x)}{x}&gt;0\implies f(x)&lt;0$，故 $g(x)=|f(x)|=-f(x)&gt;0=g(0)$；</li>
+<li>当 $x\in(0,\delta)$ 时，$\frac{f(x)}{x}&gt;0\implies f(x)&gt;0$，故 $g(x)=|f(x)|=f(x)&gt;0=g(0)$。</li>
+</ul>
+<p>（亦可由左右导数判断：$g'_-(0)=-f'_-(0)=-1&lt;0$，$g'_+(0)=f'_+(0)=1&gt;0$，由保号性同样得去心邻域内 $g(x)&gt;g(0)$。）
+因此，由极值点定义，$x=0$ 是 $g(x)$ 的<strong>极小值点</strong>（尽管 $g'(0)$ 不存在）。</p>
+</li>
+<li>
+<p><strong>判断 $(0,g(0))$ 是否为曲线 $y=g(x)$ 的拐点</strong>：
+在去心邻域 $(-\delta,0)$ 内，$g(x)=-f(x)$，有 $g'(x)=-f'(x)$；在 $(0,\delta)$ 内，$g(x)=f(x)$，有 $g'(x)=f'(x)$。
+计算 $g'(x)$ 在 $x=0$ 处的左右导数（或在 $x=0$ 左右两侧考察 $g''(x)$ 符号）：</p>
+<ul>
+<li>左侧：$g''_-(0)=\lim_{x\to 0^-}\frac{g'(x)-g'_-(0)}{x}=\lim_{x\to 0^-}\frac{-f'(x)+f'(0)}{x}=-f''(0)=4&gt;0$（在 $(-\delta,0)$ 内 $g'(x)=-f'(x)$ 严格递增，曲线下凹 $\cup$）；</li>
+<li>右侧：$g''_+(0)=\lim_{x\to 0^+}\frac{g'(x)-g'_+(0)}{x}=\lim_{x\to 0^+}\frac{f'(x)-f'(0)}{x}=f''(0)=-4&lt;0$（在 $(0,\delta)$ 内 $g'(x)=f'(x)$ 严格递减，曲线上凸 $\cap$）。</li>
+</ul>
+<p>由于曲线 $y=g(x)$ 在 $(0,0)$ 处连续且左右两侧凹凸性发生改变，故 $(0,g(0))$ 是曲线 $y=g(x)$ 的<strong>拐点</strong>。综上应选 (D)。</p>
+</li>
+</ol>
+<p><strong>【名师避坑提醒】</strong>：</p>
+<ol>
+<li><strong>选择题速算核验法</strong>：考场上可直接取具体函数 $f(x)=x-2x^2$（满足 $f(0)=0,f'(0)=1,f''(0)=-4$），则 $g(x)=|x-2x^2|$ 在 $0$ 左侧为 $-x+2x^2$（凹、递减），在 $0$ 右侧为 $x-2x^2$（凸、递增），画草图一眼秒杀 (D)！</li>
+<li><strong>打破思维定式</strong>：“极值点与拐点不能重合”仅在二阶导连续的<strong>光滑点</strong>成立；在<strong>不可导尖点</strong>（如本题 $g(x)=|f(x)|$ 在 $f(0)=0,f'(0)\neq 0,f''(0)\neq 0$ 处），极值点与拐点完全可以重合！</li>
+</ol>
+</div>
+  </details>
+</article>
+<article class="q-card tier-SUPP" data-tier="SUPP" id="q-T02-SUPP-04">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">补充 4</span>
+      <span class="q-title">精选模拟题 4（出处：李擂八套卷）</span>
+      <span class="q-badge">🌟 精选补充模拟题</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="T02-SUPP-04"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><p>曲线 $\begin{cases}x=e^t+t,\\ y=\dfrac{t}{t+1}e^t\end{cases}$ 的渐近线条数为（　　）。</p>
+<p>(A) $0$<br />
+(B) $1$<br />
+(C) $2$<br />
+(D) $3$</p>
+</div>
+  <details class="fold-panel">
+    <summary>👉 闭卷试做后，点击展开：标准答案、完整解析与名师避坑提醒</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>完整考点标题</strong>：🌟 补充题 4：参数方程曲线的渐近线条数综合判定（出处：李擂八套卷）</p>
+</blockquote>
+<blockquote>
+<p><strong>入选理由</strong>：一道题完整检阅参数方程曲线的“垂直渐近线 + 单侧水平渐近线 + 斜渐近线（$k$ 存在但 $b=\infty$ 失效）”全部盲区，专治把参数点 $t\to\pm\infty$ 混为一谈及算完 $k$ 忘算 $b$ 的考场失误。</p>
+</blockquote>
+<p><strong>【标准答案】</strong>：(C)</p>
+<p><strong>【详细解析】</strong>：</p>
+<p>因为 $x'(t)=e^t+1&gt;0$ 对一切 $t\in\mathbb{R}$ 恒成立，所以 $x=e^t+t$ 在 $(-\infty,+\infty)$ 上严格单调递增且值域为 $(-\infty,+\infty)$，该参数方程唯一确定了一个单值函数 $y=f(x)$。下面按<strong>垂直 $\to$ 水平 $\to$ 斜</strong>的顺序分方向逐一排查：</p>
+<ol>
+<li>
+<p><strong>排查垂直渐近线（找 $x$ 趋于有限值而 $y\to\infty$ 的参数点）</strong>：
+观察 $y=\dfrac{t}{t+1}e^t$，其唯一无定义点为 $t=-1$。当 $t\to -1$ 时：
+$$x=e^t+t\to e^{-1}-1,\qquad \lim_{t\to -1}y=\lim_{t\to -1}\frac{t}{t+1}e^t=\infty.$$
+因此 $x=e^{-1}-1$ 是一条<strong>垂直渐近线</strong>。此外 $y=f(x)$ 无其他间断点，故仅有 $1$ 条垂直渐近线。</p>
+</li>
+<li>
+<p><strong>排查 $x\to -\infty$ 一侧的水平/斜渐近线</strong>：
+易知 $x\to -\infty$ 当且仅当 $t\to -\infty$。此时
+$$\lim_{x\to -\infty}y=\lim_{t\to -\infty}\frac{t}{t+1}e^t=1\cdot 0=0.$$
+因此 $y=0$ 是曲线在 $x\to -\infty$ 方向的一条<strong>水平渐近线</strong>（有水平渐近线的方向不再有斜渐近线）。</p>
+</li>
+<li>
+<p><strong>排查 $x\to +\infty$ 一侧的水平/斜渐近线</strong>：
+易知 $x\to +\infty$ 当且仅当 $t\to +\infty$。此时
+$$\lim_{x\to +\infty}y=\lim_{t\to +\infty}\frac{t}{t+1}e^t=+\infty,$$
+故在 $x\to +\infty$ 方向没有水平渐近线。继续检验斜渐近线：</p>
+<ul>
+<li>计算斜率 $k$：
+$$k=\lim_{x\to +\infty}\frac{y}{x}=\lim_{t\to +\infty}\frac{t}{t+1}\cdot\frac{e^t}{e^t+t}=1\cdot 1=1.$$</li>
+<li>计算截距 $b$（<strong>本题最大陷阱！</strong>）：
+$$\begin{aligned}
+     b=\lim_{x\to +\infty}(y-kx) &amp;= \lim_{t\to +\infty}\left[\frac{t}{t+1}e^t-(e^t+t)\right] \\
+     &amp;= \lim_{t\to +\infty}\left(-\frac{e^t}{t+1}-t\right)=-\infty.
+     \end{aligned}$$
+因为截距极限 $b$ 不存在（为 $-\infty$），所以曲线在 $x\to +\infty$ 方向<strong>没有斜渐近线</strong>！</li>
+</ul>
+</li>
+</ol>
+<p>综上，该曲线共有 $2$ 条渐近线（$x=e^{-1}-1$ 与 $y=0$），应选 (C)。</p>
+<p><strong>【名师避坑提醒】</strong>：</p>
+<ol>
+<li><strong>斜渐近线的头号天坑</strong>：$\lim_{x\to+\infty}\frac{f(x)}{x}=k$ 存在<strong>绝不代表</strong>一定有斜渐近线！必须算出 $b=\lim_{x\to+\infty}[f(x)-kx]$ 为<strong>有限常数</strong>才算数（本题 $e^t$ 增速远超 $t+1$，导致 $-\frac{e^t}{t+1}\to -\infty$，若只算到 $k=1$ 就停笔，必错选 (D)！）。</li>
+<li><strong>参数方程找渐近线的标准扫描清单</strong>：先找 $y(t)$ 趋于 $\infty$ 而 $x(t)$ 有限的点（垂直渐近线），再找所有使 $x(t)\to +\infty$ 和 $x(t)\to -\infty$ 的参数极限（可能包含 $t\to\pm\infty$ 及 $x(t)$ 的无定义点），分方向逐个检查水平与斜渐近线。</li>
+</ol>
+</div>
+  </details>
+</article>
+<article class="q-card tier-SUPP" data-tier="SUPP" id="q-T02-SUPP-05">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">补充 5</span>
+      <span class="q-title">精选模拟题 5（出处：张宇八套卷）</span>
+      <span class="q-badge">🌟 精选补充模拟题</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="T02-SUPP-05"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><p>已知函数 $f(x)=\displaystyle\int_{1}^{x^2}\frac{\sin t}{1+t}\,\mathrm{d}t\ (0&lt;x&lt;\sqrt{\pi})$，$f$ 的反函数为 $g$，则 $g'(0)=\underline{\qquad\qquad}$。</p>
+</div>
+  <details class="fold-panel">
+    <summary>👉 闭卷试做后，点击展开：标准答案、完整解析与名师避坑提醒</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>完整考点标题</strong>：🌟 补充题 5：变限积分函数的反函数求导与单调性锁根（出处：张宇八套卷）</p>
+</blockquote>
+<blockquote>
+<p><strong>入选理由</strong>：直接呼应本专题三刷独有母题 <code>MATH-69</code>（反函数高阶求导），将“反函数求导恒等式 $f(g(y))=y$”与“变限积分求导链式法则”巧妙嫁接，精准检验考场防变量错位基本功。</p>
+</blockquote>
+<p><strong>【标准答案】</strong>：$\dfrac{1}{\sin 1}$</p>
+<p><strong>【详细解析】</strong>：</p>
+<ol>
+<li>
+<p><strong>利用反函数定义反求自变量对应点 $g(0)$</strong>：
+令 $g(0)=x_0\in(0,\sqrt{\pi})$，即求满足 $f(x_0)=\int_{1}^{x_0^2}\frac{\sin t}{1+t}\,\mathrm{d}t=0$ 的点 $x_0$。
+易见当 $x_0=1$ 时，积分上下限相等，故 $f(1)=0$。
+同时检验唯一性：对 $f(x)$ 求导得
+$$f'(x)=\frac{\sin x^2}{1+x^2}\cdot 2x.$$
+当 $x\in(0,\sqrt{\pi})$ 时，$x^2\in(0,\pi)$，故 $\sin x^2&gt;0$，从而 $f'(x)&gt;0$ 恒成立，$f(x)$ 在 $(0,\sqrt{\pi})$ 上严格单调递增，反函数 $g$ 存在且 $x_0=1$ 是唯一解，因此 $g(0)=1$。</p>
+</li>
+<li>
+<p><strong>求 $f'(1)$ 并套用反函数求导法则（或恒等式法）</strong>：
+由上式代入 $x=1$ 得
+$$f'(1)=\frac{2\cdot 1\cdot\sin 1}{1+1^2}=\sin 1\neq 0.$$
+由反函数恒等式 $f(g(y))=y$ 两边对 $y$ 求导得 $f'(g(y))\cdot g'(y)=1$，代入 $y=0$ 及 $g(0)=1$ 即得
+$$g'(0)=\frac{1}{f'(g(0))}=\frac{1}{f'(1)}=\frac{1}{\sin 1}.$$</p>
+</li>
+</ol>
+<p><strong>【名师避坑提醒】</strong>：</p>
+<ol>
+<li><strong>谨防把 $0$ 直接代进 $f'(x)$</strong>：最常见的考场低级失误是算成 $\frac{1}{f'(0)}$，忘记了反函数自变量 $0$ 是原函数的<strong>函数值 $y=0$</strong>，必须先由 $f(x_0)=0$ 锁定原函数自变量 $x_0=1$！</li>
+<li><strong>链式法则别漏上限求导 $2x$</strong>：对 $\int_1^{x^2}\frac{\sin t}{1+t}\,\mathrm{d}t$ 求导时，若漏乘 $(x^2)'=2x$，会错算出 $f'(1)=\frac{\sin 1}{2}$，最终多乘一个 $2$ 导致前功尽弃。</li>
+</ol>
+</div>
+  </details>
+</article>
+  </main>
+</div>
+<script>
+const STORAGE_KEY = "kaoyan_math2_review_done_v1";
+function loadDone() {
+  try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); } catch { return {}; }
+}
+function saveDone(map) {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(map)); } catch {}
+}
+function updateProgress() {
+  const cards = document.querySelectorAll(".q-card");
+  let done = 0;
+  cards.forEach(c => { if (c.classList.contains("done")) done++; });
+  const el = document.getElementById("progress-pill");
+  if (el) el.textContent = `已打卡 ${done} / ${cards.length}`;
+}
+function initCheckboxes() {
+  const map = loadDone();
+  document.querySelectorAll(".q-check").forEach(cb => {
+    const id = cb.dataset.uid;
+    if (map[id]) {
+      cb.checked = true;
+      cb.closest(".q-card").classList.add("done");
+    }
+    cb.addEventListener("change", () => {
+      const m = loadDone();
+      if (cb.checked) {
+        m[id] = true;
+        cb.closest(".q-card").classList.add("done");
+      } else {
+        delete m[id];
+        cb.closest(".q-card").classList.remove("done");
+      }
+      saveDone(m);
+      updateProgress();
+      applyFilter(currentFilter);
+    });
+  });
+  updateProgress();
+}
+function foldAll(open) {
+  document.querySelectorAll("details.fold-panel").forEach(d => { d.open = open; });
+}
+let currentFilter = "ALL";
+function applyFilter(mode) {
+  currentFilter = mode;
+  document.querySelectorAll(".filter-btn").forEach(b => {
+    b.classList.toggle("active", b.dataset.filter === mode);
+  });
+  document.querySelectorAll(".q-card").forEach(card => {
+    const tier = card.dataset.tier;
+    const isDone = card.classList.contains("done");
+    let show = true;
+    if (mode === "UNDONE") show = !isDone;
+    else if (mode !== "ALL") show = (tier === mode);
+    card.classList.toggle("hidden", !show);
+  });
+}
+function toggleTheme() {
+  const cur = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+  document.documentElement.setAttribute("data-theme", cur);
+  try { localStorage.setItem("kaoyan_math2_theme", cur); } catch {}
+}
+document.addEventListener("DOMContentLoaded", () => {
+  try {
+    const saved = localStorage.getItem("kaoyan_math2_theme");
+    if (saved === "dark") document.documentElement.setAttribute("data-theme", "dark");
+  } catch {}
+  initCheckboxes();
+  if (typeof renderMathInElement === "function") {
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left: "$$", right: "$$", display: true},
+        {left: "$", right: "$", display: false},
+        {left: "\\(", right: "\\)", display: false},
+        {left: "\\[", right: "\\]", display: true}
+      ],
+      throwOnError: false,
+      strict: false
+    });
+  }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,299 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 860" width="100%" height="100%">
+  <defs>
+    <!-- 渐变定义 -->
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="panelGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#334155" stop-opacity="0.95"/>
+    </linearGradient>
+    <linearGradient id="stageGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#0284c7"/>
+    </linearGradient>
+    
+    <!-- 箭头标记 -->
+    <marker id="arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#94a3b8"/>
+    </marker>
+    <marker id="arrowCyan" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#fbbf24"/>
+    </marker>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f43f5e"/>
+    </marker>
+
+    <!-- 阴影滤镜 -->
+    <filter id="dropShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="2" dy="4" stdDeviation="4" flood-color="#000000" flood-opacity="0.4"/>
+    </filter>
+  </defs>
+
+  <style>
+    .title { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 24px; font-weight: bold; fill: #f8fafc; }
+    .subtitle { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 13px; fill: #94a3b8; }
+    .panel-title { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", sans-serif; font-size: 16px; font-weight: bold; fill: #38bdf8; }
+    .code-text { font-family: "JetBrains Mono", Consolas, "Courier New", monospace; font-size: 12px; fill: #f1f5f9; }
+    .tag { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 11px; font-weight: bold; }
+  </style>
+
+  <!-- 背景画布 -->
+  <rect width="1200" height="860" fill="url(#bgGrad)"/>
+  <rect x="15" y="15" width="1170" height="830" rx="12" fill="none" stroke="#334155" stroke-width="1.5"/>
+
+  <!-- 顶部主标题 -->
+  <g transform="translate(40, 50)">
+    <circle cx="15" cy="0" r="14" fill="#3b82f6" filter="url(#dropShadow)"/>
+    <text x="15" y="5" font-family="sans-serif" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">06</text>
+    <text x="40" y="6" class="title">时间维度的并行：CPU 微架构、控制器与指令流水线全景</text>
+    <text x="40" y="26" class="subtitle">408 核心心脏：经典五级数据通路 · 硬布线 vs 微程序 · 三大冒险与旁路转发 · 性能度量与超标量/多核</text>
+  </g>
+
+  <!-- ================= 板块 1：左上区 经典五级 CPU 数据通路 ================= -->
+  <g transform="translate(40, 95)">
+    <rect width="530" height="340" rx="10" fill="url(#panelGrad)" stroke="#475569" stroke-width="1.2" filter="url(#dropShadow)"/>
+    <rect x="0" y="0" width="530" height="38" rx="10" fill="#1e293b"/>
+    <text x="20" y="25" class="panel-title">① 五级流水线数据通路 (Classic 5-Stage Datapath)</text>
+
+    <g transform="translate(15, 50)">
+      <!-- 5个流水级盒子 -->
+      <!-- IF 阶段 -->
+      <g transform="translate(0, 0)">
+        <rect width="90" height="180" rx="6" fill="#0f172a" stroke="#38bdf8" stroke-width="1.2"/>
+        <rect width="90" height="26" rx="6" fill="#0284c7"/>
+        <text x="45" y="18" class="tag" fill="#fff" text-anchor="middle">IF 取指</text>
+        
+        <rect x="10" y="40" width="70" height="30" rx="4" fill="#1e293b" stroke="#64748b"/>
+        <text x="45" y="60" class="code-text" text-anchor="middle">PC</text>
+
+        <rect x="10" y="90" width="70" height="45" rx="4" fill="#1e293b" stroke="#64748b"/>
+        <text x="45" y="112" class="code-text" font-size="11" text-anchor="middle">指令 Cache</text>
+        <text x="45" y="128" class="subtitle" font-size="9" text-anchor="middle">I-Cache</text>
+
+        <text x="45" y="160" class="subtitle" font-size="10" text-anchor="middle">PC + 4</text>
+      </g>
+
+      <!-- 段间寄存器 IF/ID -->
+      <rect x="94" y="10" width="8" height="160" fill="#475569" rx="2"/>
+
+      <!-- ID 阶段 -->
+      <g transform="translate(106, 0)">
+        <rect width="90" height="180" rx="6" fill="#0f172a" stroke="#38bdf8" stroke-width="1.2"/>
+        <rect width="90" height="26" rx="6" fill="#0284c7"/>
+        <text x="45" y="18" class="tag" fill="#fff" text-anchor="middle">ID 译码</text>
+
+        <rect x="10" y="35" width="70" height="30" rx="4" fill="#1e293b" stroke="#64748b"/>
+        <text x="45" y="55" class="code-text" text-anchor="middle">IR</text>
+
+        <rect x="10" y="75" width="70" height="50" rx="4" fill="#1e293b" stroke="#64748b"/>
+        <text x="45" y="96" class="code-text" font-size="11" text-anchor="middle">通用寄存器</text>
+        <text x="45" y="112" class="subtitle" font-size="9" text-anchor="middle">Reg File (读)</text>
+
+        <text x="45" y="150" class="subtitle" font-size="10" text-anchor="middle">符号扩展</text>
+      </g>
+
+      <!-- 段间寄存器 ID/EX -->
+      <rect x="200" y="10" width="8" height="160" fill="#475569" rx="2"/>
+
+      <!-- EX 阶段 -->
+      <g transform="translate(212, 0)">
+        <rect width="90" height="180" rx="6" fill="#0f172a" stroke="#fbbf24" stroke-width="1.2"/>
+        <rect width="90" height="26" rx="6" fill="#d97706"/>
+        <text x="45" y="18" class="tag" fill="#fff" text-anchor="middle">EX 执行</text>
+
+        <polygon points="15,50 75,50 65,110 25,110" fill="#3b82f6" stroke="#93c5fd"/>
+        <text x="45" y="85" class="code-text" fill="#fff" text-anchor="middle">ALU</text>
+
+        <text x="45" y="140" class="subtitle" font-size="10" text-anchor="middle">算术/逻辑</text>
+        <text x="45" y="158" class="subtitle" font-size="10" text-anchor="middle">计算有效地址</text>
+      </g>
+
+      <!-- 段间寄存器 EX/MEM -->
+      <rect x="306" y="10" width="8" height="160" fill="#475569" rx="2"/>
+
+      <!-- MEM 阶段 -->
+      <g transform="translate(318, 0)">
+        <rect width="90" height="180" rx="6" fill="#0f172a" stroke="#38bdf8" stroke-width="1.2"/>
+        <rect width="90" height="26" rx="6" fill="#0284c7"/>
+        <text x="45" y="18" class="tag" fill="#fff" text-anchor="middle">MEM 访存</text>
+
+        <rect x="10" y="50" width="70" height="60" rx="4" fill="#1e293b" stroke="#64748b"/>
+        <text x="45" y="78" class="code-text" font-size="11" text-anchor="middle">数据 Cache</text>
+        <text x="45" y="96" class="subtitle" font-size="9" text-anchor="middle">D-Cache</text>
+
+        <text x="45" y="145" class="subtitle" font-size="10" text-anchor="middle">Load / Store</text>
+      </g>
+
+      <!-- 段间寄存器 MEM/WB -->
+      <rect x="412" y="10" width="8" height="160" fill="#475569" rx="2"/>
+
+      <!-- WB 阶段 -->
+      <g transform="translate(424, 0)">
+        <rect width="75" height="180" rx="6" fill="#0f172a" stroke="#10b981" stroke-width="1.2"/>
+        <rect width="75" height="26" rx="6" fill="#047857"/>
+        <text x="37" y="18" class="tag" fill="#fff" text-anchor="middle">WB 写回</text>
+
+        <rect x="8" y="55" width="60" height="50" rx="4" fill="#1e293b" stroke="#64748b"/>
+        <text x="38" y="78" class="code-text" font-size="11" text-anchor="middle">寄存器</text>
+        <text x="38" y="94" class="subtitle" font-size="9" text-anchor="middle">Reg (写)</text>
+
+        <text x="37" y="145" class="subtitle" font-size="10" text-anchor="middle">写入目的</text>
+      </g>
+
+      <!-- 底部时钟统一注释 -->
+      <g transform="translate(0, 195)">
+        <rect width="500" height="40" rx="4" fill="#0f172a" stroke="#334155"/>
+        <text x="12" y="24" class="code-text" font-size="11" fill="#38bdf8">流水线时钟周期 τ = max(各阶段延时) + 锁存器延时 (由木桶短板决定！)</text>
+      </g>
+    </g>
+  </g>
+
+  <!-- ================= 板块 2：右上区 控制器架构：硬布线 vs 微程序 ================= -->
+  <g transform="translate(610, 95)">
+    <rect width="550" height="340" rx="10" fill="url(#panelGrad)" stroke="#475569" stroke-width="1.2" filter="url(#dropShadow)"/>
+    <rect x="0" y="0" width="550" height="38" rx="10" fill="#1e293b"/>
+    <text x="20" y="25" class="panel-title">② 控制器架构：硬布线组合逻辑 vs 微程序 (CU)</text>
+
+    <g transform="translate(25, 45)">
+      <!-- 左右对比结构 -->
+      <!-- 硬布线控制器 -->
+      <g transform="translate(0, 10)">
+        <rect width="240" height="150" rx="6" fill="#0f172a" stroke="#38bdf8" stroke-width="1.2"/>
+        <text x="15" y="25" class="tag" fill="#38bdf8">硬布线 (Hardwired / RISC)</text>
+        
+        <rect x="15" y="38" width="210" height="30" rx="4" fill="#1e293b"/>
+        <text x="25" y="58" class="code-text" font-size="11">输入: OP + 节拍电位 + 标志</text>
+
+        <path d="M 120 68 L 120 85" stroke="#38bdf8" stroke-width="1.5" marker-end="url(#arrowCyan)"/>
+
+        <rect x="15" y="85" width="210" height="45" rx="4" fill="#1e1e38" stroke="#818cf8"/>
+        <text x="25" y="105" class="code-text" font-size="11" fill="#a5b4fc">纯组合逻辑门网络</text>
+        <text x="25" y="122" class="subtitle" font-size="10">极速响应，但扩充指令极难</text>
+      </g>
+
+      <!-- 微程序控制器 -->
+      <g transform="translate(260, 10)">
+        <rect width="240" height="150" rx="6" fill="#0f172a" stroke="#fbbf24" stroke-width="1.2"/>
+        <text x="15" y="25" class="tag" fill="#fbbf24">微程序 (Microprogrammed / CISC)</text>
+
+        <rect x="15" y="38" width="210" height="30" rx="4" fill="#1e293b"/>
+        <text x="25" y="58" class="code-text" font-size="11">机器指令 OP ➔ 映射微地址 uPC</text>
+
+        <path d="M 120 68 L 120 85" stroke="#fbbf24" stroke-width="1.5" marker-end="url(#arrowAmber)"/>
+
+        <rect x="15" y="85" width="210" height="45" rx="4" fill="#2d1b08" stroke="#d97706"/>
+        <text x="25" y="105" class="code-text" font-size="11" fill="#fde68a">控制存储器 (Control ROM)</text>
+        <text x="25" y="122" class="subtitle" font-size="10">微指令字段: 操作控制 + 下地址</text>
+      </g>
+
+      <!-- 核心对比表格矩阵 -->
+      <g transform="translate(0, 175)">
+        <rect width="500" height="95" rx="6" fill="#0f172a" stroke="#334155"/>
+        
+        <text x="15" y="22" class="tag" fill="#94a3b8">对比维度</text>
+        <text x="150" y="22" class="tag" fill="#38bdf8">硬布线控制器</text>
+        <text x="330" y="22" class="tag" fill="#fbbf24">微程序控制器</text>
+
+        <line x1="10" y1="28" x2="490" y2="28" stroke="#334155"/>
+
+        <text x="15" y="46" class="subtitle">执行速度</text>
+        <text x="150" y="46" class="code-text" font-size="11" fill="#10b981">快 (组合逻辑延迟，纳秒级)</text>
+        <text x="330" y="46" class="code-text" font-size="11" fill="#f43f5e">慢 (每步均需读控存 ROM)</text>
+
+        <text x="15" y="66" class="subtitle">规整性 / 扩展</text>
+        <text x="150" y="66" class="code-text" font-size="11">繁杂散乱，改动需重新布线</text>
+        <text x="330" y="66" class="code-text" font-size="11" fill="#10b981">高度规整，改动只需写 ROM</text>
+
+        <text x="15" y="86" class="subtitle">应用架构</text>
+        <text x="150" y="86" class="code-text" font-size="11">RISC 标配 (追求流水线极限)</text>
+        <text x="330" y="86" class="code-text" font-size="11">CISC 标配 (支持复杂指令集)</text>
+      </g>
+    </g>
+  </g>
+
+  <!-- ================= 板块 3：左下区 流水线三大冒险与旁路转发 ================= -->
+  <g transform="translate(40, 460)">
+    <rect width="530" height="360" rx="10" fill="url(#panelGrad)" stroke="#475569" stroke-width="1.2" filter="url(#dropShadow)"/>
+    <rect x="0" y="0" width="530" height="38" rx="10" fill="#1e293b"/>
+    <text x="20" y="25" class="panel-title">③ 流水线三大冒险及消解策略 (Hazards)</text>
+
+    <g transform="translate(25, 45)">
+      <!-- 1. 结构冒险 -->
+      <rect x="0" y="5" width="480" height="60" rx="4" fill="#0f172a" stroke="#f43f5e" stroke-width="1"/>
+      <text x="12" y="24" class="tag" fill="#f43f5e">1. 结构冒险 (资源冲突 / Structural Hazard)</text>
+      <text x="12" y="42" class="subtitle">原因：同一周期多条指令争用同一硬件部件 (如 IF 与 MEM 争用单端口主存)。</text>
+      <text x="12" y="56" class="code-text" font-size="11" fill="#38bdf8">终极解药：指令 Cache 与 数据 Cache 分离 (哈佛结构) 或 插入停顿气泡 (Bubble)。</text>
+
+      <!-- 2. 数据冒险与旁路转发 -->
+      <rect x="0" y="75" width="480" height="110" rx="4" fill="#0f172a" stroke="#fbbf24" stroke-width="1.2"/>
+      <text x="12" y="94" class="tag" fill="#fbbf24">2. 数据冒险 (RAW 写后读依赖 / Data Hazard) 🔥 408 核心大题</text>
+      <text x="12" y="112" class="code-text" font-size="11">I1: ADD R1, R2, R3  (R1 在 WB 阶段才写回)</text>
+      <text x="12" y="128" class="code-text" font-size="11">I2: SUB R4, R1, R5  (R1 在 ID 阶段就需要读取！发生 RAW 冲突)</text>
+      
+      <!-- 旁路转发示意 -->
+      <rect x="12" y="136" width="455" height="40" rx="4" fill="#1e293b"/>
+      <text x="20" y="152" class="tag" fill="#10b981">⚡ 旁路转发技术 (Forwarding / Bypassing)：</text>
+      <text x="20" y="168" class="subtitle" font-size="10">不等 I1 写回，直接从 EX/MEM 或 MEM/WB 段间寄存器引线，硬连线直飞 ALU 输入端！</text>
+
+      <!-- Load-Use 冒险 -->
+      <rect x="0" y="195" width="480" height="75" rx="4" fill="#3f1219" stroke="#f43f5e"/>
+      <text x="12" y="214" class="tag" fill="#fca5a5">⚠️ 无法仅靠转发解决的特例：Load-Use 数据冒险</text>
+      <text x="12" y="232" class="subtitle">I1: LOAD R1, 0(R2) (数据直到 MEM 结束才能从主存读出)</text>
+      <text x="12" y="248" class="code-text" font-size="11" fill="#fecaca">必须硬件停顿插入 1 个周期的气泡 (Bubble) 延后 EX，再结合转发！</text>
+
+      <!-- 3. 控制冒险 -->
+      <rect x="0" y="280" width="480" height="60" rx="4" fill="#0f172a" stroke="#38bdf8"/>
+      <text x="12" y="298" class="tag" fill="#38bdf8">3. 控制冒险 (分支转移 / Control Hazard)</text>
+      <text x="12" y="316" class="subtitle">条件跳转转移未决前预取的指令错误，导致流水线冲刷 (Flush)。</text>
+      <text x="12" y="330" class="code-text" font-size="11" fill="#a5b4fc">消解手段：分支预测 (静态/动态 2-bit 饱和计数器)、分支延迟槽 (Delay Slot)。</text>
+    </g>
+  </g>
+
+  <!-- ================= 板块 4：右下区 流水线指标与超标量多核 ================= -->
+  <g transform="translate(610, 460)">
+    <rect width="550" height="360" rx="10" fill="url(#panelGrad)" stroke="#475569" stroke-width="1.2" filter="url(#dropShadow)"/>
+    <rect x="0" y="0" width="550" height="38" rx="10" fill="#1e293b"/>
+    <text x="20" y="25" class="panel-title">④ 性能指标度量与超标量/多核体系架构</text>
+
+    <g transform="translate(25, 45)">
+      <!-- 性能三大指标 -->
+      <rect width="500" height="110" rx="6" fill="#0f172a" stroke="#818cf8" stroke-width="1.2"/>
+      <text x="15" y="22" class="tag" fill="#a5b4fc">🔥 408 必考手算：k 级流水线处理 n 条指令性能三大公式</text>
+      
+      <text x="15" y="44" class="code-text" font-size="11">1. 吞吐率 TP (Throughput): TP = n / [(k + n - 1) × τ] ➔ 极限 TP_max = 1 / τ</text>
+      <text x="15" y="66" class="code-text" font-size="11">2. 加速比 S (Speedup): S = (n × k × τ) / [(k + n - 1) × τ] ➔ 极限 S_max = k</text>
+      <text x="15" y="88" class="code-text" font-size="11">3. 效率 E (Efficiency): E = 实际有效时空面积 / 总时空面积 = S / k</text>
+
+      <!-- 并行技术三剑客 -->
+      <g transform="translate(0, 125)">
+        <text x="0" y="15" class="tag" fill="#cbd5e1">现代处理器架构并行演进阶梯：</text>
+
+        <!-- 超标量 -->
+        <rect y="25" width="240" height="75" rx="4" fill="#1e293b" stroke="#38bdf8"/>
+        <text x="12" y="45" class="tag" fill="#38bdf8">超标量 (Superscalar)</text>
+        <text x="12" y="65" class="subtitle" font-size="10">每个时钟周期同时发射多条独立指令 (如 4-way)。</text>
+        <text x="12" y="80" class="code-text" font-size="10" fill="#a5b4fc">依赖动态流水线与乱序执行 (ROB)</text>
+
+        <!-- 超流水线 -->
+        <rect x="260" y="25" width="240" height="75" rx="4" fill="#1e293b" stroke="#fbbf24"/>
+        <text x="12" y="45" class="tag" fill="#fbbf24">超流水线 (Superpipelined)</text>
+        <text x="12" y="65" class="subtitle" font-size="10">进一步细分流水级 (时钟周期极短)。</text>
+        <text x="12" y="80" class="code-text" font-size="10" fill="#fde68a">奔腾4 达 31 级，单时钟分相发射</text>
+
+        <!-- 多核与多线程 -->
+        <rect y="110" width="500" height="65" rx="4" fill="#1e1e38" stroke="#10b981"/>
+        <text x="12" y="130" class="tag" fill="#10b981">多核处理器 (Multi-Core) 与 同时多线程 (SMT / 超线程)</text>
+        <text x="12" y="148" class="subtitle" font-size="10">多核：在一块芯片上集成多个物理 CPU 核心，共享 L3 Cache；</text>
+        <text x="12" y="162" class="code-text" font-size="10" fill="#93c5fd">SMT：单物理核保留 2 套架构状态寄存器 (PC/Reg)，共享执行单元与流水线 (逻辑双核)。</text>
+      </g>
+    </g>
+  </g>
+
+  <!-- 底部作者与口径水印 -->
+  <text x="600" y="848" class="subtitle" text-anchor="middle" font-size="11">22408 计算机组成原理核心教案 · 按 2027 考研大纲口径自绘 · 中央处理器 CPU 与流水线微架构全景图</text>
+</svg>

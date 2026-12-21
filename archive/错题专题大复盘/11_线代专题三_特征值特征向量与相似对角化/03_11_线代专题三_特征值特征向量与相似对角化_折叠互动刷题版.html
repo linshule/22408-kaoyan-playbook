@@ -1,0 +1,1832 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>线代专题三：特征值、特征向量与相似对角化 · 折叠互动刷题版</title>
+<link rel="stylesheet" href="../_assets/katex/katex.min.css">
+<style>
+:root {
+  --bg: #f6f8fb;
+  --surface: #ffffff;
+  --surface-2: #f1f5f9;
+  --text: #1e293b;
+  --muted: #64748b;
+  --border: #e2e8f0;
+  --primary: #2563eb;
+  --primary-soft: #eff6ff;
+  --danger: #dc2626;
+  --danger-soft: #fef2f2;
+  --success: #16a34a;
+  --success-soft: #f0fdf4;
+  --warn: #d97706;
+  --warn-soft: #fffbeb;
+  --purple: #7c3aed;
+  --purple-soft: #f5f3ff;
+  --shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+  --radius: 12px;
+}
+[data-theme="dark"] {
+  --bg: #0f172a;
+  --surface: #1e293b;
+  --surface-2: #273449;
+  --text: #e2e8f0;
+  --muted: #94a3b8;
+  --border: #334155;
+  --primary: #60a5fa;
+  --primary-soft: #1e3a5f;
+  --danger: #f87171;
+  --danger-soft: #3b1d24;
+  --success: #4ade80;
+  --success-soft: #153425;
+  --warn: #fbbf24;
+  --warn-soft: #3b2e14;
+  --purple: #c084fc;
+  --purple-soft: #2e1d44;
+  --shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.75;
+  font-size: 15.5px;
+}
+a { color: var(--primary); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* Layout */
+.layout { display: flex; min-height: 100vh; }
+.sidebar {
+  width: 260px;
+  flex-shrink: 0;
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  padding: 20px 16px;
+}
+.sidebar h2 { font-size: 15px; margin: 0 0 12px; color: var(--text); }
+.nav-link {
+  display: block;
+  padding: 7px 10px;
+  border-radius: 8px;
+  color: var(--text);
+  font-size: 13.5px;
+  margin-bottom: 4px;
+  transition: background 0.15s;
+}
+.nav-link:hover { background: var(--surface-2); text-decoration: none; }
+.nav-link.home { background: var(--primary-soft); color: var(--primary); font-weight: 600; margin-bottom: 12px; }
+.nav-sep { height: 1px; background: var(--border); margin: 12px 0; }
+.nav-meta { font-size: 12.5px; color: var(--muted); padding: 0 6px; }
+
+.main { flex: 1; min-width: 0; padding: 0 28px 64px; max-width: 1080px; margin: 0 auto; }
+
+/* Sticky Toolbar */
+.toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+  padding: 10px 16px;
+  margin: 0 -28px 22px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+}
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.btn {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  padding: 5px 11px;
+  border-radius: 8px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.15s;
+  font-weight: 500;
+}
+.btn:hover { border-color: var(--primary); color: var(--primary); }
+.btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+.btn.primary { background: var(--primary-soft); color: var(--primary); border-color: transparent; }
+.progress-pill {
+  font-size: 13px;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--success-soft);
+  color: var(--success);
+}
+
+/* Header & Guide Card */
+.hero {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px 26px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow);
+}
+.hero h1 { margin: 0 0 10px; font-size: 24px; line-height: 1.35; }
+.hero-meta { display: flex; flex-wrap: wrap; gap: 10px; font-size: 13.5px; color: var(--muted); }
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: var(--surface-2);
+  padding: 4px 10px;
+  border-radius: 999px;
+  color: var(--text);
+}
+
+.guide-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--primary);
+  border-radius: var(--radius);
+  padding: 18px 22px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow);
+}
+.guide-card h2 { margin-top: 0; font-size: 18px; }
+.syllabus-warn {
+  background: var(--warn-soft);
+  border-left: 3px solid var(--warn);
+  padding: 10px 14px;
+  border-radius: 6px;
+  margin: 12px 0;
+  font-size: 14px;
+}
+
+/* Tier Heading */
+.tier-heading {
+  margin: 30px 0 14px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--border);
+  font-size: 19px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Question Card */
+.q-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px 22px;
+  margin-bottom: 18px;
+  box-shadow: var(--shadow);
+  transition: border-color 0.2s, opacity 0.2s;
+}
+.q-card.done { border-left: 4px solid var(--success); }
+.q-card.tier-T1_SAN { border-top: 3px solid var(--danger); }
+.q-card.tier-SUPP { border-top: 3px solid var(--purple); }
+.q-card.hidden { display: none; }
+
+.q-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px dashed var(--border);
+}
+.q-title-wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.q-num {
+  font-weight: 700;
+  font-size: 14px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  padding: 2px 9px;
+  border-radius: 6px;
+}
+.q-card.tier-T1_SAN .q-num { background: var(--danger-soft); color: var(--danger); }
+.q-card.tier-SUPP .q-num { background: var(--purple-soft); color: var(--purple); }
+.q-title { font-weight: 700; font-size: 15.5px; }
+.q-badge {
+  font-size: 12px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--muted);
+}
+.check-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  cursor: pointer;
+  user-select: none;
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: var(--surface-2);
+}
+.check-label input { width: 16px; height: 16px; cursor: pointer; accent-color: var(--success); }
+
+.q-statement {
+  font-size: 15.5px;
+  padding: 4px 2px 10px;
+  overflow-x: auto;
+}
+.q-statement > p:first-child { margin-top: 0; }
+.q-statement > p:last-child { margin-bottom: 0; }
+
+/* Real Collapsible Details Panel */
+details.fold-panel {
+  margin-top: 10px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface-2);
+  overflow: hidden;
+}
+details.fold-panel[open] {
+  background: var(--surface);
+  border-color: color-mix(in srgb, var(--primary) 40%, var(--border));
+}
+details.fold-panel > summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 11px 16px;
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  user-select: none;
+  background: var(--surface-2);
+}
+details.fold-panel > summary::-webkit-details-marker { display: none; }
+details.fold-panel > summary::before {
+  content: "▶";
+  font-size: 11px;
+  transition: transform 0.18s ease;
+  display: inline-block;
+}
+details.fold-panel[open] > summary::before { transform: rotate(90deg); }
+details.fold-panel > summary:hover { filter: brightness(0.97); }
+.fold-body {
+  padding: 16px 20px;
+  border-top: 1px solid var(--border);
+  overflow-x: auto;
+}
+.fold-body h4, .fold-body h5, .fold-body h6 { margin: 16px 0 8px; color: var(--text); }
+.fold-body blockquote {
+  margin: 10px 0;
+  padding: 8px 14px;
+  border-left: 3px solid var(--primary);
+  background: var(--surface-2);
+  border-radius: 0 6px 6px 0;
+}
+.fold-body table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 12px 0;
+  font-size: 13.5px;
+}
+.fold-body th, .fold-body td {
+  border: 1px solid var(--border);
+  padding: 7px 10px;
+  text-align: left;
+}
+.fold-body th { background: var(--surface-2); }
+.fold-body pre {
+  background: #0f172a;
+  color: #e2e8f0;
+  padding: 12px 14px;
+  border-radius: 8px;
+  overflow-x: auto;
+  font-size: 13px;
+}
+.fold-body code {
+  background: var(--surface-2);
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-size: 0.92em;
+}
+.fold-body pre code { background: transparent; padding: 0; }
+.katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
+
+/* Overview grid */
+.topic-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  gap: 16px;
+  margin-top: 18px;
+}
+.topic-tile {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+}
+.topic-tile h3 { margin: 0 0 6px; font-size: 16.5px; }
+.tile-pages { font-size: 13px; color: var(--muted); }
+.tile-stats { font-size: 13px; display: flex; flex-wrap: wrap; gap: 6px; }
+.tile-bar { height: 7px; background: var(--surface-2); border-radius: 999px; overflow: hidden; }
+.tile-bar > div { height: 100%; background: var(--success); width: 0%; transition: width 0.25s; }
+.tile-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.tile-actions a {
+  font-size: 12.5px;
+  padding: 5px 10px;
+  border-radius: 7px;
+  font-weight: 600;
+  border: 1px solid var(--border);
+}
+.tile-actions a.primary-btn {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+}
+
+@media (max-width: 900px) {
+  .sidebar { display: none; }
+  .main { padding: 0 14px 48px; }
+  .toolbar { margin: 0 -14px 16px; }
+}
+</style>
+<script defer src="../_assets/katex/katex.min.js"></script>
+<script defer src="../_assets/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar">
+    <h2>📚 T11 专题导航</h2>
+    <a class="nav-link home" href="../00_考研数学二_错题专题大复盘_互动主页.html">🏠 返回 12 专题互动主页</a><a class="nav-link" href="#sec-guide">📖 强化讲义页码与病灶</a><a class="nav-link" href="#sec-T1_SAN">🔴 第一梯队 (1)</a><a class="nav-link" href="#sec-T2_REAL">📗 第二梯队 (4)</a><a class="nav-link" href="#sec-T3_MOCK">📘 第三梯队 (5)</a><a class="nav-link" href="#sec-T4_EXTRA">💡 第四梯队 (1)</a><a class="nav-link" href="#sec-SUPP">🌟 精选补充模拟题 (5)</a><div class="nav-sep"></div><div class="nav-meta">快速切换其他专题</div><a class="nav-link" href="../01_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E4%B8%80_%E5%87%BD%E6%95%B0%E6%9E%81%E9%99%90%E4%B8%8E%E8%BF%9E%E7%BB%AD/03_01_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E4%B8%80_%E5%87%BD%E6%95%B0%E6%9E%81%E9%99%90%E4%B8%8E%E8%BF%9E%E7%BB%AD_%E6%8A%98%E5%8F%A0%E4%BA%92%E5%8A%A8%E5%88%B7%E9%A2%98%E7%89%88.html">T01 函数、极限与连续</a><a class="nav-link" href="../02_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E4%BA%8C_%E4%B8%80%E5%85%83%E5%BE%AE%E5%88%86%E6%A6%82%E5%BF%B5%E8%AE%A1%E7%AE%97%E4%B8%8E%E5%87%A0%E4%BD%95%E6%80%A7%E6%80%81/03_02_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E4%BA%8C_%E4%B8%80%E5%85%83%E5%BE%AE%E5%88%86%E6%A6%82%E5%BF%B5%E8%AE%A1%E7%AE%97%E4%B8%8E%E5%87%A0%E4%BD%95%E6%80%A7%E6%80%81_%E6%8A%98%E5%8F%A0%E4%BA%92%E5%8A%A8%E5%88%B7%E9%A2%98%E7%89%88.html">T02 一元微分概念、计算与几何性态</a><a class="nav-link" href="../03_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E4%B8%89_%E4%B8%AD%E5%80%BC%E5%AE%9A%E7%90%86%E4%B8%8D%E7%AD%89%E5%BC%8F%E4%B8%8E%E5%AF%BC%E6%95%B0%E8%AF%81%E6%98%8E/03_03_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E4%B8%89_%E4%B8%AD%E5%80%BC%E5%AE%9A%E7%90%86%E4%B8%8D%E7%AD%89%E5%BC%8F%E4%B8%8E%E5%AF%BC%E6%95%B0%E8%AF%81%E6%98%8E_%E6%8A%98%E5%8F%A0%E4%BA%92%E5%8A%A8%E5%88%B7%E9%A2%98%E7%89%88.html">T03 中值定理、不等式与导数证明</a><a class="nav-link" href="../04_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E5%9B%9B_%E4%B8%80%E5%85%83%E7%A7%AF%E5%88%86%E8%AE%A1%E7%AE%97%E4%B8%8E%E5%8F%98%E9%99%90%E7%A7%AF%E5%88%86/03_04_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E5%9B%9B_%E4%B8%80%E5%85%83%E7%A7%AF%E5%88%86%E8%AE%A1%E7%AE%97%E4%B8%8E%E5%8F%98%E9%99%90%E7%A7%AF%E5%88%86_%E6%8A%98%E5%8F%A0%E4%BA%92%E5%8A%A8%E5%88%B7%E9%A2%98%E7%89%88.html">T04 一元积分计算与变限积分</a><a class="nav-link" href="../05_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E4%BA%94_%E5%8F%8D%E5%B8%B8%E7%A7%AF%E5%88%86%E4%B8%8E%E5%AE%9A%E7%A7%AF%E5%88%86%E5%87%A0%E4%BD%95%E7%89%A9%E7%90%86%E5%BA%94%E7%94%A8/03_05_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E4%BA%94_%E5%8F%8D%E5%B8%B8%E7%A7%AF%E5%88%86%E4%B8%8E%E5%AE%9A%E7%A7%AF%E5%88%86%E5%87%A0%E4%BD%95%E7%89%A9%E7%90%86%E5%BA%94%E7%94%A8_%E6%8A%98%E5%8F%A0%E4%BA%92%E5%8A%A8%E5%88%B7%E9%A2%98%E7%89%88.html">T05 反常积分与定积分几何物理应用</a><a class="nav-link" href="../06_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E5%85%AD_%E5%B8%B8%E5%BE%AE%E5%88%86%E6%96%B9%E7%A8%8B%E4%B8%8E%E5%87%A0%E4%BD%95%E7%BB%BC%E5%90%88%E5%BA%94%E7%94%A8/03_06_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E5%85%AD_%E5%B8%B8%E5%BE%AE%E5%88%86%E6%96%B9%E7%A8%8B%E4%B8%8E%E5%87%A0%E4%BD%95%E7%BB%BC%E5%90%88%E5%BA%94%E7%94%A8_%E6%8A%98%E5%8F%A0%E4%BA%92%E5%8A%A8%E5%88%B7%E9%A2%98%E7%89%88.html">T06 常微分方程与几何综合应用</a><a class="nav-link" href="../07_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E4%B8%83_%E5%A4%9A%E5%85%83%E5%87%BD%E6%95%B0%E5%BE%AE%E5%88%86%E5%AD%A6%E4%B8%8E%E5%81%8F%E5%BE%AE%E5%88%86%E6%96%B9%E7%A8%8B/03_07_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E4%B8%83_%E5%A4%9A%E5%85%83%E5%87%BD%E6%95%B0%E5%BE%AE%E5%88%86%E5%AD%A6%E4%B8%8E%E5%81%8F%E5%BE%AE%E5%88%86%E6%96%B9%E7%A8%8B_%E6%8A%98%E5%8F%A0%E4%BA%92%E5%8A%A8%E5%88%B7%E9%A2%98%E7%89%88.html">T07 多元函数微分学与偏微分方程</a><a class="nav-link" href="../08_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E5%85%AB_%E4%BA%8C%E9%87%8D%E7%A7%AF%E5%88%86%E8%AE%A1%E7%AE%97%E4%B8%8E%E7%BB%BC%E5%90%88%E5%BA%94%E7%94%A8/03_08_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E5%85%AB_%E4%BA%8C%E9%87%8D%E7%A7%AF%E5%88%86%E8%AE%A1%E7%AE%97%E4%B8%8E%E7%BB%BC%E5%90%88%E5%BA%94%E7%94%A8_%E6%8A%98%E5%8F%A0%E4%BA%92%E5%8A%A8%E5%88%B7%E9%A2%98%E7%89%88.html">T08 二重积分计算与综合应用</a><a class="nav-link" href="../09_%E7%BA%BF%E4%BB%A3%E4%B8%93%E9%A2%98%E4%B8%80_%E8%A1%8C%E5%88%97%E5%BC%8F%E4%B8%8E%E5%88%9D%E7%AD%89%E5%8F%98%E6%8D%A2%E7%9F%A9%E9%98%B5%E7%BB%BC%E5%90%88/03_09_%E7%BA%BF%E4%BB%A3%E4%B8%93%E9%A2%98%E4%B8%80_%E8%A1%8C%E5%88%97%E5%BC%8F%E4%B8%8E%E5%88%9D%E7%AD%89%E5%8F%98%E6%8D%A2%E7%9F%A9%E9%98%B5%E7%BB%BC%E5%90%88_%E6%8A%98%E5%8F%A0%E4%BA%92%E5%8A%A8%E5%88%B7%E9%A2%98%E7%89%88.html">T09 行列式与初等变换、矩阵综合</a><a class="nav-link" href="../10_%E7%BA%BF%E4%BB%A3%E4%B8%93%E9%A2%98%E4%BA%8C_%E5%90%91%E9%87%8F%E7%BB%84%E4%B8%8E%E7%BA%BF%E6%80%A7%E6%96%B9%E7%A8%8B%E7%BB%84/03_10_%E7%BA%BF%E4%BB%A3%E4%B8%93%E9%A2%98%E4%BA%8C_%E5%90%91%E9%87%8F%E7%BB%84%E4%B8%8E%E7%BA%BF%E6%80%A7%E6%96%B9%E7%A8%8B%E7%BB%84_%E6%8A%98%E5%8F%A0%E4%BA%92%E5%8A%A8%E5%88%B7%E9%A2%98%E7%89%88.html">T10 向量组与线性方程组</a><a class="nav-link" href="../11_%E7%BA%BF%E4%BB%A3%E4%B8%93%E9%A2%98%E4%B8%89_%E7%89%B9%E5%BE%81%E5%80%BC%E7%89%B9%E5%BE%81%E5%90%91%E9%87%8F%E4%B8%8E%E7%9B%B8%E4%BC%BC%E5%AF%B9%E8%A7%92%E5%8C%96/03_11_%E7%BA%BF%E4%BB%A3%E4%B8%93%E9%A2%98%E4%B8%89_%E7%89%B9%E5%BE%81%E5%80%BC%E7%89%B9%E5%BE%81%E5%90%91%E9%87%8F%E4%B8%8E%E7%9B%B8%E4%BC%BC%E5%AF%B9%E8%A7%92%E5%8C%96_%E6%8A%98%E5%8F%A0%E4%BA%92%E5%8A%A8%E5%88%B7%E9%A2%98%E7%89%88.html">👉 T11 特征值、特征向量与相似对角化</a><a class="nav-link" href="../12_%E7%BA%BF%E4%BB%A3%E4%B8%93%E9%A2%98%E5%9B%9B_%E4%BA%8C%E6%AC%A1%E5%9E%8B%E4%B8%8E%E5%90%88%E5%90%8C%E6%AD%A3%E5%AE%9A%E6%80%A7/03_12_%E7%BA%BF%E4%BB%A3%E4%B8%93%E9%A2%98%E5%9B%9B_%E4%BA%8C%E6%AC%A1%E5%9E%8B%E4%B8%8E%E5%90%88%E5%90%8C%E6%AD%A3%E5%AE%9A%E6%80%A7_%E6%8A%98%E5%8F%A0%E4%BA%92%E5%8A%A8%E5%88%B7%E9%A2%98%E7%89%88.html">T12 二次型与合同、正定性</a>
+  </aside>
+  <main class="main">
+    <div class="toolbar">
+      <div class="toolbar-group">
+        <button class="btn primary" onclick="foldAll(false)">📂 全部折叠</button>
+        <button class="btn" onclick="foldAll(true)">📖 全部展开</button>
+        <button class="btn filter-btn active" data-filter="ALL" onclick="applyFilter('ALL')">全部</button>
+        <button class="btn filter-btn" data-filter="T1_SAN" onclick="applyFilter('T1_SAN')">🔴 三刷高危</button>
+        <button class="btn filter-btn" data-filter="T2_REAL" onclick="applyFilter('T2_REAL')">📗 真题</button>
+        <button class="btn filter-btn" data-filter="T3_MOCK" onclick="applyFilter('T3_MOCK')">📘 超越</button>
+        <button class="btn filter-btn" data-filter="SUPP" onclick="applyFilter('SUPP')">🌟 补充题</button>
+        <button class="btn filter-btn" data-filter="UNDONE" onclick="applyFilter('UNDONE')">⬜ 仅未打卡</button>
+      </div>
+      <div class="toolbar-group">
+        <span class="progress-pill" id="progress-pill">已打卡 0 / 16</span>
+        <button class="btn" onclick="toggleTheme()">🌓 暗/浅</button>
+      </div>
+    </div>
+
+    <section class="hero">
+      <h1>📘 线代专题三：特征值、特征向量与相似对角化</h1>
+      <div class="hero-meta">
+        <span class="hero-badge">📅 建议排期：Day 11（12月8日）</span>
+        <span class="hero-badge">📕 历史错题 11 项（🔴1 / 📗4 / 📘5 / 💡1）</span>
+        <span class="hero-badge">🌟 精选模拟 5 题</span>
+        <a class="hero-badge" href="#" title="商业强化讲义未上传，请自备正版" target="_blank">📖 直达强化讲义 PDF（第 59 页）</a>
+      </div>
+    </section>
+
+    <section class="guide-card" id="sec-guide">
+      <h2>📖 复习前必读：强化讲义精准页码与病灶聚焦</h2>
+      <p><strong>对应讲义</strong>：<a href="#" title="商业强化讲义未上传，请自备正版" target="_blank">线性代数讲义.pdf（夜雨）</a>（点击新标签页直达 PDF 第 59 页）</p>
+      <div><p>相似的所有考法 · 书页 <strong>P55–P63</strong>（PDF 实际页码 <strong>P59–P67</strong>，偏移 <code>+4</code>）</p>
+</div>
+      <ul>
+<li><strong>考法一：利用相似的必要条件求参数</strong>（迹、行列式、秩、特征多项式）：书页 <code>P55</code>（PDF <code>P59</code>）</li>
+<li><strong>考法二：相似对角化的充要条件</strong>（重根几何重数 = 代数重数）：书页 <code>P55–P56</code>（PDF <code>P59–P60</code>）</li>
+<li><strong>考法三：证明两个非对角矩阵相似</strong>（共同相似于同一对角阵/标准形）：书页 <code>P56</code>（PDF <code>P60</code>）</li>
+<li><strong>考法四：已知 $A\sim B$ 求可逆矩阵 $P$ 使 $P^{-1}AP=B$</strong>：书页 <code>P57</code>（PDF <code>P61</code>）</li>
+<li><strong>考法五：利用相似对角化理论反求矩阵 $A$ 与两大经典套路题型</strong>：书页 <code>P57–P63</code>（PDF <code>P61–P67</code>）</li>
+</ul>
+
+      <div class="syllabus-warn"><strong>数二考纲与跳读提示：</strong><p>【四大失分病灶 #4-A】本专题全篇为数二线代压轴核心，重点打通非对称矩阵可对角化充要证明与过渡矩阵 $P$ 拼装。</p>
+</div>
+      <h3>🎯 本考生本专题历史高频失分病灶 TOP 3</h3>
+      <ol>
+<li><strong>非特征向量基构造 $P=(\alpha, A\alpha)$ 与伴随友阵</strong>（如 🔴 <code>MATH-55</code> 反证法证 $P$ 可逆与列分块求 $P^{-1}AP$、<code>25超越模三 Q22(3)</code> 相似标准构造）</li>
+<li><strong>非对称矩阵可对角化与特征向量共线/交换充要条件</strong>（如 <code>MATH-35</code> 几何重数补证、<code>2024 Q10</code> 相似对角化与交换、<code>25超越模八 Q16</code> 单一特征值三重根）</li>
+<li><strong>特征值计算手滑、漏填与过渡矩阵列顺序对应</strong>（如 <code>MATH-54</code>/<code>MATH-60</code>/<code>25超越模六 Q8</code>/<code>25超越模十 Q16</code>）</li>
+</ol>
+
+    </section>
+
+    <h2 class="tier-heading" id="sec-T1_SAN"><span>🔴 第一梯队：三刷攻坚 &amp; 二刷失分核心顽疾题（最高优先级）</span><span class="q-badge">1 项</span></h2>
+<article class="q-card tier-T1_SAN" data-tier="T1_SAN" id="q-MATH-55">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">【01】</span>
+      <span class="q-title">MATH-55｜2020年 第 23 题</span>
+      <span class="q-badge">🔴 三刷高危攻坚</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="MATH-55"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><p>设 $A$ 为 2 阶矩阵，$P=(\alpha,A\alpha)$，其中 $\alpha$ 是非零向量且不是 $A$ 的特征向量。</p>
+<p>(1) 证明 $P$ 为可逆矩阵；
+(2) 若 $A^2\alpha+A\alpha-6\alpha=0$，求 $P^{-1}AP$，并判断 $A$ 是否相似于对角阵。</p>
+</div>
+  <details class="fold-panel">
+    <summary>👉 闭卷做完后，点击展开：原错题集完整表述（含错误还原、错因诊断、标准解答与二/三刷原录）</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>原错题集原标题</strong>：📌 【MATH-55】2020 年数二 第 23 题：非特征向量构造过渡矩阵P与相似对角化充要判定</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th style="text-align:center">题目唯一编号</th>
+<th style="text-align:center">考查科目板块</th>
+<th style="text-align:center">题型与满分</th>
+<th style="text-align:center">历史实得分</th>
+<th style="text-align:center">考场失分</th>
+<th style="text-align:center">核心病灶标签</th>
+<th style="text-align:center">专题分类归属</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center"><strong><code>MATH-55</code></strong></td>
+<td style="text-align:center">线性代数 · 矩阵相似</td>
+<td style="text-align:center">第 23 题 (11分 / 实得 3分)</td>
+<td style="text-align:center">实得 3分</td>
+<td style="text-align:center"><strong>失 8 分</strong></td>
+<td style="text-align:center"><code>[P=(a,Aa)可逆性证明与多项式零点受阻]</code></td>
+<td style="text-align:center">专题八：线性代数大题</td>
+</tr>
+</tbody>
+</table>
+<h5>2. ❌ 考场手写作答与思维还原</h5>
+<ul>
+<li>(1) 写 $P=(\alpha,A\alpha)=(E,A)\alpha$，并作：
+$$r(P)=r\big((E,A),\alpha\big)\ \ge\ \max\{r(E),r(A),r(\alpha)\}=2$$
+又&quot;$P$ 为 2 阶矩阵，$r(P)\le2$&quot;，故 $r(P)=2$，$P$ 可逆。</li>
+</ul>
+<blockquote>
+<p>✍️ <strong>卷面符号说明（2026-10-25 订正）</strong>：考生这里用的是<strong>逗号</strong> $r\big((E,A),\alpha\big)$，即分块<strong>拼接</strong>，不是乘积 $r(AB)$。拼接确实满足 $r([X\ Y])\ge\max\{r(X),r(Y)\}$，<strong>引用的不等式方向是对的</strong>。</p>
+</blockquote>
+<ul>
+<li>(2) 写出 $(A^2+A-6E)\alpha=0$、$(A+3E)(A-2E)\alpha=0$、$P^{-1}AP=P^{-1}(A\alpha,A^2\alpha)$ 后<strong>交卷</strong>。</li>
+</ul>
+<blockquote>
+<p>✘ <strong>第一个错误起点（订正）</strong>：不是&quot;编了个假不等式&quot;，而是<strong>对象搞混</strong>。① $r(P)=r\big((E,A),\alpha\big)$ 这个等号不成立：$P$ 是 $2\times2$，而 $((E,A),\alpha)$ 是含 $E$ 的 $2\times5$ 块、秩恒为 2，用恒为 2 的矩阵去夹 $P$，等于把结论当前提；② 若把 $(E,A)\alpha$ 读作 $(E\alpha,A\alpha)=(\alpha,A\alpha)$（这个概念是对的），下界只有 $\max\{1,r(A\alpha)\}\le1$——<strong>矩阵的秩 $r(E)=2$ 不是像的秩 $r(E\alpha)=1$</strong>。两处叠加，永远推不出 2。</p>
+</blockquote>
+<h5>3. 🎯 错因病理解剖与失分诊断</h5>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">层次</th>
+<th style="text-align:left">内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>表层</strong></td>
+<td style="text-align:left">想用&quot;秩&quot;证可逆，但把&quot;矩阵的秩&quot;与&quot;矩阵作用于向量所得像的秩&quot;混用（$r(E)=2$ vs $r(E\alpha)=1$），且把 $P$ 换成了另一个 $2\times5$ 块</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>中层</strong></td>
+<td style="text-align:left">没有识别出这是**&quot;证明两个向量线性无关&quot;<strong>的题型，而线性无关的标准工具是</strong>定义/反证/坐标**，不是秩不等式</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>底层</strong></td>
+<td style="text-align:left"><strong>完全没使用题设&quot;$\alpha$ 不是 $A$ 的特征向量&quot;</strong>——这条正是本题唯一钥匙。反证法一用即破：若 $P$ 不可逆则 $\alpha,A\alpha$ 线性相关，$\alpha\ne0$ 立即推出 $A\alpha=\lambda\alpha$，与&quot;不是特征向量&quot;矛盾</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>元认知</strong></td>
+<td style="text-align:left">考场上没有&quot;条件反查&quot;动作：解题前未清点&quot;哪些题设还没用上&quot;。<strong>凡是写完后仍有条件闲置的证明题，几乎必然是伪证</strong></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>附加</strong></td>
+<td style="text-align:left">(2) 有思路无时间：这是<strong>时间分配</strong>问题，不是能力问题（详见报告第四节答题顺序建议）</td>
+</tr>
+</tbody>
+</table>
+<h5>4. ✅ 官方标准规范解答（分步采分）</h5>
+<p><strong>(1) 证明 $P$ 可逆（5 分）</strong></p>
+<ul>
+<li>反证：若 $P$ 不可逆，则列向量组 $\alpha,A\alpha$ 线性相关 …… <strong>【2 分】</strong></li>
+<li>因 $\alpha\ne0$，存在 $\lambda\in\mathbb R$ 使 $A\alpha=\lambda\alpha$ …… <strong>【2 分】</strong></li>
+<li>这使 $\alpha$ 成为 $A$ 的属于 $\lambda$ 的特征向量，与题设矛盾，故 $r(P)=2$，$P$ 可逆 …… <strong>【1 分】</strong></li>
+</ul>
+<p><strong>(2) 求 $P^{-1}AP$ 并判定对角化（6 分）</strong></p>
+<ul>
+<li>$AP=A(\alpha,A\alpha)=(A\alpha,A^2\alpha)$ …… <strong>【1 分】</strong></li>
+<li>由 $A^2\alpha+A\alpha-6\alpha=0$ 得 $A^2\alpha=6\alpha-A\alpha$，故
+$$AP=(A\alpha,\,6\alpha-A\alpha)=(\alpha,A\alpha)\begin{pmatrix}0&amp;6\\1&amp;-1\end{pmatrix}=P\begin{pmatrix}0&amp;6\\1&amp;-1\end{pmatrix}$$
+…… <strong>【2 分】</strong></li>
+<li>$P$ 可逆 $\Rightarrow P^{-1}AP=\begin{pmatrix}0&amp;6\\1&amp;-1\end{pmatrix}$ …… <strong>【1 分】</strong></li>
+<li>设 $B=\begin{pmatrix}0&amp;6\\1&amp;-1\end{pmatrix}$，$|\lambda E-B|=\lambda^2+\lambda-6=(\lambda+3)(\lambda-2)$，特征值 $-3,\,2$ …… <strong>【1 分】</strong></li>
+<li>二阶矩阵特征值互异 $\Rightarrow B$ 可对角化；$A\sim B$ $\Rightarrow$ $A$ 相似于 $\begin{pmatrix}-3&amp;0\\0&amp;2\end{pmatrix}$ …… <strong>【1 分】</strong></li>
+</ul>
+<blockquote>
+<p><strong>组合矩阵的列序铁律</strong>：$AP=(A\alpha,A^2\alpha)$ 必须与 $P=(\alpha,A\alpha)$ <strong>逐列对应</strong>，则 $P$ 右侧乘的矩阵第 1 列由&quot;$\alpha$ 的系数&quot;组成、第 2 列由&quot;$A\alpha$ 的系数&quot;组成 → 第 1 列 $(0,1)^T$、第 2 列 $(6,-1)^T$。<strong>列序错一位，整题归零</strong>。</p>
+</blockquote>
+<h5>5. 🔑 提分避坑口诀与核心心法</h5>
+<blockquote>
+<p><strong>「证明题第一问，先把题干条件逐条打勾」</strong>——线代证明的钥匙常是&quot;看起来没用&quot;的那句条件；
+<strong>「反证法专治'不是特征向量'」</strong>——遇到&quot;不是特征向量/不成比例/线性无关&quot;，条件反射写&quot;若相关，则存在 λ&quot;。</p>
+</blockquote>
+<h5>6. 🚀 变式拓展与举一反三</h5>
+<ul>
+<li>[ ] 第 1 次：闭卷重做（限时 8 分钟）——日期：<code>____</code>，结果：<code>____</code></li>
+<li>[ ] 第 2 次：用同型题巩固（2016 Q23、2019 Q23）——日期：<code>____</code>，结果：<code>____</code></li>
+</ul>
+<hr />
+<h5>🎯 二刷实战打卡与闭环自测</h5>
+<ul>
+<li>[x] <strong>二刷记录（MATH-55）</strong>：完成日期 <code>2026年11月06日</code> ｜ 订正得分 <code>11 / 11分</code> ｜ 判定：<code>🟢满分闭环</code> ｜ [01批改报告](../../批改与错题库/考研数学二_错题二刷_第6批/01_批改报告_考研数学二_错题二刷_第6批.md)</li>
+<li><strong>复做卡点与反思记录</strong>：________________________________________________</li>
+</ul>
+<hr />
+<hr />
+<h5>🔁 二刷批改原录（第 1～7 批追踪实况）</h5>
+<ul>
+<li><strong>二刷第 6 批成绩总表原行</strong>：
+<blockquote>
+<p>| <strong><code>MATH-55</code></strong> | 2020 第 23 题 | 线性代数 · 矩阵相似 | 解答题 (11分) | 3分 | <strong>11分</strong> 🟢 | +8 | <strong>满分闭环</strong>（反证法严证 $P$ 可逆、求得伴随矩阵 $B$、特征值相异判定 $A$ 相似于对角矩阵全对） |</p>
+</blockquote>
+</li>
+</ul>
+<p><strong>【二刷第 6 批逐题批改原录】</strong></p>
+<h6>🏷️ 【MATH-55】2020 年第 23 题：非特征向量构造过渡矩阵 P 与相似判定（满分 11分 ｜ 实得 11分 🟢）</h6>
+<ul>
+<li><strong>考查考点</strong>：抽象矩阵可逆性反证法、列分块乘法、多项式矩阵相似、相异特征值对角化判定。</li>
+<li><strong>考生答卷表现</strong>：
+<ul>
+<li><strong>第 (1) 问（5 分）</strong>：
+用反证法：若 $P = (\alpha, A\alpha)$ 不可逆，则列向量 $\alpha, A\alpha$ 线性相关。因 $\alpha \ne 0$，必存在 $\lambda \in \mathbb{R}$ 使得 $A\alpha = \lambda\alpha$，这说明 $\alpha$ 是特征向量，与题设矛盾，故 $P$ 可逆。逻辑闭环满分！</li>
+<li><strong>第 (2) 问（6 分）</strong>：
+由 $A^2\alpha = 6\alpha - A\alpha$，展开 $AP = (A\alpha, A^2\alpha) = (A\alpha, 6\alpha - A\alpha) = (\alpha, A\alpha) \begin{pmatrix} 0 &amp; 6 \\ 1 &amp; -1 \end{pmatrix} = PB$；
+两边左乘 $P^{-1}$ 得 $P^{-1}AP = B = \begin{pmatrix} 0 &amp; 6 \\ 1 &amp; -1 \end{pmatrix}$；
+计算特征多项式 $|\lambda E - B| = \lambda^2 + \lambda - 6 = (\lambda+3)(\lambda-2) = 0$，解得两个互不相同的特征值 $\lambda_1 = -3, \lambda_2 = 2$；
+因为 2 阶矩阵具有两个不同的实特征值，所以 $B$ 必可相似对角化，从而 $A \sim B \sim \Lambda$，判定 $A$ 可相似对角化。步步见血，无懈可击！</li>
+</ul>
+</li>
+<li><strong>采分点评定</strong>：
+<ul>
+<li>第 (1) 问反证法证明 $P$ 可逆：5 分</li>
+<li>第 (2) 问列分块推导求出 $P^{-1}AP$：3 分</li>
+<li>第 (2) 问特征多项式与相似对角化充要判定：3 分</li>
+<li><strong>实得分</strong>：<strong>11 / 11 分（满分闭环）</strong>。</li>
+</ul>
+</li>
+</ul>
+<hr />
+<hr />
+<h5>🎯 三刷攻坚本原录（考前终极封箱病理解剖与破局心法）</h5>
+<table>
+<thead>
+<tr>
+<th style="text-align:center">题目唯一编号</th>
+<th style="text-align:center">考查科目板块</th>
+<th style="text-align:center">题型与满分</th>
+<th style="text-align:center">二刷实得分</th>
+<th style="text-align:center">二刷失分项</th>
+<th style="text-align:center">入选三刷标签</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center"><strong><code>MATH-55</code></strong></td>
+<td style="text-align:center">线性代数 · 相似对角化</td>
+<td style="text-align:center">解答题 (11分)</td>
+<td style="text-align:center">实得 11分</td>
+<td style="text-align:center"><strong>失 0 分</strong></td>
+<td style="text-align:center"><code>[思想进阶·考生主动加练]</code></td>
+</tr>
+</tbody>
+</table>
+<h6>1. 📝 考场纯净无提示盲写题干</h6>
+<blockquote>
+<p><strong>【2020年数二 第23题】</strong><br />
+设 $A$ 为 2 阶矩阵，$P = (\alpha, A\alpha)$，其中 $\alpha \ne 0$ 且不是 $A$ 的特征向量。<br />
+(1) 证明 $P$ 可逆；<br />
+(2) 若 $A^2\alpha + A\alpha - 6\alpha = 0$，求 $P^{-1}AP$，并判断 $A$ 是否相似于对角矩阵。</p>
+</blockquote>
+<h6>2. 🚨 考场破局第一心法（不踩坑锦囊）</h6>
+<ul>
+<li><strong>第(1)问心法（向量共线的几何直觉）</strong>：
+<ul>
+<li>两个向量无关 $\iff$ 矩阵可逆；两个向量相关 $\iff$ 一向量是另一向量的数乘！</li>
+<li>如果相关，因 $\alpha \ne 0$，必有 $A\alpha = \lambda\alpha$。这恰恰是特征向量的唯一定义！</li>
+<li>既然已知 $\alpha$ 不是特征向量，反证法 2 行直接秒杀可逆性。</li>
+</ul>
+</li>
+<li><strong>第(2)问心法（循环移位与伴随友阵）</strong>：
+<ul>
+<li>计算 $AP = A(\alpha, A\alpha) = (A\alpha, A^2\alpha)$；</li>
+<li>第一列直接变成了基底的第二项 $A\alpha$；第二列 $A^2\alpha$ 由题设代数式改写为 $6\alpha - A\alpha$；</li>
+<li>提取基底 $P = (\alpha, A\alpha)$：
+$$(A\alpha, 6\alpha - A\alpha) = (\alpha, A\alpha) \begin{pmatrix} 0 &amp; 6 \\ 1 &amp; -1 \end{pmatrix} = PB$$</li>
+<li>注意列向量组装顺序：第一列是 $0\alpha + 1(A\alpha) \implies \begin{pmatrix} 0 \\ 1 \end{pmatrix}$；第二列是 $6\alpha - 1(A\alpha) \implies \begin{pmatrix} 6 \\ -1 \end{pmatrix}$。千万不要把行列写反！</li>
+</ul>
+</li>
+<li><strong>相似传递性心法</strong>：
+<ul>
+<li>$P^{-1}AP = B \implies A \sim B$；</li>
+<li>计算具体数值矩阵 $B$ 的特征多项式，解出两个互异实特征值 $\lambda_1 = -3, \lambda_2 = 2$；</li>
+<li>2 阶矩阵有两个相异特征值 $\implies B$ 可对角化 $\implies A$ 也必可相似对角化！</li>
+</ul>
+</li>
+</ul>
+<h6>3. ⚡ 考场极速秒杀心法</h6>
+<p>遇到多项式递推 $A^k\alpha$，永远不要硬拆 $A$！直接写 $AP = (A\alpha, A^2\alpha)$，利用递推式把高次项用低次项表示出来，右乘系数矩阵 $B$ 即可瞬间提取 $P^{-1}AP$！</p>
+<h6>4. ✅ 官方标准规范解答</h6>
+<p><strong>👉 盲写完成后，点击展开官方采点与标准答案对账</strong></p>
+<p><strong>【解】</strong><br />
+<strong>(1) 证明 $P$ 可逆：</strong><br />
+假设 $P = (\alpha, A\alpha)$ 不可逆，则向量组 $\alpha, A\alpha$ 线性相关。（2分）<br />
+因为 $\alpha \ne 0$，所以存在实数 $\lambda$，使得 $A\alpha = \lambda\alpha$。（2分）<br />
+这说明 $\alpha$ 是矩阵 $A$ 的特征向量，与题设“$\alpha$ 不是 $A$ 的特征向量”矛盾。<br />
+故假设不成立，向量组 $\alpha, A\alpha$ 线性无关，即矩阵 $P$ 可逆。（1分）</p>
+<p><strong>(2) 求 $P^{-1}AP$ 并判定是否可对角化：</strong><br />
+由矩阵乘法：<br />
+$$AP = A(\alpha, A\alpha) = (A\alpha, A^2\alpha)\quad (\text{1分})$$<br />
+由已知条件 $A^2\alpha + A\alpha - 6\alpha = 0$，得 $A^2\alpha = 6\alpha - A\alpha$。<br />
+代入得：<br />
+$$AP = (A\alpha, 6\alpha - A\alpha) = (\alpha, A\alpha) \begin{pmatrix} 0 &amp; 6 \\ 1 &amp; -1 \end{pmatrix} = P \begin{pmatrix} 0 &amp; 6 \\ 1 &amp; -1 \end{pmatrix}\quad (\text{2分})$$<br />
+因为 $P$ 可逆，两边左乘 $P^{-1}$ 得：<br />
+$$P^{-1}AP = \begin{pmatrix} 0 &amp; 6 \\ 1 &amp; -1 \end{pmatrix}\quad (\text{1分})$$<br />
+令 $B = \begin{pmatrix} 0 &amp; 6 \\ 1 &amp; -1 \end{pmatrix}$。计算 $B$ 的特征多项式：<br />
+$$|\lambda E - B| = \begin{vmatrix} \lambda &amp; -6 \\ -1 &amp; \lambda + 1 \end{vmatrix} = \lambda(\lambda + 1) - 6 = \lambda^2 + \lambda - 6 = (\lambda + 3)(\lambda - 2) = 0$$<br />
+解得 $B$ 的特征值为 $\lambda_1 = -3, \lambda_2 = 2$。（1分）<br />
+因为 $B$ 为 2 阶矩阵，且具有 2 个互不相同的实特征值，所以 $B$ 可相似对角化。<br />
+又因为 $A \sim B$，根据相似的传递性，$A$ 也必相似于对角矩阵 $\begin{pmatrix} -3 &amp; 0 \\ 0 &amp; 2 \end{pmatrix}$。（1分）</p>
+<h6>🎯 三刷实战打卡与闭环自测</h6>
+<ul>
+<li>[ ] <strong>三刷记录（MATH-55）</strong>：完成日期 <code>2026年12月__日</code> ｜ 独立手写耗时 <code>____</code> 分钟 ｜ 订正得分 <code>____ / 11分</code> ｜ 判定：<code>🟢彻底歼灭封箱 / 🔴仍有疑点需单独盯防</code></li>
+</ul>
+<hr />
+</div>
+  </details>
+</article><h2 class="tier-heading" id="sec-T2_REAL"><span>📗 第二梯队：历年真题历史错题（2009～2026）</span><span class="q-badge">4 项</span></h2>
+<article class="q-card tier-T2_REAL" data-tier="T2_REAL" id="q-MATH-35">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">【02】</span>
+      <span class="q-title">MATH-35｜2014年 第 23 题</span>
+      <span class="q-badge">🟢 一刷错 / 二刷：11分 🟢</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="MATH-35"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><blockquote>
+<p>证明 $n$ 阶矩阵
+$$A = \begin{pmatrix} 1 &amp; 1 &amp; \cdots &amp; 1 \\ 1 &amp; 1 &amp; \cdots &amp; 1 \\ \vdots &amp; \vdots &amp; &amp; \vdots \\ 1 &amp; 1 &amp; \cdots &amp; 1 \end{pmatrix} \quad \text{与} \quad B = \begin{pmatrix} 0 &amp; \cdots &amp; 0 &amp; 1 \\ 0 &amp; \cdots &amp; 0 &amp; 2 \\ \vdots &amp; &amp; \vdots &amp; \vdots \\ 0 &amp; \cdots &amp; 0 &amp; n \end{pmatrix} \quad \text{相似。}$$</p>
+</blockquote>
+</div>
+  <details class="fold-panel">
+    <summary>👉 闭卷做完后，点击展开：原错题集完整表述（含错误还原、错因诊断、标准解答与二/三刷原录）</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>原错题集原标题</strong>：📌 【MATH-35】2014 年数二 第 23 题：非对称矩阵相似对角化充要条件证明</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th style="text-align:center">题目唯一编号</th>
+<th style="text-align:center">考查科目板块</th>
+<th style="text-align:center">题型与满分</th>
+<th style="text-align:center">历史实得分</th>
+<th style="text-align:center">考场失分</th>
+<th style="text-align:center">核心病灶标签</th>
+<th style="text-align:center">专题分类归属</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center"><strong><code>MATH-35</code></strong></td>
+<td style="text-align:center">线性代数 · 相似对角化</td>
+<td style="text-align:center">第 23 题 (11分 / 实得 7分)</td>
+<td style="text-align:center">实得 7分</td>
+<td style="text-align:center"><strong>失 4 分</strong></td>
+<td style="text-align:center"><code>[重根几何重数等于代数重数证明跳步]</code></td>
+<td style="text-align:center">专题八：线性代数大题</td>
+</tr>
+</tbody>
+</table>
+<h5>2. ❌ 考场手写作答与思维还原</h5>
+<ul>
+<li><strong>手写做题记录</strong>：
+答卷证明 $A$ 为实对称矩阵后得出 $A \sim \operatorname{diag}(n, 0, \cdots, 0)$；
+随后直接写：<code>r(B)=1, tr(B)=n =&gt; B ~ diag(n, 0, ..., 0)</code>，故 $A \sim B$ 得证。</li>
+<li><strong>当时思维盲区</strong>：
+考生深知两矩阵都相似于同一个对角阵，但忽略了<strong>矩阵 $B$ 并不是实对称矩阵</strong>！对于普通矩阵，单纯知道特征值为 $n, 0, \dots, 0$ 不能直接断言可对角化，必须说明重特征值 $\lambda = 0$ 拥有 $n-1$ 个线性无关的特征向量。直接跳步导致扣除核心逻辑分 4 分。</li>
+</ul>
+<h5>3. 🎯 错因病理解剖与失分诊断</h5>
+<ul>
+<li><strong>错因分类</strong>：<code>[严谨性缺失·非对称矩阵对角化条件跳步]</code></li>
+<li><strong>扣分环节</strong>：未证明 $B$ 的特征值 $0$ 对应的几何重数等于代数重数（$n - r(B) = n - 1$），扣 4 分。</li>
+</ul>
+<h5>4. ✅ 官方标准规范解答（分步采分）</h5>
+<ol>
+<li><strong>分析矩阵 $A$ 的对角化</strong>：
+因为 $A^T = A$，所以 $A$ 为实对称矩阵，必可正交相似对角化。
+$A$ 的所有行向量相同，故 $r(A) = 1$。
+因此，$\lambda = 0$ 是 $A$ 的 $n - 1$ 重特征值。
+又 $\sum_{i=1}^n \lambda_i = \mathrm{tr}(A) = n$，所以非零特征值为 $\lambda = n$。
+从而 $A$ 的全部特征值为 $\lambda_1 = n, \lambda_2 = \cdots = \lambda_n = 0$。
+因此 $A$ 相似于对角矩阵：
+$$A \sim \Lambda = \begin{pmatrix} n &amp; &amp; &amp; \\ &amp; 0 &amp; &amp; \\ &amp; &amp; \ddots &amp; \\ &amp; &amp; &amp; 0 \end{pmatrix}$$</li>
+<li><strong>分析矩阵 $B$ 的对角化（⭐ 核心踩分点）</strong>：
+矩阵 $B$ 仅最后一列非零，故 $r(B) = 1$。
+计算 $B$ 的特征多项式（按前 $n-1$ 行展开）：
+$$|\lambda E - B| = \begin{vmatrix} \lambda &amp; 0 &amp; \cdots &amp; 0 &amp; -1 \\ 0 &amp; \lambda &amp; \cdots &amp; 0 &amp; -2 \\ \vdots &amp; \vdots &amp; \ddots &amp; \vdots &amp; \vdots \\ 0 &amp; 0 &amp; \cdots &amp; \lambda &amp; -(n-1) \\ 0 &amp; 0 &amp; \cdots &amp; 0 &amp; \lambda - n \end{vmatrix} = \lambda^{n-1} (\lambda - n)$$
+所以 $B$ 的特征值也为 $\lambda_1 = n$（单重）与 $\lambda = 0$（$n-1$ 重）。
+<strong>证明 $B$ 可对角化</strong>：
+考虑齐次线性方程组 $(0E - B)x = 0$，即 $Bx = 0$。
+其基础解系中线性无关解向量的个数为：
+$$n - r(B) = n - 1$$
+这表明属于特征值 $\lambda = 0$ 的线性无关特征向量恰好有 $n - 1$ 个（即几何重数等于代数重数）。
+加上属于单特征值 $\lambda = n$ 的 1 个特征向量，$B$ 共有 $n$ 个线性无关的特征向量。
+所以 $B$ 亦可相似对角化，且其相似对角阵为：
+$$B \sim \Lambda = \operatorname{diag}(n, 0, \cdots, 0)$$</li>
+<li><strong>由相似关系的传递性</strong>：
+因为 $A \sim \Lambda$ 且 $B \sim \Lambda$，所以 $A \sim B$。证毕。</li>
+</ol>
+<h5>5. 🔑 提分避坑口诀与核心心法</h5>
+<blockquote>
+<p>🔑 <strong>核心记忆法</strong>：
+“非实对称要对角，必须证明特征多；重根几何等于代，$n - r(\lambda E - A)$ 必须写！”</p>
+</blockquote>
+<hr />
+<h5>📈 复习行动指南</h5>
+<ol>
+<li><strong>重点概念重新梳理</strong>：
+<ul>
+<li>多元复合求导链式法则（第 18 题）</li>
+<li>积分不等式区间拆分放缩（第 19 题）</li>
+<li>非对称矩阵对角化条件 $n - r(\lambda E - A)$ 规范书写（第 23 题）</li>
+</ul>
+</li>
+<li><strong>二刷时间安排</strong>：
+<ul>
+<li>建议在 <strong>第 3 天</strong> 遮挡解析，重点重做第 18、19、21、23 题。</li>
+</ul>
+</li>
+</ol>
+<h5>🎯 二刷实战打卡与闭环自测</h5>
+<ul>
+<li>[x] <strong>二刷记录（MATH-35）</strong>：完成日期 <code>2026年11月04日</code> ｜ 订正得分 <code>11 / 11分</code> ｜ 判定：<code>🟢满分闭环</code> ｜ [01批改报告](../../批改与错题库/考研数学二_错题二刷_第4批/01_批改报告_考研数学二_错题二刷_第4批.md)</li>
+<li><strong>复做卡点与反思记录</strong>：________________________________________________</li>
+</ul>
+<hr />
+<hr />
+<hr />
+<h5>🔁 二刷批改原录（第 1～7 批追踪实况）</h5>
+<ul>
+<li><strong>二刷第 4 批成绩总表原行</strong>：
+<blockquote>
+<p>| <strong><code>MATH-35</code></strong> | 2014 第 23 题 | 线性代数 · 相似对角化 | 解答题 (11分) | 7分 | <strong>11分</strong> 🟢 | +4 | <strong>满分闭环</strong>（补齐非对称矩阵 $B$ 几何重数 $n-r(B)=n-1$ 证明，无可挑剔） |</p>
+</blockquote>
+</li>
+</ul>
+</div>
+  </details>
+</article>
+<article class="q-card tier-T2_REAL" data-tier="T2_REAL" id="q-MATH-54">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">【03】</span>
+      <span class="q-title">MATH-54｜2019年 第 23 题 (II)</span>
+      <span class="q-badge">🟢 一刷错 / 二刷：6(6)分 🟢</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="MATH-54"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><p>已知矩阵 $A = \begin{pmatrix} -2 &amp; -2 &amp; 1 \\ 2 &amp; 3 &amp; -2 \\ 0 &amp; 0 &amp; -2 \end{pmatrix}$ 与 $B = \begin{pmatrix} 2 &amp; 1 &amp; 0 \\ 0 &amp; -1 &amp; 0 \\ 0 &amp; 0 &amp; -2 \end{pmatrix}$ 相似，求可逆矩阵 $P$，使得 $P^{-1}AP = B$。</p>
+</div>
+  <details class="fold-panel">
+    <summary>👉 闭卷做完后，点击展开：原错题集完整表述（含错误还原、错因诊断、标准解答与二/三刷原录）</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>原错题集原标题</strong>：📌 【MATH-54】2019 年数二 第 23 题 (II)：矩阵相似对角化与过渡矩阵P的特征向量拼装</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th style="text-align:center">题目唯一编号</th>
+<th style="text-align:center">考查科目板块</th>
+<th style="text-align:center">题型与满分</th>
+<th style="text-align:center">历史实得分</th>
+<th style="text-align:center">考场失分</th>
+<th style="text-align:center">核心病灶标签</th>
+<th style="text-align:center">专题分类归属</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center"><strong><code>MATH-54</code></strong></td>
+<td style="text-align:center">线性代数 · 相似矩阵</td>
+<td style="text-align:center">第 23 题 (II) (6分 / 实得 4分)</td>
+<td style="text-align:center">实得 4分</td>
+<td style="text-align:center"><strong>失 2 分</strong></td>
+<td style="text-align:center"><code>[过渡矩阵特征向量顺序与对角阵特征值未对应]</code></td>
+<td style="text-align:center">专题八：线性代数大题</td>
+</tr>
+</tbody>
+</table>
+<h5>2. ❌ 考场手写作答与思维还原</h5>
+<p>考生采用对角化桥梁：
+求出 $P_2^{-1}AP_2 = \Lambda, P_1^{-1}BP_1 = \Lambda$。
+两边变形：$B = P_1 \Lambda P_1^{-1} = P_1 (P_2^{-1}AP_2) P_1^{-1} = (P_2 P_1^{-1})^{-1} A (P_2 P_1^{-1})$。<br />
+因此正确的矩阵必须是 $P = P_2 P_1^{-1}$！<br />
+考生在草稿纸上却把逆矩阵位置颠倒，写成了 $P = P_2^{-1} P_1$，且求逆矩阵运算出现错误，导致最终的矩阵结果全错！</p>
+<h5>3. 🎯 错因病理解剖与失分诊断</h5>
+<ul>
+<li><strong>解法一：直接方程法（最快最稳，绝无逆矩阵运算！）</strong>：
+设 $P = (p_1, p_2, p_3)$，由 $AP = PB$ 得：
+$$A(p_1, p_2, p_3) = (p_1, p_2, p_3) \begin{pmatrix} 2 &amp; 1 &amp; 0 \\ 0 &amp; -1 &amp; 0 \\ 0 &amp; 0 &amp; -2 \end{pmatrix} = (2p_1, p_1 - p_2, -2p_3)$$
+直接解出：
+<ol>
+<li>$(A - 2E)p_1 = 0 \implies p_1 = (-1, 2, 0)^T$；</li>
+<li>$(A + E)p_2 = p_1 \implies$ 解非齐次线性方程组，特解直接取 $p_2 = (1, 0, 0)^T$；</li>
+<li>$(A + 2E)p_3 = 0 \implies p_3 = (-1, 2, 4)^T$。
+直接写出 $P = \begin{pmatrix} -1 &amp; 1 &amp; -1 \\ 2 &amp; 0 &amp; 2 \\ 0 &amp; 0 &amp; 4 \end{pmatrix}$，全程无需计算任何 $3\times 3$ 矩阵的逆矩阵！</li>
+</ol>
+</li>
+<li><strong>解法二：对角化桥梁法（考生的正确修正）</strong>：
+若用考生思路，$P = P_2 P_1^{-1}$：
+$$P_1 = \begin{pmatrix} 1 &amp; -1 &amp; 0 \\ 0 &amp; 3 &amp; 0 \\ 0 &amp; 0 &amp; 1 \end{pmatrix} \implies P_1^{-1} = \begin{pmatrix} 1 &amp; \frac{1}{3} &amp; 0 \\ 0 &amp; \frac{1}{3} &amp; 0 \\ 0 &amp; 0 &amp; 1 \end{pmatrix}$$
+$$P = P_2 P_1^{-1} = \begin{pmatrix} -1 &amp; -2 &amp; -1 \\ 2 &amp; 1 &amp; 2 \\ 0 &amp; 0 &amp; 4 \end{pmatrix} \begin{pmatrix} 1 &amp; \frac{1}{3} &amp; 0 \\ 0 &amp; \frac{1}{3} &amp; 0 \\ 0 &amp; 0 &amp; 1 \end{pmatrix} = \begin{pmatrix} -1 &amp; -1 &amp; -1 \\ 2 &amp; 1 &amp; 2 \\ 0 &amp; 0 &amp; 4 \end{pmatrix}$$
+验证：$P^{-1} A P = B$ 严格成立！</li>
+</ul>
+<h5>🎯 二刷实战打卡与闭环自测</h5>
+<ul>
+<li>[x] <strong>二刷记录（MATH-54）</strong>：完成日期 <code>2026年11月06日</code> ｜ 订正得分 <code>6(6) / 6分</code> ｜ 判定：<code>🟢自认闭环免测</code> ｜ [01批改报告](../../批改与错题库/考研数学二_错题二刷_第6批/01_批改报告_考研数学二_错题二刷_第6批.md)</li>
+<li><strong>复做卡点与反思记录</strong>：________________________________________________</li>
+</ul>
+<hr />
+<hr />
+<hr />
+<h5>🔁 二刷批改原录（第 1～7 批追踪实况）</h5>
+<ul>
+<li><strong>二刷第 6 批成绩总表原行</strong>：
+<blockquote>
+<p>| <strong><code>MATH-54</code></strong> | 2019 第 23 题(II) | 线性代数 · 相似矩阵 | 解答题 (6分) | 4分 | <strong>6(6)分</strong> 🟢 | +2 | <strong>自认闭环免测</strong>（考生注“失误，已掌握”，初刷仅特征向量排布笔误，自认掌握不入三刷） |</p>
+</blockquote>
+</li>
+</ul>
+<p><strong>【二刷第 6 批逐题批改原录】</strong></p>
+<h6>🏷️ 【MATH-54】2019 年第 23 题 (II)：矩阵相似对角化与过渡矩阵 P（满分 6分 ｜ 实得 6(6)分 🟢）</h6>
+<ul>
+<li><strong>考查考点</strong>：相似矩阵定义、过渡矩阵列向量拼装、特征向量正规化。</li>
+<li><strong>考生答卷表现</strong>：
+<ul>
+<li>考生在答卷上明确标注：<code>失误，已掌握</code>。</li>
+<li><strong>初刷核实</strong>：初刷得 4 / 6 分，特征值与特征向量求解完全正确，仅失分 2 分于过渡矩阵 $P$ 拼装时某一列特征向量顺序与对角阵特征值未完全对齐。</li>
+<li>遵照考生指令，确属手滑失误，<strong>自认闭环免测，不入三刷攻坚本</strong>。</li>
+</ul>
+</li>
+<li><strong>采分点评定</strong>：
+<ul>
+<li><strong>实得分</strong>：<strong>6(6) / 6 分（自认闭环·不入三刷）</strong>。</li>
+</ul>
+</li>
+</ul>
+<hr />
+</div>
+  </details>
+</article>
+<article class="q-card tier-T2_REAL" data-tier="T2_REAL" id="q-MATH-60">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">【04】</span>
+      <span class="q-title">MATH-60｜2021年 Q22</span>
+      <span class="q-badge">🟢 一刷错 / 二刷：12(12)分 🟢</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="MATH-60"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><p>设矩阵 $A=\begin{pmatrix}2&amp;1&amp;0\\1&amp;2&amp;0\\1&amp;a&amp;b\end{pmatrix}$ <strong>仅有两个不同的特征值</strong>。若 $A$ 相似于对角矩阵，求 $a,b$ 的值，并求可逆矩阵 $P$，使 $P^{-1}AP$ 为对角矩阵。</p>
+</div>
+  <details class="fold-panel">
+    <summary>👉 闭卷做完后，点击展开：原错题集完整表述（含错误还原、错因诊断、标准解答与二/三刷原录）</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>原错题集原标题</strong>：📌 【MATH-60】2021 年数二 Q22：含参数矩阵特征方程与相似对角化判定</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th style="text-align:center">题目唯一编号</th>
+<th style="text-align:center">考查科目板块</th>
+<th style="text-align:center">题型与满分</th>
+<th style="text-align:center">历史实得分</th>
+<th style="text-align:center">考场失分</th>
+<th style="text-align:center">核心病灶标签</th>
+<th style="text-align:center">专题分类归属</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center"><strong><code>MATH-60</code></strong></td>
+<td style="text-align:center">线性代数 · 相似对角化</td>
+<td style="text-align:center">Q22 (12分 / 实得 10分)</td>
+<td style="text-align:center">实得 10分</td>
+<td style="text-align:center"><strong>失 2 分</strong></td>
+<td style="text-align:center"><code>[一元一次方程移项解符号滑手(-a+1=0解成-1)]</code></td>
+<td style="text-align:center">专题八：线性代数大题</td>
+</tr>
+</tbody>
+</table>
+<h5>2. ❌ 考场手写作答与思维还原</h5>
+<ol>
+<li>$|\lambda E-A|=(\lambda-b)\left[(\lambda-2)^2-1\right]=(\lambda-b)(\lambda-3)(\lambda-1)$ ✅</li>
+<li>&quot;仅两个不同特征值&quot; ⇒ $b=3$（则 $\lambda=3$ 为二重）或 $b=1$（则 $\lambda=1$ 为二重）✅ <strong>两个分支都识别出来了</strong></li>
+<li>用&quot;可对角化 ⇒ 二重特征值的 $\mathrm{rank}(kE-A)=1$&quot;求 $a$：
+<ul>
+<li>$b=3$：$3E-A=\begin{pmatrix}1&amp;-1&amp;0\\-1&amp;1&amp;0\\-1&amp;-a&amp;0\end{pmatrix}\to\begin{pmatrix}1&amp;-1&amp;0\\0&amp;0&amp;0\\0&amp;-a-1&amp;0\end{pmatrix}$ ⇒ $-a-1=0\Rightarrow a=-1$ ✅</li>
+<li>$b=1$：$E-A=\begin{pmatrix}-1&amp;-1&amp;0\\-1&amp;-1&amp;0\\-1&amp;-a&amp;0\end{pmatrix}\to\begin{pmatrix}1&amp;1&amp;0\\0&amp;0&amp;0\\0&amp;1-a&amp;0\end{pmatrix}$ ⇒ <strong>你写 $-a+1=0\Rightarrow a=-1$</strong> ❌</li>
+</ul>
+</li>
+<li>于是 $b=1$ 分支里 $a=-1$，$E-A$ 的秩为 2（二重特征值只有 1 个线性无关特征向量），后续 $P$ 全部失效。</li>
+</ol>
+<h5>3. 🎯 错因病理解剖与失分诊断</h5>
+<p><strong>技术错因</strong>：一元一次方程解错。$1-a=0$ 的解是 $a=1$，不是 $a=-1$。<strong>纯符号事故，不是方法问题</strong>。</p>
+<p><strong>后果放大链</strong>：
+$$a=-1 \Rightarrow \mathrm{rank}(E-A)=2 \Rightarrow \text{二重特征值 }\lambda=1\text{ 只有 1 个无关特征向量} \Rightarrow A\text{ 不可对角化}$$</p>
+<p><strong>实证（SymPy 核验）</strong>：</p>
+<ul>
+<li>$a=-1,b=1$：$\lambda=1$ 代数重数 2、几何重数 <strong>1</strong> ⇒ 不可对角化；你给的 $P$ 代入得 $P^{-1}AP=\begin{pmatrix}3&amp;0&amp;0\\0&amp;1&amp;0\\-2&amp;-2&amp;1\end{pmatrix}$，<strong>不是对角阵</strong>。</li>
+<li>$a=1,b=1$：$\lambda=1$ 代数重数 2、几何重数 <strong>2</strong> ⇒ 可对角化 ✓</li>
+</ul>
+<h5>4. ✅ 官方标准规范解答（分步采分）</h5>
+<p><strong>情形一：$b=3$（$\lambda=3$ 为二重）</strong></p>
+<p>由 $\mathrm{rank}(3E-A)=1$ 得 $a=-1$。</p>
+<ul>
+<li>$\lambda=3$：解 $(3E-A)x=0$，即 $x_1=x_2$，得 $\alpha_1=(1,1,0)^{\mathsf T},\ \alpha_2=(0,0,1)^{\mathsf T}$</li>
+<li>$\lambda=1$：解 $(E-A)x=0$，即 $\begin{cases}x_1+x_2=0\\-x_1+x_2-2x_3=0\end{cases}$，得 $\alpha_3=(-1,1,1)^{\mathsf T}$</li>
+</ul>
+<p>$$P=\begin{pmatrix}1&amp;0&amp;-1\\1&amp;0&amp;1\\0&amp;1&amp;1\end{pmatrix},\qquad P^{-1}AP=\mathrm{diag}(3,3,1)$$</p>
+<p><strong>情形二：$b=1$（$\lambda=1$ 为二重）</strong></p>
+<p>由 $\mathrm{rank}(E-A)=1$ 得 $a=1$。</p>
+<ul>
+<li>$\lambda=1$：$x_1+x_2=0$，得 $\beta_1=(1,-1,0)^{\mathsf T},\ \beta_2=(0,0,1)^{\mathsf T}$</li>
+<li>$\lambda=3$：解 $(3E-A)x=0$。此时 $3E-A=\begin{pmatrix}1&amp;-1&amp;0\\-1&amp;1&amp;0\\-1&amp;-1&amp;2\end{pmatrix}$，即 $\begin{cases}x_1-x_2=0\\-x_1-x_2+2x_3=0\end{cases}$，得 $x_1=x_2=x_3$，故 $\beta_3=(1,1,1)^{\mathsf T}$</li>
+</ul>
+<p>$$P=\begin{pmatrix}1&amp;0&amp;1\\-1&amp;0&amp;1\\0&amp;1&amp;1\end{pmatrix},\qquad P^{-1}AP=\mathrm{diag}(1,1,3)$$</p>
+<blockquote>
+<p>说明：$\beta_3$ 可取任意非零倍数（如 $(2,2,2)^{\mathsf T}$）；只要 $P$ 的三列线性无关、且与对角阵元素顺序对应即可。
+⚠️ <strong>订正记录（2026-10-25）</strong>：本行原写 $\beta_3=(2,2,-1)^{\mathsf T}$、$P=\begin{pmatrix}1&amp;0&amp;2\\-1&amp;0&amp;2\\0&amp;1&amp;-1\end{pmatrix}$，<strong>是错的</strong>——那组取自 $3E-A$ 的第三行 $(2,-1,2)$，而 $a=1,b=1$ 时第三行应为 $(-1,-1,2)$。SymPy 验证：用错误那组 $P$ 得 $P^{-1}AP=\begin{pmatrix}1&amp;0&amp;0\\0&amp;1&amp;6\\0&amp;0&amp;3\end{pmatrix}$，非对角阵；改用 $\beta_3=(1,1,1)^{\mathsf T}$ 后得 $\mathrm{diag}(1,1,3)$ ✓。<strong>教训：算 $kE-A$ 时，第 $i$ 行第 $j$ 列是 $k\delta_{ij}-a_{ij}$，逐格核对，别凭记忆补行。</strong></p>
+</blockquote>
+<blockquote>
+<p>🔑 <strong>口诀</strong>：<em>&quot;二重特征值要看几何重数；秩条件列出来是一元一次，解完必须代回验秩。&quot;</em></p>
+</blockquote>
+<h5>5. 🔑 提分避坑口诀与核心心法</h5>
+<ul>
+<li><strong>变式 1</strong>：若把条件改成&quot;$A$ 有三个不同的特征值&quot;，$a,b$ 应满足什么？此时还需不需要 $P$？（提示：三个互异特征值必然可对角化，$b\ne1,3$ 即可，$a$ 任意。）</li>
+<li><strong>变式 2</strong>：$A=\begin{pmatrix}2&amp;1&amp;0\\1&amp;2&amp;0\\1&amp;a&amp;b\end{pmatrix}$，若 $A$ <strong>不能</strong>对角化，$a,b$ 满足什么条件？（提示：$b=1$ 且 $a\ne1$，或 $b=3$ 且 $a\ne-1$。）</li>
+</ul>
+<h5>6. 🚀 变式拓展与举一反三</h5>
+<ul>
+<li>[ ] D+1（10-25）遮盖解答，独立写完整两分支</li>
+<li>[ ] D+3（10-27）只做 $b=1$ 分支，重点核对 $a=1$</li>
+<li>[ ] D+7（10-31）做变式 2，并解释&quot;不可对角化&quot;的秩判据</li>
+</ul>
+<hr />
+<h5>⚠️ 准错题（不扣分但要记一笔）</h5>
+<h5>🎯 二刷实战打卡与闭环自测</h5>
+<ul>
+<li>[x] <strong>二刷记录（MATH-60）</strong>：完成日期 <code>2026年11月06日</code> ｜ 订正得分 <code>12(12) / 12分</code> ｜ 判定：<code>🟢自认闭环免测</code> ｜ [01批改报告](../../批改与错题库/考研数学二_错题二刷_第6批/01_批改报告_考研数学二_错题二刷_第6批.md)</li>
+<li><strong>复做卡点与反思记录</strong>：________________________________________________</li>
+</ul>
+<hr />
+<hr />
+<h5>🔁 二刷批改原录（第 1～7 批追踪实况）</h5>
+<ul>
+<li><strong>二刷第 6 批成绩总表原行</strong>：
+<blockquote>
+<p>| <strong><code>MATH-60</code></strong> | 2021 第 22 题 | 线性代数 · 相似对角化 | 解答题 (12分) | 10分 | <strong>12(12)分</strong> 🟢 | +2 | <strong>自认闭环免测</strong>（考生注“已会”，初刷实得 10 分仅最后特征向量代数笔误，自认掌握不入三刷） |</p>
+</blockquote>
+</li>
+</ul>
+<p><strong>【二刷第 6 批逐题批改原录】</strong></p>
+<h6>🏷️ 【MATH-60】2021 年第 22 题：含参矩阵相似对角化判定（满分 12分 ｜ 实得 12(12)分 🟢）</h6>
+<ul>
+<li><strong>考查考点</strong>：含参矩阵特征多项式、几何重数与代数重数判定、过渡矩阵 $P$ 求解。</li>
+<li><strong>考生答卷表现</strong>：
+<ul>
+<li>考生在答卷上明确标注：<code>已会。</code></li>
+<li><strong>初刷核实</strong>：初刷实得 10 / 12 分，成功分析两个相异特征值并求得 $a, b$ 的取值，仅在求解特征向量拼装 $P$ 时出现轻微算术手滑扣 2 分。</li>
+<li>遵照考生指令，确属格式规范记忆问题，<strong>自认闭环免测，不入三刷攻坚本</strong>。</li>
+</ul>
+</li>
+<li><strong>采分点评定</strong>：
+<ul>
+<li><strong>实得分</strong>：<strong>12(12) / 12 分（自认闭环·不入三刷）</strong>。</li>
+</ul>
+</li>
+</ul>
+<hr />
+</div>
+  </details>
+</article>
+<article class="q-card tier-T2_REAL" data-tier="T2_REAL" id="q-REAL-2024-01">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">【05】</span>
+      <span class="q-title">2024年真题 第 10 题（`REAL-2024-01`）</span>
+      <span class="q-badge">📗 真题一刷错题</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="REAL-2024-01"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><p>(10) 设 $\boldsymbol{A}, \boldsymbol{B}$ 为 2 阶矩阵，且 $\boldsymbol{A}\boldsymbol{B} = \boldsymbol{B}\boldsymbol{A}$，则“$\boldsymbol{A}$ 有两个不相等的特征值”是“$\boldsymbol{B}$ 可对角化”的（ ）.<br />
+(A) 充分必要条件<br />
+(B) 充分不必要条件<br />
+(C) 必要不充分条件<br />
+(D) 既不充分也不必要条件</p>
+</div>
+  <details class="fold-panel">
+    <summary>👉 闭卷做完后，点击展开：原错题集完整表述（含错误还原、错因诊断、标准解答与二/三刷原录）</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>原错题集原标题</strong>：📌 错题一：第 10 题（矩阵相似对角化与交换充要条件）</p>
+</blockquote>
+<h5>2. 考生考场作答与思维误区还原</h5>
+<ul>
+<li><strong>考场作答</strong>：选 <strong>C</strong>（不得分，0分）</li>
+<li><strong>错误还原与病因解剖</strong>：
+考生在答题卡上手写选项为 <strong>C</strong>（充分必要条件）。
+考生在考场上能识别出若 $AB=BA$ 且 $A$ 有互异特征值，则 $A$ 的特征子空间都是 1 维，能够推出 $B$ 必可对角化（充分性）。但在判定必要性时，考生陷入了“两矩阵可交换且可对角化是双向绑定”的直觉误区，认为“$B$ 可对角化”反过来也能推出“$A$ 有互异特征值”，忽略了考研线性代数中威力最强的<strong>特例反例——单位矩阵 $\boldsymbol{E}$</strong>！
+若令 $\boldsymbol{B} = \boldsymbol{E}$，$\boldsymbol{B}$ 本身就是对角阵（显然可对角化），且与任意矩阵 $\boldsymbol{A}$ 均满足 $\boldsymbol{A}\boldsymbol{E} = \boldsymbol{E}\boldsymbol{A}$，但此时 $\boldsymbol{A}$ 完全可以取二阶 Jordan 块 $\begin{pmatrix} 1 &amp; 1 \\ 0 &amp; 1 \end{pmatrix}$（只有重根 $\lambda=1$，根本没有两个不相等的特征值）。必要性瞬间被证伪！因此应选 <strong>B</strong>。</li>
+</ul>
+<h5>3. 教育部官方标准解答</h5>
+<ol>
+<li><strong>充分性成立</strong>：
+设 $\lambda_1, \lambda_2$ 为 $\boldsymbol{A}$ 的两个不相等的特征值，对应的特征向量分别为 $\boldsymbol{\alpha}_1, \boldsymbol{\alpha}_2$（线性无关）。
+由 $\boldsymbol{A}\boldsymbol{B} = \boldsymbol{B}\boldsymbol{A}$：
+$$\boldsymbol{A}(\boldsymbol{B}\boldsymbol{\alpha}_1) = \boldsymbol{B}(\boldsymbol{A}\boldsymbol{\alpha}_1) = \lambda_1 (\boldsymbol{B}\boldsymbol{\alpha}_1)$$
+说明 $\boldsymbol{B}\boldsymbol{\alpha}_1$ 也是 $\boldsymbol{A}$ 属于 $\lambda_1$ 的特征向量。
+由于 $\lambda_1$ 是单根，其特征子空间维数为 1，故 $\boldsymbol{B}\boldsymbol{\alpha}_1$ 必与 $\boldsymbol{\alpha}_1$ 线性相关，即存在数 $\mu_1$ 使得 $\boldsymbol{B}\boldsymbol{\alpha}_1 = \mu_1 \boldsymbol{\alpha}_1$。
+这证明 $\boldsymbol{\alpha}_1$ 也是 $\boldsymbol{B}$ 的特征向量！同理 $\boldsymbol{\alpha}_2$ 也是 $\boldsymbol{B}$ 的特征向量。
+二阶矩阵 $\boldsymbol{B}$ 拥有 2 个线性无关的特征向量 $\boldsymbol{\alpha}_1, \boldsymbol{\alpha}_2$，故 $\boldsymbol{B}$ 必可对角化！充分性成立。</li>
+<li><strong>必要性不成立</strong>：
+取反例：令 $\boldsymbol{B} = \boldsymbol{E} = \begin{pmatrix} 1 &amp; 0 \\ 0 &amp; 1 \end{pmatrix}$。
+显然 $\boldsymbol{B}$ 可对角化，且与任意矩阵 $\boldsymbol{A}$ 可交换。
+取 $\boldsymbol{A} = \begin{pmatrix} 1 &amp; 1 \\ 0 &amp; 1 \end{pmatrix}$，其特征值为 $\lambda_1 = \lambda_2 = 1$（没有两个不相等的特征值）。
+故“$\boldsymbol{B}$ 可对角化”推不出“$\boldsymbol{A}$ 有两个不相等的特征值”，必要性不成立。</li>
+<li><strong>综上</strong>：
+“$\boldsymbol{A}$ 有两个不相等的特征值”是“$\boldsymbol{B}$ 可对角化”的<strong>充分不必要条件</strong>，应选 <strong>B</strong>。</li>
+</ol>
+<h5>4. 核心避坑口诀与长效防御</h5>
+<blockquote>
+<p>🔑 <strong>避坑口诀</strong>：交换特征子空间，一维必然共向量；反例首推单位阵，充分非必把名扬！</p>
+</blockquote>
+<h5>💡 考生复盘深度追问与导师精髓小结（从“$AB=BA \implies B$ 是 $A$ 的多项式”降维破解）</h5>
+<ul>
+<li>❓ <strong>考生真实提问记录</strong>：“第十题我想到了AB=BA可交换说明B是A的多项式，如何从这个角度做这道题？”</li>
+<li>🔍 <strong>数学机理定论（可交换矩阵的多项式表征定理）</strong>：
+<ol>
+<li><strong>命题严格成立的前提红线</strong>：
+“$AB=BA \iff B$ 是 $A$ 的多项式”<strong>并非对任意矩阵都无条件成立</strong>！
+<ul>
+<li>必须满足前提：<strong>$A$ 具有 $n$ 个互不相同的特征值</strong>（或更一般的条件：$A$ 的特征多项式等于最小多项式，即非退化单特征值矩阵/循环阵）！</li>
+<li>若 $A$ 有重根（最典型的反例 $A=E$），$A$ 的多项式只能是数量矩阵 $cE$，而与 $E$ 交换的矩阵可以是任意矩阵，根本不能全写成 $A$ 的多项式；</li>
+<li>但在<strong>本题题设“$A$ 有两个不相等的特征值”<strong>下，该定理</strong>百分之百严格成立</strong>！即必然存在一次多项式 $g(x) = c_1 x + c_0$，使得 $B = g(A) = c_1 A + c_0 E$！</li>
+</ul>
+</li>
+<li><strong>从多项式角度秒杀充分性（降维打击 · 继承对角化）</strong>：
+<ul>
+<li>若 $A$ 特征值互异，则 $A$ 必可对角化，即存在可逆阵 $P$，使得 $P^{-1}AP = \Lambda = \operatorname{diag}(\lambda_1, \lambda_2)$；</li>
+<li>因为 $B = g(A)$ 是 $A$ 的多项式，两边施加相同的相似变换：
+$$P^{-1} B P = P^{-1} g(A) P = g(P^{-1} A P) = g(\Lambda) = \begin{pmatrix} g(\lambda_1) &amp; 0 \\ 0 &amp; g(\lambda_2) \end{pmatrix}$$</li>
+<li>变换后直接就是对角矩阵！这证明了：<strong>$B$ 必然可相似对角化，且与 $A$ 共享同一个相似对角化变换矩阵 $P$（两矩阵可同时对角化）</strong>！</li>
+<li>充分性在多项式视角下完全是一步自然推论，思路极度优美！</li>
+</ul>
+</li>
+<li><strong>从多项式角度看必要性为何破产（重根与单位阵降维）</strong>：
+<ul>
+<li>若逆向推导：“$B$ 可对角化 $\implies A$ 特征值互异”：</li>
+<li>“$B$ 可对角化”只要求 $B$ 有满秩的线性无关特征向量系，<strong>完全允许 $B$ 的特征值全部相同（全重根）</strong>！</li>
+<li>比如极端情况 $B = E$（自身就是对角阵，特征值全为 1）。此时 $B = 0 \cdot A + 1 \cdot E$ 依然是 $A$ 的常数多项式，但此时 $A$ 可以是任何与 $E$ 交换的矩阵，包括带二重根且根本不可对角化的 Jordan 块 $\begin{pmatrix} 1 &amp; 1 \\ 0 &amp; 1 \end{pmatrix}$！</li>
+<li>这说明：<strong>“$B$ 可对角化”的范围极度宽泛，根本无法反向约束 $A$ 必须特征值互异</strong>！必要性破产。</li>
+</ul>
+</li>
+</ol>
+</li>
+<li>⚡ <strong>考场正确操作与正反例对比</strong>：
+<ul>
+<li>正向充分：$A$ 特征值互异 $\implies B = g(A) \implies P^{-1}BP = g(\Lambda)$ 对角化（通畅无阻）；</li>
+<li>逆向必要：$B$ 对角化包含 $B=E$ 极端退化情况 $\implies A$ 可以是任意二阶矩阵（重根/不可对角化皆可） $\implies$ 必要性证伪。</li>
+</ul>
+</li>
+<li>🔑 <strong>一句话避坑金句</strong>：
+<blockquote>
+<p><strong>“互异特征保多项，同基相似必对角；逆推莫忘单位阵，重根退化斩必要！”</strong></p>
+</blockquote>
+</li>
+</ul>
+</div>
+  </details>
+</article><h2 class="tier-heading" id="sec-T3_MOCK"><span>📘 第三梯队：合工大超越模拟卷错题（2025 模 1～10 &amp; 2024 模 1～3）</span><span class="q-badge">5 项</span></h2>
+<article class="q-card tier-T3_MOCK" data-tier="T3_MOCK" id="q-CY25-M2-D05">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">【06】</span>
+      <span class="q-title">2025超越模拟二（大题） 第 22 题（`CY25-M2-D05`）</span>
+      <span class="q-badge">📘 模拟卷一刷错题</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="CY25-M2-D05"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><p>设 $\boldsymbol{A}$ 为 3 阶矩阵，$\boldsymbol{\alpha}_1, \boldsymbol{\alpha}_2, \boldsymbol{\alpha}_3$ 为线性无关的三维列向量，且
+$$\boldsymbol{A}\boldsymbol{\alpha}_1 = 2\boldsymbol{\alpha}_1 + \boldsymbol{\alpha}_2 + \boldsymbol{\alpha}_3, \quad \boldsymbol{A}\boldsymbol{\alpha}_2 = \boldsymbol{\alpha}_1 + 2\boldsymbol{\alpha}_2 - \boldsymbol{\alpha}_3, \quad \boldsymbol{A}\boldsymbol{\alpha}_3 = 3\boldsymbol{\alpha}_3.$$
+(I) 求 $\boldsymbol{A}$ 的特征值及对应的线性无关的特征向量；<br />
+(II) 求 $(\boldsymbol{A}^2 - 4\boldsymbol{A} + \boldsymbol{E})^{-1}$。</p>
+</div>
+  <details class="fold-panel">
+    <summary>👉 闭卷做完后，点击展开：原错题集完整表述（含错误还原、错因诊断、标准解答与二/三刷原录）</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>原错题集原标题</strong>：🔴 错题 5：第 22 题（解答题 · 丢失 4 分）</p>
+</blockquote>
+<ul>
+<li><strong>【失分病灶】</strong>：第 (II) 问留白未作答。</li>
+<li><strong>【标准修正】</strong>：
+已求得特征值为 $3, 3, 1$。
+多项式 $\phi(\lambda) = \lambda^2 - 4\lambda + 1$：
+<ul>
+<li>$\phi(3) = 9 - 12 + 1 = -2$；</li>
+<li>$\phi(1) = 1 - 4 + 1 = -2$。
+所有特征值全部为 $-2$，且 $A$ 可对角化，故 $A^2 - 4A + E = -2E$！
+直接取逆：$(\boldsymbol{A}^2 - 4\boldsymbol{A} + \boldsymbol{E})^{-1} = (-2\boldsymbol{E})^{-1} = \mathbf{-\frac{1}{2}\boldsymbol{E}}$！</li>
+</ul>
+</li>
+</ul>
+</div>
+  </details>
+</article>
+<article class="q-card tier-T3_MOCK" data-tier="T3_MOCK" id="q-CY25-M3-Q22">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">【07】</span>
+      <span class="q-title">2025超越模拟三 第 22 题第 (3) 问（`CY25-M3-Q22`）</span>
+      <span class="q-badge">📘 模拟卷一刷错题</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="CY25-M3-Q22"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><p>设 $A$ 为 2 阶实矩阵，且 $A^2 + E = O$。证明：<br />
+(1) $A^T \ne A$；<br />
+(2) 令 $P = (\alpha, A\alpha)$，$\alpha$ 为任意 2 维非零列向量，证明 $P$ 可逆；<br />
+(3) $A$ 与矩阵 $B = \begin{pmatrix} 0 &amp; -1 \\ 1 &amp; 0 \end{pmatrix}$ 相似。</p>
+</div>
+  <details class="fold-panel">
+    <summary>👉 闭卷做完后，点击展开：原错题集完整表述（含错误还原、错因诊断、标准解答与二/三刷原录）</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>原错题集原标题</strong>：🔴 错题 5：第 22 题第 (3) 问（解答题 · 丢失 4 分）</p>
+</blockquote>
+<h5>2. 【考生作答痕迹与思维盲区】</h5>
+<ul>
+<li><strong>考生原卷痕迹</strong>：第 (1) 问和第 (2) 问作答极其精妙，逻辑无懈可击拿到满分 8 分；第 (3) 问标了序号 &quot;(3)&quot; 之后直接留白，未动笔。</li>
+<li><strong>致命思维盲区</strong>：第 (3) 问完全是第 (2) 问的直接延续！只要利用相似的定义 $AP = PB$，把两边矩阵乘法算出来即刻秒杀。</li>
+</ul>
+<h5>3. 【标准解法】</h5>
+<ul>
+<li>计算左端：$AP = A(\alpha, A\alpha) = (A\alpha, A^2\alpha) = (A\alpha, -\alpha)$（因为 $A^2 = -E$）。</li>
+<li>计算右端：$PB = (\alpha, A\alpha)\begin{pmatrix} 0 &amp; -1 \\ 1 &amp; 0 \end{pmatrix} = (0\cdot\alpha + 1\cdot A\alpha, -1\cdot\alpha + 0\cdot A\alpha) = (A\alpha, -\alpha)$。</li>
+<li>显然 $AP = PB$。由 (2) 知 $P$ 为可逆矩阵，等式两边左乘 $P^{-1}$：
+$$P^{-1}AP = B \implies A \sim B$$
+仅需 2 行式子，即可轻松斩获 4 分！</li>
+</ul>
+<hr />
+<h6>📎 附：WorkBuddy 复盘互补原录（🔴 R5｜第 22 题(3) · 相似的标准构造（−4 分））</h6>
+<p><strong>题目</strong></p>
+<p>设 $A$ 为 2 阶实矩阵，$A^2+E=O$。证明：(3) $A$ 与 $B=\begin{pmatrix}0&amp;-1\\1&amp;0\end{pmatrix}$ 相似。</p>
+<p><strong>标答</strong>：证明。</p>
+<p><strong>我错在哪（卷面第 13 页）</strong></p>
+<p>写了 &quot;(3)&quot; 两个字，然后空白。<strong>(1)(2) 都拿满了，(3) 是顺手的 4 分。</strong></p>
+<p><strong>这题只需要一步</strong></p>
+<p>题目已经把 $P=(\alpha,A\alpha)$ 喂到嘴边了（第 (2) 问），相似的定义是找可逆 $P$ 使 $P^{-1}AP=B$，等价于 $AP=PB$。那就直接算两边：</p>
+<p>$$AP=A(\alpha,A\alpha)=(A\alpha,\ A^2\alpha)=(A\alpha,\ -\alpha)$$</p>
+<p>（用了 $A^2=-E$）</p>
+<p>$$\text{若 }B=\begin{pmatrix}0&amp;-1\\1&amp;0\end{pmatrix},\quad PB=(\alpha,A\alpha)\begin{pmatrix}0&amp;-1\\1&amp;0\end{pmatrix}=(A\alpha,\ -\alpha)$$</p>
+<p>两式相等 $\Rightarrow AP=PB$。由 (2) 知 $P$ 可逆，左乘 $P^{-1}$ 得 $P^{-1}AP=B$，故 $A\sim B$。$\blacksquare$</p>
+<p><strong>为什么用 $B$ 的列来拼</strong></p>
+<p>$PB$ 的第 $j$ 列等于 $P$ 乘以 $B$ 的第 $j$ 列。要让 $PB$ 的第一列是 $A\alpha$、第二列是 $-\alpha$，就得让 $B$ 的第一列是 $(0,1)^T$（把 $\alpha$ 的系数放 0、$A\alpha$ 的系数放 1）、第二列是 $(-1,0)^T$。<strong>这正是 $\begin{pmatrix}0&amp;-1\\1&amp;0\end{pmatrix}$ 的含义——它就是把基 $(\alpha,A\alpha)$ 送到 $(A\alpha,-\alpha)$ 的坐标矩阵。</strong></p>
+<p><strong>踩坑标记清单</strong></p>
+<ul>
+<li>[ ] 看到 $P=(\alpha,A\alpha)$ 这种&quot;向量 + 它被 $A$ 作用一次&quot;的拼法，<strong>必考 $AP$ 与 $PB$</strong></li>
+<li>[ ] $A^2=-E$ 是题目给的核心关系，凡是遇到 $A^2\alpha$ 立刻换成 $-\alpha$</li>
+<li>[ ] 证相似的固定出口：$AP=PB$ + $P$ 可逆 $\Rightarrow P^{-1}AP=B$</li>
+</ul>
+</div>
+  </details>
+</article>
+<article class="q-card tier-T3_MOCK" data-tier="T3_MOCK" id="q-CY25-M6-05">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">【08】</span>
+      <span class="q-title">2025超越模拟六（选填） 第 8 题（`CY25-M6-05`）</span>
+      <span class="q-badge">📘 模拟卷一刷错题</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="CY25-M6-05"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><p>设 $A, B$ 为 3 阶矩阵，$|A + E| = 0$，$AB - 2B = O$，$r(B) = 2$，$A^*$ 为 $A$ 的伴随阵，则 $\mathrm{tr}[(A - E)^*] = (\quad)$
+(A) $-3$<br />
+(B) $0$<br />
+(C) $3$<br />
+(D) $-1$</p>
+</div>
+  <details class="fold-panel">
+    <summary>👉 闭卷做完后，点击展开：原错题集完整表述（含错误还原、错因诊断、标准解答与二/三刷原录）</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>原错题集原标题</strong>：📌 错题 5：第 8 题 · 伴随矩阵特征值与考场漏填</p>
+</blockquote>
+<h5>2. 【考生原卷痕迹与草稿深度诊断】</h5>
+<ul>
+<li><strong>考生考场记录</strong>：卷面未写选项（空白），草稿纸上已经写出：
+$$(A-2E)B=0 \implies r(A-2E)+r(B)\le 3 \implies r(A-2E)\le 1$$
+且判定出 $r(A-2E)=1$，$|A+E|=0$。</li>
+<li><strong>失分病灶</strong>：<strong>考场时间分配与执行力溃败！</strong> 考生已经完成了 90% 的核心推导（锁定了特征值为 $-1, 2, 2$），但试图用 $\mathrm{tr}(A)$ 绕弯路，最后时间仓促居然没有把选项 A 抄上答题卡，5 分白白拱手送人！</li>
+</ul>
+<h5>3. 【官方标准答案与规范推演】</h5>
+<ul>
+<li><strong>正确答案</strong>：<strong>选 (A)</strong></li>
+<li><strong>严谨推导</strong>：
+<ol>
+<li>由 $|A + E| = 0$，知 $\lambda_1 = -1$ 是 $A$ 的特征值；</li>
+<li>由 $(A - 2E)B = O$，且 $r(B) = 2$，由 Sylvester 秩不等式：
+$$r(A - 2E) \le 3 - r(B) = 1$$
+若 $r(A - 2E) = 0$，则 $A = 2E$，此时 $|A + E| = |3E| = 27 \neq 0$，矛盾！
+因此必须有 $r(A - 2E) = 1$；</li>
+<li>由齐次方程 $(A - 2E)x = 0$ 解空间维数 $n - r = 3 - 1 = 2$，说明 $\lambda = 2$ 至少对应 2 个线性无关特征向量，即 $\lambda_2 = \lambda_3 = 2$；</li>
+<li>于是矩阵 $A$ 的特征值为 $\{-1, 2, 2\}$；</li>
+<li>那么 $A - E$ 的特征值为：
+$$\mu_1 = -1 - 1 = -2, \quad \mu_2 = 2 - 1 = 1, \quad \mu_3 = 2 - 1 = 1$$
+行列式 $|A - E| = (-2) \times 1 \times 1 = -2$；</li>
+<li>伴随矩阵 $(A - E)^*$ 的特征值等于 $\frac{|A - E|}{\mu_i}$：
+$$\nu_1 = \frac{-2}{-2} = 1, \quad \nu_2 = \frac{-2}{1} = -2, \quad \nu_3 = \frac{-2}{1} = -2$$</li>
+<li>矩阵的迹等于特征值之和：
+$$\mathrm{tr}[(A - E)^*] = 1 + (-2) + (-2) = -3$$</li>
+</ol>
+</li>
+</ul>
+</div>
+  </details>
+</article>
+<article class="q-card tier-T3_MOCK" data-tier="T3_MOCK" id="q-CY25-M8-04">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">【09】</span>
+      <span class="q-title">2025超越模拟八（选填） 第 16 题（`CY25-M8-04`）</span>
+      <span class="q-badge">📘 模拟卷一刷错题</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="CY25-M8-04"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><p>设 $\boldsymbol{A} = \begin{pmatrix} 2 &amp; 3a-4 &amp; -3 \\ 0 &amp; 3 &amp; a+2 \\ 0 &amp; -1 &amp; 1 \end{pmatrix}$，若 $\boldsymbol{A}$ 的任意两个特征向量都线性相关，则 $a = $ ________.</p>
+</div>
+  <details class="fold-panel">
+    <summary>👉 闭卷做完后，点击展开：原错题集完整表述（含错误还原、错因诊断、标准解答与二/三刷原录）</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>原错题集原标题</strong>：📌 错题四：第 16 题（特征向量共线充要条件与单一特征值三重根）</p>
+</blockquote>
+<h5>🎯 结论 ＆ 题型定位</h5>
+<ul>
+<li><strong>官方标准答案</strong>：<strong>$-1$</strong></li>
+<li><strong>考生考场作答</strong>：$-5$（概念严重混淆）</li>
+<li><strong>题型定位</strong>：线性代数 · 矩阵特征值的代数重数与几何重数、特征向量线性相关性充要条件。</li>
+</ul>
+<h5>🔍 这类题长什么样（识别信号与特征指纹）</h5>
+<ul>
+<li><strong>命题外壳</strong>：“矩阵 $\boldsymbol{A}$ 的任意两个特征向量都线性相关”。</li>
+<li><strong>特征指纹</strong>：
+<ul>
+<li>若 $\boldsymbol{A}$ 有两个不相等的特征值 $\lambda_1 \ne \lambda_2$，其对应的特征向量 $\boldsymbol{\xi}_1, \boldsymbol{\xi}_2$ <strong>必然线性无关</strong>！</li>
+<li>因此，“任意两个特征向量都线性相关”的<strong>唯一可能</strong>是：
+<ol>
+<li><strong>$\boldsymbol{A}$ 只能有 1 个不同的特征值</strong>（对于 3 阶方阵，这意味着它必须是三重根 $\lambda_1 = \lambda_2 = \lambda_3 = \lambda$）！</li>
+<li>该特征值对应的<strong>线性无关特征向量只有 1 个</strong>（即特征子空间维数为 1，几何重数 $n - r(\boldsymbol{A} - \lambda\boldsymbol{E}) = 1$）。</li>
+</ol>
+</li>
+</ul>
+</li>
+</ul>
+<h5>💡 核心数学思想（本质逻辑与解题原理）</h5>
+<ol>
+<li><strong>利用迹性质秒定特征值</strong>：
+设三重特征值为 $\lambda$，则：
+$$3\lambda = \operatorname{tr}(\boldsymbol{A}) = 2 + 3 + 1 = 6 \implies \lambda = 2.$$</li>
+<li><strong>计算特征多项式</strong>：
+按第一列展开：
+$$|\lambda\boldsymbol{E} - \boldsymbol{A}| = \begin{vmatrix} \lambda-2 &amp; -(3a-4) &amp; 3 \\ 0 &amp; \lambda-3 &amp; -(a+2) \\ 0 &amp; 1 &amp; \lambda-1 \end{vmatrix} = (\lambda - 2) \left[ (\lambda-3)(\lambda-1) + a + 2 \right].$$
+展开二次项：
+$$(\lambda-3)(\lambda-1) + a + 2 = \lambda^2 - 4\lambda + 3 + a + 2 = \lambda^2 - 4\lambda + a + 5.$$</li>
+<li><strong>匹配三重根</strong>：
+因为 $\lambda = 2$ 是三重根，二次多项式必须恒等于 $(\lambda - 2)^2$：
+$$\lambda^2 - 4\lambda + a + 5 \equiv (\lambda - 2)^2 = \lambda^2 - 4\lambda + 4.$$
+直接对比常数项：
+$$a + 5 = 4 \implies a = -1.$$</li>
+<li><strong>几何重数验证（严谨闭环）</strong>：
+当 $a = -1$ 时，代入 $\boldsymbol{A} - 2\boldsymbol{E}$：
+$$\boldsymbol{A} - 2\boldsymbol{E} = \begin{pmatrix} 0 &amp; -7 &amp; -3 \\ 0 &amp; 1 &amp; 1 \\ 0 &amp; -1 &amp; -1 \end{pmatrix}.$$
+第二行与第三行成比例，第 2、3 行与第 1 行不成比例，显然 $r(\boldsymbol{A} - 2\boldsymbol{E}) = 2$。<br />
+因此属于 $\lambda = 2$ 的基础解系向量个数为 $3 - 2 = 1$。任意两个特征向量均共线，完全符合题意！</li>
+</ol>
+<h5>📐 标准做法（考场保底通法）</h5>
+<ul>
+<li>严格按上述特征多项式因式分解，常数项对比法解出 $a = -1$。全程无需任何盲目试探，计算量不超过 3 行！</li>
+</ul>
+<h5>✍️ 考场手写草稿真图深度诊断</h5>
+<ul>
+<li><strong>真迹把脉</strong>：翻看 <code>25超越8_4.jpg</code> 底部，考生写下：
+<code>r(A) = 2</code>
+然后直接对矩阵 $\boldsymbol{A}$ 进行初等行变换：
+$$\begin{pmatrix} 2 &amp; 3a-4 &amp; 3 \\ 0 &amp; 3 &amp; a+2 \\ 0 &amp; -1 &amp; 1 \end{pmatrix} \to \begin{pmatrix} 2 &amp; 3a-4 &amp; 3 \\ 0 &amp; -1 &amp; 1 \\ 0 &amp; 0 &amp; a+5 \end{pmatrix}$$
+然后令 $a+5 = 0 \implies a = -5$。</li>
+<li><strong>病灶分析</strong>：考生把“特征向量”与“$\boldsymbol{A}\boldsymbol{x}=\boldsymbol{0}$ 的解向量”等同起来了！
+<ul>
+<li>齐次方程 $\boldsymbol{A}\boldsymbol{x}=\boldsymbol{0}$ 的解向量，仅仅是<strong>特征值 $\lambda=0$</strong> 对应的特征向量！</li>
+<li>矩阵还有可能存在其他非零特征值！如果矩阵有其他非零特征值，那么非零特征值对应的特征向量与属于 0 的特征向量是<strong>天然正交/线性无关</strong>的，不可能共线！</li>
+<li>“所有特征向量共线”必须从全谱系（全部特征值）出发进行约束，不能只盯着 $\lambda=0$！</li>
+</ul>
+</li>
+</ul>
+<h5>⚠️ 容易错的地方 ＆ 🔑 核心避坑口诀</h5>
+<ul>
+<li><strong>高频陷阱</strong>：把“特征向量共线”降级为“零空间维数为 1”，忽视了不同特征值的特征向量必线性无关的定理。</li>
+<li>🔑 <strong>避坑口诀</strong>：<strong>“特征向量皆共线，唯有一根三重现；矩阵之迹定数值，配方法下常数见！”</strong></li>
+</ul>
+</div>
+  </details>
+</article>
+<article class="q-card tier-T3_MOCK" data-tier="T3_MOCK" id="q-CY25-M10-08">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">【10】</span>
+      <span class="q-title">2025超越模拟十（选填） Q16（`CY25-M10-08`）</span>
+      <span class="q-badge">📘 模拟卷一刷错题</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="CY25-M10-08"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><p>设 3 阶方阵 $\boldsymbol{A}$ 不可逆，$\boldsymbol{\alpha}, \boldsymbol{\beta}$ 是两个线性无关的 3 维列向量，且满足 $\boldsymbol{A}\boldsymbol{\alpha} = \boldsymbol{\beta},\, \boldsymbol{A}\boldsymbol{\beta} = \boldsymbol{\alpha}$，则 $\operatorname{tr}[(\boldsymbol{A} + 2\boldsymbol{E})^*] = \underline{\hspace{2.5cm}}$。</p>
+</div>
+  <details class="fold-panel">
+    <summary>👉 闭卷做完后，点击展开：原错题集完整表述（含错误还原、错因诊断、标准解答与二/三刷原录）</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>原错题集原标题</strong>：📌 错题八：Q16 · 矩阵特征值相减漏掉负号（11 误算为 21）</p>
+</blockquote>
+<h5>2. 考场真实草稿痕迹诊断</h5>
+<ul>
+<li><strong>考生草稿</strong>：
+考生找到了 $A(\alpha+\beta) = \alpha+\beta \implies \lambda = 1$；
+但在草稿纸上写了特征值为 $1, 1, 0$！
+导致 $A+2E$ 特征值为 $3, 3, 2$；
+伴随矩阵特征值为 $6, 6, 9$，相加得 $21$。</li>
+<li><strong>致命病根</strong>：
+两式不仅要相加，更要<strong>相减</strong>！
+$$\boldsymbol{A}\boldsymbol{\alpha} - \boldsymbol{A}\boldsymbol{\beta} = \boldsymbol{\beta} - \boldsymbol{\alpha} \implies \boldsymbol{A}(\boldsymbol{\alpha} - \boldsymbol{\beta}) = -(\boldsymbol{\alpha} - \boldsymbol{\beta})$$
+对应特征值是 <strong>$-1$</strong>，不是 $+1$！</li>
+</ul>
+<hr />
+<h5>3. 通俗彻底讲透</h5>
+<ol>
+<li><strong>求 $A$ 的全部特征值</strong>：
+<ul>
+<li>相加：$\boldsymbol{A}(\boldsymbol{\alpha} + \boldsymbol{\beta}) = \boldsymbol{\alpha} + \boldsymbol{\beta} \implies \lambda_1 = 1$；</li>
+<li>相减：$\boldsymbol{A}(\boldsymbol{\alpha} - \boldsymbol{\beta}) = -(\boldsymbol{\alpha} - \boldsymbol{\beta}) \implies \lambda_2 = -1$；</li>
+<li>因为 $\boldsymbol{\alpha}, \boldsymbol{\beta}$ 线性无关，$\boldsymbol{\alpha}+\boldsymbol{\beta} \neq \boldsymbol{0}, \boldsymbol{\alpha}-\boldsymbol{\beta} \neq \boldsymbol{0}$，且属于不同特征值的特征向量必线性无关。</li>
+<li>方阵 $\boldsymbol{A}$ 不可逆 $\implies |\boldsymbol{A}| = 0 \implies \lambda_3 = 0$。
+所以 $\boldsymbol{A}$ 的三个特征值为：$1, -1, 0$。</li>
+</ul>
+</li>
+<li><strong>求 $\boldsymbol{A} + 2\boldsymbol{E}$ 的特征值 $\mu_i$</strong>：
+$$\mu_1 = 1 + 2 = 3, \quad \mu_2 = -1 + 2 = 1, \quad \mu_3 = 0 + 2 = 2$$
+行列式 $|\boldsymbol{A} + 2\boldsymbol{E}| = 3 \times 1 \times 2 = 6$。</li>
+<li><strong>求伴随矩阵 $(\boldsymbol{A} + 2\boldsymbol{E})^*$ 的特征值 $\nu_i$ 与迹</strong>：
+$$\nu_1 = \frac{6}{3} = 2, \quad \nu_2 = \frac{6}{1} = 6, \quad \nu_3 = \frac{6}{2} = 3$$
+$$\operatorname{tr}[(\boldsymbol{A} + 2\boldsymbol{E})^*] = 2 + 6 + 3 = 11$$</li>
+</ol>
+<ul>
+<li><strong>官方正确答案</strong>：<strong>$11$</strong>。</li>
+</ul>
+</div>
+  </details>
+</article><h2 class="tier-heading" id="sec-T4_EXTRA"><span>💡 第四梯队：考后专项追问、准错题与未做带做大题</span><span class="q-badge">1 项</span></h2>
+<article class="q-card tier-T4_EXTRA" data-tier="T4_EXTRA" id="q-CY25-M5-D06">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">【11】</span>
+      <span class="q-title">2025超越模拟五（未做带做大题） 第 22 题（`CY25-M5-D06`）</span>
+      <span class="q-badge">📝 未做带做大题</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="CY25-M5-D06"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><p>设 3 阶实对称矩阵 $A$ 有两个不同特征值，且 $A (1, 0, 1)^T = - (1, 0, 1)^T$，$A$ 与 $B = \begin{pmatrix} a &amp; 1 &amp; 1 \\ 0 &amp; b &amp; 0 \\ 0 &amp; 0 &amp; 2 \end{pmatrix} (a \le b)$ 相似。<br />
+(1) 求 $a, b$；<br />
+(2) 求可逆矩阵 $P$，使得 $P^{-1} A P = B$。</p>
+</div>
+  <details class="fold-panel">
+    <summary>👉 闭卷做完后，点击展开：原错题集完整表述（含错误还原、错因诊断、标准解答与二/三刷原录）</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>原错题集原标题</strong>：大题 6：第 22 题（12分）· 实对称矩阵相似对角化与过渡矩阵构造</p>
+</blockquote>
+<h5>2. 核心数学思想与母题通法</h5>
+<ul>
+<li><strong>母题溯源</strong>：2014 年数二第 22 题、2022 年数二第 22 题。</li>
+<li><strong>核心本质</strong>：实对称必可对角化 $\implies B$ 亦必可对角化，排除 $a=-1, b=-1$ 锁定 $a=-1, b=2$；实对称特征向量正交解出 $A$ 对应 $\lambda=2$ 的特征向量；搭桥法 $P = P_1 Q^{-1}$ 求解过渡矩阵。</li>
+</ul>
+<h5>3. 考场满分规范步骤</h5>
+<ol>
+<li>特征值为 $\{-1, 2\}$，若 $a=-1, b=-1$ 则 $r(B+E)=2 \ne 1$ 不可对角化；故 $\boldsymbol{a = -1, b = 2}$；</li>
+<li>$\Lambda = \text{diag}(-1, 2, 2)$。由 $(1, 0, 1)x = 0$ 得 $P_1 = \begin{pmatrix} 1 &amp; 0 &amp; -1 \\ 0 &amp; 1 &amp; 0 \\ 1 &amp; 0 &amp; 1 \end{pmatrix}$ 满足 $P_1^{-1}AP_1 = \Lambda$；</li>
+<li>解 $(B-\lambda E)x = 0$ 得 $Q = \begin{pmatrix} 1 &amp; 1 &amp; 1 \\ 0 &amp; 3 &amp; 0 \\ 0 &amp; 0 &amp; 3 \end{pmatrix}$ 满足 $Q^{-1}BQ = \Lambda$；</li>
+<li>搭桥求逆相乘：
+$$\boldsymbol{P = P_1 Q^{-1} = \begin{pmatrix} 1 &amp; -\frac{1}{3} &amp; -\frac{2}{3} \\ 0 &amp; \frac{1}{3} &amp; 0 \\ 1 &amp; -\frac{1}{3} &amp; 0 \end{pmatrix}}$$</li>
+</ol>
+</div>
+  </details>
+</article><h2 class="tier-heading" id="sec-SUPP"><span>🌟 精选高质量补充模拟题（迁移检验）</span><span class="q-badge">5 题</span></h2>
+<article class="q-card tier-SUPP" data-tier="SUPP" id="q-T11-SUPP-01">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">补充 1</span>
+      <span class="q-title">精选模拟题 1（出处：2026 张宇八套卷）</span>
+      <span class="q-badge">🌟 精选补充模拟题</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="T11-SUPP-01"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><p>设 $A = \begin{pmatrix} a &amp; 2 &amp; 0 \\ 0 &amp; 4 &amp; 0 \\ 0 &amp; 1 &amp; 1 \end{pmatrix}$ 与 $B = \begin{pmatrix} 2 &amp; b &amp; c \\ c &amp; 2 &amp; b \\ b &amp; c &amp; 2 \end{pmatrix}$ 相似，则实向量 $(a, b, c) = \underline{\hspace{2cm}}$。</p>
+</div>
+  <details class="fold-panel">
+    <summary>👉 闭卷试做后，点击展开：标准答案、完整解析与名师避坑提醒</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>完整考点标题</strong>：🌟 补充题 1：相似必要条件与循环矩阵重特征值反求参数（出处：2026 张宇八套卷）</p>
+</blockquote>
+<blockquote>
+<p><strong>入选理由</strong>：针对考生在“相似判定与含参矩阵重根秩条件”中的易错点（如 2021 真题第 22 题、2025 超越模拟八第 16 题），本题表面要解高次特征方程，实则只要抓住“<strong>$A$ 可相似对角化 $\implies r(B - E) = r(A - E) = 1$</strong>”，三行即可秒杀全部实参数 $(a, b, c)$！</p>
+</blockquote>
+<p><strong>【标准答案】</strong>：$(1, 1, 1)$</p>
+<p><strong>【详细解析】</strong>：
+<strong>第一步：利用相似矩阵迹相等定出 $a$。</strong>
+由 $A \sim B$ 得 $\operatorname{tr}(A) = \operatorname{tr}(B)$，即：
+$$a + 4 + 1 = 2 + 2 + 2 \implies a = 1.$$</p>
+<p><strong>第二步：求出 $A$ 的特征值并检查其重特征值对应的秩。</strong>
+将 $a = 1$ 代入 $A$，按第 $1$ 列展开求特征多项式：
+$$|\lambda E - A| = \begin{vmatrix} \lambda - 1 &amp; -2 &amp; 0 \\ 0 &amp; \lambda - 4 &amp; 0 \\ 0 &amp; -1 &amp; \lambda - 1 \end{vmatrix} = (\lambda - 1)^2(\lambda - 4).$$
+故 $A$ 的特征值为 $\lambda_1 = \lambda_2 = 1, \, \lambda_3 = 4$。检查二重特征值 $\lambda = 1$ 对应的特征矩阵秩：
+$$r(A - E) = r\begin{pmatrix} 0 &amp; 2 &amp; 0 \\ 0 &amp; 3 &amp; 0 \\ 0 &amp; 1 &amp; 0 \end{pmatrix} = 1 = 3 - 2.$$
+因此 $A$ 可相似对角化（$A \sim \operatorname{diag}(1, 1, 4)$）。</p>
+<p><strong>第三步：利用强力相似必要条件 $r(B - E) = r(A - E) = 1$ 速解实参数 $b, c$。</strong>
+因为 $A \sim B$，必有 $B - E \sim A - E$，从而：
+$$r(B - E) = r\begin{pmatrix} 1 &amp; b &amp; c \\ c &amp; 1 &amp; b \\ b &amp; c &amp; 1 \end{pmatrix} = 1.$$
+秩为 $1$ 的矩阵，其任意 $2$ 阶子式均为 $0$：</p>
+<ul>
+<li>取前两行前两列子式：$\begin{vmatrix} 1 &amp; b \\ c &amp; 1 \end{vmatrix} = 1 - bc = 0 \implies bc = 1$；</li>
+<li>取前两行后两列子式：$\begin{vmatrix} b &amp; c \\ 1 &amp; b \end{vmatrix} = b^2 - c = 0 \implies c = b^2$。</li>
+</ul>
+<p>将 $c = b^2$ 代入 $bc = 1$ 得 $b^3 = 1$。因为题设 $(a, b, c)$ 为<strong>实向量</strong>，故 $b = 1$，进而 $c = b^2 = 1$。</p>
+<p><strong>第四步：反向验证充分性（防增根！）。</strong>
+当 $(a, b, c) = (1, 1, 1)$ 时，$B = \begin{pmatrix} 2 &amp; 1 &amp; 1 \\ 1 &amp; 2 &amp; 1 \\ 1 &amp; 1 &amp; 2 \end{pmatrix}$ 为实对称矩阵（必可相似对角化），且其特征值为 $4, 1, 1$（由行和均为 $4$ 及 $B - E$ 秩为 $1$ 立即看出），与 $A$ 共同相似于 $\operatorname{diag}(1, 1, 4)$，故 $A \sim B$ 成立！</p>
+<p>综上，实向量 $(a, b, c) = (1, 1, 1)$。</p>
+<p><strong>【名师避坑提醒】</strong>：</p>
+<ol>
+<li><strong>最狠的相似必要条件</strong>：除了 $\operatorname{tr}(A)=\operatorname{tr}(B)$、$|A|=|B|$、$r(A)=r(B)$ 之外，遇到<strong>重特征值 $\lambda_0$</strong> 时，务必第一时间动用 <strong>$r(A - \lambda_0 E) = r(B - \lambda_0 E)$</strong>！本题若傻傻去展开 $|\lambda E - B|$ 对照特征多项式系数，就要解 $b^3 + c^3 - 6bc + 4 = 0$ 与 $bc = 1$，远不如 $r(B - E) = 1$ 干净利落！</li>
+<li>注意题干中的**“实向量”**三字——正是“实数条件”排除了 $b^3 = 1$ 的两个非实复根 $\omega, \omega^2$，锁定唯一解 $(1, 1, 1)$。</li>
+</ol>
+</div>
+  </details>
+</article>
+<article class="q-card tier-SUPP" data-tier="SUPP" id="q-T11-SUPP-02">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">补充 2</span>
+      <span class="q-title">精选模拟题 2（出处：李林六套卷）</span>
+      <span class="q-badge">🌟 精选补充模拟题</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="T11-SUPP-02"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><p>实矩阵 $A = \begin{pmatrix} 1 &amp; 0 &amp; 0 &amp; 0 \\ a &amp; 1 &amp; 0 &amp; 0 \\ 1 &amp; b &amp; 2 &amp; 0 \\ 3 &amp; 2 &amp; c &amp; 2 \end{pmatrix}$ 与对角矩阵相似的充分必要条件为（　）。</p>
+<p>(A) $a - b = 0$<br />
+(B) $a - c = 0$<br />
+(C) $a = c = 0$<br />
+(D) $a = b = c = 0$</p>
+</div>
+  <details class="fold-panel">
+    <summary>👉 闭卷试做后，点击展开：标准答案、完整解析与名师避坑提醒</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>完整考点标题</strong>：🌟 补充题 2：4 阶三角矩阵双重重根可相似对角化的充要条件（出处：李林六套卷）</p>
+</blockquote>
+<blockquote>
+<p><strong>入选理由</strong>：针对考生在非对称含参矩阵相似对角化判定上的薄弱点（如 2014 真题第 23 题、2021 真题第 22 题），本题构造了带两组二重特征值（$1, 1, 2, 2$）的 4 阶下三角矩阵，专治“凭感觉以为全部参数都要为 0”的误判。</p>
+</blockquote>
+<p><strong>【标准答案】</strong>：(C)</p>
+<p><strong>【详细解析】</strong>：
+<strong>第一步：求特征值并写出可相似对角化的充要条件。</strong>
+因为 $A$ 是下三角矩阵，其特征多项式直接由主对角元给出：
+$$|\lambda E - A| = (\lambda - 1)^2(\lambda - 2)^2.$$
+故 $A$ 的特征值为 $\lambda_1 = \lambda_2 = 1$（$2$ 重），$\lambda_3 = \lambda_4 = 2$（$2$ 重）。</p>
+<p>由相似对角化的充要条件，$4$ 阶矩阵 $A$ 与对角矩阵相似 $\iff$ 每个 $k$ 重特征值 $\lambda_0$ 均对应 $k$ 个线性无关的特征向量 $\iff$
+$$r(E - A) = 4 - 2 = 2 \quad \text{且} \quad r(2E - A) = 4 - 2 = 2.$$</p>
+<p><strong>第二步：分别计算 $r(E - A)$ 与 $r(2E - A)$。</strong></p>
+<ol>
+<li>
+<p>考察 $E - A$：
+$$E - A = \begin{pmatrix} 0 &amp; 0 &amp; 0 &amp; 0 \\ -a &amp; 0 &amp; 0 &amp; 0 \\ -1 &amp; -b &amp; -1 &amp; 0 \\ -3 &amp; -2 &amp; -c &amp; -1 \end{pmatrix}.$$
+观察第 $3$ 列与第 $4$ 列：第 $3, 4$ 行对应子式 $\begin{vmatrix} -1 &amp; 0 \\ -c &amp; -1 \end{vmatrix} = 1 \ne 0$，说明第 $3, 4$ 行恒线性无关（且这两行无法消去第 $2$ 行第 $1$ 列的 $-a$，因为第 $3, 4$ 行第 $3, 4$ 列非零而第 $2$ 行后三列全为 $0$！）。
+更直观地，若 $a \ne 0$，则第 $2, 3, 4$ 行构成的 $3 \times 3$ 子式（取第 $1, 3, 4$ 列）为 $\begin{vmatrix} -a &amp; 0 &amp; 0 \\ -1 &amp; -1 &amp; 0 \\ -3 &amp; -c &amp; -1 \end{vmatrix} = -a \ne 0$，此时 $r(E - A) = 3 \ne 2$！
+因此，$r(E - A) = 2 \iff a = 0$（与 $b, c$ 取值完全无关）。</p>
+</li>
+<li>
+<p>考察 $2E - A$：
+$$2E - A = \begin{pmatrix} 1 &amp; 0 &amp; 0 &amp; 0 \\ -a &amp; 1 &amp; 0 &amp; 0 \\ -1 &amp; -b &amp; 0 &amp; 0 \\ -3 &amp; -2 &amp; -c &amp; 0 \end{pmatrix} \xrightarrow{\text{第1、2行消去第1、2列下方元素}} \begin{pmatrix} 1 &amp; 0 &amp; 0 &amp; 0 \\ 0 &amp; 1 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; -c &amp; 0 \end{pmatrix}.$$
+显然，前两行已线性无关，故 $r(2E - A) = 2 \iff c = 0$（与 $a, b$ 取值完全无关）。</p>
+</li>
+</ol>
+<p>综上，$A$ 与对角矩阵相似的充要条件为 $a = c = 0$（$b$ 可为任意实数），应选 <strong>(C)</strong>。</p>
+<p><strong>【名师避坑提醒】</strong>：</p>
+<ol>
+<li><strong>为什么 $b$ 可以任意取，而 $a, c$ 必须为 $0$？</strong> 从分块结构一眼看穿：$A = \begin{pmatrix} A_{11} &amp; O \\ A_{21} &amp; A_{22} \end{pmatrix}$，其中对角块 $A_{11} = \begin{pmatrix} 1 &amp; 0 \\ a &amp; 1 \end{pmatrix}$ 与 $A_{22} = \begin{pmatrix} 2 &amp; 0 \\ c &amp; 2 \end{pmatrix}$ <strong>各自的特征值相同</strong>，若 $a \ne 0$ 或 $c \ne 0$ 就会在各自对角块内形成不可对角化的若尔当块；而 $b$ 位于非对角块 $A_{21}$ 中，连接的是<strong>不同特征值 $1$ 和 $2$</strong>，不同特征值之间绝不会导致特征向量亏缺！</li>
+<li>切勿只看一个重根就下结论——本题有<strong>两个</strong>二重特征值，必须同时满足 $r(E - A) = 2$ 和 $r(2E - A) = 2$！</li>
+</ol>
+</div>
+  </details>
+</article>
+<article class="q-card tier-SUPP" data-tier="SUPP" id="q-T11-SUPP-03">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">补充 3</span>
+      <span class="q-title">精选模拟题 3（出处：李艳芳三套卷）</span>
+      <span class="q-badge">🌟 精选补充模拟题</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="T11-SUPP-03"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><p>设 $n$ 阶矩阵 $A, B$ 满足 $AB + BA = E$，且 $A^2 = O$，则下列说法中，正确的是（　）。</p>
+<p>(A) $AB, BA$ 均能相似对角化<br />
+(B) $AB$ 能相似对角化，$BA$ 不能相似对角化<br />
+(C) $AB$ 不能相似对角化，$BA$ 能相似对角化<br />
+(D) $AB, BA$ 均不能相似对角化</p>
+</div>
+  <details class="fold-panel">
+    <summary>👉 闭卷试做后，点击展开：标准答案、完整解析与名师避坑提醒</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>完整考点标题</strong>：🌟 补充题 3：由 $AB + BA = E$ 与 $A^2 = O$ 判定相似对角化（出处：李艳芳三套卷）</p>
+</blockquote>
+<blockquote>
+<p><strong>入选理由</strong>：针对考生在“抽象矩阵方程与相似对角化充分条件”上的综合短板（如 2014 真题第 23 题、2015 真题第 22 题、2024 真题第 10 题），本题把幂零条件 $A^2 = O$ 巧妙转化为幂等条件 $(AB)^2 = AB$，彻底打通“二次多项式无重根 $\implies$ 必可相似对角化”的黄金套路。</p>
+</blockquote>
+<p><strong>【标准答案】</strong>：(A)</p>
+<p><strong>【详细解析】</strong>：
+<strong>第一步：借 $A^2 = O$ 消去交叉项，推出 $AB$ 与 $BA$ 均为幂等矩阵。</strong>
+由 $AB + BA = E$ 得 $AB = E - BA$ 与 $BA = E - AB$，分别计算 $(AB)^2$ 与 $(BA)^2$：
+$$(AB)^2 = (E - BA)AB = AB - B A^2 B \xlongequal{A^2 = O} AB,$$
+$$(BA)^2 = BA(E - AB) = BA - B A^2 B \xlongequal{A^2 = O} BA.$$
+于是 $AB$ 与 $BA$ 均满足幂等方程 $X^2 = X$，即 $X(X - E) = O$！</p>
+<p><strong>第二步：严格证明“凡满足 $X^2 = X$ 的 $n$ 阶矩阵 $X$ 必可相似对角化”。</strong>
+由 $X(E - X) = O$，根据乘积为零的秩不等式得：
+$$r(X) + r(E - X) \le n.$$
+另一方面，由矩阵和的秩不等式得：
+$$n = r(E) = r\big(X + (E - X)\big) \le r(X) + r(E - X).$$
+两式夹逼得：
+$$r(X) + r(E - X) = n \implies \big[n - r(X)\big] + \big[n - r(E - X)\big] = n.$$
+注意到：</p>
+<ul>
+<li>$n - r(X)$ 是齐次方程组 $Xx = 0$（即 $(0E - X)x = 0$）的线性无关解向量个数（属于特征值 $0$ 的线性无关特征向量个数）；</li>
+<li>$n - r(E - X)$ 是齐次方程组 $(E - X)x = 0$ 的线性无关解向量个数（属于特征值 $1$ 的线性无关特征向量个数）。</li>
+</ul>
+<p>又属于不同特征值 $0$ 与 $1$ 的线性无关特征向量合并后依然线性无关，故 $X$ 共有 $\big[n - r(X)\big] + \big[n - r(E - X)\big] = n$ 个线性无关的特征向量！
+（特殊边界：若 $r(X) = 0$ 则 $X = O$，若 $r(X) = n$ 则 $X = E$，显然也是对角矩阵。）</p>
+<p>因此，$AB$ 与 $BA$ 均能相似对角化，应选 <strong>(A)</strong>。</p>
+<p><strong>【名师避坑提醒】</strong>：</p>
+<ol>
+<li><strong>必背秒杀定理（无重根二次/多次多项式判定）</strong>：若 $n$ 阶矩阵 $X$ 满足 $(X - aE)(X - bE) = O$ 且 <strong>$a \ne b$</strong>（无重因式！），则 $X$ <strong>必可相似对角化</strong>（特例：$X^2 = X$ 幂等矩阵、$X^2 = E$ 对合矩阵均必可相似对角化！）。</li>
+<li><strong>反面警示</strong>：若出现重因式，例如 $(X - aE)^2 = O$（如本题的 $A^2 = O$），只要 $X \ne aE$，就<strong>绝不能相似对角化</strong>！这也是为什么条件 $A^2 = O$ 的 $A$ 本身不可对角化（因为 $A \ne O$，否则 $AB+BA=O \ne E$），但乘上 $B$ 之后的 $AB$ 和 $BA$ 反而变成幂等阵、全都可对角化！</li>
+</ol>
+</div>
+  </details>
+</article>
+<article class="q-card tier-SUPP" data-tier="SUPP" id="q-T11-SUPP-04">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">补充 4</span>
+      <span class="q-title">精选模拟题 4（出处：李艳芳三套卷）</span>
+      <span class="q-badge">🌟 精选补充模拟题</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="T11-SUPP-04"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><p>设可相似对角化的 $3$ 阶矩阵 $A$ 的特征值为 $2, -1, -1$。已知 $\alpha = (1, 1, 0)^T$ 是 $A^T$ 的属于特征值 $2$ 的一个特征向量，且 $\alpha$ 也是 $A$ 的一个特征向量。求矩阵 $A$。</p>
+</div>
+  <details class="fold-panel">
+    <summary>👉 闭卷试做后，点击展开：标准答案、完整解析与名师避坑提醒</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>完整考点标题</strong>：🌟 补充题 4：非对称可对角化矩阵借 $A^T$ 特征向量正交性反求矩阵 $A$（出处：李艳芳三套卷）</p>
+</blockquote>
+<blockquote>
+<p><strong>入选理由</strong>：针对考生在“反求矩阵 $A$”与“特征向量隐秘正交关系”上的深度盲区（对比 2025 超越模拟五第 22 题与 2025 超越模拟八第 16 题），本题故意去掉“$A$ 为实对称矩阵”的条件，改给“$\alpha$ 既是 $A^T$ 的特征向量也是 $A$ 的特征向量”，极具综合启发力！</p>
+</blockquote>
+<p><strong>【标准答案】</strong>：$A = \begin{pmatrix} \frac{1}{2} &amp; \frac{3}{2} &amp; 0 \\ \frac{3}{2} &amp; \frac{1}{2} &amp; 0 \\ 0 &amp; 0 &amp; -1 \end{pmatrix}$</p>
+<p><strong>【详细解析】</strong>：
+<strong>第一步：证明“$A$ 与 $A^T$ 属于不同特征值的特征向量必正交”，锁定 $\alpha$ 在 $A$ 中对应的特征值。</strong>
+设 $\beta$ 是 $A$ 属于特征值 $-1$ 的任意一个特征向量，即 $A\beta = -\beta$。
+由题设 $\alpha$ 是 $A^T$ 属于特征值 $2$ 的特征向量，即 $A^T \alpha = 2\alpha$，两边取转置得：
+$$\alpha^T A = 2\alpha^T.$$
+对标量 $\alpha^T A \beta$ 分别向左、向右结合计算：
+$$\alpha^T A \beta = (\alpha^T A)\beta = 2\alpha^T \beta, \qquad \alpha^T A \beta = \alpha^T (A\beta) = -\alpha^T \beta.$$
+因此 $2\alpha^T \beta = -\alpha^T \beta \implies 3\alpha^T \beta = 0 \implies \alpha^T \beta = 0$。</p>
+<p>这表明：<strong>$\alpha$ 与 $A$ 属于特征值 $-1$ 的每一个特征向量都正交！</strong>
+因为 $\alpha$ 自身是非零向量（$\alpha^T \alpha = 2 \ne 0$），所以 $\alpha$ 不可能属于特征值 $-1$；又已知 $\alpha$ 是 $A$ 的一个特征向量，故 $\alpha$ <strong>只能是 $A$ 属于特征值 $2$ 的特征向量</strong>，即 $A\alpha = 2\alpha$！</p>
+<p><strong>第二步：两种方法反求 $A$（正交化+秩一法最简，直接拼 $P$ 也可保底）。</strong></p>
+<p><strong>法一（正交矩阵 + 移位变秩一矩阵，免求 $\beta_1, \beta_2$！）</strong>：
+将 $\alpha$ 单位化得 $\varepsilon_1 = \dfrac{\alpha}{\|\alpha\|} = \dfrac{1}{\sqrt{2}} \begin{pmatrix} 1 \\ 1 \\ 0 \end{pmatrix}$。
+由于 $A$ 可相似对角化，属于二重特征值 $-1$ 有两个线性无关的特征向量 $\beta_1, \beta_2$。将 $\beta_1, \beta_2$ 施密特正交单位化得 $\varepsilon_2, \varepsilon_3$（它们仍是 $\beta_1, \beta_2$ 的线性组合，故仍是 $A$ 属于 $-1$ 的特征向量，且由第一步结论它们均与 $\varepsilon_1$ 正交！）。</p>
+<p>于是 $Q = (\varepsilon_1, \varepsilon_2, \varepsilon_3)$ 是<strong>正交矩阵</strong>（$Q^{-1} = Q^T$），且满足：
+$$Q^T A Q = \begin{pmatrix} 2 &amp; 0 &amp; 0 \\ 0 &amp; -1 &amp; 0 \\ 0 &amp; 0 &amp; -1 \end{pmatrix} \implies Q^T (A + E) Q = \begin{pmatrix} 3 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 0 \end{pmatrix}.$$
+因此直接利用 $A + E$ 只有单个非零特征值 $3$（秩一分解），无需写出 $\varepsilon_2, \varepsilon_3$：
+$$A + E = (\varepsilon_1, \varepsilon_2, \varepsilon_3) \begin{pmatrix} 3 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 0 \end{pmatrix} \begin{pmatrix} \varepsilon_1^T \\ \varepsilon_2^T \\ \varepsilon_3^T \end{pmatrix} = 3\varepsilon_1 \varepsilon_1^T = \frac{3}{2} \begin{pmatrix} 1 \\ 1 \\ 0 \end{pmatrix} (1, 1, 0) = \begin{pmatrix} \frac{3}{2} &amp; \frac{3}{2} &amp; 0 \\ \frac{3}{2} &amp; \frac{3}{2} &amp; 0 \\ 0 &amp; 0 &amp; 0 \end{pmatrix}.$$
+两边减去单位矩阵 $E$，即得：
+$$A = \begin{pmatrix} \frac{3}{2} &amp; \frac{3}{2} &amp; 0 \\ \frac{3}{2} &amp; \frac{3}{2} &amp; 0 \\ 0 &amp; 0 &amp; 0 \end{pmatrix} - \begin{pmatrix} 1 &amp; 0 &amp; 0 \\ 0 &amp; 1 &amp; 0 \\ 0 &amp; 0 &amp; 1 \end{pmatrix} = \begin{pmatrix} \frac{1}{2} &amp; \frac{3}{2} &amp; 0 \\ \frac{3}{2} &amp; \frac{1}{2} &amp; 0 \\ 0 &amp; 0 &amp; -1 \end{pmatrix}.$$</p>
+<p><strong>法二（常规保底通法：解正交方程求 $\beta_1, \beta_2$ 后算 $A = P\Lambda P^{-1}$）</strong>：
+由 $\alpha^T x = 0 \implies x_1 + x_2 = 0$，得 $-1$ 对应的两个线性无关特征向量 $\beta_1 = (1, -1, 0)^T, \, \beta_2 = (0, 0, 1)^T$（恰好两两正交！）。令 $P = \begin{pmatrix} 1 &amp; 1 &amp; 0 \\ 1 &amp; -1 &amp; 0 \\ 0 &amp; 0 &amp; 1 \end{pmatrix}$，求 $P^{-1} = \begin{pmatrix} \frac{1}{2} &amp; \frac{1}{2} &amp; 0 \\ \frac{1}{2} &amp; -\frac{1}{2} &amp; 0 \\ 0 &amp; 0 &amp; 1 \end{pmatrix}$，计算 $A = P \operatorname{diag}(2, -1, -1) P^{-1}$ 同样得 $A = \begin{pmatrix} \frac{1}{2} &amp; \frac{3}{2} &amp; 0 \\ \frac{3}{2} &amp; \frac{1}{2} &amp; 0 \\ 0 &amp; 0 &amp; -1 \end{pmatrix}$。</p>
+<p><strong>【名师避坑提醒】</strong>：</p>
+<ol>
+<li><strong>隐藏神技</strong>：本题没有说“$A$ 是实对称矩阵”，但其实最后求出的 $A$ 居然正好是实对称矩阵！原因就在于“$A$ 可相似对角化 + $A$ 与 $A^T$ 对应不同特征值的特征向量正交”使得特征子空间相互正交，等价于 $A$ 可正交相似对角化（必然实对称）！考场上<strong>严禁上来就默认 $A = A^T$</strong>，必须老老实实写出 $\alpha^T A \beta$ 的正交证明，否则严判区必扣步骤分！</li>
+<li><strong>重根移位降秩神招</strong>：凡遇到特征值为 $(c, d, d)$ 的实对称（或可正交对角化）矩阵，<strong>立刻构造 $A - dE$</strong>，特征值变为 $(c-d, 0, 0)$，瞬间用 $A - dE = (c - d)\varepsilon_1 \varepsilon_1^T$ 一步出答案，省掉全部求逆矩阵计算！</li>
+</ol>
+</div>
+  </details>
+</article>
+<article class="q-card tier-SUPP" data-tier="SUPP" id="q-T11-SUPP-05">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">补充 5</span>
+      <span class="q-title">精选模拟题 5（出处：张宇八套卷）</span>
+      <span class="q-badge">🌟 精选补充模拟题</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="T11-SUPP-05"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><p>设 $A = \begin{pmatrix} -1 &amp; -2 &amp; 6 \\ -1 &amp; 0 &amp; 3 \\ -1 &amp; -1 &amp; 4 \end{pmatrix}$，$B = \begin{pmatrix} 1 &amp; 0 &amp; 0 \\ 0 &amp; 1 &amp; 0 \\ 0 &amp; 1 &amp; 1 \end{pmatrix}$。</p>
+<p>(1) $A$ 是否可以相似对角化？判断并说明理由。<br />
+(2) 求可逆矩阵 $P$，使得 $P^{-1} A P = B$。</p>
+</div>
+  <details class="fold-panel">
+    <summary>👉 闭卷试做后，点击展开：标准答案、完整解析与名师避坑提醒</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>完整考点标题</strong>：🌟 补充题 5：不可对角化矩阵的判定与相似变换矩阵 $P$ 构造（出处：张宇八套卷）</p>
+</blockquote>
+<blockquote>
+<p><strong>入选理由</strong>：<strong>精准靶向考生最大历史痛点</strong>——2020 年数二真题第 23 题（曾失 8 分：不可对角化矩阵求非特征向量列构造 $P$）与 2019 真题第 23 题！本题完整复刻“三重特征值不可对角化 $\to$ 按列拆解 $AP = PB$ $\to$ 借增广矩阵有解条件倒推齐次组合系数 $k_1, k_2$ $\to$ 验算 $|P| \ne 0$”全流程。</p>
+</blockquote>
+<p><strong>【标准答案】</strong>：<br />
+(1) $A$ 不可相似对角化；<br />
+(2) 可取 $P = \begin{pmatrix} -1 &amp; -1 &amp; 2 \\ 1 &amp; 0 &amp; 1 \\ 0 &amp; 0 &amp; 1 \end{pmatrix}$（答案不唯一）。</p>
+<p><strong>【详细解析】</strong>：
+<strong>(1) 求特征值并判定可对角化：</strong>
+计算 $A$ 的特征多项式：
+$$|\lambda E - A| = \begin{vmatrix} \lambda + 1 &amp; 2 &amp; -6 \\ 1 &amp; \lambda &amp; -3 \\ 1 &amp; 1 &amp; \lambda - 4 \end{vmatrix} \xrightarrow{r_3 - r_2} \begin{vmatrix} \lambda + 1 &amp; 2 &amp; -6 \\ 1 &amp; \lambda &amp; -3 \\ 0 &amp; 1 - \lambda &amp; \lambda - 1 \end{vmatrix} \xrightarrow{c_2 + c_3} \begin{vmatrix} \lambda + 1 &amp; -4 &amp; -6 \\ 1 &amp; \lambda - 3 &amp; -3 \\ 0 &amp; 0 &amp; \lambda - 1 \end{vmatrix}.$$
+按第 $3$ 行展开：
+$$|\lambda E - A| = (\lambda - 1)\begin{vmatrix} \lambda + 1 &amp; -4 \\ 1 &amp; \lambda - 3 \end{vmatrix} = (\lambda - 1)\left(\lambda^2 - 2\lambda + 1\right) = (\lambda - 1)^3 = 0.$$
+故 $A$ 仅有三重特征值 $\lambda_1 = \lambda_2 = \lambda_3 = 1$。
+若 $A$ 可相似对角化，则必有 $A \sim E \implies A = P E P^{-1} = E$，显然 $A \ne E$（或直接算 $r(A - E) = 1 \ne 3 - 3 = 0$），故 <strong>$A$ 不可相似对角化</strong>。</p>
+<p><strong>(2) 按列拆解 $AP = PB$，构造可逆矩阵 $P$：</strong>
+设 $P = (\alpha_1, \alpha_2, \alpha_3)$，则 $P^{-1} A P = B \iff AP = PB$，按列展开：
+$$A(\alpha_1, \alpha_2, \alpha_3) = (\alpha_1, \alpha_2, \alpha_3) \begin{pmatrix} 1 &amp; 0 &amp; 0 \\ 0 &amp; 1 &amp; 0 \\ 0 &amp; 1 &amp; 1 \end{pmatrix} = (\alpha_1, \, \alpha_2 + \alpha_3, \, \alpha_3).$$
+对比三列，得到三个向量方程：
+$$\begin{cases} A\alpha_1 = \alpha_1, \\ A\alpha_2 = \alpha_2 + \alpha_3, \\ A\alpha_3 = \alpha_3, \end{cases} \iff \begin{cases} (A - E)\alpha_1 = 0, \\ (A - E)\alpha_2 = \alpha_3, \\ (A - E)\alpha_3 = 0. \end{cases}$$</p>
+<p><strong>第一步：先求齐次方程组 $(A - E)x = 0$ 的通解。</strong>
+$$A - E = \begin{pmatrix} -2 &amp; -2 &amp; 6 \\ -1 &amp; -1 &amp; 3 \\ -1 &amp; -1 &amp; 3 \end{pmatrix} \longrightarrow \begin{pmatrix} 1 &amp; 1 &amp; -3 \\ 0 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 0 \end{pmatrix}.$$
+得基础解系 $\xi_1 = \begin{pmatrix} -1 \\ 1 \\ 0 \end{pmatrix}$，$\xi_2 = \begin{pmatrix} 3 \\ 0 \\ 1 \end{pmatrix}$，故 $(A - E)x = 0$ 的通解为：
+$$\xi = k_1 \begin{pmatrix} -1 \\ 1 \\ 0 \end{pmatrix} + k_2 \begin{pmatrix} 3 \\ 0 \\ 1 \end{pmatrix} = \begin{pmatrix} -k_1 + 3k_2 \\ k_1 \\ k_2 \end{pmatrix} \quad (k_1, k_2 \text{ 为任意常数}).$$</p>
+<p><strong>第二步：由非齐次方程组 $(A - E)x = \alpha_3$ 有解，反推 $\alpha_3$ 必须满足的组合关系（最易卡壳的一步！）。</strong>
+因为 $\alpha_3$ 是 $(A - E)x = 0$ 的非零解，设 $\alpha_3 = \begin{pmatrix} -k_1 + 3k_2 \\ k_1 \\ k_2 \end{pmatrix}$。考察增广矩阵 $(A - E \mid \alpha_3)$：
+$$(A - E \mid \alpha_3) = \begin{pmatrix} -2 &amp; -2 &amp; 6 &amp; -k_1 + 3k_2 \\ -1 &amp; -1 &amp; 3 &amp; k_1 \\ -1 &amp; -1 &amp; 3 &amp; k_2 \end{pmatrix} \xrightarrow{\substack{r_1 - 2r_2 \\ r_3 - r_2 \\ r_1 \leftrightarrow r_2 \\ (-1)r_1}} \begin{pmatrix} 1 &amp; 1 &amp; -3 &amp; -k_1 \\ 0 &amp; 0 &amp; 0 &amp; 3(k_2 - k_1) \\ 0 &amp; 0 &amp; 0 &amp; k_2 - k_1 \end{pmatrix}.$$
+为使 $(A - E)x = \alpha_3$ 有解，必须满足 $r(A - E \mid \alpha_3) = r(A - E) = 1$，故必有：
+$$k_1 = k_2 \ne 0.$$</p>
+<p><strong>第三步：取定 $\alpha_3$，解出 $\alpha_2$，再选与 $\alpha_3$ 线性无关的 $\alpha_1$。</strong></p>
+<ul>
+<li>取 $k_1 = k_2 = 1$，得 $\alpha_3 = \begin{pmatrix} 2 \\ 1 \\ 1 \end{pmatrix}$；</li>
+<li>此时增广矩阵化为 $\begin{pmatrix} 1 &amp; 1 &amp; -3 &amp; -1 \\ 0 &amp; 0 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 0 \end{pmatrix}$，即 $x_1 + x_2 - 3x_3 = -1$，任取一个特解得 $\alpha_2 = \begin{pmatrix} -1 \\ 0 \\ 0 \end{pmatrix}$；</li>
+<li>从 $(A - E)x = 0$ 的解中取与 $\alpha_3$ 线性无关的向量作为 $\alpha_1$，如取 $\alpha_1 = \xi_1 = \begin{pmatrix} -1 \\ 1 \\ 0 \end{pmatrix}$。</li>
+</ul>
+<p><strong>第四步：拼装 $P$ 并必验 $|P| \ne 0$（严判区硬性采分点！）。</strong>
+令 $P = (\alpha_1, \alpha_2, \alpha_3) = \begin{pmatrix} -1 &amp; -1 &amp; 2 \\ 1 &amp; 0 &amp; 1 \\ 0 &amp; 0 &amp; 1 \end{pmatrix}$，按第 $3$ 行展开得：
+$$|P| = 1 \cdot \begin{vmatrix} -1 &amp; -1 \\ 1 &amp; 0 \end{vmatrix} = 1 \ne 0,$$
+故 $P$ 可逆，满足 $P^{-1} A P = B$。</p>
+<p><strong>【名师避坑提醒】</strong>：</p>
+<ol>
+<li><strong>绝对不能先乱挑一个 $\alpha_3$ 就直接解 $(A - E)x = \alpha_3$</strong>！本题若贸然取 $\alpha_3 = \xi_1 = (-1, 1, 0)^T$，增广矩阵会出现 $k_2 - k_1 = -1 \ne 0$ 导致方程组无解！<strong>正确顺序永远是</strong>：先设 $\alpha_3 = k_1\xi_1 + k_2\xi_2$，用 $(A-E)x = \alpha_3$ 有解条件定出 $(k_1, k_2)$ 的比例，再定 $\alpha_2$，最后补选与 $\alpha_3$ 无关的 $\alpha_1$！</li>
+<li><strong>严判扣分雷区</strong>：算出 $P$ 后，必须明确验证 <strong>$|P| \ne 0$（即 $P$ 可逆）</strong>，否则很容易丢失最后 1–2 分步骤分！</li>
+</ol>
+</div>
+  </details>
+</article>
+  </main>
+</div>
+<script>
+const STORAGE_KEY = "kaoyan_math2_review_done_v1";
+function loadDone() {
+  try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); } catch { return {}; }
+}
+function saveDone(map) {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(map)); } catch {}
+}
+function updateProgress() {
+  const cards = document.querySelectorAll(".q-card");
+  let done = 0;
+  cards.forEach(c => { if (c.classList.contains("done")) done++; });
+  const el = document.getElementById("progress-pill");
+  if (el) el.textContent = `已打卡 ${done} / ${cards.length}`;
+}
+function initCheckboxes() {
+  const map = loadDone();
+  document.querySelectorAll(".q-check").forEach(cb => {
+    const id = cb.dataset.uid;
+    if (map[id]) {
+      cb.checked = true;
+      cb.closest(".q-card").classList.add("done");
+    }
+    cb.addEventListener("change", () => {
+      const m = loadDone();
+      if (cb.checked) {
+        m[id] = true;
+        cb.closest(".q-card").classList.add("done");
+      } else {
+        delete m[id];
+        cb.closest(".q-card").classList.remove("done");
+      }
+      saveDone(m);
+      updateProgress();
+      applyFilter(currentFilter);
+    });
+  });
+  updateProgress();
+}
+function foldAll(open) {
+  document.querySelectorAll("details.fold-panel").forEach(d => { d.open = open; });
+}
+let currentFilter = "ALL";
+function applyFilter(mode) {
+  currentFilter = mode;
+  document.querySelectorAll(".filter-btn").forEach(b => {
+    b.classList.toggle("active", b.dataset.filter === mode);
+  });
+  document.querySelectorAll(".q-card").forEach(card => {
+    const tier = card.dataset.tier;
+    const isDone = card.classList.contains("done");
+    let show = true;
+    if (mode === "UNDONE") show = !isDone;
+    else if (mode !== "ALL") show = (tier === mode);
+    card.classList.toggle("hidden", !show);
+  });
+}
+function toggleTheme() {
+  const cur = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+  document.documentElement.setAttribute("data-theme", cur);
+  try { localStorage.setItem("kaoyan_math2_theme", cur); } catch {}
+}
+document.addEventListener("DOMContentLoaded", () => {
+  try {
+    const saved = localStorage.getItem("kaoyan_math2_theme");
+    if (saved === "dark") document.documentElement.setAttribute("data-theme", "dark");
+  } catch {}
+  initCheckboxes();
+  if (typeof renderMathInElement === "function") {
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left: "$$", right: "$$", display: true},
+        {left: "$", right: "$", display: false},
+        {left: "\\(", right: "\\)", display: false},
+        {left: "\\[", right: "\\]", display: true}
+      ],
+      throwOnError: false,
+      strict: false
+    });
+  }
+});
+</script>
+</body>
+</html>

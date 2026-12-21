@@ -1,0 +1,281 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 680" width="1000" height="680" style="background:#0f172a; font-family:'Segoe UI',-apple-system,BlinkMacSystemFont,Roboto,Helvetica,sans-serif;">
+  <defs>
+    <linearGradient id="blueGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#0284c7"/>
+    </linearGradient>
+    <linearGradient id="purpleGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#c084fc"/>
+      <stop offset="100%" stop-color="#9333ea"/>
+    </linearGradient>
+    <linearGradient id="emeraldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#34d399"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+    <linearGradient id="amberGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbbf24"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#94a3b8"/>
+    </marker>
+    <marker id="arrowBlue" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arrowPurple" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#c084fc"/>
+    </marker>
+  </defs>
+
+  <!-- Title Banner -->
+  <rect x="20" y="15" width="960" height="50" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1.5"/>
+  <text x="500" y="47" text-anchor="middle" fill="#f8fafc" font-size="20" font-weight="bold" letter-spacing="1">
+    L03-P3 · 九大内部排序算法机理、时空复杂度与稳定性全景图
+  </text>
+
+  <!-- Panel 1: 快速排序双指针相向划分与递归树 (QuickSort Partition & Stack) -->
+  <g transform="translate(20, 80)">
+    <rect x="0" y="0" width="470" height="260" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+    <rect x="0" y="0" width="470" height="32" rx="8" fill="#0284c7" fill-opacity="0.3"/>
+    <text x="15" y="22" fill="#38bdf8" font-size="13" font-weight="bold">① 快速排序：双指针挖坑划分（Partition）与调用栈</text>
+
+    <!-- Partition Array Walkthrough -->
+    <g transform="translate(15, 42)">
+      <text x="0" y="12" fill="#bae6fd" font-size="11" font-weight="bold">1. 基准 Pivot = 48 提取暂存，产生第一个坑位 low=0：</text>
+      <!-- Slots -->
+      <g transform="translate(10, 22)" stroke="#38bdf8" stroke-width="1" text-anchor="middle" font-size="11" font-weight="bold">
+        <rect x="0" y="0" width="45" height="24" fill="#0369a1" stroke-dasharray="3,3"/><text x="22" y="16" fill="#7dd3fc">[坑]</text>
+        <rect x="45" y="0" width="45" height="24" fill="#1e293b"/><text x="67" y="16" fill="#fff">62</text>
+        <rect x="90" y="0" width="45" height="24" fill="#1e293b"/><text x="112" y="16" fill="#fff">35</text>
+        <rect x="135" y="0" width="45" height="24" fill="#1e293b"/><text x="157" y="16" fill="#fff">77</text>
+        <rect x="180" y="0" width="45" height="24" fill="#1e293b"/><text x="202" y="16" fill="#fff">55</text>
+        <rect x="225" y="0" width="45" height="24" fill="#1e293b"/><text x="247" y="16" fill="#fff">14</text>
+        <rect x="270" y="0" width="45" height="24" fill="#1e293b"/><text x="292" y="16" fill="#fff">38</text>
+      </g>
+      <!-- Pointer indicators -->
+      <text x="32" y="60" fill="#38bdf8" font-size="10" font-weight="bold">↑ low</text>
+      <text x="302" y="60" fill="#f87171" font-size="10" font-weight="bold">↑ high</text>
+
+      <text x="0" y="78" fill="#bae6fd" font-size="11" font-weight="bold">2. high 左移探到 38 &lt; 48 填入坑0；low 右移探到 62 &gt; 48 填入原坑：</text>
+      <g transform="translate(10, 88)" stroke="#38bdf8" stroke-width="1" text-anchor="middle" font-size="11" font-weight="bold">
+        <rect x="0" y="0" width="45" height="24" fill="#047857"/><text x="22" y="16" fill="#fff">38</text>
+        <rect x="45" y="0" width="45" height="24" fill="#1e293b"/><text x="67" y="16" fill="#fff">14</text>
+        <rect x="90" y="0" width="45" height="24" fill="#1e293b"/><text x="112" y="16" fill="#fff">35</text>
+        <rect x="135" y="0" width="45" height="24" fill="#0284c7" stroke-width="2"/><text x="157" y="16" fill="#fde047">48</text>
+        <rect x="180" y="0" width="45" height="24" fill="#1e293b"/><text x="202" y="16" fill="#fff">55</text>
+        <rect x="225" y="0" width="45" height="24" fill="#1e293b"/><text x="247" y="16" fill="#fff">77</text>
+        <rect x="270" y="0" width="45" height="24" fill="#b91c1c"/><text x="292" y="16" fill="#fff">62</text>
+      </g>
+      <text x="167" y="126" fill="#facc15" font-size="10" font-weight="bold" text-anchor="middle">
+        最终 low == high：Pivot 48 归位！左侧全 ≤ 48，右侧全 ≥ 48
+      </text>
+    </g>
+
+    <!-- Performance & Stack -->
+    <rect x="15" y="180" width="440" height="68" rx="4" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+    <text x="25" y="198" fill="#38bdf8" font-size="11" font-weight="bold">时空复杂度死穴（408 核心）：</text>
+    <text x="25" y="214" fill="#cbd5e1" font-size="10">① <tspan fill="#facc15">最好/平均</tspan>：递归树平衡，时间 O(n log n)，调用栈空间 O(log n)；</text>
+    <text x="25" y="230" fill="#cbd5e1" font-size="10">② <tspan fill="#f87171">最坏（原本已排序或逆序）</tspan>：每次选到最值退化单链，时间 O(n²)，栈空间 O(n)！</text>
+    <text x="25" y="244" fill="#94a3b8" font-size="9">（优化：三数取中法 Median-of-Three，确保基准尽可能接近中位数）</text>
+  </g>
+
+  <!-- Panel 2: 堆排序自底向上建堆与堆顶调整 (HeapSort Sift-Down) -->
+  <g transform="translate(510, 80)">
+    <rect x="0" y="0" width="470" height="260" rx="8" fill="#1e293b" stroke="#a855f7" stroke-width="1.5"/>
+    <rect x="0" y="0" width="470" height="32" rx="8" fill="#9333ea" fill-opacity="0.3"/>
+    <text x="15" y="22" fill="#c084fc" font-size="13" font-weight="bold">② 堆排序：大根堆自底向上建堆 O(n) 与堆顶调整</text>
+
+    <!-- Tree View -->
+    <g transform="translate(30, 45)">
+      <!-- Root: node 1 -->
+      <circle cx="90" cy="20" r="13" fill="#6b21a8" stroke="#d8b4fe" stroke-width="1.5"/>
+      <text x="90" y="24" fill="#fff" font-size="10" font-weight="bold" text-anchor="middle">87</text>
+
+      <!-- Level 2 -->
+      <line x1="90" y1="20" x2="45" y2="60" stroke="#64748b" stroke-width="1.5"/>
+      <line x1="90" y1="20" x2="135" y2="60" stroke="#64748b" stroke-width="1.5"/>
+      <circle cx="45" cy="60" r="12" fill="#0284c7" stroke="#bae6fd" stroke-width="1.5"/>
+      <text x="45" y="64" fill="#fff" font-size="9" font-weight="bold" text-anchor="middle">45</text>
+      <circle cx="135" cy="60" r="12" fill="#0284c7" stroke="#bae6fd" stroke-width="1.5"/>
+      <text x="135" y="64" fill="#fff" font-size="9" font-weight="bold" text-anchor="middle">78</text>
+
+      <!-- Level 3 -->
+      <line x1="45" y1="60" x2="25" y2="100" stroke="#64748b" stroke-width="1.5"/>
+      <line x1="45" y1="60" x2="65" y2="100" stroke="#64748b" stroke-width="1.5"/>
+      <line x1="135" y1="60" x2="115" y2="100" stroke="#64748b" stroke-width="1.5"/>
+      <line x1="135" y1="60" x2="155" y2="100" stroke="#64748b" stroke-width="1.5"/>
+      <circle cx="25" cy="100" r="10" fill="#1e293b" stroke="#64748b"/>
+      <text x="25" y="103" fill="#cbd5e1" font-size="8" text-anchor="middle">32</text>
+      <circle cx="65" cy="100" r="10" fill="#1e293b" stroke="#64748b"/>
+      <text x="65" y="103" fill="#cbd5e1" font-size="8" text-anchor="middle">17</text>
+      <circle cx="115" cy="100" r="10" fill="#1e293b" stroke="#64748b"/>
+      <text x="115" y="103" fill="#cbd5e1" font-size="8" text-anchor="middle">65</text>
+      <circle cx="155" cy="100" r="10" fill="#1e293b" stroke="#64748b"/>
+      <text x="155" y="103" fill="#cbd5e1" font-size="8" text-anchor="middle">53</text>
+    </g>
+
+    <!-- Sift down text -->
+    <g transform="translate(225, 45)">
+      <text x="0" y="16" fill="#c084fc" font-size="11" font-weight="bold">【核心机制：自底向上建堆】</text>
+      <text x="0" y="34" fill="#cbd5e1" font-size="10">1. 从最后一个非叶节点 <tspan fill="#facc15">i = ⌊n/2⌋</tspan> 开始：</text>
+      <text x="0" y="50" fill="#94a3b8" font-size="10">   向后递减至根节点 1 依次执行下沉 (Sift-Down)；</text>
+      <text x="0" y="68" fill="#cbd5e1" font-size="10">2. <tspan fill="#facc15">建堆时间复杂度严格为 O(n)</tspan>！</text>
+      <text x="0" y="84" fill="#94a3b8" font-size="9">   ∑ (h-k)·2^(k-1) 错位相减求和收敛于 O(n)。</text>
+      <text x="0" y="102" fill="#cbd5e1" font-size="10">3. 排序阶段：</text>
+      <text x="0" y="118" fill="#94a3b8" font-size="9">   堆顶与堆底交换 ➔ 下沉调整 O(log n) ➔ 共 n-1 次。</text>
+    </g>
+
+    <!-- Heap Notes Box -->
+    <rect x="15" y="180" width="440" height="68" rx="4" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+    <text x="25" y="198" fill="#c084fc" font-size="11" font-weight="bold">大根堆 vs 小根堆命题铁律：</text>
+    <text x="25" y="214" fill="#cbd5e1" font-size="10">① 若要实现升序排序，必须建【大根堆】（最大值被依次换到数组末尾）；</text>
+    <text x="25" y="230" fill="#cbd5e1" font-size="10">② 堆排序最坏/最好/平均时间复杂度恒为 <tspan fill="#4ade80">O(n log n)</tspan>，空间极优 <tspan fill="#4ade80">O(1)</tspan>！</text>
+    <text x="25" y="244" fill="#f87171" font-size="10">③ 严重缺点：跳跃比较破坏局部性，且是【不稳定】排序！</text>
+  </g>
+
+  <!-- Panel 3: 九大内部排序算法时空复杂度与稳定性终极矩阵 -->
+  <g transform="translate(20, 355)">
+    <rect x="0" y="0" width="960" height="310" rx="8" fill="#1e293b" stroke="#f59e0b" stroke-width="1.5"/>
+    <rect x="0" y="0" width="960" height="32" rx="8" fill="#d97706" fill-opacity="0.25"/>
+    <text x="15" y="22" fill="#fde68a" font-size="13" font-weight="bold">③ 九大内部排序算法时空复杂度、稳定性与行为特征终极全景对撞矩阵（408 必考全集）</text>
+
+    <!-- Table Header -->
+    <g transform="translate(15, 42)">
+      <g fill="#334155" stroke="#475569" stroke-width="1">
+        <rect x="0" y="0" width="110" height="24"/>
+        <rect x="110" y="0" width="95" height="24"/>
+        <rect x="205" y="0" width="95" height="24"/>
+        <rect x="300" y="0" width="95" height="24"/>
+        <rect x="395" y="0" width="95" height="24"/>
+        <rect x="490" y="0" width="85" height="24"/>
+        <rect x="575" y="0" width="180" height="24"/>
+        <rect x="755" y="0" width="175" height="24"/>
+      </g>
+      <g fill="#bae6fd" font-size="10" font-weight="bold" text-anchor="middle">
+        <text x="55" y="16">算法名称</text>
+        <text x="157" y="16">最好时间</text>
+        <text x="252" y="16">平均时间</text>
+        <text x="347" y="16">最坏时间</text>
+        <text x="442" y="16">辅助空间</text>
+        <text x="532" y="16">稳定性</text>
+        <text x="665" y="16">比较次数是否与初始无关</text>
+        <text x="842" y="16">每趟是否能确定一个最值</text>
+      </g>
+
+      <!-- Table Rows (Alternating colors) -->
+      <!-- Row 1: 直接插入 -->
+      <g transform="translate(0, 24)" font-size="10" text-anchor="middle">
+        <rect x="0" y="0" width="930" height="22" fill="#0f172a" stroke="#334155" stroke-width="0.5"/>
+        <text x="55" y="15" fill="#f8fafc" font-weight="bold">直接插入排序</text>
+        <text x="157" y="15" fill="#4ade80">O(n)</text>
+        <text x="252" y="15" fill="#cbd5e1">O(n²)</text>
+        <text x="347" y="15" fill="#f87171">O(n²)</text>
+        <text x="442" y="15" fill="#4ade80">O(1)</text>
+        <text x="532" y="15" fill="#4ade80" font-weight="bold">稳定</text>
+        <text x="665" y="15" fill="#f87171">否（初始有序比较 n-1 次）</text>
+        <text x="842" y="15" fill="#f87171">否（局部有序，非全局最值）</text>
+      </g>
+      <!-- Row 2: 折半插入 -->
+      <g transform="translate(0, 46)" font-size="10" text-anchor="middle">
+        <rect x="0" y="0" width="930" height="22" fill="#1e293b" stroke="#334155" stroke-width="0.5"/>
+        <text x="55" y="15" fill="#f8fafc" font-weight="bold">折半插入排序</text>
+        <text x="157" y="15" fill="#f87171">O(n²)</text>
+        <text x="252" y="15" fill="#cbd5e1">O(n²)</text>
+        <text x="347" y="15" fill="#f87171">O(n²)</text>
+        <text x="442" y="15" fill="#4ade80">O(1)</text>
+        <text x="532" y="15" fill="#4ade80" font-weight="bold">稳定</text>
+        <text x="665" y="15" fill="#4ade80" font-weight="bold">是（比较次数恒为 O(n log n)）</text>
+        <text x="842" y="15" fill="#f87171">否</text>
+      </g>
+      <!-- Row 3: 希尔排序 -->
+      <g transform="translate(0, 68)" font-size="10" text-anchor="middle">
+        <rect x="0" y="0" width="930" height="22" fill="#0f172a" stroke="#334155" stroke-width="0.5"/>
+        <text x="55" y="15" fill="#f8fafc" font-weight="bold">希尔排序</text>
+        <text x="157" y="15" fill="#4ade80">O(n)</text>
+        <text x="252" y="15" fill="#cbd5e1">O(n^1.3)</text>
+        <text x="347" y="15" fill="#f87171">O(n²)</text>
+        <text x="442" y="15" fill="#4ade80">O(1)</text>
+        <text x="532" y="15" fill="#f87171" font-weight="bold">不稳定</text>
+        <text x="665" y="15" fill="#f87171">否</text>
+        <text x="842" y="15" fill="#f87171">否</text>
+      </g>
+      <!-- Row 4: 冒泡排序 -->
+      <g transform="translate(0, 90)" font-size="10" text-anchor="middle">
+        <rect x="0" y="0" width="930" height="22" fill="#1e293b" stroke="#334155" stroke-width="0.5"/>
+        <text x="55" y="15" fill="#f8fafc" font-weight="bold">冒泡排序</text>
+        <text x="157" y="15" fill="#4ade80">O(n)</text>
+        <text x="252" y="15" fill="#cbd5e1">O(n²)</text>
+        <text x="347" y="15" fill="#f87171">O(n²)</text>
+        <text x="442" y="15" fill="#4ade80">O(1)</text>
+        <text x="532" y="15" fill="#4ade80" font-weight="bold">稳定</text>
+        <text x="665" y="15" fill="#f87171">否（带交换标志可提前退出）</text>
+        <text x="842" y="15" fill="#4ade80" font-weight="bold">是（每趟确定一个全局极值）</text>
+      </g>
+      <!-- Row 5: 快速排序 -->
+      <g transform="translate(0, 112)" font-size="10" text-anchor="middle">
+        <rect x="0" y="0" width="930" height="22" fill="#0f172a" stroke="#334155" stroke-width="0.5"/>
+        <text x="55" y="15" fill="#38bdf8" font-weight="bold">快速排序 ★</text>
+        <text x="157" y="15" fill="#4ade80">O(n log n)</text>
+        <text x="252" y="15" fill="#4ade80">O(n log n)</text>
+        <text x="347" y="15" fill="#f87171">O(n²)</text>
+        <text x="442" y="15" fill="#f59e0b">O(log n)~O(n)</text>
+        <text x="532" y="15" fill="#f87171" font-weight="bold">不稳定</text>
+        <text x="665" y="15" fill="#f87171">否</text>
+        <text x="842" y="15" fill="#4ade80" font-weight="bold">是（基准 Pivot 必然就位）</text>
+      </g>
+      <!-- Row 6: 简单选择 -->
+      <g transform="translate(0, 134)" font-size="10" text-anchor="middle">
+        <rect x="0" y="0" width="930" height="22" fill="#1e293b" stroke="#334155" stroke-width="0.5"/>
+        <text x="55" y="15" fill="#f8fafc" font-weight="bold">简单选择排序</text>
+        <text x="157" y="15" fill="#f87171">O(n²)</text>
+        <text x="252" y="15" fill="#cbd5e1">O(n²)</text>
+        <text x="347" y="15" fill="#f87171">O(n²)</text>
+        <text x="442" y="15" fill="#4ade80">O(1)</text>
+        <text x="532" y="15" fill="#f87171" font-weight="bold">不稳定</text>
+        <text x="665" y="15" fill="#4ade80" font-weight="bold">是（比较次数恒为 n(n-1)/2）</text>
+        <text x="842" y="15" fill="#4ade80" font-weight="bold">是（每趟确定一个最小/大值）</text>
+      </g>
+      <!-- Row 7: 堆排序 -->
+      <g transform="translate(0, 156)" font-size="10" text-anchor="middle">
+        <rect x="0" y="0" width="930" height="22" fill="#0f172a" stroke="#334155" stroke-width="0.5"/>
+        <text x="55" y="15" fill="#c084fc" font-weight="bold">堆排序 ★</text>
+        <text x="157" y="15" fill="#4ade80">O(n log n)</text>
+        <text x="252" y="15" fill="#4ade80">O(n log n)</text>
+        <text x="347" y="15" fill="#4ade80">O(n log n)</text>
+        <text x="442" y="15" fill="#4ade80">O(1)</text>
+        <text x="532" y="15" fill="#f87171" font-weight="bold">不稳定</text>
+        <text x="665" y="15" fill="#f87171">否</text>
+        <text x="842" y="15" fill="#4ade80" font-weight="bold">是（堆顶必为当前全局最值）</text>
+      </g>
+      <!-- Row 8: 二路归并 -->
+      <g transform="translate(0, 178)" font-size="10" text-anchor="middle">
+        <rect x="0" y="0" width="930" height="22" fill="#1e293b" stroke="#334155" stroke-width="0.5"/>
+        <text x="55" y="15" fill="#34d399" font-weight="bold">二路归并排序</text>
+        <text x="157" y="15" fill="#4ade80">O(n log n)</text>
+        <text x="252" y="15" fill="#4ade80">O(n log n)</text>
+        <text x="347" y="15" fill="#4ade80">O(n log n)</text>
+        <text x="442" y="15" fill="#f87171">O(n)</text>
+        <text x="532" y="15" fill="#4ade80" font-weight="bold">稳定</text>
+        <text x="665" y="15" fill="#f87171">否（归并段对决看元素大小）</text>
+        <text x="842" y="15" fill="#f87171">否（归并段局部有序）</text>
+      </g>
+      <!-- Row 9: 基数排序 -->
+      <g transform="translate(0, 200)" font-size="10" text-anchor="middle">
+        <rect x="0" y="0" width="930" height="22" fill="#0f172a" stroke="#334155" stroke-width="0.5"/>
+        <text x="55" y="15" fill="#fbbf24" font-weight="bold">基数排序</text>
+        <text x="157" y="15" fill="#4ade80">O(d(n+r))</text>
+        <text x="252" y="15" fill="#4ade80">O(d(n+r))</text>
+        <text x="347" y="15" fill="#4ade80">O(d(n+r))</text>
+        <text x="442" y="15" fill="#f59e0b">O(r)</text>
+        <text x="532" y="15" fill="#4ade80" font-weight="bold">稳定</text>
+        <text x="665" y="15" fill="#4ade80" font-weight="bold">是（不基于比较，只看数位）</text>
+        <text x="842" y="15" fill="#f87171">否</text>
+      </g>
+
+      <!-- Bottom Summary Line -->
+      <text x="10" y="244" fill="#facc15" font-size="11" font-weight="bold">
+        口诀总结：【快些选一堆朋友聊天不稳定】（快排、希尔、简单选择、堆排序 不稳定；其余稳定！）
+      </text>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,219 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="100%" height="100%">
+  <defs>
+    <style>
+      .bg { fill: #fcfcfc; }
+      .box { fill: #f8fafc; stroke: #334155; stroke-width: 1.5; rx: 6px; }
+      .accent-box { fill: #eff6ff; stroke: #2563eb; stroke-width: 1.5; rx: 4px; }
+      .highlight-box { fill: #fef08a; stroke: #ca8a04; stroke-width: 1.5; rx: 4px; }
+      .kmp-match { fill: #dcfce7; stroke: #16a34a; stroke-width: 1.5; rx: 4px; }
+      .kmp-fail { fill: #fee2e2; stroke: #dc2626; stroke-width: 1.5; rx: 4px; }
+      .title { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif; font-weight: 700; fill: #0f172a; }
+      .text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #334155; font-size: 13px; }
+      .code-text { font-family: "Consolas", "Courier New", monospace; font-size: 13px; fill: #0f172a; font-weight: bold; }
+      .label { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 11px; fill: #64748b; }
+      .arrow { stroke: #2563eb; stroke-width: 2; fill: none; marker-end: url(#arrowhead); }
+      .slide-arrow { stroke: #16a34a; stroke-width: 2.5; fill: none; marker-end: url(#arrowhead-green); }
+      .grid-border { stroke: #94a3b8; stroke-width: 1; fill: none; }
+    </style>
+    <marker id="arrowhead" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#2563eb" />
+    </marker>
+    <marker id="arrowhead-green" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#16a34a" />
+    </marker>
+  </defs>
+
+  <!-- 背景 -->
+  <rect width="960" height="640" class="bg" />
+
+  <!-- 主标题 -->
+  <text x="480" y="32" class="title" font-size="18" text-anchor="middle">408 线性结构终章全景：多维地址映射、矩阵压缩与 KMP 滑行本质</text>
+  <text x="480" y="52" class="label" text-anchor="middle">按 408 考纲口径自绘 · 考查点：行/列优先展开、对称与三对角压缩、KMP 模式串失配右移</text>
+
+  <!-- 分割线 -->
+  <line x1="40" y1="65" x2="920" y2="65" stroke="#cbd5e1" stroke-width="1.5" />
+
+  <!-- ==================== 上半区：二维到一维的连续化展开与特殊矩阵压缩 ==================== -->
+  <text x="48" y="90" class="title" font-size="15" fill="#1e293b">一、多维数组内存映射与特殊矩阵一维压缩</text>
+  <text x="48" y="110" class="text" font-size="12">物理内存是平坦的一维字节数组；高维数组与特殊矩阵的本质是构造双向保真的数学映射函数 $f(i, j) \leftrightarrow k$。</text>
+
+  <!-- 1.1 二维数组行优先展开 -->
+  <g transform="translate(48, 125)">
+    <rect x="0" y="0" width="130" height="95" class="box" fill="#ffffff" />
+    <text x="65" y="18" class="label" text-anchor="middle" font-weight="bold">逻辑二维网格 A[3][4]</text>
+    <!-- 3x4 表格示意 -->
+    <rect x="15" y="28" width="25" height="18" fill="#e0e7ff" stroke="#6366f1" />
+    <text x="27" y="41" class="code-text" font-size="10" text-anchor="middle">0,0</text>
+    <rect x="40" y="28" width="25" height="18" fill="#e0e7ff" stroke="#6366f1" />
+    <rect x="65" y="28" width="25" height="18" fill="#e0e7ff" stroke="#6366f1" />
+    <rect x="90" y="28" width="25" height="18" fill="#e0e7ff" stroke="#6366f1" />
+    <text x="102" y="41" class="code-text" font-size="10" text-anchor="middle">0,3</text>
+
+    <rect x="15" y="48" width="25" height="18" fill="#f1f5f9" stroke="#cbd5e1" />
+    <text x="27" y="61" class="code-text" font-size="10" text-anchor="middle">1,0</text>
+    <rect x="40" y="48" width="25" height="18" fill="#f1f5f9" stroke="#cbd5e1" />
+    <rect x="65" y="48" width="25" height="18" fill="#fef08a" stroke="#ca8a04" />
+    <text x="77" y="61" class="code-text" font-size="10" text-anchor="middle">1,2</text>
+    <rect x="90" y="48" width="25" height="18" fill="#f1f5f9" stroke="#cbd5e1" />
+
+    <rect x="15" y="68" width="25" height="18" fill="#f1f5f9" stroke="#cbd5e1" />
+    <text x="27" y="81" class="code-text" font-size="10" text-anchor="middle">2,0</text>
+    <rect x="40" y="68" width="25" height="18" fill="#f1f5f9" stroke="#cbd5e1" />
+    <rect x="65" y="68" width="25" height="18" fill="#f1f5f9" stroke="#cbd5e1" />
+    <rect x="90" y="68" width="25" height="18" fill="#f1f5f9" stroke="#cbd5e1" />
+    <text x="102" y="81" class="code-text" font-size="10" text-anchor="middle">2,3</text>
+
+    <!-- 映射箭头 -->
+    <path d="M 140 48 L 180 48" class="arrow" />
+
+    <!-- 一维平坦物理内存 -->
+    <rect x="190" y="10" width="240" height="75" class="box" fill="#ffffff" />
+    <text x="310" y="26" class="label" text-anchor="middle" font-weight="bold">行优先 (Row-Major) 平坦内存布局</text>
+    <!-- 一维格子 -->
+    <rect x="200" y="35" width="40" height="25" fill="#e0e7ff" stroke="#6366f1" />
+    <text x="220" y="52" class="code-text" font-size="10" text-anchor="middle">Row 0</text>
+    <rect x="240" y="35" width="70" height="25" fill="#fef08a" stroke="#ca8a04" />
+    <text x="275" y="52" class="code-text" font-size="10" text-anchor="middle">A[1][2] (k=6)</text>
+    <rect x="310" y="35" width="40" height="25" fill="#f1f5f9" stroke="#cbd5e1" />
+    <text x="330" y="52" class="code-text" font-size="10" text-anchor="middle">Row 1</text>
+    <rect x="350" y="35" width="70" height="25" fill="#f1f5f9" stroke="#cbd5e1" />
+    <text x="385" y="52" class="code-text" font-size="10" text-anchor="middle">Row 2</text>
+    <text x="310" y="76" class="label" fill="#2563eb" text-anchor="middle">k = i × N + j = 1 × 4 + 2 = 6</text>
+  </g>
+
+  <!-- 1.2 对称矩阵与三对角矩阵压缩 -->
+  <g transform="translate(500, 125)">
+    <!-- 对称矩阵下三角 -->
+    <rect x="0" y="0" width="200" height="95" class="box" fill="#ffffff" />
+    <text x="100" y="18" class="title" font-size="12" text-anchor="middle">对称矩阵下三角压缩</text>
+    <text x="15" y="38" class="text" font-size="11">前 i 行（从 0 行算起）元素总数：</text>
+    <text x="25" y="55" class="code-text" font-size="12" fill="#2563eb">1 + 2 + ... + i = i(i+1)/2</text>
+    <text x="15" y="73" class="text" font-size="11">行内偏移 + j 得到一维下标：</text>
+    <text x="25" y="88" class="code-text" font-size="12" fill="#16a34a">k = i(i+1)/2 + j (i ≥ j)</text>
+
+    <!-- 三对角矩阵带状压缩 -->
+    <rect x="215" y="0" width="200" height="95" class="box" fill="#ffffff" />
+    <text x="315" y="18" class="title" font-size="12" text-anchor="middle">三对角带状矩阵 (|i-j| ≤ 1)</text>
+    <text x="225" y="38" class="text" font-size="11">前 i-1 行共有 3(i-1) - 1 个元：</text>
+    <text x="235" y="55" class="code-text" font-size="11" fill="#2563eb">首行仅 2 个，其余行 3 个</text>
+    <text x="225" y="73" class="text" font-size="11">一维下标与行列反推：</text>
+    <text x="235" y="88" class="code-text" font-size="11" fill="#b91c1c">k = 2i + j - 3 (1-based)</text>
+  </g>
+
+  <!-- 分割线 -->
+  <line x1="40" y1="245" x2="920" y2="245" stroke="#cbd5e1" stroke-width="1.5" />
+
+  <!-- ==================== 下半区：KMP 算法的物理本质与状态滑行 ==================== -->
+  <text x="48" y="272" class="title" font-size="15" fill="#1e293b">二、KMP 算法本质：主串指针零回退，模式串利用公共前后缀对齐</text>
+  <text x="48" y="292" class="text" font-size="12">失配瞬间已知模式串前缀 $P[1..j-1]$ 严格等于主串对应子串；找最长真公共前后缀，直接把模式串前缀“滑”到后缀位置。</text>
+
+  <!-- KMP 动画帧展示 -->
+  <g transform="translate(60, 315)">
+    <!-- 主串 S 展示 -->
+    <text x="0" y="22" class="code-text" font-size="14">主串 S :</text>
+    <!-- 主串字符方块 -->
+    <!-- a b a b a a b a c ... -->
+    <rect x="70" y="5" width="30" height="26" class="box" /><text x="85" y="23" class="code-text" text-anchor="middle">a</text>
+    <rect x="100" y="5" width="30" height="26" class="box" /><text x="115" y="23" class="code-text" text-anchor="middle">b</text>
+    <rect x="130" y="5" width="30" height="26" class="kmp-match" /><text x="145" y="23" class="code-text" text-anchor="middle">a</text>
+    <rect x="160" y="5" width="30" height="26" class="kmp-match" /><text x="175" y="23" class="code-text" text-anchor="middle">b</text>
+    <rect x="190" y="5" width="30" height="26" class="kmp-match" /><text x="205" y="23" class="code-text" text-anchor="middle">a</text>
+    <rect x="220" y="5" width="30" height="26" class="kmp-fail" /><text x="235" y="23" class="code-text" text-anchor="middle">a</text>
+    <rect x="250" y="5" width="30" height="26" class="box" /><text x="265" y="23" class="code-text" text-anchor="middle">b</text>
+    <rect x="280" y="5" width="30" height="26" class="box" /><text x="295" y="23" class="code-text" text-anchor="middle">a</text>
+    <rect x="310" y="5" width="30" height="26" class="box" /><text x="325" y="23" class="code-text" text-anchor="middle">c</text>
+
+    <!-- 主串指针 i 标记 -->
+    <path d="M 235 55 L 235 38" class="arrow" stroke="#dc2626" />
+    <text x="235" y="70" class="code-text" fill="#dc2626" font-size="12" text-anchor="middle">i = 6 (失配点)</text>
+    <text x="330" y="70" class="label" fill="#dc2626" font-weight="bold">★ 铁律：主串 i 绝不往左回退！</text>
+
+    <!-- 模式串 P（失配状态 1） -->
+    <g transform="translate(60, 95)">
+      <text x="-60" y="20" class="code-text" font-size="13">失配时 P:</text>
+      <rect x="70" y="2" width="30" height="25" class="kmp-match" /><text x="85" y="19" class="code-text" text-anchor="middle">a</text>
+      <rect x="100" y="2" width="30" height="25" class="kmp-match" /><text x="115" y="19" class="code-text" text-anchor="middle">b</text>
+      <rect x="130" y="2" width="30" height="25" class="kmp-match" /><text x="145" y="19" class="code-text" text-anchor="middle">a</text>
+      <rect x="160" y="2" width="30" height="25" class="kmp-match" /><text x="175" y="19" class="code-text" text-anchor="middle">b</text>
+      <rect x="190" y="2" width="30" height="25" class="kmp-fail" /><text x="205" y="19" class="code-text" text-anchor="middle">c</text>
+      <text x="205" y="40" class="label" fill="#dc2626" text-anchor="middle">j = 5 ('c'≠'a')</text>
+
+      <!-- 公共前后缀框框标注 -->
+      <rect x="70" y="-3" width="60" height="5" fill="#3b82f6" />
+      <text x="100" y="-8" class="label" fill="#2563eb" text-anchor="middle">最长前缀 "ab"</text>
+
+      <rect x="130" y="-3" width="60" height="5" fill="#3b82f6" />
+      <text x="160" y="-8" class="label" fill="#2563eb" text-anchor="middle">最长后缀 "ab"</text>
+    </g>
+
+    <!-- 滑动飞线动画 -->
+    <path d="M 190 145 Q 230 170 230 185" class="slide-arrow" />
+    <text x="240" y="170" class="label" fill="#16a34a" font-weight="bold">查表 next[5] = 3，模式串向右滑行，将前缀 'ab' 对齐到后缀 'ab' 位置</text>
+
+    <!-- 模式串 P（滑行后状态 2） -->
+    <g transform="translate(120, 190)">
+      <text x="-120" y="20" class="code-text" font-size="13">滑行后 P:</text>
+      <!-- 滑行后，P 的第 3 个字符与 S 的第 6 个字符对齐 -->
+      <rect x="70" y="2" width="30" height="25" class="box" stroke-dasharray="2,2" /><text x="85" y="19" class="code-text" text-anchor="middle">a</text>
+      <rect x="100" y="2" width="30" height="25" class="box" stroke-dasharray="2,2" /><text x="115" y="19" class="code-text" text-anchor="middle">b</text>
+      <rect x="130" y="2" width="30" height="25" class="accent-box" /><text x="145" y="19" class="code-text" text-anchor="middle">a</text>
+      <rect x="160" y="2" width="30" height="25" class="box" /><text x="175" y="19" class="code-text" text-anchor="middle">b</text>
+      <rect x="190" y="2" width="30" height="25" class="box" /><text x="205" y="19" class="code-text" text-anchor="middle">c</text>
+      
+      <!-- 指针对齐提示 -->
+      <path d="M 145 42 L 145 30" class="arrow" stroke="#16a34a" />
+      <text x="145" y="55" class="code-text" fill="#16a34a" font-size="12" text-anchor="middle">新 j = 3 继续与 i=6 比较！</text>
+    </g>
+  </g>
+
+  <!-- 右下角：next 与 nextval 速查核验板 -->
+  <g transform="translate(580, 315)">
+    <rect x="0" y="0" width="330" height="260" class="box" fill="#ffffff" />
+    <text x="165" y="24" class="title" font-size="13" text-anchor="middle">408 官方 1-based 口径速算口诀表</text>
+
+    <!-- 模式串示例表格 -->
+    <g transform="translate(15, 38)">
+      <rect x="0" y="0" width="300" height="75" fill="#f8fafc" stroke="#cbd5e1" />
+      <line x1="0" y1="25" x2="300" y2="25" stroke="#cbd5e1" />
+      <line x1="0" y1="50" x2="300" y2="50" stroke="#cbd5e1" />
+      
+      <line x1="60" y1="0" x2="60" y2="75" stroke="#cbd5e1" />
+      <line x1="110" y1="0" x2="110" y2="75" stroke="#cbd5e1" />
+      <line x1="160" y1="0" x2="160" y2="75" stroke="#cbd5e1" />
+      <line x1="210" y1="0" x2="210" y2="75" stroke="#cbd5e1" />
+      <line x1="260" y1="0" x2="260" y2="75" stroke="#cbd5e1" />
+
+      <text x="30" y="17" class="label" text-anchor="middle">序号 j</text>
+      <text x="85" y="17" class="code-text" text-anchor="middle">1</text>
+      <text x="135" y="17" class="code-text" text-anchor="middle">2</text>
+      <text x="185" y="17" class="code-text" text-anchor="middle">3</text>
+      <text x="235" y="17" class="code-text" text-anchor="middle">4</text>
+      <text x="280" y="17" class="code-text" text-anchor="middle">5</text>
+
+      <text x="30" y="42" class="label" text-anchor="middle">模式串 P</text>
+      <text x="85" y="42" class="code-text" text-anchor="middle">a</text>
+      <text x="135" y="42" class="code-text" text-anchor="middle">b</text>
+      <text x="185" y="42" class="code-text" text-anchor="middle">a</text>
+      <text x="235" y="42" class="code-text" text-anchor="middle">b</text>
+      <text x="280" y="42" class="code-text" text-anchor="middle">c</text>
+
+      <text x="30" y="67" class="label" text-anchor="middle">next[j]</text>
+      <text x="85" y="67" class="code-text" fill="#2563eb" text-anchor="middle">0</text>
+      <text x="135" y="67" class="code-text" fill="#2563eb" text-anchor="middle">1</text>
+      <text x="185" y="67" class="code-text" fill="#2563eb" text-anchor="middle">1</text>
+      <text x="235" y="67" class="code-text" fill="#2563eb" text-anchor="middle">2</text>
+      <text x="280" y="67" class="code-text" fill="#2563eb" text-anchor="middle">3</text>
+    </g>
+
+    <text x="15" y="135" class="title" font-size="12" fill="#0f172a">手算 next 三步心法（考场 30 秒秒杀）:</text>
+    <text x="15" y="155" class="text" font-size="11">1. 固定起点：<tspan class="code-text">next[1] = 0</tspan>，<tspan class="code-text">next[2] = 1</tspan>；</text>
+    <text x="15" y="173" class="text" font-size="11">2. 求 <tspan class="code-text">next[j]</tspan> 时，只看前 <tspan class="code-text">j-1</tspan> 个字符构成的子串；</text>
+    <text x="15" y="191" class="text" font-size="11">3. 找出该子串的最长相等真前后缀长度 $L$，则：</text>
+    <text x="35" y="210" class="code-text" fill="#2563eb">next[j] = 最长公共前后缀长度 L + 1</text>
+
+    <line x1="15" y1="220" x2="315" y2="220" stroke="#e2e8f0" />
+    <text x="15" y="238" class="label" fill="#dc2626" font-weight="bold">nextval 优化：若 P[j] == P[next[j]]，则递归继承</text>
+    <text x="15" y="252" class="code-text" font-size="11" fill="#dc2626">nextval[j] = nextval[next[j]]；否则保留原 next[j]</text>
+  </g>
+
+</svg>

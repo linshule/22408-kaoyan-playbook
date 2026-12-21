@@ -1,0 +1,305 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1300 880" width="1300" height="880" style="background:#0f172a; font-family:'Segoe UI',-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;">
+  <defs>
+    <linearGradient id="headerGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="100%" stop-color="#818cf8" />
+    </linearGradient>
+    <linearGradient id="cardGrad1" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b" />
+      <stop offset="100%" stop-color="#0f172a" />
+    </linearGradient>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000" flood-opacity="0.4"/>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f59e0b"/>
+    </marker>
+    <marker id="arrowEmerald" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981"/>
+    </marker>
+    <marker id="arrowRose" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f43f5e"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas Header -->
+  <rect x="25" y="15" width="1250" height="55" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1.5"/>
+  <text x="45" y="50" font-size="22" font-weight="bold" fill="url(#headerGrad)">408 核心架构全景：传输层 (Transport Layer) 端到端可靠性与控制中枢</text>
+  <text x="880" y="50" font-size="13" fill="#94a3b8">按 408 考纲口径自绘 ｜ 端口·UDP伪首部·TCP首部·握手挥手·滑动窗口·拥塞控制四算法</text>
+
+  <!-- ==================== Panel 1: Top-Left (UDP & Pseudo Header) ==================== -->
+  <g transform="translate(25, 85)" filter="url(#shadow)">
+    <rect width="610" height="375" rx="10" fill="url(#cardGrad1)" stroke="#38bdf8" stroke-width="1.5"/>
+    <rect x="0" y="0" width="610" height="36" rx="10" fill="#0369a1" />
+    <text x="20" y="24" font-size="15" font-weight="bold" fill="#ffffff">一、UDP 8B 首部微观拓扑与 12B 伪首部反码求和机制</text>
+
+    <!-- UDP 12B Pseudo Header -->
+    <rect x="20" y="48" width="570" height="85" rx="6" fill="#1e1e38" stroke="#818cf8" stroke-dasharray="4 3" stroke-width="1.2"/>
+    <text x="30" y="66" font-size="12" font-weight="bold" fill="#a5b4fc">UDP 伪首部 (12 字节，仅用于临时参与校验和计算，绝不上交也不下发网络)</text>
+
+    <rect x="30" y="75" width="270" height="24" fill="#312e81" stroke="#6366f1" stroke-width="1"/>
+    <text x="165" y="91" font-size="11" fill="#e0e7ff" text-anchor="middle">源 IP 地址 (4 字节 / 32 位)</text>
+
+    <rect x="310" y="75" width="270" height="24" fill="#312e81" stroke="#6366f1" stroke-width="1"/>
+    <text x="445" y="91" font-size="11" fill="#e0e7ff" text-anchor="middle">目的 IP 地址 (4 字节 / 32 位)</text>
+
+    <rect x="30" y="102" width="130" height="24" fill="#1e1b4b" stroke="#6366f1" stroke-width="1"/>
+    <text x="95" y="118" font-size="11" fill="#c7d2fe" text-anchor="middle">全 0 (1B / 8位)</text>
+
+    <rect x="170" y="102" width="130" height="24" fill="#4338ca" stroke="#818cf8" stroke-width="1"/>
+    <text x="235" y="118" font-size="11" font-weight="bold" fill="#fbbf24" text-anchor="middle">协议号 17 (0x11, 1B)</text>
+
+    <rect x="310" y="102" width="270" height="24" fill="#312e81" stroke="#6366f1" stroke-width="1"/>
+    <text x="445" y="118" font-size="11" fill="#e0e7ff" text-anchor="middle">UDP 长度 (2 字节 / 16 位，包含首部+数据)</text>
+
+    <!-- UDP 8B True Header -->
+    <rect x="20" y="142" width="570" height="80" rx="6" fill="#0f2942" stroke="#38bdf8" stroke-width="1.5"/>
+    <text x="30" y="160" font-size="12" font-weight="bold" fill="#38bdf8">UDP 真实首部 (固定 8 字节，4 大字段各 2 字节)</text>
+
+    <rect x="30" y="170" width="270" height="24" fill="#0284c7" stroke="#38bdf8" stroke-width="1"/>
+    <text x="165" y="186" font-size="11" font-weight="bold" fill="#ffffff" text-anchor="middle">源端口号 (Source Port, 16位)</text>
+
+    <rect x="310" y="170" width="270" height="24" fill="#0284c7" stroke="#38bdf8" stroke-width="1"/>
+    <text x="445" y="186" font-size="11" font-weight="bold" fill="#ffffff" text-anchor="middle">目的端口号 (Dest Port, 16位)</text>
+
+    <rect x="30" y="196" width="270" height="22" fill="#0369a1" stroke="#38bdf8" stroke-width="1"/>
+    <text x="165" y="211" font-size="11" fill="#e0f2fe" text-anchor="middle">UDP 长度 (Length, 16位 $\ge 8$B)</text>
+
+    <rect x="310" y="196" width="270" height="22" fill="#0369a1" stroke="#38bdf8" stroke-width="1"/>
+    <text x="445" y="211" font-size="11" fill="#e0f2fe" text-anchor="middle">校验和 (Checksum, 16位)</text>
+
+    <!-- Principles & Exam Traps -->
+    <rect x="20" y="230" width="570" height="135" rx="6" fill="#1e293b" stroke="#475569" stroke-width="1"/>
+    <text x="30" y="248" font-size="12" font-weight="bold" fill="#f59e0b">⚡ 408 核心考点与反码求和三步法则：</text>
+    <text x="30" y="268" font-size="11" fill="#cbd5e1">1. <tspan fill="#38bdf8" font-weight="bold">端口三区间划分</tspan>：熟知端口 0~1023 (DNS 53, HTTP 80) ｜ 登记端口 1024~49151 ｜ 客户端临时 49152~65535</text>
+    <text x="30" y="288" font-size="11" fill="#cbd5e1">2. <tspan fill="#38bdf8" font-weight="bold">UDP 校验和计算三步</tspan>：① 校验和字段置0，数据若奇数字节末尾补全0单字节（不发送）；</text>
+    <text x="45" y="306" font-size="11" fill="#94a3b8">② 伪首部+真实首部+数据按 16 位为单位累加，最高位进位回卷加到低位；③ 结果取反填入校验和。</text>
+    <text x="30" y="326" font-size="11" fill="#cbd5e1">3. <tspan fill="#f43f5e" font-weight="bold">接收方验收黄金准则</tspan>：全段累加若无错，<tspan fill="#4ade80" font-weight="bold">结果必为全 1</tspan>（若算得全0填全1，若不校验直接填全0）！</text>
+    <text x="30" y="348" font-size="11" fill="#cbd5e1">4. <tspan fill="#fbbf24" font-weight="bold">面向报文</tspan>：应用层交下来多大报文就发多大，不合并也不拆分，保留应用层报文边界。</text>
+  </g>
+
+  <!-- ==================== Panel 2: Top-Right (TCP Header & 6 Flags) ==================== -->
+  <g transform="translate(660, 85)" filter="url(#shadow)">
+    <rect width="615" height="375" rx="10" fill="url(#cardGrad1)" stroke="#818cf8" stroke-width="1.5"/>
+    <rect x="0" y="0" width="615" height="36" rx="10" fill="#4338ca" />
+    <text x="20" y="24" font-size="15" font-weight="bold" fill="#ffffff">二、TCP 固定 20B 首部微观拓扑与 6 大标志位矩阵</text>
+
+    <!-- TCP Header Grid (32-bit width) -->
+    <g transform="translate(20, 48)">
+      <!-- Row 1: Ports -->
+      <rect x="0" y="0" width="285" height="26" fill="#1e1b4b" stroke="#818cf8" stroke-width="1"/>
+      <text x="142" y="17" font-size="11" font-weight="bold" fill="#e0e7ff" text-anchor="middle">源端口号 (Source Port, 16位)</text>
+      <rect x="290" y="0" width="285" height="26" fill="#1e1b4b" stroke="#818cf8" stroke-width="1"/>
+      <text x="432" y="17" font-size="11" font-weight="bold" fill="#e0e7ff" text-anchor="middle">目的端口号 (Dest Port, 16位)</text>
+
+      <!-- Row 2: Seq -->
+      <rect x="0" y="28" width="575" height="26" fill="#2e1065" stroke="#a855f7" stroke-width="1"/>
+      <text x="287" y="45" font-size="11" font-weight="bold" fill="#f3e8ff" text-anchor="middle">序号 (Sequence Number, 32位) —— 本报文段所发送数据的首字节序号</text>
+
+      <!-- Row 3: Ack -->
+      <rect x="0" y="56" width="575" height="26" fill="#14532d" stroke="#22c55e" stroke-width="1"/>
+      <text x="287" y="73" font-size="11" font-weight="bold" fill="#dcfce7" text-anchor="middle">确认号 (Acknowledgment Number, 32位) —— 期望收到对方下一个报文段的首字节序号</text>
+
+      <!-- Row 4: Offset + Reserved + 6 Flags + Window -->
+      <rect x="0" y="84" width="70" height="32" fill="#3b0764" stroke="#c084fc" stroke-width="1"/>
+      <text x="35" y="98" font-size="9" font-weight="bold" fill="#f3e8ff" text-anchor="middle">数据偏移</text>
+      <text x="35" y="110" font-size="8" fill="#e9d5ff" text-anchor="middle">4位(单位4B)</text>
+
+      <rect x="72" y="84" width="45" height="32" fill="#1e293b" stroke="#64748b" stroke-width="1"/>
+      <text x="94" y="104" font-size="9" fill="#94a3b8" text-anchor="middle">保留 6位</text>
+
+      <!-- 6 Flags: URG, ACK, PSH, RST, SYN, FIN -->
+      <rect x="119" y="84" width="26" height="32" fill="#0f172a" stroke="#cbd5e1" stroke-width="0.8"/>
+      <text x="132" y="103" font-size="8" font-weight="bold" fill="#93c5fd" text-anchor="middle">URG</text>
+      <rect x="147" y="84" width="26" height="32" fill="#0f172a" stroke="#cbd5e1" stroke-width="0.8"/>
+      <text x="160" y="103" font-size="8" font-weight="bold" fill="#4ade80" text-anchor="middle">ACK</text>
+      <rect x="175" y="84" width="26" height="32" fill="#0f172a" stroke="#cbd5e1" stroke-width="0.8"/>
+      <text x="188" y="103" font-size="8" font-weight="bold" fill="#cbd5e1" text-anchor="middle">PSH</text>
+      <rect x="203" y="84" width="26" height="32" fill="#0f172a" stroke="#cbd5e1" stroke-width="0.8"/>
+      <text x="216" y="103" font-size="8" font-weight="bold" fill="#f43f5e" text-anchor="middle">RST</text>
+      <rect x="231" y="84" width="26" height="32" fill="#0f172a" stroke="#cbd5e1" stroke-width="0.8"/>
+      <text x="244" y="103" font-size="8" font-weight="bold" fill="#38bdf8" text-anchor="middle">SYN</text>
+      <rect x="259" y="84" width="26" height="32" fill="#0f172a" stroke="#cbd5e1" stroke-width="0.8"/>
+      <text x="272" y="103" font-size="8" font-weight="bold" fill="#fbbf24" text-anchor="middle">FIN</text>
+
+      <rect x="290" y="84" width="285" height="32" fill="#042f2e" stroke="#14b8a6" stroke-width="1"/>
+      <text x="432" y="99" font-size="11" font-weight="bold" fill="#ccfbf1" text-anchor="middle">接收窗口 rwnd (16位)</text>
+      <text x="432" y="111" font-size="9" fill="#5eead4" text-anchor="middle">流量控制接收方可用缓冲区大小 (字节为单位)</text>
+
+      <!-- Row 5: Checksum + Urgent Pointer -->
+      <rect x="0" y="118" width="285" height="24" fill="#1e293b" stroke="#818cf8" stroke-width="1"/>
+      <text x="142" y="134" font-size="11" fill="#e0e7ff" text-anchor="middle">校验和 (Checksum, 16位，加12B伪首部)</text>
+      <rect x="290" y="118" width="285" height="24" fill="#1e293b" stroke="#818cf8" stroke-width="1"/>
+      <text x="432" y="134" font-size="11" fill="#e0e7ff" text-anchor="middle">紧急指针 (Urgent Pointer, 16位，URG=1有效)</text>
+    </g>
+
+    <!-- 6 Flags Deep Dive Table -->
+    <rect x="20" y="200" width="575" height="165" rx="6" fill="#1e293b" stroke="#475569" stroke-width="1"/>
+    <text x="30" y="218" font-size="12" font-weight="bold" fill="#f59e0b">📌 考纲 6 大标志位语义与实战十六进制辨识：</text>
+
+    <text x="30" y="238" font-size="11" fill="#cbd5e1"><tspan fill="#38bdf8" font-weight="bold">SYN=1</tspan>：连接建立请求/同意。SYN=1 &amp; ACK=0 为连接请求；SYN=1 &amp; ACK=1 为连接接受响应。</text>
+    <text x="30" y="258" font-size="11" fill="#cbd5e1"><tspan fill="#4ade80" font-weight="bold">ACK=1</tspan>：确认号有效。连接建立后所有传送的报文段都必须把 ACK 置 1。</text>
+    <text x="30" y="278" font-size="11" fill="#cbd5e1"><tspan fill="#fbbf24" font-weight="bold">FIN=1</tspan>：释放连接请求。表明发送方数据已发完，请求断开本方向的数据流。</text>
+    <text x="30" y="298" font-size="11" fill="#cbd5e1"><tspan fill="#f43f5e" font-weight="bold">RST=1</tspan>：复位严重差错。连接发生严重错误必须释放重建，或拒绝非法连接。</text>
+    <text x="30" y="318" font-size="11" fill="#cbd5e1"><tspan fill="#a855f7" font-weight="bold">4位数据偏移</tspan>：首部长度！<tspan fill="#f59e0b" font-weight="bold">单位为 4 字节</tspan>！若首部为 20B 则填 5 (0101B)；最大 15 即 60B。</text>
+    <text x="30" y="338" font-size="11" fill="#cbd5e1"><tspan fill="#e2e8f0" font-weight="bold">抓包高频十六进制对应</tspan>：<tspan fill="#38bdf8">0x02 (SYN)</tspan> ｜ <tspan fill="#38bdf8">0x12 (SYN+ACK)</tspan> ｜ <tspan fill="#4ade80">0x10 (ACK)</tspan> ｜ <tspan fill="#fbbf24">0x11 (FIN+ACK)</tspan></text>
+    <text x="30" y="356" font-size="10" fill="#94a3b8">⚠️ 铁律：SYN 报文和 FIN 报文不携带数据时也消耗 1 个序号；普通纯 ACK 报文不消耗序号！</text>
+  </g>
+
+  <!-- ==================== Panel 3: Bottom-Left (3-Way Handshake, 4-Way Wave & 2MSL) ==================== -->
+  <g transform="translate(25, 480)" filter="url(#shadow)">
+    <rect width="610" height="380" rx="10" fill="url(#cardGrad1)" stroke="#10b981" stroke-width="1.5"/>
+    <rect x="0" y="0" width="610" height="36" rx="10" fill="#047857" />
+    <text x="20" y="24" font-size="15" font-weight="bold" fill="#ffffff">三、连接管理：三次握手、四次挥手半关闭与 2MSL</text>
+
+    <!-- Client & Server Labels -->
+    <rect x="40" y="46" width="90" height="24" rx="4" fill="#0284c7"/>
+    <text x="85" y="62" font-size="11" font-weight="bold" fill="#ffffff" text-anchor="middle">客户端 (Client)</text>
+
+    <rect x="230" y="46" width="90" height="24" rx="4" fill="#0d9488"/>
+    <text x="275" y="62" font-size="11" font-weight="bold" fill="#ffffff" text-anchor="middle">服务端 (Server)</text>
+
+    <!-- Lifelines -->
+    <line x1="85" y1="72" x2="85" y2="365" stroke="#38bdf8" stroke-width="2" stroke-dasharray="4 2"/>
+    <line x1="275" y1="72" x2="275" y2="365" stroke="#2dd4bf" stroke-width="2" stroke-dasharray="4 2"/>
+
+    <!-- Handshake Steps -->
+    <!-- Step 1: SYN=1, seq=x -->
+    <line x1="85" y1="90" x2="275" y2="115" stroke="#38bdf8" stroke-width="1.8" marker-end="url(#arrow)"/>
+    <text x="180" y="98" font-size="10" fill="#38bdf8" text-anchor="middle" font-weight="bold">① SYN=1, seq=x (SYN_SENT)</text>
+
+    <!-- Step 2: SYN=1, ACK=1, seq=y, ack=x+1 -->
+    <line x1="275" y1="125" x2="85" y2="150" stroke="#f59e0b" stroke-width="1.8" marker-end="url(#arrowAmber)"/>
+    <text x="180" y="133" font-size="10" fill="#f59e0b" text-anchor="middle" font-weight="bold">② SYN=1, ACK=1, seq=y, ack=x+1</text>
+
+    <!-- Step 3: ACK=1, seq=x+1, ack=y+1 -->
+    <line x1="85" y1="158" x2="275" y2="183" stroke="#10b981" stroke-width="1.8" marker-end="url(#arrowEmerald)"/>
+    <text x="180" y="167" font-size="10" fill="#10b981" text-anchor="middle" font-weight="bold">③ ACK=1, seq=x+1, ack=y+1 (ESTABLISHED)</text>
+
+    <!-- Wave Steps (4-way) -->
+    <!-- Wave 1: FIN=1, seq=u -->
+    <line x1="85" y1="210" x2="275" y2="235" stroke="#f43f5e" stroke-width="1.8" marker-end="url(#arrowRose)"/>
+    <text x="180" y="218" font-size="10" fill="#f43f5e" text-anchor="middle" font-weight="bold">① FIN=1, seq=u (FIN_WAIT_1)</text>
+
+    <!-- Wave 2: ACK=1, seq=v, ack=u+1 -->
+    <line x1="275" y1="242" x2="85" y2="267" stroke="#94a3b8" stroke-width="1.8" marker-end="url(#arrow)"/>
+    <text x="180" y="250" font-size="10" fill="#cbd5e1" text-anchor="middle" font-weight="bold">② ACK=1, seq=v, ack=u+1 (CLOSE_WAIT)</text>
+
+    <!-- Wave 3: FIN=1, ACK=1, seq=w, ack=u+1 -->
+    <line x1="275" y1="285" x2="85" y2="310" stroke="#f43f5e" stroke-width="1.8" marker-end="url(#arrowRose)"/>
+    <text x="180" y="293" font-size="10" fill="#f43f5e" text-anchor="middle" font-weight="bold">③ FIN=1, ACK=1, seq=w, ack=u+1 (LAST_ACK)</text>
+
+    <!-- Wave 4: ACK=1, seq=u+1, ack=w+1 -->
+    <line x1="85" y1="318" x2="275" y2="343" stroke="#10b981" stroke-width="1.8" marker-end="url(#arrowEmerald)"/>
+    <text x="180" y="326" font-size="10" fill="#10b981" text-anchor="middle" font-weight="bold">④ ACK=1, seq=u+1, ack=w+1 (CLOSED)</text>
+
+    <!-- TIME_WAIT Box -->
+    <rect x="45" y="325" width="80" height="35" rx="4" fill="#450a0a" stroke="#ef4444" stroke-width="1.2"/>
+    <text x="85" y="339" font-size="9" font-weight="bold" fill="#fca5a5" text-anchor="middle">TIME_WAIT</text>
+    <text x="85" y="352" font-size="9" fill="#fca5a5" text-anchor="middle">倒计时 2MSL</text>
+
+    <!-- State Machine & Exam Deep Explanation -->
+    <rect x="330" y="46" width="265" height="320" rx="6" fill="#1e293b" stroke="#475569" stroke-width="1"/>
+    <text x="340" y="66" font-size="12" font-weight="bold" fill="#f59e0b">🔥 核心机制推导与考场必杀技：</text>
+
+    <text x="340" y="86" font-size="11" font-weight="bold" fill="#38bdf8">1. 为什么必须三次，不能两次握手？</text>
+    <text x="345" y="103" font-size="10" fill="#cbd5e1">反例：若仅两次，客户端迟到的旧 SYN 报文到达服务端，服务端单方建立新连接等待数据，导致<tspan fill="#f43f5e" font-weight="bold">资源死锁浪费</tspan>；三次握手可由客户端发送 RST 彻底废弃旧连接！</text>
+
+    <text x="340" y="132" font-size="11" font-weight="bold" fill="#fbbf24">2. 挥手为什么是四次（半关闭 Half-Close）？</text>
+    <text x="345" y="149" font-size="10" fill="#cbd5e1">客户端 FIN 仅表示自己不再发数据，但服务端可能还有数据要发，故服务端的 ACK 与 FIN 分步发出。</text>
+
+    <text x="340" y="178" font-size="11" font-weight="bold" fill="#ef4444">3. TIME_WAIT 必须等待 2MSL 的双重理由：</text>
+    <text x="345" y="195" font-size="10" fill="#cbd5e1">① <tspan fill="#fca5a5" font-weight="bold">保证最后一个 ACK 可达</tspan>：若第4次 ACK 丢失，服务端重发 FIN，客户端在 2MSL 内能重传 ACK，防止服务端死在 LAST_ACK；</text>
+    <text x="345" y="228" font-size="10" fill="#cbd5e1">② <tspan fill="#fca5a5" font-weight="bold">防止失效请求报文段在网络中游荡</tspan>：2MSL 足以让网络中残存的所有旧报文自然消亡，不干扰新连接。</text>
+
+    <text x="340" y="260" font-size="11" font-weight="bold" fill="#2dd4bf">4. 持续计时器与零窗口死锁 (rwnd=0)：</text>
+    <text x="345" y="277" font-size="10" fill="#cbd5e1">接收方发 rwnd=0 后恢复窗口报文若丢失，双方互相等待死锁。发送方启动<tspan fill="#2dd4bf" font-weight="bold">持续计时器</tspan>定期发 1 字节<tspan fill="#38bdf8" font-weight="bold">零窗口探测报文</tspan>破除僵局！</text>
+
+    <text x="340" y="315" font-size="10" fill="#94a3b8">MSL (Maximum Segment Lifetime) = 报文段最大生存时间</text>
+  </g>
+
+  <!-- ==================== Panel 4: Bottom-Right (Congestion Control 4 Algorithms) ==================== -->
+  <g transform="translate(660, 480)" filter="url(#shadow)">
+    <rect width="615" height="380" rx="10" fill="url(#cardGrad1)" stroke="#f59e0b" stroke-width="1.5"/>
+    <rect x="0" y="0" width="615" height="36" rx="10" fill="#b45309" />
+    <text x="20" y="24" font-size="15" font-weight="bold" fill="#ffffff">四、TCP 拥塞控制四大算法状态迁移与双分支对比</text>
+
+    <!-- Congestion Window Graph Coordinates -->
+    <g transform="translate(30, 45)">
+      <!-- Axes -->
+      <line x1="30" y1="180" x2="330" y2="180" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+      <line x1="30" y1="180" x2="30" y2="15" stroke="#64748b" stroke-width="1.5" marker-end="url(#arrow)"/>
+      <text x="335" y="184" font-size="10" fill="#94a3b8">传输轮次 (RTT)</text>
+      <text x="25" y="10" font-size="10" fill="#94a3b8">拥塞窗口 cwnd (MSS)</text>
+
+      <!-- Horizontal Threshold ssthresh lines -->
+      <line x1="30" y1="80" x2="160" y2="80" stroke="#f43f5e" stroke-dasharray="3 3" stroke-width="1.2"/>
+      <text x="35" y="75" font-size="9" fill="#f87171">初始 ssthresh = 16</text>
+
+      <!-- Curve 1: Slow Start (1 -> 2 -> 4 -> 8 -> 16) -->
+      <path d="M 30 175 Q 70 165 90 80" fill="none" stroke="#38bdf8" stroke-width="2.5"/>
+      <circle cx="30" cy="175" r="3" fill="#38bdf8"/>
+      <circle cx="50" cy="165" r="3" fill="#38bdf8"/>
+      <circle cx="70" cy="135" r="3" fill="#38bdf8"/>
+      <circle cx="90" cy="80" r="3" fill="#38bdf8"/>
+      <text x="45" y="130" font-size="9" font-weight="bold" fill="#38bdf8">慢开始(指数)</text>
+
+      <!-- Curve 2: Congestion Avoidance (16 -> 24) -->
+      <line x1="90" y1="80" x2="160" y2="35" stroke="#10b981" stroke-width="2.5"/>
+      <circle cx="160" cy="35" r="3" fill="#10b981"/>
+      <text x="110" y="50" font-size="9" font-weight="bold" fill="#10b981">拥塞避免(加法+1)</text>
+
+      <!-- Event 1: Timeout at 24 -->
+      <line x1="160" y1="35" x2="160" y2="175" stroke="#ef4444" stroke-dasharray="2 2" stroke-width="1.5"/>
+      <text x="163" y="32" font-size="9" font-weight="bold" fill="#ef4444">💥超时 Timeout</text>
+
+      <!-- New ssthresh = 12 -->
+      <line x1="160" y1="100" x2="320" y2="100" stroke="#fbbf24" stroke-dasharray="3 3" stroke-width="1.2"/>
+      <text x="165" y="95" font-size="9" fill="#fbbf24">新 ssthresh = 24/2 = 12</text>
+
+      <!-- Restart Slow start from 1 -->
+      <path d="M 160 175 Q 185 165 205 100" fill="none" stroke="#38bdf8" stroke-width="2.2"/>
+      <text x="175" y="145" font-size="9" fill="#38bdf8">从1重启</text>
+
+      <!-- Event 2: 3 Dup ACKs at cwnd=16 -->
+      <line x1="205" y1="100" x2="245" y2="70" stroke="#10b981" stroke-width="2.2"/>
+      <circle cx="245" cy="70" r="3.5" fill="#f59e0b"/>
+      <text x="245" y="60" font-size="9" font-weight="bold" fill="#f59e0b">⚡ 3个冗余ACK</text>
+
+      <!-- Fast Recovery -->
+      <line x1="245" y1="70" x2="245" y2="115" stroke="#a855f7" stroke-dasharray="2 2" stroke-width="1.5"/>
+      <text x="248" y="110" font-size="9" fill="#d8b4fe">新 ssthresh = 16/2 = 8</text>
+      <!-- Fast Recovery straight to 8 then linear -->
+      <line x1="245" y1="115" x2="310" y2="75" stroke="#c084fc" stroke-width="2.2"/>
+      <text x="255" y="132" font-size="9" font-weight="bold" fill="#c084fc">快恢复(直落新门限)</text>
+    </g>
+
+    <!-- Side-by-side Dual Branch Comparison Table -->
+    <rect x="365" y="45" width="235" height="320" rx="6" fill="#1e293b" stroke="#475569" stroke-width="1"/>
+    <text x="375" y="65" font-size="12" font-weight="bold" fill="#f59e0b">🎯 拥塞控制双分支必考对比：</text>
+
+    <rect x="375" y="75" width="215" height="110" rx="4" fill="#450a0a" stroke="#ef4444" stroke-width="1"/>
+    <text x="385" y="93" font-size="11" font-weight="bold" fill="#fca5a5">分支 A：发生超时 (Timeout)</text>
+    <text x="385" y="112" font-size="10" fill="#fecaca">· 含义：网络发生<tspan font-weight="bold">极其严重拥塞</tspan></text>
+    <text x="385" y="128" font-size="10" fill="#fecaca">· 门限调整：<tspan font-weight="bold">ssthresh = cwnd / 2</tspan></text>
+    <text x="385" y="144" font-size="10" fill="#fecaca">· 窗口归零：<tspan font-weight="bold" fill="#ffffff">cwnd 骤降为 1 个 MSS</tspan></text>
+    <text x="385" y="160" font-size="10" fill="#fecaca">· 后续动作：从 1 重新执行<tspan font-weight="bold">慢开始</tspan></text>
+    <text x="385" y="176" font-size="9" fill="#f87171">考场信号：未收到ACK导致重传计时器超时</text>
+
+    <rect x="375" y="195" width="215" height="120" rx="4" fill="#2e1065" stroke="#a855f7" stroke-width="1"/>
+    <text x="385" y="213" font-size="11" font-weight="bold" fill="#e9d5ff">分支 B：收到 3 个冗余 ACK</text>
+    <text x="385" y="231" font-size="10" fill="#f3e8ff">· 含义：仅<tspan font-weight="bold">个别报文段丢失</tspan>，网络未拥死</text>
+    <text x="385" y="247" font-size="10" fill="#f3e8ff">· 门限调整：<tspan font-weight="bold">ssthresh = cwnd / 2</tspan></text>
+    <text x="385" y="263" font-size="10" fill="#f3e8ff">· 窗口调整：<tspan font-weight="bold" fill="#ffffff">cwnd = 新 ssthresh</tspan> (或加3)</text>
+    <text x="385" y="279" font-size="10" fill="#f3e8ff">· 快重传：<tspan font-weight="bold">不等超时立即重发丢失段</tspan></text>
+    <text x="385" y="295" font-size="10" fill="#f3e8ff">· 快恢复：直接进入<tspan font-weight="bold">拥塞避免线性加法</tspan></text>
+    <text x="385" y="310" font-size="9" fill="#c084fc">考场信号：连续收到3个重复ACK</text>
+
+    <!-- Bottom summary formula -->
+    <text x="375" y="340" font-size="10" font-weight="bold" fill="#38bdf8">实际发送窗口黄金公式：</text>
+    <text x="375" y="356" font-size="11" font-weight="bold" fill="#4ade80">Send_Window = min( cwnd, rwnd )</text>
+  </g>
+</svg>

@@ -1,0 +1,4 @@
+interface:
+  display_name: "B站课程AI伴学导师"
+  short_description: "输入B站链接，提取全量字幕并进行保真启发式教学"
+  default_prompt: "请根据这个B站视频教我：https://www.bilibili.com/video/"

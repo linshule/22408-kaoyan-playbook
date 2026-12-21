@@ -1,0 +1,251 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 860" width="100%" height="100%">
+  <defs>
+    <!-- 渐变定义 -->
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="panelGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#334155" stop-opacity="0.95"/>
+    </linearGradient>
+    <linearGradient id="pageGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#0284c7"/>
+    </linearGradient>
+    
+    <!-- 箭头标记 -->
+    <marker id="arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#94a3b8"/>
+    </marker>
+    <marker id="arrowCyan" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#fbbf24"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981"/>
+    </marker>
+
+    <!-- 阴影滤镜 -->
+    <filter id="dropShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="2" dy="4" stdDeviation="4" flood-color="#000000" flood-opacity="0.4"/>
+    </filter>
+  </defs>
+
+  <style>
+    .title { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 24px; font-weight: bold; fill: #f8fafc; }
+    .subtitle { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 13px; fill: #94a3b8; }
+    .panel-title { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", sans-serif; font-size: 16px; font-weight: bold; fill: #38bdf8; }
+    .code-text { font-family: "JetBrains Mono", Consolas, "Courier New", monospace; font-size: 12px; fill: #f1f5f9; }
+    .tag { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 11px; font-weight: bold; }
+  </style>
+
+  <!-- 背景画布 -->
+  <rect width="1200" height="860" fill="url(#bgGrad)"/>
+  <rect x="15" y="15" width="1170" height="830" rx="12" fill="none" stroke="#334155" stroke-width="1.5"/>
+
+  <!-- 顶部主标题 -->
+  <g transform="translate(40, 50)">
+    <circle cx="15" cy="0" r="14" fill="#3b82f6" filter="url(#dropShadow)"/>
+    <text x="15" y="5" font-family="sans-serif" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">08</text>
+    <text x="40" y="6" class="title">虚拟地址的魔术：操作系统与硬件协同的内存管理全链路</text>
+    <text x="40" y="26" class="subtitle">408 核心命题高地：连续分配碎片辨析 · 多级页表压缩空间原理 · 页面置换算法模型 · 虚存-TLB-Cache 全链路地址转换与 mmap</text>
+  </g>
+
+  <!-- ================= 板块 1：左上区 连续分配碎片 vs 分页/分段 ================= -->
+  <g transform="translate(40, 95)">
+    <rect width="530" height="340" rx="10" fill="url(#panelGrad)" stroke="#475569" stroke-width="1.2" filter="url(#dropShadow)"/>
+    <rect x="0" y="0" width="530" height="38" rx="10" fill="#1e293b"/>
+    <text x="20" y="25" class="panel-title">① 内存碎片本质与非连续分配演进</text>
+
+    <g transform="translate(25, 45)">
+      <!-- 内部碎片 vs 外部碎片图解 -->
+      <g transform="translate(0, 10)">
+        <!-- 内部碎片 -->
+        <rect width="230" height="95" rx="6" fill="#0f172a" stroke="#f43f5e" stroke-width="1.2"/>
+        <text x="12" y="22" class="tag" fill="#f43f5e">内部碎片 (Internal Fragmentation)</text>
+        <text x="12" y="42" class="subtitle">分配给进程的存储块内部未用完的部分</text>
+        <rect x="12" y="52" width="130" height="30" fill="#047857" rx="3"/>
+        <text x="77" y="72" class="code-text" font-size="11" text-anchor="middle">实际占用 (17KB)</text>
+        <rect x="145" y="52" width="70" height="30" fill="#991b1b" rx="3"/>
+        <text x="180" y="72" class="code-text" font-size="10" fill="#fca5a5" text-anchor="middle">浪费 3KB</text>
+        <text x="12" y="90" class="subtitle" font-size="9" fill="#94a3b8">产生场景：固定分区分配、页式存储末页</text>
+
+        <!-- 外部碎片 -->
+        <rect x="250" y="0" width="230" height="95" rx="6" fill="#0f172a" stroke="#fbbf24" stroke-width="1.2"/>
+        <text x="12" y="22" class="tag" fill="#fbbf24">外部碎片 (External Fragmentation)</text>
+        <text x="12" y="42" class="subtitle">各分区之间太小而无法满足新进程的空洞</text>
+        <rect x="12" y="52" width="50" height="30" fill="#991b1b" rx="3"/>
+        <text x="37" y="72" class="code-text" font-size="10" fill="#fca5a5" text-anchor="middle">2KB</text>
+        <rect x="65" y="52" width="95" height="30" fill="#1e293b" stroke="#475569" rx="3"/>
+        <text x="112" y="72" class="subtitle" font-size="10" text-anchor="middle">被占用块</text>
+        <rect x="163" y="52" width="55" height="30" fill="#991b1b" rx="3"/>
+        <text x="190" y="72" class="code-text" font-size="10" fill="#fca5a5" text-anchor="middle">3KB</text>
+        <text x="12" y="90" class="subtitle" font-size="9" fill="#94a3b8">产生场景：动态分区 (可用“紧凑技术”合并)</text>
+      </g>
+
+      <!-- 分页 vs 分段微观对比 -->
+      <g transform="translate(0, 115)">
+        <rect width="480" height="155" rx="6" fill="#0f172a" stroke="#334155"/>
+        <text x="15" y="22" class="tag" fill="#94a3b8">对比维度</text>
+        <text x="140" y="22" class="tag" fill="#38bdf8">基本分页 (Paging)</text>
+        <text x="310" y="22" class="tag" fill="#10b981">基本分段 (Segmentation)</text>
+
+        <line x1="10" y1="28" x2="470" y2="28" stroke="#334155"/>
+
+        <text x="15" y="48" class="subtitle">信息物理意义</text>
+        <text x="140" y="48" class="code-text" font-size="11">物理单位 (对硬件透明)</text>
+        <text x="310" y="48" class="code-text" font-size="11" fill="#10b981">逻辑单位 (程序员/编译可见)</text>
+
+        <text x="15" y="72" class="subtitle">地址空间维度</text>
+        <text x="140" y="72" class="code-text" font-size="11">一维 (只需一个逻辑地址)</text>
+        <text x="310" y="72" class="code-text" font-size="11" fill="#10b981">二维 (段名/号 + 段内偏移)</text>
+
+        <text x="15" y="96" class="subtitle">长度是否固定</text>
+        <text x="140" y="96" class="code-text" font-size="11">页面固定 (4KB，硬件决定)</text>
+        <text x="310" y="96" class="code-text" font-size="11">段长可变 (取决于代码/数据模块)</text>
+
+        <text x="15" y="120" class="subtitle">信息共享保护</text>
+        <text x="140" y="120" class="code-text" font-size="11">困难 (可能拆断函数代码)</text>
+        <text x="310" y="120" class="code-text" font-size="11" fill="#10b981">天然容易 (按逻辑模块共享)</text>
+
+        <text x="15" y="142" class="subtitle">碎片类型</text>
+        <text x="140" y="142" class="code-text" font-size="11">仅末页有微量内部碎片</text>
+        <text x="310" y="142" class="code-text" font-size="11" fill="#f43f5e">产生外部碎片</text>
+      </g>
+    </g>
+  </g>
+
+  <!-- ================= 板块 2：右上区 多级页表压缩稀疏空间拓扑 ================= -->
+  <g transform="translate(610, 95)">
+    <rect width="550" height="340" rx="10" fill="url(#panelGrad)" stroke="#475569" stroke-width="1.2" filter="url(#dropShadow)"/>
+    <rect x="0" y="0" width="550" height="38" rx="10" fill="#1e293b"/>
+    <text x="20" y="25" class="panel-title">② 多级页表：如何为庞大稀疏地址空间省内存？</text>
+
+    <g transform="translate(25, 45)">
+      <!-- 为什么单级页表不可行 -->
+      <rect width="500" height="60" rx="4" fill="#3f1219" stroke="#f43f5e"/>
+      <text x="15" y="20" class="tag" fill="#fca5a5">⚠️ 32 位单级页表物理灾难：连续性绑架</text>
+      <text x="15" y="38" class="code-text" font-size="11" fill="#fecaca">4GB 空间切成 4KB 页面 = 1M 个页表项 ➔ 单进程页表独占 4MB 连续物理页框！</text>
+      <text x="15" y="52" class="subtitle" font-size="10" fill="#fca5a5">100 个进程白白消耗 400MB 物理内存，且其中 99% 的虚拟空间根本没有被映射！</text>
+
+      <!-- 二级页表树状拓扑图解 -->
+      <g transform="translate(0, 75)">
+        <!-- 顶级页目录 -->
+        <rect x="0" y="20" width="130" height="100" rx="4" fill="#0f172a" stroke="#38bdf8" stroke-width="1.2"/>
+        <text x="65" y="42" class="tag" fill="#38bdf8" text-anchor="middle">顶级页目录</text>
+        <text x="65" y="58" class="subtitle" font-size="10" text-anchor="middle">(1024 项 / 4KB)</text>
+        <rect x="15" y="68" width="100" height="20" fill="#1e293b" stroke="#64748b"/>
+        <text x="65" y="82" class="code-text" font-size="10" text-anchor="middle">PDE: 有效 ──┐</text>
+        <rect x="15" y="92" width="100" height="20" fill="#1e293b" stroke="#64748b"/>
+        <text x="65" y="106" class="subtitle" font-size="10" fill="#94a3b8" text-anchor="middle">PDE: NULL (空)</text>
+
+        <!-- 连线指向二级页表 -->
+        <path d="M 115 78 L 190 40" stroke="#38bdf8" stroke-width="1.5" marker-end="url(#arrowCyan)"/>
+
+        <!-- 二级页表 (仅在有效时动态建立) -->
+        <rect x="190" y="0" width="130" height="85" rx="4" fill="#0f172a" stroke="#10b981" stroke-width="1.2"/>
+        <text x="255" y="20" class="tag" fill="#10b981" text-anchor="middle">二级页表 (4KB)</text>
+        <text x="255" y="36" class="subtitle" font-size="10" text-anchor="middle">仅映射已用空间</text>
+        <rect x="205" y="45" width="100" height="20" fill="#1e293b"/>
+        <text x="255" y="59" class="code-text" font-size="10" text-anchor="middle">PTE: 物理页框</text>
+
+        <!-- 连线指向物理页框 -->
+        <path d="M 305 55 L 360 55" stroke="#10b981" stroke-width="1.5" marker-end="url(#arrowGreen)"/>
+
+        <!-- 物理内存页框 -->
+        <rect x="360" y="30" width="130" height="50" rx="4" fill="#065f46" stroke="#34d399"/>
+        <text x="425" y="52" class="code-text" fill="#fff" text-anchor="middle">物理内存 Frame</text>
+        <text x="425" y="68" class="subtitle" font-size="10" fill="#ecfdf5" text-anchor="middle">(真正的数据 4KB)</text>
+
+        <!-- 稀疏优势解释 -->
+        <rect x="190" y="95" width="300" height="40" rx="4" fill="#1e1e38" stroke="#818cf8"/>
+        <text x="200" y="112" class="tag" fill="#a5b4fc">🔥 空间节省本质：稀疏不分配原则</text>
+        <text x="200" y="128" class="subtitle" font-size="10">顶级目录中未使用的 PDE 直接填 NULL，其下属的整个二级页表根本无需建立！</text>
+      </g>
+
+      <!-- 核心等式总结 -->
+      <g transform="translate(0, 230)">
+        <rect width="500" height="35" rx="4" fill="#0f172a" stroke="#334155"/>
+        <text x="12" y="22" class="code-text" font-size="11" fill="#38bdf8">32位分页: [ 顶级页目录 10位 | 二级页表 10位 | 页内偏移 12位 (4KB) ]</text>
+      </g>
+    </g>
+  </g>
+
+  <!-- ================= 板块 3：左下区 请求分页五大置换算法模型 ================= -->
+  <g transform="translate(40, 460)">
+    <rect width="530" height="360" rx="10" fill="url(#panelGrad)" stroke="#475569" stroke-width="1.2" filter="url(#dropShadow)"/>
+    <rect x="0" y="0" width="530" height="38" rx="10" fill="#1e293b"/>
+    <text x="20" y="25" class="panel-title">③ 请求分页核心置换算法与 Belady 异常</text>
+
+    <g transform="translate(25, 45)">
+      <!-- 置换算法横向对比矩阵 -->
+      <!-- 1. OPT -->
+      <rect x="0" y="5" width="480" height="50" rx="4" fill="#0f172a" stroke="#10b981"/>
+      <text x="12" y="22" class="tag" fill="#10b981">OPT (最佳置换算法 / 理论极限)</text>
+      <text x="12" y="38" class="subtitle">淘汰“未来最长时间内不再被访问”的页面。缺页率最低，但因无法预知未来而不可实现。</text>
+
+      <!-- 2. FIFO 与 Belady -->
+      <rect x="0" y="65" width="480" height="65" rx="4" fill="#0f172a" stroke="#f43f5e"/>
+      <text x="12" y="82" class="tag" fill="#f43f5e">FIFO (先进先出) 与 Belady 异常 🔥 408 必考！</text>
+      <text x="12" y="98" class="subtitle">优先淘汰最早进入内存的页面。**Belady 异常**：分配的物理块数增加，缺页次数反而增加！</text>
+      <text x="12" y="115" class="code-text" font-size="10" fill="#fca5a5">经典反例访问序列：1, 2, 3, 4, 1, 2, 5, 1, 2, 3, 4, 5 (3块缺9次 ➔ 4块缺10次!)</text>
+
+      <!-- 3. LRU -->
+      <rect x="0" y="140" width="480" height="55" rx="4" fill="#0f172a" stroke="#38bdf8"/>
+      <text x="12" y="158" class="tag" fill="#38bdf8">LRU (最近最久未使用 / 堆栈类算法)</text>
+      <text x="12" y="174" class="subtitle">淘汰过去最久未被访问的页面。利用时间局部性，性能优越，**严格证明绝无 Belady 异常**！</text>
+      <text x="12" y="188" class="subtitle" font-size="10" fill="#94a3b8">硬件代价极高 (需记录时间戳或动态维护访问栈)。</text>
+
+      <!-- 4. 改进型 CLOCK -->
+      <rect x="0" y="205" width="480" height="85" rx="4" fill="#0f172a" stroke="#fbbf24"/>
+      <text x="12" y="224" class="tag" fill="#fbbf24">改进型 CLOCK (时钟置换 / 四轮扫描模型) 🔥 408 核心大题</text>
+      <text x="12" y="242" class="subtitle">页表项结合 (访问位 u, 修改位 m)。淘汰原则：既没用过、又没改过最好！</text>
+      <text x="12" y="258" class="code-text" font-size="10" fill="#fde68a">第 1 轮: 找 (0, 0)，不改位 ➔ 第 2 轮: 找 (0, 1)，沿途将访问位 u 置 0</text>
+      <text x="12" y="272" class="code-text" font-size="10" fill="#fde68a">第 3 轮: 找 (0, 0)，不改位 ➔ 第 4 轮: 找 (0, 1)，必淘汰成功！</text>
+    </g>
+  </g>
+
+  <!-- ================= 板块 4：右下区 地址翻译全链路与 mmap ================= -->
+  <g transform="translate(610, 460)">
+    <rect width="550" height="360" rx="10" fill="url(#panelGrad)" stroke="#475569" stroke-width="1.2" filter="url(#dropShadow)"/>
+    <rect x="0" y="0" width="550" height="38" rx="10" fill="#1e293b"/>
+    <text x="20" y="25" class="panel-title">④ 地址翻译全链路、工作集与 mmap 零拷贝</text>
+
+    <g transform="translate(25, 45)">
+      <!-- 全链路流程序号 -->
+      <rect width="500" height="95" rx="4" fill="#0f172a" stroke="#818cf8"/>
+      <text x="12" y="20" class="tag" fill="#a5b4fc">🔥 408 软硬件统一执行流水线 (一次访存全历程)：</text>
+      <text x="12" y="40" class="code-text" font-size="11">1. VA ➔ 查 TLB (快表命中则 1 周期直出 PA；缺失则查内存多级页表)</text>
+      <text x="12" y="58" class="code-text" font-size="11">2. 页表有效位=0 ➔ 触发硬件缺页异常 ➔ OS 陷入内核将外存页换入主存</text>
+      <text x="12" y="76" class="code-text" font-size="11">3. 合成物理地址 PA ➔ 拿 PA 查 L1/L2 Cache ➔ 命中返回，缺失访主存</text>
+
+      <!-- 抖动与工作集模型 -->
+      <g transform="translate(0, 105)">
+        <rect width="240" height="85" rx="4" fill="#0f172a" stroke="#f43f5e"/>
+        <text x="10" y="20" class="tag" fill="#f43f5e">抖动 (Thrashing / 颠簸)</text>
+        <text x="10" y="38" class="subtitle" font-size="10">根因：分配给进程的物理块数</text>
+        <text x="10" y="52" class="subtitle" font-size="10">小于进程当前的工作集大小！</text>
+        <text x="10" y="68" class="code-text" font-size="10" fill="#fca5a5">现象: 页面频繁进出，调页时间 &gt;&gt; 计算</text>
+
+        <!-- mmap 零拷贝 -->
+        <rect x="255" y="0" width="245" height="85" rx="4" fill="#0f172a" stroke="#10b981"/>
+        <text x="10" y="20" class="tag" fill="#10b981">mmap 内存映射文件 🟣</text>
+        <text x="10" y="38" class="subtitle" font-size="10">机制：把文件虚拟映射到进程 VMA 空间</text>
+        <text x="10" y="52" class="subtitle" font-size="10">访问直接触发缺页调页，省去 read/write</text>
+        <text x="10" y="68" class="code-text" font-size="10" fill="#86efac">零拷贝 (Zero-Copy) 与进程间共享内存</text>
+      </g>
+
+      <!-- 底部终极口诀 -->
+      <g transform="translate(0, 205)">
+        <rect width="500" height="40" rx="4" fill="#1e1e38" stroke="#38bdf8"/>
+        <text x="250" y="24" class="code-text" text-anchor="middle" fill="#38bdf8">铁律：TLB 命中必不缺页 ｜ 缺页则 Cache 必未命中 ｜ 缺页是故障异常重执当前指令</text>
+      </g>
+    </g>
+  </g>
+
+  <!-- 底部作者与口径水印 -->
+  <text x="600" y="848" class="subtitle" text-anchor="middle" font-size="11">22408 操作系统与组成原理核心教案 · 按 2027 考研大纲口径自绘 · 虚拟内存管理全链路微观推演</text>
+</svg>

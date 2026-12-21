@@ -1,0 +1,269 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 680" width="1000" height="680" style="background:#0f172a; font-family:'Segoe UI',-apple-system,BlinkMacSystemFont,Roboto,Helvetica,sans-serif;">
+  <defs>
+    <linearGradient id="blueGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#0284c7"/>
+    </linearGradient>
+    <linearGradient id="purpleGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#c084fc"/>
+      <stop offset="100%" stop-color="#9333ea"/>
+    </linearGradient>
+    <linearGradient id="emeraldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#34d399"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+    <linearGradient id="amberGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbbf24"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#94a3b8"/>
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f59e0b"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981"/>
+    </marker>
+  </defs>
+
+  <!-- Title Banner -->
+  <rect x="20" y="15" width="960" height="50" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1.5"/>
+  <text x="500" y="47" text-anchor="middle" fill="#f8fafc" font-size="20" font-weight="bold" letter-spacing="1">
+    L03-P2 · 外存索引多路平衡 B/B+ 树与常数时间散列表全景图
+  </text>
+
+  <!-- Panel 1: B 树节点结构与分裂向上传播 (B-Tree Splitting) -->
+  <g transform="translate(20, 80)">
+    <rect x="0" y="0" width="460" height="270" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+    <rect x="0" y="0" width="460" height="34" rx="8" fill="#0284c7" fill-opacity="0.3"/>
+    <text x="15" y="23" fill="#38bdf8" font-size="14" font-weight="bold">① m 阶 B 树：矮胖外存哲学与插入分裂向上传播</text>
+
+    <!-- Node structure spec -->
+    <rect x="15" y="45" width="430" height="42" rx="4" fill="#0f172a" stroke="#475569" stroke-width="1"/>
+    <text x="25" y="62" fill="#bae6fd" font-size="11" font-weight="bold">m 阶 B 树核心约束（除根节点外）：</text>
+    <text x="25" y="78" fill="#94a3b8" font-size="10">
+      子树数 k ∈ [⌈m/2⌉, m] ｜ 关键字数 n ∈ [⌈m/2⌉ - 1, m - 1] ｜ 叶子(失败点)全在同层
+    </text>
+
+    <!-- Before Split Diagram -->
+    <g transform="translate(20, 100)">
+      <text x="75" y="15" fill="#e2e8f0" font-size="11" font-weight="bold" text-anchor="middle">插入超限 (m=5，最多4键)</text>
+      <!-- 5 keys: 10, 20, 30, 40, 50 (30 is middle) -->
+      <g stroke="#38bdf8" stroke-width="1.5">
+        <rect x="0" y="25" width="30" height="24" fill="#1e293b"/>
+        <rect x="30" y="25" width="30" height="24" fill="#1e293b"/>
+        <rect x="60" y="25" width="30" height="24" fill="#0284c7" stroke="#38bdf8"/>
+        <rect x="90" y="25" width="30" height="24" fill="#1e293b"/>
+        <rect x="120" y="25" width="30" height="24" fill="#1e293b"/>
+      </g>
+      <g fill="#fff" font-size="10" text-anchor="middle" font-weight="bold">
+        <text x="15" y="41">10</text>
+        <text x="45" y="41">20</text>
+        <text x="75" y="41">30</text>
+        <text x="105" y="41">40</text>
+        <text x="135" y="41">50</text>
+      </g>
+      <text x="75" y="62" fill="#facc15" font-size="9" text-anchor="middle">中间键 30 升入父层</text>
+    </g>
+
+    <!-- Split arrow -->
+    <path d="M 190 135 L 225 135" stroke="#f59e0b" stroke-width="2" marker-end="url(#arrowAmber)"/>
+    <text x="207" y="128" fill="#f59e0b" font-size="10" text-anchor="middle">分裂</text>
+
+    <!-- After Split Diagram -->
+    <g transform="translate(245, 95)">
+      <text x="100" y="15" fill="#e2e8f0" font-size="11" font-weight="bold" text-anchor="middle">中间上提，左右独立</text>
+      <!-- Parent key 30 -->
+      <rect x="85" y="25" width="30" height="22" fill="#0284c7" stroke="#38bdf8" stroke-width="1.5"/>
+      <text x="100" y="40" fill="#fff" font-size="10" font-weight="bold" text-anchor="middle">30</text>
+
+      <!-- Branch lines -->
+      <line x1="85" y1="47" x2="45" y2="70" stroke="#64748b" stroke-width="1.5"/>
+      <line x1="115" y1="47" x2="155" y2="70" stroke="#64748b" stroke-width="1.5"/>
+
+      <!-- Left child: 10, 20 -->
+      <rect x="15" y="70" width="30" height="22" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+      <rect x="45" y="70" width="30" height="22" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+      <text x="30" y="85" fill="#fff" font-size="10" text-anchor="middle">10</text>
+      <text x="60" y="85" fill="#fff" font-size="10" text-anchor="middle">20</text>
+
+      <!-- Right child: 40, 50 -->
+      <rect x="125" y="70" width="30" height="22" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+      <rect x="155" y="70" width="30" height="22" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+      <text x="140" y="85" fill="#fff" font-size="10" text-anchor="middle">40</text>
+      <text x="170" y="85" fill="#fff" font-size="10" text-anchor="middle">50</text>
+    </g>
+
+    <rect x="15" y="215" width="430" height="42" rx="4" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+    <text x="25" y="232" fill="#38bdf8" font-size="10" font-weight="bold">B 树删除的三步走：</text>
+    <text x="25" y="247" fill="#cbd5e1" font-size="10">非叶节点用前驱/后继顶替 ➔ 兄弟富裕则向兄弟借（父借子） ➔ 兄弟穷则父子兄弟合并！</text>
+  </g>
+
+  <!-- Panel 2: B+ 树的工业级精髓 (B+ Tree Database Index) -->
+  <g transform="translate(500, 80)">
+    <rect x="0" y="0" width="480" height="270" rx="8" fill="#1e293b" stroke="#10b981" stroke-width="1.5"/>
+    <rect x="0" y="0" width="480" height="34" rx="8" fill="#059669" fill-opacity="0.3"/>
+    <text x="15" y="23" fill="#34d399" font-size="14" font-weight="bold">② B+ 树：MySQL InnoDB 索引之王的杀手锏</text>
+
+    <!-- Root / Non-leaf (Pure Index) -->
+    <g transform="translate(160, 45)">
+      <rect x="0" y="0" width="160" height="30" rx="4" fill="#0f172a" stroke="#10b981" stroke-width="1.5"/>
+      <rect x="40" y="0" width="40" height="30" fill="#065f46" stroke="#10b981"/>
+      <rect x="120" y="0" width="40" height="30" fill="#065f46" stroke="#10b981"/>
+      <text x="60" y="20" fill="#fff" font-size="11" font-weight="bold" text-anchor="middle">30</text>
+      <text x="140" y="20" fill="#fff" font-size="11" font-weight="bold" text-anchor="middle">60</text>
+      <text x="80" y="-8" fill="#a7f3d0" font-size="10" font-weight="bold" text-anchor="middle">非叶节点：纯索引（不存数据）</text>
+    </g>
+
+    <!-- Pointers down to leaves -->
+    <line x1="180" y1="75" x2="80" y2="120" stroke="#64748b" stroke-width="1.5"/>
+    <line x1="240" y1="75" x2="240" y2="120" stroke="#64748b" stroke-width="1.5"/>
+    <line x1="300" y1="75" x2="400" y2="120" stroke="#64748b" stroke-width="1.5"/>
+
+    <!-- Leaves (Contain ALL records + Doubly Linked List) -->
+    <!-- Leaf 1 -->
+    <g transform="translate(25, 120)">
+      <rect x="0" y="0" width="110" height="40" rx="4" fill="#047857" stroke="#34d399" stroke-width="1.5"/>
+      <text x="55" y="18" fill="#fff" font-size="11" font-weight="bold" text-anchor="middle">[10, 20, 30]</text>
+      <text x="55" y="32" fill="#a7f3d0" font-size="9" text-anchor="middle">含完整记录/指针</text>
+    </g>
+    <!-- Leaf 2 -->
+    <g transform="translate(185, 120)">
+      <rect x="0" y="0" width="110" height="40" rx="4" fill="#047857" stroke="#34d399" stroke-width="1.5"/>
+      <text x="55" y="18" fill="#fff" font-size="11" font-weight="bold" text-anchor="middle">[40, 50, 60]</text>
+      <text x="55" y="32" fill="#a7f3d0" font-size="9" text-anchor="middle">含完整记录/指针</text>
+    </g>
+    <!-- Leaf 3 -->
+    <g transform="translate(345, 120)">
+      <rect x="0" y="0" width="110" height="40" rx="4" fill="#047857" stroke="#34d399" stroke-width="1.5"/>
+      <text x="55" y="18" fill="#fff" font-size="11" font-weight="bold" text-anchor="middle">[70, 80, 90]</text>
+      <text x="55" y="32" fill="#a7f3d0" font-size="9" text-anchor="middle">含完整记录/指针</text>
+    </g>
+
+    <!-- Doubly linked list arrows across leaves -->
+    <path d="M 135 135 L 185 135" stroke="#34d399" stroke-width="2" marker-end="url(#arrowGreen)"/>
+    <path d="M 185 145 L 135 145" stroke="#34d399" stroke-width="2" marker-end="url(#arrowGreen)"/>
+    <path d="M 295 135 L 345 135" stroke="#34d399" stroke-width="2" marker-end="url(#arrowGreen)"/>
+    <path d="M 345 145 L 295 145" stroke="#34d399" stroke-width="2" marker-end="url(#arrowGreen)"/>
+
+    <text x="240" y="180" fill="#facc15" font-size="11" font-weight="bold" text-anchor="middle">
+      ★ 叶子节点双向链表前后穿线：完美支持 ORDER BY 与 BETWEEN 范围查询！
+    </text>
+
+    <!-- B vs B+ comparison table summary -->
+    <rect x="15" y="195" width="450" height="60" rx="4" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+    <text x="25" y="213" fill="#34d399" font-size="10" font-weight="bold">B+ 树 vs B 树核心差异（408 必背）：</text>
+    <text x="25" y="230" fill="#cbd5e1" font-size="10">① B+ 树 n 个关键字对应 n 棵子树（B 树为 n+1）；</text>
+    <text x="25" y="246" fill="#cbd5e1" font-size="10">② B+ 树非叶只存索引，单块容纳更多键，树高更矮（2~4层轻松管几千万数据）！</text>
+  </g>
+
+  <!-- Panel 3: 散列表 (Hash Table) 冲突解决与 ASL 模型 -->
+  <g transform="translate(20, 370)">
+    <rect x="0" y="0" width="960" height="290" rx="8" fill="#1e293b" stroke="#f59e0b" stroke-width="1.5"/>
+    <rect x="0" y="0" width="960" height="34" rx="8" fill="#d97706" fill-opacity="0.25"/>
+    <text x="15" y="23" fill="#fde68a" font-size="14" font-weight="bold">③ 散列表（Hash Table）：打破比较下界的 O(1) 映射 ＆ 冲突解决与 ASL 成功/失败推导</text>
+
+    <!-- Sub-left: 开放定址法 (Open Addressing) -->
+    <g transform="translate(15, 45)">
+      <rect x="0" y="0" width="450" height="230" rx="6" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+      <text x="15" y="22" fill="#fbbf24" font-size="12" font-weight="bold">
+        方案 A：开放定址法（线性探测 d_i = 1, 2, 3... 与聚集现象）
+      </text>
+
+      <!-- Array table -->
+      <g transform="translate(15, 35)">
+        <text x="0" y="10" fill="#94a3b8" font-size="10">散列表下标：</text>
+        <g stroke="#f59e0b" stroke-width="1" text-anchor="middle" font-size="10">
+          <!-- index 0 to 6 -->
+          <rect x="70" y="0" width="45" height="24" fill="#1e293b"/><text x="92" y="16" fill="#94a3b8">0</text>
+          <rect x="115" y="0" width="45" height="24" fill="#1e293b"/><text x="137" y="16" fill="#94a3b8">1</text>
+          <rect x="160" y="0" width="45" height="24" fill="#1e293b"/><text x="182" y="16" fill="#94a3b8">2</text>
+          <rect x="205" y="0" width="45" height="24" fill="#1e293b"/><text x="227" y="16" fill="#94a3b8">3</text>
+          <rect x="250" y="0" width="45" height="24" fill="#1e293b"/><text x="272" y="16" fill="#94a3b8">4</text>
+          <rect x="295" y="0" width="45" height="24" fill="#1e293b"/><text x="317" y="16" fill="#94a3b8">5</text>
+          <rect x="340" y="0" width="45" height="24" fill="#1e293b"/><text x="362" y="16" fill="#94a3b8">6</text>
+        </g>
+        <!-- Data row -->
+        <text x="0" y="38" fill="#94a3b8" font-size="10">存入关键字：</text>
+        <g stroke="#f59e0b" stroke-width="1" text-anchor="middle" font-size="11" font-weight="bold">
+          <rect x="70" y="24" width="45" height="24" fill="#1e293b"/><text x="92" y="40" fill="#fff">7</text>
+          <rect x="115" y="24" width="45" height="24" fill="#d97706"/><text x="137" y="40" fill="#fff">14</text>
+          <rect x="160" y="24" width="45" height="24" fill="#b45309"/><text x="182" y="40" fill="#fff">21</text>
+          <rect x="205" y="24" width="45" height="24" fill="#1e293b"/><text x="227" y="40" fill="#fff">8</text>
+          <rect x="250" y="24" width="45" height="24" fill="#0f172a"/><text x="272" y="40" fill="#64748b">-</text>
+          <rect x="295" y="24" width="45" height="24" fill="#0f172a"/><text x="317" y="40" fill="#64748b">-</text>
+          <rect x="340" y="24" width="45" height="24" fill="#0f172a"/><text x="362" y="40" fill="#64748b">-</text>
+        </g>
+      </g>
+
+      <!-- Collision note -->
+      <text x="15" y="115" fill="#f87171" font-size="10">
+        H(key) = key % 7: 7%7=0(1次), 14%7=0冲突➔探到1(2次), 21%7=0冲突➔探到2(3次)
+      </text>
+      <text x="15" y="132" fill="#38bdf8" font-size="10">
+        【一次聚集 Primary Clustering】：线性探测让相邻槽位连成大块，加剧冲突堆积！
+      </text>
+      <text x="15" y="148" fill="#facc15" font-size="10">
+        【解药：二次探测】：d_i = ±1², ±2², ±3² ... 步长跳跃发散，消灭一次聚集！
+      </text>
+
+      <path d="M 15 160 L 435 160" stroke="#334155" stroke-width="1"/>
+      <text x="15" y="180" fill="#cbd5e1" font-size="10" font-weight="bold">
+        ★ ASL(成功) = (1 + 2 + 3 + 1) / 4 = 7/4 = 1.75
+      </text>
+      <text x="15" y="198" fill="#facc15" font-size="10" font-weight="bold">
+        ★ ASL(失败) = (4 + 3 + 2 + 1 + 1 + 1 + 1) / 7 = 13/7 ≈ 1.86
+      </text>
+      <text x="15" y="215" fill="#94a3b8" font-size="9">
+        （注：失败分母看散列函数有效取值范围 p=7，逐个槽位探测直到遇空停止）
+      </text>
+    </g>
+
+    <!-- Sub-right: 拉链法 (Chaining) -->
+    <g transform="translate(485, 45)">
+      <rect x="0" y="0" width="460" height="230" rx="6" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+      <text x="15" y="22" fill="#34d399" font-size="12" font-weight="bold">
+        方案 B：拉链法（Chaining / 链地址法，指针外挂链表）
+      </text>
+
+      <!-- Head array -->
+      <g transform="translate(20, 40)">
+        <g stroke="#10b981" stroke-width="1" text-anchor="middle" font-size="10">
+          <rect x="0" y="0" width="35" height="24" fill="#1e293b"/><text x="17" y="16" fill="#a7f3d0">0</text>
+          <rect x="0" y="30" width="35" height="24" fill="#1e293b"/><text x="17" y="46" fill="#a7f3d0">1</text>
+          <rect x="0" y="60" width="35" height="24" fill="#1e293b"/><text x="17" y="76" fill="#a7f3d0">2</text>
+        </g>
+        <!-- Chain 0: 7 -> 14 -> 21 -> NULL -->
+        <path d="M 35 12 L 65 12" stroke="#10b981" stroke-width="1.5" marker-end="url(#arrowGreen)"/>
+        <rect x="65" y="2" width="40" height="20" rx="2" fill="#065f46" stroke="#34d399"/>
+        <text x="85" y="16" fill="#fff" font-size="10" text-anchor="middle">7</text>
+        <path d="M 105 12 L 135 12" stroke="#10b981" stroke-width="1.5" marker-end="url(#arrowGreen)"/>
+        <rect x="135" y="2" width="40" height="20" rx="2" fill="#065f46" stroke="#34d399"/>
+        <text x="155" y="16" fill="#fff" font-size="10" text-anchor="middle">14</text>
+        <path d="M 175 12 L 205 12" stroke="#10b981" stroke-width="1.5" marker-end="url(#arrowGreen)"/>
+        <rect x="205" y="2" width="40" height="20" rx="2" fill="#065f46" stroke="#34d399"/>
+        <text x="225" y="16" fill="#fff" font-size="10" text-anchor="middle">21</text>
+        <text x="260" y="16" fill="#94a3b8" font-size="10">^ NULL</text>
+
+        <!-- Chain 1: 8 -> NULL -->
+        <path d="M 35 42 L 65 42" stroke="#10b981" stroke-width="1.5" marker-end="url(#arrowGreen)"/>
+        <rect x="65" y="32" width="40" height="20" rx="2" fill="#065f46" stroke="#34d399"/>
+        <text x="85" y="46" fill="#fff" font-size="10" text-anchor="middle">8</text>
+        <text x="120" y="46" fill="#94a3b8" font-size="10">^ NULL</text>
+
+        <!-- Chain 2: NULL -->
+        <text x="50" y="76" fill="#64748b" font-size="10">^ NULL (空指针)</text>
+      </g>
+
+      <path d="M 15 155 L 445 155" stroke="#334155" stroke-width="1"/>
+      <text x="15" y="175" fill="#34d399" font-size="11" font-weight="bold">装填因子 α = n / m（表中记录数 / 散列表长度）</text>
+      <text x="15" y="195" fill="#cbd5e1" font-size="10">
+        ★ <tspan fill="#facc15">ASL 只与装填因子 α 相关</tspan>，与数据规模 n 无关！
+      </text>
+      <text x="15" y="212" fill="#94a3b8" font-size="10">
+        拉链法删除元素零搬移；绝无堆积现象；适合事前无法预估数据量的动态场景！
+      </text>
+    </g>
+  </g>
+</svg>

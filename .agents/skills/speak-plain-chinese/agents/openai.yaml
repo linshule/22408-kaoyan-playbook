@@ -1,0 +1,4 @@
+interface:
+  display_name: "说人话"
+  short_description: "约束工作区模型的说话风格：去掉AI腔、套话、表演性结构，用考生看得懂的大白话讲题、讲概念、给计划"
+  default_prompt: "用大白话把这道题讲清楚，别铺垫，别总结，直接说重点。"

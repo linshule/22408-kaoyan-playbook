@@ -1,0 +1,48 @@
+# === Personal Privacy & Sensitive Material Protection ===
+*准考证*
+*身份证*
+*考生编号*
+PDF_*.pdf
+手写试卷/
+做题截图/
+接受百度网盘的图片/
+对话归档/
+_archive_temp/
+
+# === Commercial / Copyrighted Books & Raw Media ===
+*.pdf
+*.docx
+*.pptx
+*.xmind
+*.mp4
+*.mkv
+*.avi
+*.zip
+*.rar
+*.7z
+_字幕底稿/
+
+# === Python & Build Caches ===
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+scratch/
+
+# === Node / Remotion Dependencies & Renders ===
+node_modules/
+archive/external-sort-remotion/out/
+debug.log
+*.log
+
+# === Local IDE / Agent Caches ===
+.DS_Store
+Thumbs.db
+.accelerate/
+.opencode/
+.workbuddy/
+.claude/
+.omo/
+.vscode/
+.idea/

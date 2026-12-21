@@ -1,0 +1,4 @@
+interface:
+  display_name: "22408考研总控计划与调度"
+  short_description: "22408考研全科复习总控调度与实时计划管理系统：强制优先读取README与实时计划表，提供实战生物钟调度、各科专属Skill分发与计划表自动化打卡维护"
+  default_prompt: "读取22408实时复习计划表与README，汇报当前最新备考进度与今日时间块推荐任务！"

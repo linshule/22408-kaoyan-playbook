@@ -1,0 +1,1584 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>22408 考前终极宝典 · 数学二全公式 ＋ 408 全科性能与必背公式</title>
+<link rel="stylesheet" href="../错题专题大复盘/_assets/katex/katex.min.css">
+<style>
+:root {
+  --bg: #f6f8fb;
+  --surface: #ffffff;
+  --surface-2: #f1f5f9;
+  --text: #1e293b;
+  --muted: #64748b;
+  --border: #e2e8f0;
+  --primary: #2563eb;
+  --primary-fg: #ffffff;
+  --primary-soft: #eff6ff;
+  --danger: #dc2626;
+  --danger-soft: #fef2f2;
+  --success: #16a34a;
+  --success-soft: #f0fdf4;
+  --warn: #b45309;
+  --warn-soft: #fffbeb;
+  --purple: #7c3aed;
+  --purple-soft: #f5f3ff;
+  --chart-1: #2563eb;
+  --chart-2: #ea580c;
+  --chart-3: #0d9488;
+  --shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+  --radius: 12px;
+  --sidebar-w: 272px;
+  --topbar-h: 56px;
+}
+[data-theme="dark"] {
+  --bg: #0f172a;
+  --surface: #1e293b;
+  --surface-2: #273449;
+  --text: #e2e8f0;
+  --muted: #94a3b8;
+  --border: #334155;
+  --primary: #60a5fa;
+  --primary-fg: #0f172a;
+  --primary-soft: #1e3a5f;
+  --danger: #f87171;
+  --danger-soft: #3b1d24;
+  --success: #4ade80;
+  --success-soft: #153425;
+  --warn: #fbbf24;
+  --warn-soft: #3b2e14;
+  --purple: #c084fc;
+  --purple-soft: #2e1d44;
+  --chart-1: #60a5fa;
+  --chart-2: #fb923c;
+  --chart-3: #2dd4bf;
+  --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--topbar-h) + 18px); }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.72;
+  font-size: 15px;
+}
+a { color: var(--primary); text-decoration: none; }
+a:hover { text-decoration: underline; }
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.88em;
+  background: var(--surface-2);
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+
+/* Layout */
+.layout { display: flex; min-height: 100vh; }
+.sidebar {
+  width: var(--sidebar-w);
+  flex-shrink: 0;
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  padding: 18px 14px 32px;
+  z-index: 40;
+}
+.sidebar-brand {
+  font-size: 15px;
+  font-weight: 700;
+  margin: 0 0 4px;
+  color: var(--text);
+  line-height: 1.35;
+}
+.sidebar-sub {
+  font-size: 12px;
+  color: var(--muted);
+  margin: 0 0 14px;
+}
+.nav-group {
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  margin: 14px 6px 6px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+}
+.nav-group:first-of-type { margin-top: 6px; border-top: none; padding-top: 4px; }
+.nav-link {
+  display: block;
+  padding: 6px 10px;
+  border-radius: 8px;
+  color: var(--text);
+  font-size: 13px;
+  line-height: 1.4;
+  margin-bottom: 2px;
+  transition: background 0.14s, color 0.14s;
+}
+.nav-link:hover { background: var(--surface-2); text-decoration: none; }
+.nav-link.active {
+  background: var(--primary-soft);
+  color: var(--primary);
+  font-weight: 600;
+}
+
+/* Main column */
+.content-col { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+
+/* Sticky top toolbar */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  min-height: var(--topbar-h);
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border);
+  padding: 8px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+}
+.menu-btn {
+  display: none;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 8px;
+  padding: 5px 10px;
+  font-size: 13px;
+  cursor: pointer;
+}
+.search-wrap {
+  position: relative;
+  flex: 1 1 200px;
+  max-width: 340px;
+  min-width: 150px;
+}
+.search-input {
+  width: 100%;
+  padding: 6px 56px 6px 11px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 13px;
+  outline: none;
+}
+.search-input:focus { border-color: var(--primary); background: var(--surface); }
+.search-badge {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 11px;
+  color: var(--muted);
+  pointer-events: none;
+}
+.part-tabs { display: flex; gap: 4px; }
+.tool-btn {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 8px;
+  padding: 5px 10px;
+  font-size: 12.5px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.14s, color 0.14s, border-color 0.14s;
+}
+.tool-btn:hover { background: var(--surface-2); }
+.tool-btn[aria-pressed="true"], .tool-btn.active {
+  background: var(--primary);
+  color: var(--primary-fg);
+  border-color: var(--primary);
+}
+.tool-btn.quiz-on {
+  background: var(--purple);
+  color: #fff;
+  border-color: var(--purple);
+}
+.spacer { flex: 1 1 auto; }
+
+/* Main prose */
+.main {
+  width: 100%;
+  max-width: 1020px;
+  margin: 0 auto;
+  padding: 22px 24px 72px;
+}
+
+/* Hero */
+.hero {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px 26px;
+  box-shadow: var(--shadow);
+  margin-bottom: 22px;
+}
+.hero h1 {
+  font-size: 24px;
+  line-height: 1.3;
+  margin: 0 0 10px;
+  color: var(--text);
+}
+.hero-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.badge {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+.badge.warn { background: var(--warn-soft); color: var(--warn); }
+.badge.ok { background: var(--success-soft); color: var(--success); }
+
+/* Part banner */
+.part-banner {
+  margin: 28px 0 14px;
+  padding: 12px 18px;
+  border-radius: 10px;
+  background: linear-gradient(90deg, var(--primary-soft), transparent);
+  border-left: 4px solid var(--primary);
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+/* Section cards */
+.sec-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px 24px;
+  margin-bottom: 18px;
+  box-shadow: var(--shadow);
+}
+.sec-card.hidden-by-filter { display: none; }
+.sec-card h2 {
+  font-size: 19px;
+  margin: 0 0 12px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--primary-soft);
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.sec-card h3 {
+  font-size: 15.5px;
+  margin: 18px 0 8px;
+  color: var(--primary);
+}
+.sec-card h4 {
+  font-size: 14px;
+  margin: 14px 0 6px;
+  color: var(--text);
+}
+.sec-card p { margin: 8px 0; }
+.sec-card ul, .sec-card ol { margin: 6px 0 10px; padding-left: 22px; }
+.sec-card li { margin: 4px 0; }
+.sec-hr { border: none; border-top: 1px dashed var(--border); margin: 16px 0; }
+
+/* Callouts */
+.callout {
+  border-radius: 9px;
+  padding: 11px 15px;
+  margin: 12px 0;
+  border-left: 4px solid var(--primary);
+  background: var(--primary-soft);
+  font-size: 14px;
+}
+.callout p:first-child, .callout ul:first-child, .callout ol:first-child { margin-top: 0; }
+.callout p:last-child, .callout ul:last-child, .callout ol:last-child { margin-bottom: 0; }
+.callout.warn { border-left-color: var(--warn); background: var(--warn-soft); }
+.callout.danger { border-left-color: var(--danger); background: var(--danger-soft); }
+.callout.tip { border-left-color: var(--success); background: var(--success-soft); }
+
+/* Tables */
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 12px 0;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.8px;
+}
+th, td {
+  padding: 9px 11px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+th {
+  background: var(--surface-2);
+  font-weight: 700;
+  color: var(--text);
+  white-space: nowrap;
+}
+tbody tr:last-child td { border-bottom: none; }
+tbody tr:hover { background: color-mix(in srgb, var(--surface-2) 55%, transparent); }
+
+/* Display math blocks */
+.math-block {
+  overflow-x: auto;
+  padding: 8px 12px;
+  margin: 10px 0;
+  background: var(--surface-2);
+  border-radius: 8px;
+}
+.katex-display { margin: 0.35em 0 !important; }
+
+/* Blind quiz mode */
+body.quiz-mode .quiz-target {
+  position: relative;
+  filter: blur(5.5px);
+  opacity: 0.65;
+  cursor: pointer;
+  user-select: none;
+  transition: filter 0.16s, opacity 0.16s;
+}
+body.quiz-mode .quiz-target:hover { opacity: 0.85; }
+body.quiz-mode .quiz-target.revealed {
+  filter: none;
+  opacity: 1;
+  user-select: auto;
+}
+.quiz-hint {
+  display: none;
+  font-size: 12.5px;
+  color: var(--purple);
+  background: var(--purple-soft);
+  border-radius: 8px;
+  padding: 6px 12px;
+  margin-bottom: 12px;
+}
+body.quiz-mode .quiz-hint { display: block; }
+
+/* Diagrams & Micro-element atlas */
+.diagram-box, .atlas-box {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 14px;
+  margin: 14px 0;
+}
+.diagram-title, .atlas-title {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--muted);
+  margin-bottom: 8px;
+  display: block;
+}
+.flow-svg {
+  width: 100%;
+  max-width: 720px;
+  height: auto;
+  margin: 0 auto;
+  display: block;
+}
+.atlas-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+.atlas-tabs { display: flex; gap: 5px; overflow-x: auto; max-width: 100%; }
+.atlas-btn {
+  padding: 4px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.atlas-btn[aria-pressed="true"] {
+  background: var(--primary);
+  color: var(--primary-fg);
+  border-color: var(--primary);
+}
+.atlas-canvas { overflow-x: auto; }
+.atlas-foot {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 14px;
+  font-size: 13px;
+}
+.atlas-formula {
+  font-family: "Cambria Math", "Times New Roman", Georgia, serif;
+  font-weight: 700;
+  color: var(--text);
+}
+.atlas-trap { font-size: 12.5px; color: var(--muted); }
+
+/* Empty search state */
+#empty-state {
+  display: none;
+  text-align: center;
+  padding: 48px 16px;
+  color: var(--muted);
+  background: var(--surface);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+}
+
+/* Back to top */
+#totop {
+  position: fixed;
+  right: 20px;
+  bottom: 22px;
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  font-size: 16px;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 35;
+}
+#totop.show { display: flex; }
+
+/* Backdrop for mobile sidebar */
+.backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.45);
+  z-index: 38;
+}
+.backdrop.open { display: block; }
+
+@media (max-width: 900px) {
+  .sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    transform: translateX(-105%);
+    transition: transform 0.2s ease;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
+  }
+  .sidebar.open { transform: translateX(0); }
+  .menu-btn { display: inline-flex; align-items: center; }
+  .main { padding: 14px 12px 64px; }
+  .sec-card { padding: 16px 14px; }
+  .hero { padding: 16px 16px; }
+  .hero h1 { font-size: 20px; }
+  .topbar { padding: 8px 12px; }
+  .spacer { display: none; }
+}
+
+@media print {
+  .sidebar, .topbar, #totop, .quiz-hint, .backdrop, .atlas-tabs { display: none !important; }
+  body { background: #fff !important; color: #000 !important; font-size: 12px; }
+  .sec-card, .hero { box-shadow: none !important; border: 1px solid #ddd !important; break-inside: avoid-page; }
+  .main { max-width: 100%; padding: 0; }
+  .quiz-target { filter: none !important; opacity: 1 !important; }
+  .hidden-by-filter { display: block !important; }
+}
+</style>
+</head>
+<body>
+<div class="backdrop" id="backdrop"></div>
+<div class="layout">
+  <aside class="sidebar" id="sidebar" aria-label="章节目录">
+    <div class="sidebar-brand">📐 22408 考前终极宝典</div>
+    <div class="sidebar-sub">2026-12-19 初试 · 倒计时 <strong id="cd-days">3</strong> 天 · 离线 KaTeX</div>
+    <div class="nav-group">数二·上篇 · 几何 / 物理 / 建模</div>
+    <a class="nav-link" href="#sec-0">零、数二「几何 / 物理 / 应用」考纲全景核对表</a>
+    <a class="nav-link" href="#sec-1">一、一元函数微分学的几何与物理应用</a>
+    <a class="nav-link" href="#sec-2">二、一元定积分的几何应用</a>
+    <a class="nav-link" href="#sec-3">三、一元定积分的物理应用</a>
+    <a class="nav-link" href="#sec-4">四、常微分方程的几何与物理建模</a>
+    <a class="nav-link" href="#sec-5">五、多元微分与二重积分的几何及物理应用</a>
+    <a class="nav-link" href="#sec-6">六、常用平面曲线与几何形体全景速查表</a>
+    <a class="nav-link" href="#sec-7">七、初等工具箱急救包</a>
+    <a class="nav-link" href="#sec-8">八、考生专属：历年真题与模拟卷真实失分档案</a>
+    <a class="nav-link" href="#sec-9">九、考前 3 分钟闭眼默写 Check-list</a>
+    <div class="nav-group">数二·下篇 · 核心必背公式总库</div>
+    <a class="nav-link" href="#sec-10">十、泰勒公式与常用麦克劳林展开全景表</a>
+    <a class="nav-link" href="#sec-11">十一、常用基本极限、等价无穷小与七种未定式</a>
+    <a class="nav-link" href="#sec-12">十二、求导公式、求导法则与高阶导数全景表</a>
+    <a class="nav-link" href="#sec-13">十三、不定积分、定积分与反常积分必背公式全集</a>
+    <a class="nav-link" href="#sec-14">十四、常用必背不等式与中值定理辅助函数</a>
+    <a class="nav-link" href="#sec-15">十五、常微分方程通解与特解必背总表</a>
+    <a class="nav-link" href="#sec-16">十六、三角与反三角恒等式补全</a>
+    <a class="nav-link" href="#sec-17">十七、附赠：线性代数考前易忘核心公式口袋卡</a>
+    <div class="nav-group">408 篇 · 性能公式与必背（周六晚）</div>
+    <a class="nav-link" href="#sec-18">十八、数据结构必背公式、性质与复杂度全景</a>
+    <a class="nav-link" href="#sec-19">十九、计算机组成原理全部性能公式与硬件位域</a>
+    <a class="nav-link" href="#sec-20">二十、操作系统全部性能公式与必背规则常数</a>
+    <a class="nav-link" href="#sec-21">二十一、计算机网络全部性能公式、字段单位与协议端口</a>
+    <a class="nav-link" href="#sec-22">二十二、周六晚终极 5 分钟：单位换算、$2^n$ 速查与睡前叮嘱</a>
+  </aside>
+
+  <div class="content-col">
+    <header class="topbar">
+      <button type="button" class="menu-btn" id="menu-btn" aria-label="展开目录">☰ 目录</button>
+      <div class="search-wrap">
+        <input id="search-input" class="search-input" type="search" placeholder="搜公式 / 曲线 / 考点（按 / 聚焦）" autocomplete="off">
+        <span class="search-badge" id="search-badge">23 节</span>
+      </div>
+      <div class="part-tabs" role="group" aria-label="篇章筛选">
+        <button type="button" class="tool-btn active" data-part="all">全部</button>
+        <button type="button" class="tool-btn" data-part="part1">数二·上</button>
+        <button type="button" class="tool-btn" data-part="part2">数二·下</button>
+        <button type="button" class="tool-btn" data-part="part408">408 全科</button>
+      </div>
+      <span class="spacer"></span>
+      <button type="button" class="tool-btn" id="quiz-btn" aria-pressed="false" title="遮罩所有公式格，点击单格揭晓">🧠 盲背自测</button>
+      <button type="button" class="tool-btn" id="print-btn" title="打印或另存为 PDF">🖨 打印</button>
+      <button type="button" class="tool-btn" id="theme-btn" title="切换明暗主题">🌙 夜间</button>
+    </header>
+
+    <main class="main">
+      <section class="hero">
+        <div class="hero-badges">
+          <span class="badge">302 数学二 ＋ 408 全科</span>
+          <span class="badge ok">SymPy / Python 仿真双核验</span>
+          <span class="badge warn">100% 离线 KaTeX 渲染</span>
+        </div>
+        <h1>22408 考前终极宝典 · 数学二全公式 ＋ 408 全科性能与必背公式</h1>
+        <div class="callout tip"><p><strong>适用范围</strong>：<strong>302 数学二</strong> ＋ <strong>408 计算机学科专业基础综合</strong>（周六晚考前冲刺总览版）<br><strong>编制 / 更新日期</strong>：2026-12-15 创建，<strong>2026-12-16 扩编（增补 408 全科性能与必背公式）</strong>（距 2026-12-19 初试 <strong>3 天</strong>）<br><strong>全书结构</strong>：</p>
+<ul>
+<li><strong>数二·上篇（§零～§九）</strong>：几何应用、物理应用与微分方程/多元/二重积分建模全考纲</li>
+<li><strong>数二·下篇（§十～§十七）</strong>：泰勒/麦克劳林展开、基本极限与等价无穷小、求导与高阶导、不定积分/定积分/反常积分、高频不等式与辅助函数、常微分方程通解总表、三角/反三角恒等式、线性代数易忘口袋卡</li>
+<li><strong>408 篇（§十八～§二十二，周六晚专攻）</strong>：数据结构、计组、操作系统、计网<strong>全部性能公式、硬件位域、协议字段/端口、排序/查找/图大表、王道 2027 勘误与统考特殊口径防爆、单位与 2 的幂次急救表</strong></li>
+</ul>
+<p><strong>参考来源与核验基准</strong>：</p>
+<ul>
+<li>《26 武忠祥〈高等数学辅导讲义〉》（<a href="#" title="商业原件未上传，请自备正版" target="_blank" rel="noopener">PDF</a>）、夜雨《27 模拟卷大复盘·高数讲义》（<a href="#" title="商业原件未上传，请自备正版" target="_blank" rel="noopener">PDF</a>）</li>
+<li>《王道 2027》408 四科教材（计组 p.11–12、计网 p.7–8 等）、<a href="../408考纲与勘误/2027王道书官方最新勘误汇总.md" target="_blank" rel="noopener">2027 王道官方勘误汇总</a>、<a href="../408大纲系统贯通/03_考前速查_全科必背公式常数_协议端口与八大母题大题模板.md" target="_blank" rel="noopener">408 考前速查口袋书</a>、<a href="../408大纲系统贯通/02_408官方特殊口径_王道2027勘误与个人高频避坑总录.md" target="_blank" rel="noopener">408 官方特殊口径总录</a></li>
+<li>本工作区历年真题原卷（含 <a href="#" title="商业原件未上传，请自备正版" target="_blank" rel="noopener">2026 年数二官方真题</a>）及专题复盘库（<a href="../错题专题大复盘/05_高数专题五_反常积分与定积分几何物理应用/02_05_高数专题五_反常积分与定积分几何物理应用_完整解析本.md" target="_blank" rel="noopener">高数专题五</a>、<a href="../错题专题大复盘/06_高数专题六_常微分方程与几何综合应用/02_06_高数专题六_常微分方程与几何综合应用_完整解析本.md" target="_blank" rel="noopener">高数专题六</a>）</li>
+<li><strong>符号与程序双核验</strong>：数学公式经 <code>py -3.11</code> SymPy/<code>mpmath</code> 验算；408 单双缓冲总时间、对称/三对角矩阵下标、分组交换最优分组长等均经 <code>py -3.11</code> 仿真校验。</li>
+</ul></div>
+      </section>
+
+      <div class="quiz-hint">🧠 <strong>盲背模式已开启</strong>：表格公式列与独立公式块已模糊，<strong>点击任意一处</strong>揭晓答案（再点一次重新遮挡）。按顶部「🧠 盲背自测」随时退出。</div>
+
+      <div class="part-banner" data-banner="part1">数二·上篇：几何应用、物理应用与建模全考纲（§零 ～ §九）</div>
+      <section class="sec-card" id="sec-0" data-part="part1"><h2><span>零、数二「几何 / 物理 / 应用」考纲全景核对表</span></h2><p>逐字对照《26 武忠祥高等数学辅导讲义》各章开头教育部考试要求表（数二列），确保<strong>一处不漏、一条不超纲</strong>：</p>
+<div class="table-wrap"><table><thead><tr><th style="text-align:left">章节</th><th style="text-align:left">考纲法定条目（数二）</th><th style="text-align:center">要求级别</th><th style="text-align:left">本文对应小节</th></tr></thead><tbody><tr><td style="text-align:left"><strong>第二章 一元微分</strong></td><td style="text-align:left">导数的几何意义、平面曲线的切线方程与法线方程</td><td style="text-align:center">理解 / 会求</td><td style="text-align:left">§1.1</td></tr><tr><td style="text-align:left"><strong>第二章 一元微分</strong></td><td style="text-align:left">导数的物理意义、用导数描述一些物理量（含相关变化率）</td><td style="text-align:center">了解 / 会用</td><td style="text-align:left">§1.2</td></tr><tr><td style="text-align:left"><strong>第二章 一元微分</strong></td><td style="text-align:left">微分的概念与几何意义、一阶线性近似</td><td style="text-align:center">理解</td><td style="text-align:left">§1.3</td></tr><tr><td style="text-align:left"><strong>第二章 一元微分</strong></td><td style="text-align:left">反函数、隐函数、参数方程确定的函数的导数</td><td style="text-align:center">会求</td><td style="text-align:left">§1.1, §1.4, §1.8</td></tr><tr><td style="text-align:left"><strong>第二章 一元微分</strong></td><td style="text-align:left">单调性、极值、最大值和最小值的求法及其应用</td><td style="text-align:center">掌握</td><td style="text-align:left">§1.5</td></tr><tr><td style="text-align:left"><strong>第二章 一元微分</strong></td><td style="text-align:left">用导数判断图形凹凸性、求拐点</td><td style="text-align:center">会用 / 会求</td><td style="text-align:left">§1.5</td></tr><tr><td style="text-align:left"><strong>第二章 一元微分</strong></td><td style="text-align:left">函数图形的水平、铅直和斜渐近线</td><td style="text-align:center">会求</td><td style="text-align:left">§1.6</td></tr><tr><td style="text-align:left"><strong>第二章 一元微分</strong></td><td style="text-align:left">函数的图形描绘</td><td style="text-align:center">会描绘</td><td style="text-align:left">§1.7</td></tr><tr><td style="text-align:left"><strong>第二章 一元微分</strong></td><td style="text-align:left">曲率、曲率圆与曲率半径的概念及计算</td><td style="text-align:center">了解 / 会计算</td><td style="text-align:left">§1.8</td></tr><tr><td style="text-align:left"><strong>第三章 一元积分</strong></td><td style="text-align:left">定积分的概念与几何意义</td><td style="text-align:center">理解</td><td style="text-align:left">§2.1</td></tr><tr><td style="text-align:left"><strong>第三章 一元积分</strong></td><td style="text-align:left">平面图形的面积、旋转体的体积、函数的平均值</td><td style="text-align:center">会计算</td><td style="text-align:left">§2.2, §2.3, §2.7</td></tr><tr><td style="text-align:left"><strong>第三章 一元积分</strong></td><td style="text-align:left">平面曲线弧长、旋转体侧面积、平行截面面积已知的立体体积</td><td style="text-align:center">掌握</td><td style="text-align:left">§2.3～§2.6</td></tr><tr><td style="text-align:left"><strong>第三章 一元积分</strong></td><td style="text-align:left">物理量：功、引力、压力、质心、形心等（含巴普斯/古尔丁定理）</td><td style="text-align:center">掌握</td><td style="text-align:left">§3.1～§3.5</td></tr><tr><td style="text-align:left"><strong>第四章 微分方程</strong></td><td style="text-align:left">用微分方程解决一些简单的几何、物理应用问题</td><td style="text-align:center">会用</td><td style="text-align:left">§4.1～§4.3</td></tr><tr><td style="text-align:left"><strong>第五章 多元微分</strong></td><td style="text-align:left">二元函数的几何意义、极值/最值及简单应用、拉格朗日乘数法</td><td style="text-align:center">了解 / 会求 / 会用</td><td style="text-align:left">§5.1, §5.2</td></tr><tr><td style="text-align:left"><strong>第六章 二重积分</strong></td><td style="text-align:left">二重积分的概念与几何意义、直角/极坐标计算（赋能面积/体积/质心/压力）</td><td style="text-align:center">理解 / 掌握</td><td style="text-align:left">§2.3, §5.3</td></tr></tbody></table></div>
+<div class="callout danger"><p><strong>考纲红线（数二明确不考，考前绝不浪费精力）</strong>：</p>
+<ul>
+<li><strong>数一专属</strong>：向量代数与空间解析几何、空间曲线的切线与法平面、曲面的切平面与法线、方向导数与梯度、三重积分（含空间质心/引力）、两类曲线积分与两类曲面积分（变力沿空间曲线做功、曲面侧压力、通量/散度/旋度）、<strong>转动惯量</strong>（旧资料“物理公式手册”若含 $I=\int r^2 dm$，数二法定不要求）、全微分方程、伯努利方程、欧拉方程、无穷级数与傅里叶级数。</li>
+<li><strong>数三专属</strong>：导数与定积分/微分方程的<strong>经济学应用</strong>（边际、弹性、收益/成本/需求/供给）、差分方程。</li>
+</ul></div></section>
+      <section class="sec-card" id="sec-1" data-part="part1"><h2><span>一、一元函数微分学的几何与物理应用（第二章）</span></h2><h3 id="sub-0-1">1.1 导数的几何意义：切线、法线、截距与两曲线关系</h3>
+<p>设曲线上点 $P_0(x_0, y_0)$ 处导数为 $y'_0 = \left.\dfrac{dy}{dx}\right|_{P_0}$：</p>
+<div class="table-wrap"><table><thead><tr><th style="text-align:left">类别</th><th style="text-align:left">方程（$y'_0$ 有限且非零）</th><th style="text-align:left">退化情形</th></tr></thead><tbody><tr><td style="text-align:left"><strong>切线方程</strong></td><td style="text-align:left" class="quiz-target">$Y - y_0 = y'_0 (X - x_0)$</td><td style="text-align:left" class="quiz-target">$y'_0 = 0$：$Y = y_0$；$y'_0 = \infty$（铅直切线）：$X = x_0$</td></tr><tr><td style="text-align:left"><strong>法线方程</strong></td><td style="text-align:left" class="quiz-target">$Y - y_0 = -\dfrac{1}{y'_0}(X - x_0)$</td><td style="text-align:left" class="quiz-target">$y'_0 = 0$：$X = x_0$；$y'_0 = \infty$：$Y = y_0$</td></tr><tr><td style="text-align:left"><strong>切线截距</strong></td><td style="text-align:left" class="quiz-target">$x$ 轴截距：$X_T = x_0 - \dfrac{y_0}{y'_0}$</td><td style="text-align:left" class="quiz-target">$y$ 轴截距：$Y_T = y_0 - x_0 y'_0$</td></tr><tr><td style="text-align:left"><strong>法线截距</strong></td><td style="text-align:left" class="quiz-target">$x$ 轴截距：$X_N = x_0 + y_0 y'_0$</td><td style="text-align:left" class="quiz-target">$y$ 轴截距：$Y_N = y_0 + \dfrac{x_0}{y'_0}$</td></tr></tbody></table></div>
+<div class="callout tip"><p><strong>建议</strong>：考场<strong>不要硬背截距式</strong>，直接写点斜式再令 $Y=0$ 或 $X=0$，耗时 3 秒且绝不翻符号。</p></div>
+<h4 id="sub-4-14">四种曲线形式下斜率 $y'_0$ 的求法</h4>
+<ol>
+<li><strong>显函数</strong> $y = f(x)$：$y'_0 = f'(x_0)$（<strong>分段点必须用导数定义求左右导数</strong>）。</li>
+<li><strong>隐函数</strong> $F(x,y) = 0$：两端同时对 $x$ 求导再代 $(x_0, y_0)$；或用公式 $\dfrac{dy}{dx} = -\dfrac{F'_x}{F'_y}$（$F'_y \ne 0$）。</li>
+<li><strong>参数方程</strong> $\begin{cases} x = \varphi(t) \\ y = \psi(t) \end{cases}$：在 $t=t_0$ 处先算坐标 $x_0 = \varphi(t_0), y_0 = \psi(t_0)$，斜率 $y'_0 = \dfrac{\psi'(t_0)}{\varphi'(t_0)}$（若 $\varphi'(t_0)=0, \psi'(t_0)\ne 0$，则为铅直切线 $X = x_0$）。</li>
+<li><strong>极坐标曲线</strong> $r = r(\theta)$（见《武忠祥》p.64 例 3）：<strong>先转为参数方程</strong> $\begin{cases} x = r(\theta)\cos\theta \\ y = r(\theta)\sin\theta \end{cases}$，则<div class="math-block quiz-target">$$\frac{dy}{dx} = \frac{r'(\theta)\sin\theta + r(\theta)\cos\theta}{r'(\theta)\cos\theta - r(\theta)\sin\theta}$$</div> 再代 $\theta_0$ 得 $(x_0, y_0)$ 与斜率 $y'_0$。</li>
+</ol>
+<h4 id="sub-6-22">延伸几何关系（常考小题 / 建模条件）</h4>
+<ul>
+<li><strong>两曲线 $y=f(x)$ 与 $y=g(x)$ 相切于 $x_0$</strong>（《武忠祥》p.64 例 4）：<div class="math-block quiz-target">$$\begin{cases} f(x_0) = g(x_0) \\ f'(x_0) = g'(x_0) \end{cases}$$</div></li>
+<li><strong>两曲线正交（垂直）于交点 $x_0$</strong>：$f(x_0) = g(x_0)$ 且 $f'(x_0)\cdot g'(x_0) = -1$（或其中一条切线水平、另一条铅直）。</li>
+<li><strong>两曲线夹角 $\varphi$</strong>：$\tan\varphi = \left|\dfrac{k_2 - k_1}{1 + k_1 k_2}\right|$（若 $1 + k_1 k_2 = 0$ 则 $\varphi = \dfrac{\pi}{2}$）。</li>
+<li><strong>切线倾角 $\alpha$</strong>：$y' = \tan\alpha$，即 $\alpha = \arctan y'$（$\alpha \in \left(-\frac{\pi}{2}, \frac{\pi}{2}\right)$ 或 $[0,\pi)$，注意 2011 Q18 题干倾角范围）。</li>
+<li><strong>光滑曲线拼接</strong>：在分界点 $x_0$ 处<strong>函数连续且一阶导数连续</strong>（$f(x_0^-)=f(x_0)=f(x_0^+)$ 且 $f'_-(x_0)=f'_+(x_0)$）。</li>
+</ul>
+<hr class="sec-hr">
+<h3 id="sub-9-32">1.2 导数的物理意义与相关变化率（Related Rates）</h3>
+<div class="table-wrap"><table><thead><tr><th style="text-align:left">物理量</th><th style="text-align:left">导数定义式</th><th style="text-align:left">备注</th></tr></thead><tbody><tr><td style="text-align:left">瞬时速度</td><td style="text-align:left" class="quiz-target">$v(t) = \dfrac{ds}{dt} = s'(t)$</td><td style="text-align:left" class="quiz-target">矢量，带正负号表示方向；速率为 $|v(t)|$</td></tr><tr><td style="text-align:left">瞬时加速度</td><td style="text-align:left" class="quiz-target">$a(t) = \dfrac{dv}{dt} = \dfrac{d^2 s}{dt^2} = v\dfrac{dv}{ds}$</td><td style="text-align:left" class="quiz-target">后一式是<strong>无时间 $t$ 降阶神技</strong></td></tr><tr><td style="text-align:left">非均匀细棒线密度</td><td style="text-align:left" class="quiz-target">$\rho(x) = \dfrac{dm}{dx}$</td><td style="text-align:left" class="quiz-target">质量函数 $m(x)$ 对位置求导</td></tr><tr><td style="text-align:left">电流强度</td><td style="text-align:left" class="quiz-target">$I(t) = \dfrac{dq}{dt}$</td><td style="text-align:left" class="quiz-target">电量 $q(t)$ 对时间求导</td></tr><tr><td style="text-align:left">角速度 / 角加速度</td><td style="text-align:left" class="quiz-target">$\omega(t) = \dfrac{d\theta}{dt},\quad \alpha(t) = \dfrac{d\omega}{dt} = \dfrac{d^2\theta}{dt^2}$</td><td style="text-align:left" class="quiz-target">线速度 $v = R\omega$</td></tr><tr><td style="text-align:left">冷却速率 / 流量</td><td style="text-align:left" class="quiz-target">$\dfrac{dT}{dt},\quad Q = \dfrac{dV}{dt}$</td><td style="text-align:left" class="quiz-target">液位上升/下降速率 $dh/dt$</td></tr></tbody></table></div>
+<h4 id="sub-11-43">相关变化率（Related Rates）四步通法</h4>
+<p>题目给出若干随时间 $t$ 变化的量（如梯子滑动、水注入圆锥、人影长度变化、气球膨胀），已知某个量在某时刻的变化率，求另一量的变化率：</p>
+<ol>
+<li><strong>设变量</strong>：把所有随时间变化的量都写成 $t$ 的函数（如 $x(t), y(t), r(t), h(t), \theta(t)$）；</li>
+<li><strong>列几何/物理恒等式</strong>（<strong>先不代瞬时值！</strong>）：如勾股定理 $x^2+y^2=L^2$、相似三角形 $\dfrac{r}{h}=\dfrac{R}{H}$、圆锥体积 $V=\dfrac{1}{3}\pi r^2 h$、余弦定理或三角函数 $\tan\theta=\dfrac{y}{x}$；</li>
+<li><strong>两边同时对时间 $t$ 隐函数求导</strong>（务必用链式法则挂上 $\dfrac{dx}{dt}, \dfrac{dh}{dt}$ 等）；</li>
+<li><strong>最后再代入该时刻的瞬时值</strong>，解出未知变化率（注意“减少/缩短/下降”为<strong>负</strong>，“增大/注水”为<strong>正</strong>）。</li>
+</ol>
+<hr class="sec-hr">
+<h3 id="sub-15-52">1.3 微分的几何意义与一阶线性近似</h3>
+<ul>
+<li><strong>几何意义</strong>（《武忠祥》p.54 图 2-1）：<ul><li>$\Delta y = f(x_0 + \Delta x) - f(x_0)$：曲线上纵坐标的真实增量；</li><li>$dy = f'(x_0)\Delta x$：切线上纵坐标的增量；</li><li>可微时 $\Delta y = dy + o(\Delta x)$，即当 $|\Delta x|$ 很小时 $\Delta y \approx dy$。</li></ul></li>
+<li><strong>一阶线性近似公式</strong>：<div class="math-block quiz-target">$$f(x_0 + \Delta x) \approx f(x_0) + f'(x_0)\Delta x$$</div></li>
+<li><strong>常用 $x \approx 0$ 近似</strong>（本质即一阶麦克劳林）：<ul><li>$(1+x)^\alpha \approx 1 + \alpha x$（含 $\sqrt{1+x}\approx 1 + \frac{1}{2}x$）；</li><li>$e^x \approx 1 + x$；$\ln(1+x) \approx x$；$\sin x \approx x$；$\tan x \approx x$；$\arctan x \approx x$。</li></ul></li>
+<li><strong>误差估计</strong>：绝对误差 $|\Delta y| \approx |f'(x_0)||\Delta x|$；相对误差 $\left|\dfrac{\Delta y}{y_0}\right| \approx \left|\dfrac{f'(x_0)}{f(x_0)}\Delta x\right|$。</li>
+</ul>
+<hr class="sec-hr">
+<h3 id="sub-18-67">1.4 参数方程与反函数的二阶导数（切法线、凹凸性、曲率底座）</h3>
+<ol>
+<li><strong>参数方程</strong> $\begin{cases} x = \varphi(t) \\ y = \psi(t) \end{cases}$（$\varphi'(t)\ne 0$）：<div class="math-block quiz-target">$$\frac{dy}{dx} = \frac{\psi'(t)}{\varphi'(t)}, \qquad \frac{d^2 y}{dx^2} = \frac{d}{dt}\!\left(\frac{\psi'(t)}{\varphi'(t)}\right)\cdot \frac{1}{\varphi'(t)} = \frac{\psi''(t)\varphi'(t) - \psi'(t)\varphi''(t)}{\bigl[\varphi'(t)\bigr]^3}$$</div> &gt; <strong>头号易错</strong>：算完 $\frac{d}{dt}(y')$ 后<strong>千万别漏再除以 $\varphi'(t)$</strong>！</li>
+<li><strong>反函数</strong>（把 $x$ 看作 $y$ 的函数 $x = \varphi(y)$，$\varphi'(y)\ne 0$）：<div class="math-block quiz-target">$$\frac{dy}{dx} = \frac{1}{x'_y}, \qquad \frac{d^2 y}{dx^2} = \frac{d}{dy}\!\left(\frac{1}{x'_y}\right)\cdot\frac{dy}{dx} = -\frac{x''_{yy}}{(x'_y)^3}$$</div></li>
+</ol>
+<hr class="sec-hr">
+<h3 id="sub-21-77">1.5 单调性、极值、最值建模与凹凸性/拐点</h3>
+<h4 id="sub-22-79">极值与拐点判定对照（《武忠祥》p.72–73，拐点条件 = 极值条件导数升一阶）</h4>
+<div class="table-wrap"><table><thead><tr><th style="text-align:left">判据</th><th style="text-align:left">极值点 $x_0$（点值，仅在开区间内部）</th><th style="text-align:left">拐点 $(x_0, f(x_0))$（<strong>务必写成点坐标！</strong>）</th></tr></thead><tbody><tr><td style="text-align:left"><strong>可疑点</strong></td><td style="text-align:left" class="quiz-target">驻点 $f'(x_0)=0$ 或不可导点</td><td style="text-align:left" class="quiz-target">$f''(x_0)=0$ 或 $f''(x_0)$ 不存在的点（须连续）</td></tr><tr><td style="text-align:left"><strong>第一充分条件</strong></td><td style="text-align:left" class="quiz-target">去心邻域两侧 $f'$ 异号（左负右正极小，左正右负极大）</td><td style="text-align:left" class="quiz-target">去心邻域两侧 $f''$ 异号</td></tr><tr><td style="text-align:left"><strong>第二充分条件</strong></td><td style="text-align:left" class="quiz-target">$f'(x_0)=0$ 且 $f''(x_0)\ne 0$（$&gt;0$ 极小， $&lt;0$ 极大）</td><td style="text-align:left" class="quiz-target">$f''(x_0)=0$ 且 $f'''(x_0)\ne 0$</td></tr><tr><td style="text-align:left"><strong>第三充分条件</strong></td><td style="text-align:left" class="quiz-target">$f'=\dots=f^{(n-1)}=0,\; f^{(n)}(x_0)\ne 0$：<strong>$n$ 偶有极值</strong></td><td style="text-align:left" class="quiz-target">$f''=\dots=f^{(n-1)}=0,\; f^{(n)}(x_0)\ne 0$：<strong>$n$ 奇是拐点</strong></td></tr></tbody></table></div>
+<div class="callout warn"><p><strong>极值与最值易错</strong>：① 极值是<strong>局部概念</strong>，<strong>区间端点不谈极值</strong>；② <strong>唯一极值点原则</strong>：连续函数在区间 $I$（闭或开或无穷）上只有一个驻点/不可导点且为极大（小）值点，则必为 $I$ 上最大（小）值点——<strong>几何与物理应用最值题 90% 靠这句收尾！</strong></p></div>
+<h4 id="sub-25-90">凹凸性的几何定义与等效刻画（对标 2026 真题 Q5！）</h4>
+<p>考纲教材（同济/武忠祥）统一口径：</p>
+<ul>
+<li><strong>凹（下凸，呈“$\cup$”形）</strong>：$f''(x) \ge 0$ $\iff$ 任取 $x_1, x_2$，$f\!\left(\dfrac{x_1+x_2}{2}\right) \le \dfrac{f(x_1)+f(x_2)}{2}$ $\iff$ <strong>割线在弧上方、切线在弧下方</strong> $\iff$ <strong>一阶导数 $f'(x)$ 单调不减</strong> $\iff$ 对固定端点 $x_0$，<strong>割线斜率 $\dfrac{f(x)-f(x_0)}{x-x_0}$ 单调不减</strong>（2026 Q5 直接考：注意只有对<em>所有</em>固定点成立才等价于凹，仅对单个端点 $x_0=1$ 单调增推不出全区间凹！）。</li>
+<li><strong>凸（上凸，呈“$\cap$”形）</strong>：$f''(x) \le 0$，不等号全部反向。</li>
+</ul>
+<div class="callout info"><p><strong>几何/物理最值建模四步</strong>：选单一自变量并标清<strong>实际定义域</strong>（如长度 $&gt;0$、角度 $\in(0,\frac{\pi}{2})$）→ 用几何关系写出目标函数 $F(x)$ → 求驻点/不可导点并验证唯一性（或比较端点）→ 回答题目所问（问点坐标就写 $(x_0, y_0)$，问面积/体积别漏单位或 $\pi$）。</p></div>
+<hr class="sec-hr">
+<h3 id="sub-30-99">1.6 三类渐近线全题型排查（显函数 / 参数 / 极坐标 / 隐函数）</h3>
+
+<div class="diagram-box" role="img" aria-label="三类渐近线排查流程图">
+  <div class="diagram-title">图解：三类渐近线标准排查流程</div>
+  <svg viewBox="0 0 760 220" class="flow-svg" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <marker id="fa1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M0,1 L10,5 L0,9 z" fill="var(--muted)"/>
+      </marker>
+    </defs>
+    <!-- Root -->
+    <rect x="20" y="84" width="122" height="50" rx="10" fill="var(--primary-soft)" stroke="var(--primary)" stroke-width="1.8"/>
+    <text x="81" y="114" text-anchor="middle" font-size="14" font-weight="700" fill="var(--primary)">求曲线渐近线</text>
+
+    <!-- Branch 1: Vertical -->
+    <path d="M142,99 L172,99 L172,44 L196,44" fill="none" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#fa1)"/>
+    <rect x="198" y="18" width="235" height="52" rx="10" fill="var(--surface-2)" stroke="var(--border)" stroke-width="1.4"/>
+    <text x="315" y="40" text-anchor="middle" font-size="13" font-weight="600" fill="var(--text)">1. 铅直渐近线</text>
+    <text x="315" y="59" text-anchor="middle" font-size="12" fill="var(--muted)">查无定义点 / 开区间端点 x₀</text>
+
+    <path d="M433,44 L470,44" fill="none" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#fa1)"/>
+    <rect x="472" y="18" width="268" height="52" rx="10" fill="var(--success-soft)" stroke="var(--success)" stroke-width="1.4"/>
+    <text x="606" y="40" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--success)">左或右极限为 ∞ → x = x₀</text>
+    <text x="606" y="59" text-anchor="middle" font-size="12" fill="var(--muted)">可去间断点不是铅直渐近线</text>
+
+    <!-- Branch 2: Horizontal & Oblique -->
+    <path d="M142,119 L172,119 L172,150 L196,150" fill="none" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#fa1)"/>
+    <rect x="198" y="122" width="235" height="56" rx="10" fill="var(--warn-soft)" stroke="var(--warn)" stroke-width="1.5"/>
+    <text x="315" y="145" text-anchor="middle" font-size="13" font-weight="700" fill="var(--warn)">2. +∞ 与 −∞ 分开查！</text>
+    <text x="315" y="165" text-anchor="middle" font-size="12" fill="var(--text)">同侧水平与斜渐近线互斥</text>
+
+    <!-- Sub 2a: Horizontal -->
+    <path d="M433,138 L452,138 L452,110 L470,110" fill="none" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#fa1)"/>
+    <rect x="472" y="84" width="268" height="48" rx="10" fill="var(--success-soft)" stroke="var(--success)" stroke-width="1.4"/>
+    <text x="606" y="104" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--success)">lim f(x) = A (常数) → y = A</text>
+    <text x="606" y="122" text-anchor="middle" font-size="12" fill="var(--muted)">（该方向不再查斜渐近线）</text>
+
+    <!-- Sub 2b: Oblique -->
+    <path d="M433,162 L452,162 L452,174 L470,174" fill="none" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#fa1)"/>
+    <rect x="472" y="146" width="268" height="58" rx="10" fill="var(--purple-soft)" stroke="var(--purple)" stroke-width="1.4"/>
+    <text x="606" y="167" text-anchor="middle" font-size="12.5" font-weight="600" fill="var(--purple)">k = lim f(x)/x 有限且 k ≠ 0</text>
+    <text x="606" y="185" text-anchor="middle" font-size="12" fill="var(--text)">再求 b = lim [f(x)−kx] 有限</text>
+    <text x="606" y="200" text-anchor="middle" font-size="11.5" fill="var(--muted)">→ y = kx + b（左水平右斜可并存）</text>
+  </svg>
+</div>
+
+<ol>
+<li><strong>显函数 $y = f(x)$</strong>：<ul><li><strong>重要法则</strong>：同一无穷方向（如 $x\to +\infty$）<strong>水平与斜渐近线互斥</strong>，但<strong>一侧水平一侧斜</strong>（如 $y=e^{x+1/x}\arctan(\cdots)$，武忠祥 p.78 例 4）或<strong>两侧不同斜率</strong>（如 $y=x\arctan x$，$x\to+\infty$ 为 $\frac{\pi}{2}x-1$，$x\to-\infty$ 为 $-\frac{\pi}{2}x-1$，武忠祥 p.79 例 5）非常常见！</li><li><strong>防翻车</strong>：$k$ 为 $0$ 时不能算作斜渐近线（去查是不是水平渐近线）；算 $b = \lim[f(x)-kx]$ 遇 $\infty - \infty$，<strong>优先提取主部 + 泰勒展开</strong>（如 $f(x) = ax + b + \alpha(x)$，其中 $\alpha(x)\to 0$，则 $y=ax+b$ 必为斜渐近线——武忠祥 p.78 例 3 方法二！）或通分/有理化/换元 $t = 1/x$。</li><li><strong>铅直渐近线注意</strong>：如果某点只是<strong>可去间断点</strong>（左右极限有限），<strong>不是</strong>铅直渐近线！且左右单侧只要有一侧发散到 $\pm\infty$（例如 $x\to 0^+$ 时 $\ln x \to -\infty$），$x = 0$ 就是铅直渐近线。</li></ul></li>
+<li><strong>参数方程</strong> $\begin{cases} x = \varphi(t) \\ y = \psi(t) \end{cases}$（对照《夜雨》p.38）：<ul><li><strong>铅直渐近线</strong>：找 $t\to t_0$ 使 $x(t)\to x_0$（常数）而 $y(t)\to\infty$ $\implies X = x_0$。</li><li><strong>水平渐近线</strong>：找 $t\to t_0$ 使 $x(t)\to\infty$ 而 $y(t)\to A$（常数）$\implies Y = A$。</li><li><strong>斜渐近线</strong>：找 $t\to t_0$ 使 $x(t)\to\infty$ 且 $y(t)\to\infty$，算 $k = \lim_{t\to t_0}\dfrac{y(t)}{x(t)}$（有限非零），$b = \lim_{t\to t_0}[y(t)-kx(t)]$ $\implies Y = kx + b$。</li><li>（注意 $t_0$ 可以是有限无定义点，也可以是 $\pm\infty$，务必全查！）</li></ul></li>
+<li><strong>极坐标曲线</strong> $r = r(\theta)$（对照《夜雨》p.38）：<ul><li>转成参数形式 $x = r(\theta)\cos\theta,\; y = r(\theta)\sin\theta$；</li><li>找使 $r(\theta)\to\infty$ 的角度 $\theta_0$（往往在分母为 $0$ 处，如 $r = \frac{1}{\theta-\theta_0}$），按参数方程法算：</li><li>一般直接看斜率 $k = \lim_{\theta\to\theta_0}\dfrac{y}{x} = \tan\theta_0$（若 $\theta_0 = \frac{\pi}{2}$ 则查 $x = r\cos\theta$ 是否收敛到常数得铅直渐近线！）；</li><li>截距（更快的垂直距离法）：$d = \lim_{\theta\to\theta_0} r(\theta)\sin(\theta - \theta_0)$，得渐近线在极坐标下的方程 $r\sin(\theta-\theta_0) = d$，再化直角坐标！</li></ul></li>
+<li><strong>隐函数曲线</strong> $F(x, y) = 0$（对照《夜雨》p.39）：<ul><li>找铅直渐近线：看 $y\to\infty$ 时 $x$ 是否逼近某个常数 $x_0$（如把方程按 $y$ 的最高次项整理，令最高次系数 $=0$！）；</li><li>找水平渐近线：按 $x$ 的最高次项整理，令最高次系数 $=0$；</li><li>找斜渐近线：设 $y = kx + b$ 代入 $F(x, kx+b) = 0$，当 $x\to\infty$ 时让最高次项和次高次项系数同时为 $0$（分别定 $k$ 和 $b$），并确认原方程在相应无穷远处确有实分支。</li></ul></li>
+</ol>
+<hr class="sec-hr">
+<h3 id="sub-34-133">1.7 函数图形描绘 6 步法定流程（考纲「会描绘」）</h3>
+<ol>
+<li><strong>定定义域</strong>，判断奇偶性、周期性（减少作图区间）。</li>
+<li><strong>求 $f'(x), f''(x)$</strong>，找出驻点、不可导点及 $f''=0$ 或不存在的点。</li>
+<li><strong>列表划分单调区间、凹凸区间</strong>，定出所有极值点与拐点。</li>
+<li><strong>求渐近线</strong>（铅直、水平、斜）。</li>
+<li><strong>补关键点</strong>（坐标轴交点、端点极限趋势）。</li>
+<li><strong>连线描图</strong>（单调性定升降，凹凸性定弯曲方向，渐近线定边界趋近）。</li>
+</ol>
+<hr class="sec-hr">
+<h3 id="sub-37-144">1.8 曲率、曲率半径与曲率圆（五套皮肤全覆盖）</h3>
+<ul>
+<li><strong>定义</strong>（《武忠祥》p.74）：切线转角对弧长的变化率 $K = \lim_{\Delta s\to 0}\left|\dfrac{\Delta\alpha}{\Delta s}\right| = \left|\dfrac{d\alpha}{ds}\right|$（直线 $K=0$，半径为 $R$ 的圆 $K=\dfrac{1}{R}$）。</li>
+<li><strong>曲率半径</strong>：$R = \dfrac{1}{K}$（$K \ne 0$）。</li>
+</ul>
+<div class="table-wrap"><table><thead><tr><th style="text-align:left">曲线形式</th><th style="text-align:left">曲率 $K$</th><th style="text-align:left">适用提醒与考点</th></tr></thead><tbody><tr><td style="text-align:left"><strong>显函数</strong> $y = y(x)$</td><td style="text-align:left" class="quiz-target">$K = \dfrac{|y''|}{\bigl(1 + y'^2\bigr)^{3/2}}$</td><td style="text-align:left" class="quiz-target">最常用；$y''=0$ 时 $K=0$（曲率圆不存在）</td></tr><tr><td style="text-align:left"><strong>反客为主</strong> $x = x(y)$</td><td style="text-align:left" class="quiz-target">$K = \dfrac{|x''_{yy}|}{\bigl(1 + x'^2_y\bigr)^{3/2}}$</td><td style="text-align:left" class="quiz-target"><strong>遇铅直切线（$y'=\infty$）必用！</strong> 如 $y^2=x$ 在 $(0,0)$ 处 $K=2, R=\frac{1}{2}$（武忠祥 p.79 例 6）</td></tr><tr><td style="text-align:left"><strong>参数方程</strong> $\begin{cases} x=\varphi(t)\\ y=\psi(t)\end{cases}$</td><td style="text-align:left" class="quiz-target">$K = \dfrac{|x'y'' - x''y'|}{\bigl(x'^2 + y'^2\bigr)^{3/2}}$</td><td style="text-align:left" class="quiz-target">二阶行列式除以速度三次方；注意求导全是对 $t$</td></tr><tr><td style="text-align:left"><strong>隐函数</strong> $F(x,y) = 0$</td><td style="text-align:left" class="quiz-target">$K = \dfrac{|F_{xx}F_y^2 - 2F_{xy}F_x F_y + F_{yy}F_x^2|}{\bigl(F_x^2 + F_y^2\bigr)^{3/2}}$</td><td style="text-align:left" class="quiz-target">对标 <strong>2026 真题 Q13</strong>（$x^2+2\sqrt{3}xy+y^2=1$ 在 $(0,1)$ 处 $R=4$）；考场<strong>两边直接对 $x$ 求两次导并立刻代 $(x_0, y_0)$ 更不易错！</strong></td></tr><tr><td style="text-align:left"><strong>极坐标</strong> $r = r(\theta)$</td><td style="text-align:left" class="quiz-target">$K = \dfrac{|r^2 + 2r'^2 - rr''|}{\bigl(r^2 + r'^2\bigr)^{3/2}}$</td><td style="text-align:left">备用公式；考场也可转参数方程用</td></tr></tbody></table></div>
+<h4 id="sub-40-157">曲率圆（密切圆）圆心坐标与方程</h4>
+<p>在 $(x_0, y_0)$ 处（须 $y''_0 \ne 0$），曲率圆满足与曲线<strong>三同</strong>（同点、同切线即同 $y'$、同曲率且同凹凸侧即同 $y''$），方程为 $(x - \alpha)^2 + (y - \beta)^2 = R^2$，圆心为：</p>
+<div class="math-block quiz-target">$$\alpha = x_0 - \frac{y'_0\bigl(1 + y'^2_0\bigr)}{y''_0}, \qquad \beta = y_0 + \frac{1 + y'^2_0}{y''_0}$$</div>
+<div class="callout info"><p><strong>3 秒校验符号</strong>：① $y''_0 &gt; 0$（凹向上）时，圆心必在曲线<strong>上方</strong> $\implies \beta &gt; y_0$（加号）；② 再若 $y'_0 &gt; 0$（往右上升），圆心必在切点<strong>左上方</strong> $\implies \alpha &lt; x_0$（减号）。<br><strong>特殊点更快</strong>：切线水平（$y'_0=0$）时圆心直接 $(x_0,\; y_0 \pm R)$；切线铅直（$x'_y=0$）时圆心直接 $(x_0 \pm R,\; y_0)$，向弯曲内侧偏移 $R$ 即可！</p></div></section>
+      <section class="sec-card" id="sec-2" data-part="part1"><h2><span>二、一元定积分的几何应用（第三章）</span></h2><div class="callout tip"><p><strong>微元法统一口诀</strong>：</p>
+<ul>
+<li><strong>面积</strong> = 长 × 宽；</li>
+<li><strong>旋转体积</strong> = 圆环面积 $\pi(R^2-r^2)\,dx$（圆盘），或展开薄片 $2\pi r h\,dx$（柱壳），或<strong>万能二重积分 $2\pi\iint_D r(x,y)\,d\sigma$</strong>；</li>
+<li><strong>弧长 / 侧面积</strong> = <strong>必乘斜边弧微分 $ds$</strong>，绝不能写成 $dx$！</li>
+</ul></div>
+
+<div class="atlas-box" id="micro-atlas">
+  <div class="atlas-head">
+    <span class="atlas-title">交互图解：六大微元法一眼对比（点击切换）</span>
+    <div class="atlas-tabs" role="tablist" aria-label="微元模型切换">
+      <button type="button" class="atlas-btn" data-model="disk" aria-pressed="true">圆盘/圆环 Vₓ</button>
+      <button type="button" class="atlas-btn" data-model="shell" aria-pressed="false">柱壳法 Vᵧ</button>
+      <button type="button" class="atlas-btn" data-model="surface" aria-pressed="false">侧面积 S侧</button>
+      <button type="button" class="atlas-btn" data-model="arb" aria-pressed="false">任意轴 / 古尔丁</button>
+      <button type="button" class="atlas-btn" data-model="pressure" aria-pressed="false">水压力 P</button>
+      <button type="button" class="atlas-btn" data-model="pump" aria-pressed="false">抽水做功 W</button>
+    </div>
+  </div>
+  <div class="atlas-canvas">
+    <svg id="atlas-svg" viewBox="0 0 600 228" class="flow-svg" role="img" aria-label="微元法示意图"></svg>
+  </div>
+  <div class="atlas-foot">
+    <span class="atlas-formula" id="atlas-formula"></span>
+    <span class="atlas-trap" id="atlas-trap"></span>
+  </div>
+</div>
+
+
+<h3 id="sub-1-6">2.1 定积分的几何意义与有向面积</h3>
+<ul>
+<li>当 $f(x) \ge 0$ 时，$\int_a^b f(x)\,dx$ 表示曲边梯形面积；</li>
+<li>一般情况下，定积分是<strong>代数和（上方为正、下方为负）</strong>，求几何面积必须加绝对值！</li>
+<li><strong>振荡/分段绝对值曲线面积</strong>（如 2019 Q19 $y=e^{-x}\sin x$）：按零点切成符号恒定的小段，逐段去绝对值积分再求和（常结合等比数列求和）。</li>
+</ul>
+<hr class="sec-hr">
+<h3 id="sub-4-14">2.2 平面图形的面积</h3>
+<div class="table-wrap"><table><thead><tr><th style="text-align:left">坐标类型</th><th style="text-align:left">图形描述</th><th style="text-align:left">面积公式</th><th style="text-align:left">易错警报</th></tr></thead><tbody><tr><td style="text-align:left"><strong>直角 $X$ 型</strong></td><td style="text-align:left" class="quiz-target">$a\le x\le b$，介于 $f(x), g(x)$ 之间</td><td style="text-align:left" class="quiz-target">$S = \displaystyle\int_a^b |f(x) - g(x)|\,dx$</td><td style="text-align:left">不确定谁在上时，先找交点分段去绝对值</td></tr><tr><td style="text-align:left"><strong>直角 $Y$ 型</strong></td><td style="text-align:left" class="quiz-target">$c\le y\le d$，介于 $x_1(y), x_2(y)$ 之间</td><td style="text-align:left" class="quiz-target">$S = \displaystyle\int_c^d |x_2(y) - x_1(y)|\,dy$</td><td style="text-align:left" class="quiz-target">曲线对 $y$ 更简洁时（如 $y^2=x$），<strong>优先选 $Y$ 型</strong></td></tr><tr><td style="text-align:left"><strong>参数方程</strong></td><td style="text-align:left" class="quiz-target">$\begin{cases} x=\varphi(t)\\ y=\psi(t)\end{cases}$ 与 $x$ 轴围成</td><td style="text-align:left" class="quiz-target">$S = \displaystyle\int_{t_1}^{t_2} |\psi(t)\varphi'(t)|\,dt$</td><td style="text-align:left" class="quiz-target">$t_1 \to t_2$ 对应 $x$ 从小到大；若用 $dx$ 变号，须确认闭合曲线不交叉</td></tr><tr><td style="text-align:left"><strong>极坐标（单）</strong></td><td style="text-align:left" class="quiz-target">$\alpha\le\theta\le\beta,\; 0\le r\le r(\theta)$</td><td style="text-align:left" class="quiz-target">$S = \dfrac{1}{2}\displaystyle\int_\alpha^\beta r^2(\theta)\,d\theta$</td><td style="text-align:left" class="quiz-target">务必先确定曲线存在范围（如 $r^2\ge 0$），<strong>下限 $\alpha &lt; \beta$</strong></td></tr><tr><td style="text-align:left"><strong>极坐标（双）</strong></td><td style="text-align:left" class="quiz-target">$\alpha\le\theta\le\beta,\; r_1(\theta)\le r\le r_2(\theta)$</td><td style="text-align:left" class="quiz-target">$S = \dfrac{1}{2}\displaystyle\int_\alpha^\beta \bigl[r_2^2(\theta) - r_1^2(\theta)\bigr]\,d\theta$</td><td style="text-align:left" class="quiz-target"><strong>先平方再相减</strong>！绝不能写 $(r_2-r_1)^2$</td></tr><tr><td style="text-align:left"><strong>二重积分法</strong></td><td style="text-align:left" class="quiz-target">任意平面域 $D$（《武忠祥》p.132 强推）</td><td style="text-align:left" class="quiz-target">$S = \displaystyle\iint_D 1\,d\sigma$</td><td style="text-align:left">极坐标/对称性直接上，通杀奇形怪状区域</td></tr></tbody></table></div>
+<hr class="sec-hr">
+<h3 id="sub-7-27">2.3 旋转体体积全景通法</h3>
+<h4 id="sub-8-29">① 绕坐标轴与平行轴（一元微元法）</h4>
+<div class="table-wrap"><table><thead><tr><th style="text-align:left">旋转轴</th><th style="text-align:left">方法</th><th style="text-align:left">公式（区域 $D$ 不跨越旋转轴！）</th><th style="text-align:left">适用提示</th></tr></thead><tbody><tr><td style="text-align:left">$x$ 轴（$y=0$）</td><td style="text-align:left">圆盘/圆环法</td><td style="text-align:left" class="quiz-target">$V_x = \pi\displaystyle\int_a^b \bigl|f^2(x) - g^2(x)\bigr|\,dx$</td><td style="text-align:left" class="quiz-target">先平方再相减；若区域<strong>跨过 $x$ 轴</strong>，按对称/取距轴<strong>最大</strong>半径算外轮廓！</td></tr><tr><td style="text-align:left">$y = c$（水平线）</td><td style="text-align:left">圆盘/圆环法</td><td style="text-align:left" class="quiz-target">$V_{y=c} = \pi\displaystyle\int_a^b \bigl|(f(x)-c)^2 - (g(x)-c)^2\bigr|\,dx$</td><td style="text-align:left" class="quiz-target">$R, r$ 是上下边界到直线 $y=c$ 的距离</td></tr><tr><td style="text-align:left">$y$ 轴（$x=0$）</td><td style="text-align:left">柱壳法</td><td style="text-align:left" class="quiz-target">$V_y = 2\pi\displaystyle\int_a^b |x|\cdot |f(x) - g(x)|\,dx$</td><td style="text-align:left" class="quiz-target">系数是 <strong>$2\pi$</strong>！也可把曲线反解成 $x(y)$ 改用对 $y$ 的圆盘法</td></tr><tr><td style="text-align:left">$x = c$（铅直线）</td><td style="text-align:left">柱壳法</td><td style="text-align:left" class="quiz-target">$V_{x=c} = 2\pi\displaystyle\int_a^b |x - c|\cdot |f(x) - g(x)|\,dx$</td><td style="text-align:left" class="quiz-target">例：武忠祥 p.134 例 2 绕 $x=2$，$r=2-x$</td></tr><tr><td style="text-align:left">$x$ 轴（参数方程）</td><td style="text-align:left">圆盘法换元</td><td style="text-align:left" class="quiz-target">$V_x = \pi\displaystyle\int_{t_1}^{t_2} y^2(t) |x'(t)|\,dt$</td><td style="text-align:left" class="quiz-target">上下限对应 $x$ 的小端→大端；遇心形线等顶部回折，对上半支写 $\pi\int_0^\pi y^2(-dx)$ 可自动扣除内凹空洞（<strong>勿再乘 2</strong>！）</td></tr><tr><td style="text-align:left">$y$ 轴（参数方程）</td><td style="text-align:left">柱壳法换元</td><td style="text-align:left" class="quiz-target">$V_y = 2\pi\displaystyle\int_{t_1}^{t_2} |x(t) y(t) x'(t)|\,dt$</td><td style="text-align:left" class="quiz-target">同样注意区域不跨 $y$ 轴且 $x$ 单调，若跨则按对称/分段</td></tr><tr><td style="text-align:left">极轴（$x$ 轴）</td><td style="text-align:left">极坐标专用</td><td style="text-align:left" class="quiz-target">$V_x = \dfrac{2\pi}{3}\displaystyle\int_\alpha^\beta r^3(\theta)\sin\theta\,d\theta$</td><td style="text-align:left" class="quiz-target">前提：区域位于 $y\ge 0$ 且射线从原点只穿边界一次；推导：$\frac{1}{2}r^2 d\theta \cdot 2\pi\cdot\frac{2}{3}r\sin\theta$；<strong>上下对称时只积 $[0,\pi]$，不再乘 2！</strong></td></tr><tr><td style="text-align:left">极轴夹层</td><td style="text-align:left">极坐标专用</td><td style="text-align:left" class="quiz-target">$V_x = \dfrac{2\pi}{3}\displaystyle\int_\alpha^\beta \bigl[r_{\text{外}}^3(\theta) - r_{\text{内}}^3(\theta)\bigr]\sin\theta\,d\theta$</td><td style="text-align:left">注意这里是<strong>三次方之差</strong>！</td></tr></tbody></table></div>
+<h4 id="sub-10-42">② 绕任意直线 $L: Ax + By + C = 0$（武忠祥二重积分统一大招，p.133）</h4>
+<p>前提：<strong>直线 $L$ 不穿过区域 $D$ 内部</strong>。区域内小微元 $d\sigma$ 到 $L$ 的垂直距离为 $r(x,y) = \dfrac{|Ax + By + C|}{\sqrt{A^2 + B^2}}$，则：</p>
+<div class="math-block quiz-target">$$V = 2\pi \iint_D r(x,y)\,d\sigma = 2\pi \iint_D \frac{|Ax + By + C|}{\sqrt{A^2 + B^2}}\,d\sigma = 2\pi \cdot d(\bar{x}, \bar{y}; L) \cdot S_D$$</div>
+<ul>
+<li>绕 $x$ 轴：代 $r = |y|$ $\implies 2\pi\iint_D |y|\,d\sigma$；</li>
+<li>绕 $y$ 轴：代 $r = |x|$ $\implies 2\pi\iint_D |x|\,d\sigma$；</li>
+<li>绕 $y = 4$：代 $r = |4 - y|$（如武忠祥 p.136 例 3(4)，$V = \frac{64\pi}{15}$）；</li>
+<li>绕 $y = kx + b$：先写成 $kx - y + b = 0$，代 $r = \dfrac{|kx - y + b|}{\sqrt{k^2 + 1}}$；</li>
+<li>极坐标区域（如对数螺线 $r=e^\theta,\; 0\le\theta\le\pi$，武忠祥 p.136 例 4）：直接 $2\pi\int_0^\pi d\theta\int_0^{e^\theta} (r\sin\theta)\cdot r\,dr = \frac{2\pi}{3}\int_0^\pi e^{3\theta}\sin\theta\,d\theta = \frac{\pi}{15}(e^{3\pi}+1)$！</li>
+</ul>
+<div class="callout info"><p><strong>如果直线 $L$ 穿过区域 $D$ 内部怎么办？</strong><br>切不可直接套上面公式（对称图形会抵消成 $0$！）—— 对称图形只取一侧；非对称图形须画出旋转后各点离轴的最大半径轮廓，取<strong>两半旋转体体积的并集（通常为较大侧或按区间取 $r_{\max}$）</strong>。</p></div>
+<hr class="sec-hr">
+<h3 id="sub-16-56">2.4 平行截面面积为已知的立体体积</h3>
+<p>若垂直于 $x$ 轴的截面面积函数为 $A(x)$（$a \le x \le b$）：</p>
+<div class="math-block quiz-target">$$V = \int_a^b A(x)\,dx$$</div>
+<p>常见截面面积（设截面底边弦长/直径为 $l(x)$）：</p>
+<ul>
+<li>正方形：$A = l^2$；</li>
+<li>等边三角形：$A = \dfrac{\sqrt{3}}{4} l^2$；</li>
+<li>等腰直角三角形（$l$ 为斜边）：$A = \dfrac{1}{4} l^2$；（$l$ 为直角边）：$A = \dfrac{1}{2} l^2$；</li>
+<li>半圆（$l$ 为直径）：$A = \dfrac{\pi}{8} l^2$；</li>
+<li>椭圆（半轴 $a(x), b(x)$）：$A = \pi a(x) b(x)$。</li>
+</ul>
+<hr class="sec-hr">
+<h3 id="sub-22-69">2.5 弧微分与平面曲线弧长</h3>
+<p><strong>三套弧微分 $ds$（要求积分下限 $&lt;$ 上限，保证 $ds &gt; 0$！）</strong>：</p>
+<div class="math-block quiz-target">$$ds = \sqrt{1 + y'^2(x)}\,dx = \sqrt{1 + x'^2(y)}\,dy = \sqrt{x'^2(t) + y'^2(t)}\,dt = \sqrt{r^2(\theta) + r'^2(\theta)}\,d\theta$$</div>
+<div class="table-wrap"><table><thead><tr><th style="text-align:left">曲线形式</th><th style="text-align:left">弧长公式</th><th style="text-align:left">高频开方化简技巧</th></tr></thead><tbody><tr><td style="text-align:left">直角 $y=y(x)$</td><td style="text-align:left" class="quiz-target">$s = \displaystyle\int_a^b \sqrt{1+y'^2}\,dx$</td><td style="text-align:left" class="quiz-target">常配凑成完全平方 $\left(\frac{u'}{2}+\frac{1}{2u'}\right)^2$（如 $y = \frac{x^2}{4}-\frac{\ln x}{2}$）</td></tr><tr><td style="text-align:left">直角 $x=x(y)$</td><td style="text-align:left" class="quiz-target">$s = \displaystyle\int_c^d \sqrt{1+x'^2}\,dy$</td><td style="text-align:left" class="quiz-target">$y'$ 含无理根式或铅直切线时换成对 $y$ 积</td></tr><tr><td style="text-align:left">参数方程</td><td style="text-align:left" class="quiz-target">$s = \displaystyle\int_\alpha^\beta \sqrt{x'^2(t)+y'^2(t)}\,dt$</td><td style="text-align:left"><strong>三角开方必带绝对值！</strong> 分段或用对称区间</td></tr><tr><td style="text-align:left">极坐标</td><td style="text-align:left" class="quiz-target">$s = \displaystyle\int_\alpha^\beta \sqrt{r^2(\theta)+r'^2(\theta)}\,d\theta$</td><td style="text-align:left" class="quiz-target">$1+\cos\theta = 2\cos^2\frac{\theta}{2}$，$1-\cos\theta = 2\sin^2\frac{\theta}{2}$</td></tr></tbody></table></div>
+<hr class="sec-hr">
+<h3 id="sub-27-83">2.6 旋转体侧面积（表面积）</h3>
+<p><strong>万能公式</strong>（旋转轴不穿过曲线两半对称部分，<strong>乘的是弧微分 $ds$，不是 $dx$！</strong>）：</p>
+<div class="math-block quiz-target">$$S_{\text{侧}} = 2\pi \int_L r \cdot ds$$</div>
+<div class="table-wrap"><table><thead><tr><th style="text-align:left">旋转轴</th><th style="text-align:left">侧面积展开式</th></tr></thead><tbody><tr><td style="text-align:left">$x$ 轴（直角 $y(x)$）</td><td style="text-align:left" class="quiz-target">$S_x = 2\pi\displaystyle\int_a^b |y(x)|\sqrt{1+y'^2(x)}\,dx$</td></tr><tr><td style="text-align:left">$y$ 轴（直角 $y(x)$）</td><td style="text-align:left" class="quiz-target">$S_y = 2\pi\displaystyle\int_a^b |x|\sqrt{1+y'^2(x)}\,dx$</td></tr><tr><td style="text-align:left">$y = c$ / $x = c$</td><td style="text-align:left" class="quiz-target">把 $|y|$ 换成 $|y-c|$ / 把 $|x|$ 换成 $|x-c|$</td></tr><tr><td style="text-align:left">任意斜线 $Ax+By+C=0$</td><td style="text-align:left" class="quiz-target">$r = \dfrac{|Ax+By+C|}{\sqrt{A^2+B^2}}$，再乘 $ds$</td></tr><tr><td style="text-align:left">$x$ 轴（参数方程）</td><td style="text-align:left" class="quiz-target">$S_x = 2\pi\displaystyle\int_\alpha^\beta |y(t)|\sqrt{x'^2(t)+y'^2(t)}\,dt$</td></tr><tr><td style="text-align:left">极轴（极坐标）</td><td style="text-align:left" class="quiz-target">$S_x = 2\pi\displaystyle\int_\alpha^\beta |r(\theta)\sin\theta|\sqrt{r^2(\theta)+r'^2(\theta)}\,d\theta$</td></tr></tbody></table></div>
+<div class="callout info"><p><strong>审题区分「侧面积」与「全表面积」</strong>：如果题目是半圆/扇形/闭合弧段绕坐标轴转，看看<strong>直线边界转出来的圆盘/圆锥底面积</strong>要不要加进去！（一般曲边梯形“边界曲线绕轴旋转所得曲面面积”仅算侧面积；“旋转体表面积”要查清是否含上下底面！）</p></div>
+<hr class="sec-hr">
+<h3 id="sub-33-101">2.7 函数的平均值（高危易忘！2024 Q15 &amp; 2026 Q15 连考）</h3>
+<ul>
+<li>连续函数 $f(x)$ 在 $[a, b]$ 上的<strong>平均值</strong>：<div class="math-block quiz-target">$$\bar{f} = \frac{1}{b - a}\int_a^b f(x)\,dx$$</div></li>
+<li><strong>物理意义</strong>：<ul><li>变速直线运动在 $[t_1, t_2]$ 内的平均速度：$\bar{v} = \dfrac{1}{t_2 - t_1}\int_{t_1}^{t_2} v(t)\,dt$（<strong>2024 Q15 曾漏除 $t_2-t_1$！</strong>）；</li><li>函数平均高：以 $[a,b]$ 为底、$\bar{f}$ 为高的矩形面积等于曲边梯形面积。</li></ul></li>
+<li>（延伸）二元函数在区域 $D$ 上的平均值：$\bar{f} = \dfrac{1}{S_D}\displaystyle\iint_D f(x,y)\,d\sigma$。</li>
+</ul></section>
+      <section class="sec-card" id="sec-3" data-part="part1"><h2><span>三、一元定积分的物理应用（第三章，数二法定全覆盖）</span></h2><h3 id="sub-0-1">3.0 物理量纲与常数急救表</h3>
+<div class="table-wrap"><table><thead><tr><th style="text-align:left">物理量</th><th style="text-align:left">常用符号与公式</th><th style="text-align:center">国际单位</th><th style="text-align:left">考场注意</th></tr></thead><tbody><tr><td style="text-align:left">水密度 / 重度</td><td style="text-align:left" class="quiz-target">$\rho_{\text{水}} = 10^3\text{ kg/m}^3$，$\gamma = \rho g$</td><td style="text-align:center" class="quiz-target">$\text{kg/m}^3$ / $\text{N/m}^3$</td><td style="text-align:left" class="quiz-target">题给 $g$ 则保留 $g$，未给具体数值常写 $\rho g$</td></tr><tr><td style="text-align:left">重力</td><td style="text-align:left" class="quiz-target">$G = mg = \rho g V$</td><td style="text-align:center" class="quiz-target">$\text{N}$</td><td style="text-align:left" class="quiz-target">不要漏写 $g$！</td></tr><tr><td style="text-align:left">液体压强</td><td style="text-align:left" class="quiz-target">$p = \rho g h$（$h$ 为<strong>距水面垂直深度</strong>）</td><td style="text-align:center" class="quiz-target">$\text{Pa}$ ($\text{N/m}^2$)</td><td style="text-align:left">与容器形状、底面积无关</td></tr><tr><td style="text-align:left">压力</td><td style="text-align:left" class="quiz-target">$P = p \cdot S$（匀压时）</td><td style="text-align:center" class="quiz-target">$\text{N}$</td><td style="text-align:left">变深竖直板必须积分</td></tr><tr><td style="text-align:left">功</td><td style="text-align:left" class="quiz-target">$W = F_{\parallel}\cdot s = (F\cos\theta)\cdot s$</td><td style="text-align:center" class="quiz-target">$\text{J}$ ($\text{N}\cdot\text{m}$)</td><td style="text-align:left" class="quiz-target">力与位移夹角不为 $0$ 时必乘 $\cos\theta$</td></tr><tr><td style="text-align:left">万有引力</td><td style="text-align:left" class="quiz-target">$F = \dfrac{G m_1 m_2}{r^2}$</td><td style="text-align:center" class="quiz-target">$\text{N}$</td><td style="text-align:left" class="quiz-target">不同方向先分解 $F_x, F_y$ 再积分</td></tr><tr><td style="text-align:left">胡克定律</td><td style="text-align:left" class="quiz-target">$F = k x$（$x$ 为相对原长的形变量）</td><td style="text-align:center" class="quiz-target">$\text{N}$</td><td style="text-align:left">伸长/压缩都要相对<strong>自然长度</strong></td></tr></tbody></table></div>
+<hr class="sec-hr">
+<h3 id="sub-3-15">3.1 功（变力直线 / 弹簧 / 抽水 / 提缆绳 / 克服引力）</h3>
+<ol>
+<li><strong>一般变力沿直线做功</strong>：<div class="math-block quiz-target">$$W = \int_a^b F_{\parallel}(x)\,dx = \int_a^b F(x)\cos\theta(x)\,dx$$</div><div class="math-block quiz-target">$$W = \int_0^l \frac{Gx}{(x^2+1)^{3/2}}\,dx$$</div> （切忌漏乘投影 $\cos\theta$！）<ul><li><strong>例（弹簧）</strong>：从形变量 $x_1$ 拉到 $x_2$：$W = \int_{x_1}^{x_2} kx\,dx = \frac{1}{2}k(x_2^2 - x_1^2)$。</li><li><strong>例（克服引力做功，武忠祥 p.137 例 3）</strong>：单位质点 $P$ 沿 $x$ 轴从 $(0,0)$ 移到 $(l,0)$，受 $(0,1)$ 处单位质点 $Q$ 的引力大小为 $\frac{G}{x^2+1}$，<strong>沿 $x$ 轴的分力</strong>是 $\frac{G}{x^2+1}\cdot\frac{x}{\sqrt{x^2+1}} = \frac{Gx}{(x^2+1)^{3/2}}$，故</li><li><strong>例（变力做功等于势能/动能差）</strong>：物体从 $x=a$ 移至 $x=b$，$W = \frac{1}{2}m(v_b^2 - v_a^2)$。</li></ul></li>
+<li><strong>抽水 / 提水做功（水平切片！）</strong>：<div class="math-block quiz-target">$$W = \int_a^b \rho g \cdot A(y)\,dy \cdot s(y)$$</div><ul><li>$A(y)$：高度 $y$ 处水平截面积（旋转容器一般为 $\pi x^2(y)$）；</li><li>$s(y)$：该薄水层提升至<strong>出水口</strong>的垂直距离（审题：① 抽到池沿还是高出池沿 $c$？② 抽空全池还是只抽出一部分体积 $V_0$？若给体积，先写 $V(h)=\int_0^h A(y)\,dy$ 反解新液面高度确定下限 $a$ —— 见武忠祥 p.137 例 2！）；</li><li><strong>考场秒验巧法</strong>：$W = \text{抽出水的总重力} \times \text{这部分水质心上升的高度}$！（例如圆柱水池全满，底面到池沿高 $H$，水重 $\rho g \pi R^2 H$，质心升 $\frac{H}{2}$ $\implies W = \frac{1}{2}\rho g \pi R^2 H^2$；倒圆锥全满高 $H$，质心在距顶点 $\frac{3}{4}H$ 即距池沿 $\frac{1}{4}H$ $\implies W = \frac{1}{4}\rho g (\frac{1}{3}\pi R^2 H) H = \frac{1}{12}\rho g \pi R^2 H^2$！）</li></ul></li>
+<li><strong>提重链 / 缆绳做功</strong>：设链长 $L$、线密度 $\rho$，竖直悬挂，把整条链拉上顶端（若底端还挂着重物 $M$）：<div class="math-block quiz-target">$$W = \int_0^L \rho g y\,dy + M g L = \frac{1}{2}\rho g L^2 + M g L$$</div> （仅拉起一部分长度 $l &lt; L$ 时：重链上段 $l$ 提升平均 $l/2$，下段 $L-l$ 整体上升 $l$ $\implies W = \frac{1}{2}\rho g l^2 + \rho g(L-l)l + Mgl$！）</li>
+</ol>
+<hr class="sec-hr">
+<h3 id="sub-6-35">3.2 万有引力（细棒 / 圆弧对质点）</h3>
+<ol>
+<li><strong>通用微元</strong>：将质量元 $dm$ 与质点 $m$ 之间的引力 $dF = \dfrac{Gm\,dm}{r^2}$ <strong>分解为 $dF_x = dF\cos\theta,\; dF_y = dF\sin\theta$</strong>，分别积分得 $F_x, F_y$，最后 $F = \sqrt{F_x^2 + F_y^2}$。</li>
+<li><strong>高频标准模型</strong>（均匀细棒长 $L$，线密度 $\rho$，总质量 $M=\rho L$）：</li>
+</ol>
+<div class="table-wrap"><table><thead><tr><th style="text-align:left">模型</th><th style="text-align:left">对称性与投影</th><th style="text-align:left">积分与闭式解</th></tr></thead><tbody><tr><td style="text-align:left"><strong>共线</strong>：质点在细棒延长线上，距近端 $d$</td><td style="text-align:left">全程同向，无需投影</td><td style="text-align:left" class="quiz-target">$F = Gm\displaystyle\int_d^{d+L}\frac{\rho\,dx}{x^2} = \frac{GMm}{d(d+L)}$</td></tr><tr><td style="text-align:left"><strong>垂直平分线</strong>：质点距细棒中点 $d$（<strong>2026 真题 Q4 同款！</strong>）</td><td style="text-align:left" class="quiz-target">水平 $F_x$ 对称抵消为 $0$；仅剩 $F_y$ 乘 $\cos\theta = \frac{d}{\sqrt{d^2+x^2}}$</td><td style="text-align:left" class="quiz-target">$F = Gm\displaystyle\int_{-L/2}^{L/2}\frac{\rho d}{(d^2+x^2)^{3/2}}\,dx = \frac{2GMm}{d\sqrt{L^2+4d^2}}$</td></tr><tr><td style="text-align:left"><strong>半圆弧</strong>：半径 $R$，线密度 $\rho$（$M=\pi R\rho$），质点在圆心</td><td style="text-align:left" class="quiz-target">水平 $F_x$ 抵消；仅剩 $F_y$ 乘 $\sin\theta$</td><td style="text-align:left" class="quiz-target">$F = Gm\displaystyle\int_0^\pi \frac{\rho R\,d\theta}{R^2}\sin\theta = \frac{2Gm\rho}{R} = \frac{2GMm}{\pi R^2}$</td></tr></tbody></table></div>
+<div class="callout info"><p><strong>2026 真题 Q4 验证</strong>：细棒 $[-1,1]$（$L=2, \rho=1$），质点在 $(0,1)$（$d=1$） $\implies F = \int_0^1 \frac{2Gm}{(x^2+1)^{3/2}}\,dx = \sqrt{2}Gm$。<br><strong>易忘警报</strong>：题干若给出“棒在非对称位置”（如 $[0,L]$ 上对 $(0,d)$），<strong>$F_x$ 不为 $0$！必须分别积 $F_x$ 和 $F_y$ 再勾股合成！</strong></p></div>
+<hr class="sec-hr">
+<h3 id="sub-11-51">3.3 液体静压力（竖直平板，务必水平切条！）</h3>
+<div class="math-block quiz-target">$$P = \int_a^b \rho g \cdot h(y) \cdot w(y)\,dy$$</div>
+<ul>
+<li><strong>为什么必须水平切</strong>：<strong>同一深度处压强 $p = \rho g h$ 才处处相等</strong>！</li>
+<li>$h(y)$：水平微元条距<strong>水面</strong>的垂直深度（选 $y$ 轴<strong>朝下</strong>且原点在水面时最爽，$h(y)=y$；选 $y$ 轴朝上且水面在 $y=H$ 时，$h(y)=H-y$）；</li>
+<li>$w(y) = x_{\text{右}}(y) - x_{\text{左}}(y)$：水平微元条的宽度；</li>
+<li><strong>组合闸门</strong>：上下形状不同时（如武忠祥 p.136 例 1：上矩形、下抛物线），<strong>分段算 $P_1, P_2$</strong>；</li>
+<li><strong>倾斜平板</strong>（板面与水平面夹角 $\alpha$）：设沿板面斜向坐标为 $s$，微元面积 $dA = w(s)\,ds$，但压强里的深度仍是<strong>垂直深度</strong> $h = s\sin\alpha$（即 $dP = \rho g (s\sin\alpha) w(s)\,ds$）！</li>
+<li><strong>考场秒杀 / 验算大招（形心压强法）</strong>： 当整个平面板<strong>完全浸没于同一种均匀液体</strong>中时：<div class="math-block quiz-target">$$P = \rho g \iint_D h(x,y)\,d\sigma = \rho g \cdot \bar{h} \cdot S_{\text{湿}}$$</div> 即 <strong>总静压力 = 形心处压强 × 湿润面积</strong>！<ul><li>例：竖直放置的半径为 $R$ 的圆盘闸门，圆心在水下深度 $d \ge R$ $\implies P = \rho g d \cdot \pi R^2$（1 秒出答案！）；</li><li>例：矩形闸门宽 $b$ 高 $h$，顶边齐水面 $\implies \bar{h}=\frac{h}{2},\; S=bh \implies P = \frac{1}{2}\rho g b h^2$（核对武忠祥 p.137 $P_1 = \rho g h^2$，那里宽 $b=2$，完全一致！）。</li></ul></li>
+</ul>
+<hr class="sec-hr">
+<h3 id="sub-15-68">3.4 质心与形心（一维 / 二维 / 弧线）</h3>
+<div class="callout info"><p><strong>概念</strong>：质量分布均匀（$\rho \equiv \text{常数}$）时，$\rho$ 上下约掉，<strong>质心 = 形心</strong>；不均匀时务必保留 $\rho(x)$ 或 $\rho(x,y)$。</p></div>
+<div class="table-wrap"><table><thead><tr><th style="text-align:left">物体</th><th style="text-align:left">总质量 $M$</th><th style="text-align:left">静矩与质心坐标</th></tr></thead><tbody><tr><td style="text-align:left"><strong>一维细棒</strong> $[a,b]$，线密度 $\rho(x)$</td><td style="text-align:left" class="quiz-target">$M = \displaystyle\int_a^b \rho(x)\,dx$</td><td style="text-align:left" class="quiz-target">$\bar{x} = \dfrac{1}{M}\displaystyle\int_a^b x\rho(x)\,dx$</td></tr><tr><td style="text-align:left"><strong>二维薄板</strong> $D$，面密度 $\rho(x,y)$（<strong>最通用</strong>）</td><td style="text-align:left" class="quiz-target">$M = \displaystyle\iint_D \rho(x,y)\,d\sigma$</td><td style="text-align:left" class="quiz-target">$\bar{x} = \dfrac{1}{M}\displaystyle\iint_D x\rho\,d\sigma,\quad \bar{y} = \dfrac{1}{M}\displaystyle\iint_D y\rho\,d\sigma$</td></tr><tr><td style="text-align:left"><strong>均匀曲边梯形</strong> $g(x)\le y\le f(x)$（$a\le x\le b$）</td><td style="text-align:left" class="quiz-target">$S = \displaystyle\int_a^b [f(x)-g(x)]\,dx$</td><td style="text-align:left" class="quiz-target">$\bar{x} = \dfrac{\int_a^b x[f(x)-g(x)]\,dx}{S},\quad \bar{y} = \dfrac{\frac{1}{2}\int_a^b [f^2(x)-g^2(x)]\,dx}{S}$</td></tr><tr><td style="text-align:left"><strong>平面曲线弧</strong> $L$，线密度 $\rho(x,y)$</td><td style="text-align:left" class="quiz-target">$M = \displaystyle\int_L \rho\,ds$</td><td style="text-align:left" class="quiz-target">$\bar{x} = \dfrac{1}{M}\displaystyle\int_L x\rho\,ds,\quad \bar{y} = \dfrac{1}{M}\displaystyle\int_L y\rho\,ds$</td></tr></tbody></table></div>
+<div class="callout warn"><p><strong>防记混口诀（对应 2013 Q21(II) 历史错题）</strong>：<br>竖直微元条在 $x$ 处、底在 $g$、顶在 $f$：它的质心横坐标就是 <strong>$x$</strong>，纵坐标是中点 <strong>$\dfrac{f+g}{2}$</strong>！<br>乘上面积 $(f-g)\,dx$ 就自然得到：$x(f-g)\,dx$ 与 $\dfrac{1}{2}(f^2-g^2)\,dx$！<br><strong>对称性</strong>：区域与密度均关于某直线对称时，质心必落在该对称轴上（少算一半积分！）。</p></div>
+<h4 id="sub-19-84">高频均匀几何图形形心速查（均已 SymPy 验算）</h4>
+<div class="table-wrap"><table><thead><tr><th style="text-align:left">图形</th><th style="text-align:left">位置描述</th><th style="text-align:left">形心坐标</th></tr></thead><tbody><tr><td style="text-align:left">半圆盘（半径 $R$，位于上半平面）</td><td style="text-align:left">距圆心（直径）</td><td style="text-align:left" class="quiz-target">$\bar{y} = \dfrac{4R}{3\pi} \approx 0.424 R$</td></tr><tr><td style="text-align:left">四分之一圆盘（第一象限，半径 $R$）</td><td style="text-align:left">距两坐标轴</td><td style="text-align:left" class="quiz-target">$\bar{x} = \bar{y} = \dfrac{4R}{3\pi}$</td></tr><tr><td style="text-align:left">半圆弧（半径 $R$，位于上半平面）</td><td style="text-align:left">距圆心（直径）</td><td style="text-align:left" class="quiz-target">$\bar{y} = \dfrac{2R}{\pi} \approx 0.637 R$（<strong>弧比面高！</strong>）</td></tr><tr><td style="text-align:left">扇形（半径 $R$，圆心角 $2\alpha$，对称轴沿 $x$ 正半轴）</td><td style="text-align:left">距圆心</td><td style="text-align:left" class="quiz-target">$\bar{x} = \dfrac{2R\sin\alpha}{3\alpha}$（$\alpha=\frac{\pi}{2}$ 退化为 $\frac{4R}{3\pi}$）</td></tr><tr><td style="text-align:left">任意三角形（高 $H$）</td><td style="text-align:left">距顶点 / 距底边</td><td style="text-align:left" class="quiz-target">$\dfrac{2}{3}H$（距顶点） / $\dfrac{1}{3}H$（距底边）</td></tr><tr><td style="text-align:left">均匀实心圆锥（高 $H$）</td><td style="text-align:left">距顶点 / 距底面</td><td style="text-align:left" class="quiz-target">$\dfrac{3}{4}H$（距顶点） / $\dfrac{1}{4}H$（距底面）</td></tr></tbody></table></div>
+<hr class="sec-hr">
+<h3 id="sub-22-97">3.5 古尔丁（巴普斯）定理</h3>
+<p>设平面区域 $D$（面积 $S$，形心 $C$）或平面曲线弧 $L$（弧长 $L_{\text{弧}}$，形心 $C_{\text{弧}}$）<strong>完全位于直线 $l$ 的同一侧（$l$ 不穿过内部）</strong>，绕 $l$ 旋转一周：</p>
+<div class="math-block quiz-target">$$V = 2\pi \cdot d(C, l) \cdot S, \qquad S_{\text{侧}} = 2\pi \cdot d(C_{\text{弧}}, l) \cdot L_{\text{弧}}$$</div>
+<ul>
+<li><strong>双向妙用</strong>：<ol><li><strong>已知形心求体积</strong>：如圆盘 $(x-2)^2+y^2\le 1$ 绕 $y$ 轴转（武忠祥 p.135 注），$S=\pi\cdot 1^2=\pi$，$d=2$ $\implies V = 2\pi\cdot 2\cdot\pi = 4\pi^2$（2 秒秒杀！）；</li><li><strong>已知体积反求形心</strong>：如半圆盘绕直径转出球体 $V = \frac{4}{3}\pi R^3$，$S = \frac{1}{2}\pi R^2$ $\implies \bar{y} = \dfrac{V}{2\pi S} = \dfrac{4R}{3\pi}$！</li></ol></li>
+<li><strong>绝对禁区</strong>：绕轴穿过内部时<strong>禁止</strong>直接套用！</li>
+</ul></section>
+      <section class="sec-card" id="sec-4" data-part="part1"><h2><span>四、常微分方程的几何与物理建模（第四章）</span></h2>
+<div class="diagram-box" role="img" aria-label="常微分方程建模五步流程">
+  <div class="diagram-title">图解：文字应用题 → 微分方程建模五步闭环</div>
+  <svg viewBox="0 0 760 112" class="flow-svg" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <marker id="fa2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+        <path d="M0,1 L10,5 L0,9 z" fill="var(--muted)"/>
+      </marker>
+    </defs>
+    <rect x="8" y="24" width="110" height="62" rx="10" fill="var(--primary-soft)" stroke="var(--primary)" stroke-width="1.6"/>
+    <text x="63" y="50" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--primary)">1. 设未知量</text>
+    <text x="63" y="69" text-anchor="middle" font-size="12" fill="var(--muted)">y(x) / T(t) / v(t)</text>
+
+    <line x1="118" y1="55" x2="138" y2="55" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#fa2)"/>
+
+    <rect x="140" y="24" width="152" height="62" rx="10" fill="var(--surface-2)" stroke="var(--border)" stroke-width="1.5"/>
+    <text x="216" y="50" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--text)">2. 翻译几何/物理关系</text>
+    <text x="216" y="69" text-anchor="middle" font-size="11.5" fill="var(--muted)">截距·变限积分·守恒律</text>
+
+    <line x1="292" y1="55" x2="312" y2="55" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#fa2)"/>
+
+    <rect x="314" y="24" width="144" height="62" rx="10" fill="var(--warn-soft)" stroke="var(--warn)" stroke-width="1.5"/>
+    <text x="386" y="50" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--warn)">3. 挖隐藏初值</text>
+    <text x="386" y="69" text-anchor="middle" font-size="11.5" fill="var(--text)">过点·相切·代积分下限</text>
+
+    <line x1="458" y1="55" x2="478" y2="55" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#fa2)"/>
+
+    <rect x="480" y="24" width="128" height="62" rx="10" fill="var(--purple-soft)" stroke="var(--purple)" stroke-width="1.5"/>
+    <text x="544" y="50" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--purple)">4. 套五类求解</text>
+    <text x="544" y="69" text-anchor="middle" font-size="11.5" fill="var(--text)">详见 §十五 总表</text>
+
+    <line x1="608" y1="55" x2="628" y2="55" stroke="var(--muted)" stroke-width="1.6" marker-end="url(#fa2)"/>
+
+    <rect x="630" y="24" width="122" height="62" rx="10" fill="var(--success-soft)" stroke="var(--success)" stroke-width="1.5"/>
+    <text x="691" y="50" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--success)">5. 校验收尾</text>
+    <text x="691" y="69" text-anchor="middle" font-size="11.5" fill="var(--muted)">增根·定义域·符号</text>
+  </svg>
+</div>
+
+<h3 id="sub-1-10">4.1 几何条件 → 微分方程翻译大字典</h3>
+<div class="table-wrap"><table><thead><tr><th style="text-align:left">题干表述</th><th style="text-align:left">翻译表达式</th><th style="text-align:left">常配隐藏条件 / 提醒</th></tr></thead><tbody><tr><td style="text-align:left">切线斜率 / 倾角 $\alpha$</td><td style="text-align:left" class="quiz-target">$y' = k$ / $\alpha = \arctan y'$</td><td style="text-align:left" class="quiz-target">2011 Q18：$\frac{d\alpha}{dx} = \frac{y''}{1+y'^2}$</td></tr><tr><td style="text-align:left">切线在 $x / y$ 轴上的截距</td><td style="text-align:left" class="quiz-target">$x - \dfrac{y}{y'}$ / $y - xy'$</td><td style="text-align:left" class="quiz-target">2017 Q21：切线 $y$ 轴截距 $=$ 法线 $x$ 轴截距</td></tr><tr><td style="text-align:left">法线在 $x / y$ 轴上的截距</td><td style="text-align:left" class="quiz-target">$x + yy'$ / $y + \dfrac{x}{y'}$</td><td style="text-align:left" class="quiz-target">2009 Q20：法线过原点 $\implies y + \frac{x}{y'}=0$</td></tr><tr><td style="text-align:left">切点到原点距离</td><td style="text-align:left" class="quiz-target">$\sqrt{x^2 + y^2}$</td><td style="text-align:left">常与切/法线截距相等 → 齐次或可分离</td></tr><tr><td style="text-align:left">曲边梯形面积关系</td><td style="text-align:left" class="quiz-target">$S(x) = \displaystyle\int_a^x |y(t)|\,dt$</td><td style="text-align:left" class="quiz-target"><strong>两边求导消积分号</strong> + <strong>代 $x=a$ 白捡初值</strong></td></tr><tr><td style="text-align:left">弦 $BP$ 与曲线围成面积（武忠祥 p.153 例 1）</td><td style="text-align:left" class="quiz-target">$\displaystyle\int_0^x f(t)\,dt - \text{梯形/三角形面积}$</td><td style="text-align:left">求导得一阶线性方程，别漏求导链式项</td></tr><tr><td style="text-align:left">弧长关系</td><td style="text-align:left" class="quiz-target">$s(x) = \displaystyle\int_a^x \sqrt{1+y'^2(t)}\,dt$</td><td style="text-align:left" class="quiz-target">求导得 $\sqrt{1+y'^2} = \dots$，再解一阶或降阶</td></tr><tr><td style="text-align:left">曲率条件</td><td style="text-align:left" class="quiz-target">$K = \dfrac{|y''|}{(1+y'^2)^{3/2}}$</td><td style="text-align:left">注意<strong>绝对值符号</strong>（题目会给凹凸性定正负）</td></tr><tr><td style="text-align:left">切线与两坐标轴围成三角形面积</td><td style="text-align:left" class="quiz-target">$S = \dfrac{1}{2}\left|x - \dfrac{y}{y'}\right|\cdot|y - xy'|$</td><td style="text-align:left">见武忠祥 p.154 例 3 &amp; 2023 Q17(2)</td></tr><tr><td style="text-align:left">正交曲线族（与已知曲线族 $y_1$ 正交）</td><td style="text-align:left" class="quiz-target">先消参得斜率 $y'_1 = g(x,y)$，再令 $y' = -\dfrac{1}{g(x,y)}$</td><td style="text-align:left">解出新曲线族通解</td></tr><tr><td style="text-align:left">分段光滑拼接（2009 Q20）</td><td style="text-align:left" class="quiz-target">在拼接点 $x_0$：$y(x_0^-) = y(x_0^+),\; y'_-(x_0) = y'_+(x_0)$</td><td style="text-align:left">刚好提供右段二阶方程所需的两个初值！</td></tr></tbody></table></div>
+<hr class="sec-hr">
+<h3 id="sub-4-28">4.2 物理建模四大母题（数二法定全覆盖）</h3>
+<ol>
+<li><strong>牛顿第二定律（运动学与阻力）</strong>：<div class="math-block quiz-target">$$m\frac{dv}{dt} = F_{\text{合}}(t, x, v)$$</div><div class="math-block quiz-target">$$a = \frac{dv}{dt} = \frac{dv}{dx}\cdot\frac{dx}{dt} = v\frac{dv}{dx} \implies m v\frac{dv}{dx} = F(x, v)$$</div><ul><li><strong>关键降阶替换</strong>：若 $F$ 仅依赖位置 $x$ 或速度 $v$、且题问 $v(x)$ 关系（无时间 $t$），立刻改写：</li><li><strong>符号铁律</strong>：选定正方向后，重力/推力同向取正，<strong>空气阻力（如 $kv$ 或 $kv^2$）恒与速度方向相反，取负</strong>（若下降为正则 $m\frac{dv}{dt}=mg-kv$；上升为正则 $m\frac{dv}{dt}=-mg-kv$）。</li></ul></li>
+<li><strong>牛顿冷却定律</strong>（武忠祥 p.155 例 4）：<div class="math-block quiz-target">$$\frac{dT}{dt} = -k(T - T_0) \quad (k &gt; 0,\; T_0 \text{ 为环境恒温})$$</div> 通解：$T(t) = T_0 + C e^{-kt}$（高温物体放入低温介质 $T&gt;T_0$ 时，$dT/dt &lt; 0$，<strong>负号写上令 $k&gt;0$</strong>，代入两个时刻值定 $C$ 和 $k$；<strong>注意审题问“总共需要多久”还是“还需多久”！</strong>）。</li>
+<li><strong>变化率正比模型 &amp; 混合稀释问题</strong>：<div class="math-block quiz-target">$$\frac{dy}{dt} = r_{\text{进}} c_{\text{进}} - r_{\text{出}} \frac{y(t)}{V(t)}$$</div> （等流量时 $V(t)\equiv V_0$；<strong>进清水时 $c_{\text{进}}=0$</strong>，化为一阶可分离/线性方程！）<ul><li><strong>放射性衰变 / 细菌增殖 / 药物消除</strong>：$\dfrac{dm}{dt} = -km$（衰变）或 $\dfrac{dN}{dt} = kN$（增殖）。</li><li><strong>溶液混合 / 稀释（溶质守恒）</strong>：设时刻 $t$ 槽内溶质质量为 $y(t)$，进液速率 $r_{\text{进}}$、浓度 $c_{\text{进}}$，出液速率 $r_{\text{出}}$，时刻 $t$ 总溶液体积 $V(t) = V_0 + (r_{\text{进}} - r_{\text{出}})t$：</li></ul></li>
+<li><strong>托里拆利（Torricelli）小孔排水</strong>： 设时刻 $t$ 液面高度为 $y(t)$，该高度容器水平截面积为 $S(y)$，底部小孔面积 $a_0$，出流流速 $v = \sqrt{2gy}$（流量系数 $\mu$）：<div class="math-block quiz-target">$$S(y)\frac{dy}{dt} = -\mu a_0\sqrt{2gy}$$</div><ul><li>若题干说“排水速度与水深的平方根成正比”，直接写 $S(y)\dfrac{dy}{dt} = -k\sqrt{y}$（$k&gt;0$，<strong>负号表示水位下降</strong>）；</li><li><strong>抽水排空时间</strong>：从 $y=H$ 积到 $y=0$ 得 $T$。</li></ul></li>
+</ol>
+<hr class="sec-hr">
+<h3 id="sub-7-51">4.3 微分方程应用题 3 个防翻车细节</h3>
+<ol>
+<li><strong>变限积分方程求导前必查被积函数是否含 $x$</strong>：如 $\int_0^x (x-t)f(t)\,dt$ 必须先拆成 $x\int_0^x f(t)\,dt - \int_0^x tf(t)\,dt$ 或换元 $u=x-t$ 再求导（武忠祥 p.108–109）！</li>
+<li><strong>增根与符号核验</strong>：开方、取对数、除以 $y$ 或 $y'$ 时，<strong>先验常值解（如 $y\equiv 0$）</strong>，求解后代回原几何条件检验是否满足符号约束（如 $y'&gt;0$、$x&gt;0$、$y\ge 0$、仅在某象限等）。</li>
+<li><strong>二阶常系数齐次方程 × 反常积分联动</strong>（武忠祥 p.153 例 6）：若 $y''+ay'+by=0$（$a&gt;0, b&gt;0$）特征根实部均负，则 $y(+\infty)=y'(+\infty)=0$，不必解出具体 $C_1, C_2$，直接两端积分 $\int_0^{+\infty} y\,dx = -\frac{1}{b}\int_0^{+\infty}(y''+ay')\,dx = \frac{1}{b}\bigl(y'(0)+ay(0)\bigr)$！</li>
+</ol></section>
+      <section class="sec-card" id="sec-5" data-part="part1"><h2><span>五、多元微分与二重积分的几何及物理应用（第五、六章）</span></h2><h3 id="sub-0-1">5.1 多元极值 / 最值建模与拉格朗日乘数法</h3>
+<ul>
+<li><strong>二元函数几何意义</strong>：$z = f(x,y)$ 表示空间曲面（数二<strong>不考</strong>曲面切平面/法线方程）。</li>
+<li><strong>无条件极值</strong>（驻点 $f'_x=0, f'_y=0$，$A=f''_{xx}, B=f''_{xy}, C=f''_{yy}$，$\Delta = AC-B^2$）：<ul><li>$\Delta &gt; 0,\; A&lt;0$ 极大；$\Delta &gt; 0,\; A&gt;0$ 极小；$\Delta &lt; 0$ 非极值（鞍点）；$\Delta = 0$ 失效，回定义判定。</li></ul></li>
+<li><strong>有界闭区域 $D$ 最值三步法</strong>：① 求内部驻点及偏导不存在点；② 把<strong>每段边界曲线</strong>代入化为一元函数求最值（或边界用拉格朗日）；③ 把所有候选点（含边界<strong>角点/交点</strong>）的函数值放一起比大小。</li>
+<li><strong>条件极值（拉格朗日乘数法）</strong>：求目标 $f(x,y,z)$ 在约束 $\varphi(x,y,z)=0$（或双约束 $\varphi=0, \psi=0$）下的最值，构造 $L = f + \lambda\varphi$（或 $+\mu\psi$），联立所有偏导 $=0$。<ul><li><strong>几何/物理建模高频场景</strong>：</li><li>给定表面积求长方体/无盖水箱/圆柱体最大体积（或给定体积求最小用料）；</li><li>点 $(x_0, y_0)$ 到直线/曲线/隐函数曲线的最短距离（<strong>目标函数设距离平方 $d^2 = (x-x_0)^2 + (y-y_0)^2$，省去根号！</strong>）；</li><li>实际问题中若<strong>唯一驻点</strong>，直接说明实际最值存在故必为最值。</li></ul></li>
+</ul>
+<h3 id="sub-2-13">5.2 隐函数表示直线的充要条件（武忠祥 p.178 补充结论）</h3>
+<p>二阶可导隐函数 $f(x,y)=C$（$f'_2\ne 0$）是一条直线 $\iff \dfrac{d^2 y}{dx^2} \equiv 0 \iff$</p>
+<div class="math-block quiz-target">$$f'^2_2 f''_{11} - 2 f'_1 f'_2 f''_{12} + f'^2_1 f''_{22} \equiv 0$$</div>
+<h3 id="sub-5-18">5.3 二重积分几何意义与六大应用统一接口</h3>
+<ul>
+<li><strong>几何意义</strong>：$f(x,y)\ge 0$ 时，$\iint_D f(x,y)\,d\sigma$ 为以 $D$ 为底、$z=f(x,y)$ 为顶的曲顶柱体体积（两曲面之间体积为 $\iint_D |z_1(x,y) - z_2(x,y)|\,d\sigma$）。</li>
+<li><strong>六大应用一览</strong>：<ol><li><strong>平面面积</strong>：$S_D = \iint_D 1\,d\sigma$</li><li><strong>绕任意直线旋转体体积</strong>（轴不穿 $D$）：$V = 2\pi\iint_D \dfrac{|Ax+By+C|}{\sqrt{A^2+B^2}}\,d\sigma$</li><li><strong>平面薄板质量与质心</strong>：$M = \iint_D \rho\,d\sigma,\quad \bar{x} = \frac{1}{M}\iint_D x\rho\,d\sigma,\quad \bar{y} = \frac{1}{M}\iint_D y\rho\,d\sigma$</li><li><strong>液体静压力</strong>（完全浸没竖直板）：$P = \rho g \iint_D h(x,y)\,d\sigma = \rho g \bar{h} S_D$</li><li><strong>区域函数平均值</strong>：$\bar{f} = \dfrac{1}{S_D}\iint_D f(x,y)\,d\sigma$</li><li><strong>反向妙用形心算二重积分</strong>：$\iint_D x\,d\sigma = \bar{x} S_D,\quad \iint_D y\,d\sigma = \bar{y} S_D$（见到积分区域是半圆/圆/三角形、被积函数含线性项 $ax+by+c$ 时秒杀！）</li></ol></li>
+<li><strong>极坐标换元铁律</strong>：$dx\,dy = r\,dr\,d\theta$（<strong>绝不能漏雅可比因子 $r$！</strong>）；遇 $x^2+y^2 \le 2ax$（偏心圆）时，$r\in[0, 2a\cos\theta],\; \theta\in[-\frac{\pi}{2}, \frac{\pi}{2}]$。</li>
+<li><strong>边界曲线是参数方程的二重积分</strong>（《夜雨》p.57）：先把二重积分化为累次积分（如 $\int_a^b dx\int_{y_1(x)}^{y_2(x)} f(x,y)\,dy$），再把外层 $x=\varphi(t), y_{\text{边}}=\psi(t), dx=\varphi'(t)\,dt$ 换元成关于 $t$ 的定积分（务必确认 $t$ 的上下限与 $x=a, b$ 一一对应！）。</li>
+</ul></section>
+      <section class="sec-card" id="sec-6" data-part="part1"><h2><span>六、常用平面曲线与几何形体全景速查表（全部 SymPy 验算）</span></h2><h3 id="sub-0-1">6.1 八大高频平面曲线（参数 / 极坐标）</h3>
+<div class="table-wrap"><table><thead><tr><th style="text-align:left">曲线名称</th><th style="text-align:left">方程与范围</th><th style="text-align:center">面积 $S$</th><th style="text-align:center">弧长 $L$</th><th style="text-align:center">绕 $x$ 轴体积 $V_x$</th><th style="text-align:center">绕 $x$ 轴侧面积 $S_x$</th><th style="text-align:left">关键化简 / 陷阱</th></tr></thead><tbody><tr><td style="text-align:left"><strong>星形线</strong></td><td style="text-align:left" class="quiz-target">$x^{2/3}+y^{2/3}=a^{2/3}$<br>$x=a\cos^3 t,\; y=a\sin^3 t$</td><td style="text-align:center" class="quiz-target">$\dfrac{3}{8}\pi a^2$</td><td style="text-align:center" class="quiz-target">$6a$</td><td style="text-align:center" class="quiz-target">$\dfrac{32}{105}\pi a^3$<br>（$V_y$ 同；第一象限 $\frac{16}{105}\pi a^3$）</td><td style="text-align:center" class="quiz-target">$\dfrac{12}{5}\pi a^2$</td><td style="text-align:left" class="quiz-target">$ds = \mathbf{3}a|\sin t\cos t|\,dt$；系数 <strong>3</strong> 最易漏！</td></tr><tr><td style="text-align:left"><strong>摆线（一拱）</strong></td><td style="text-align:left" class="quiz-target">$x=a(t-\sin t)$<br>$y=a(1-\cos t),\; t\in[0,2\pi]$</td><td style="text-align:center" class="quiz-target">$3\pi a^2$</td><td style="text-align:center" class="quiz-target">$8a$</td><td style="text-align:center" class="quiz-target">$5\pi^2 a^3$<br>（绕 $y$ 轴 $6\pi^3 a^3$；绕 $y=2a$ 拱下 $7\pi^2 a^3$、拱上空隙 $\pi^2 a^3$）</td><td style="text-align:center" class="quiz-target">$\dfrac{64}{3}\pi a^2$</td><td style="text-align:left" class="quiz-target">$ds = 2a\sin\dfrac{t}{2}\,dt$（$[0,2\pi]$ 非负）</td></tr><tr><td style="text-align:left"><strong>心形线</strong></td><td style="text-align:left" class="quiz-target">$r = a(1+\cos\theta)$<br>$\theta\in[0,2\pi]$</td><td style="text-align:center" class="quiz-target">$\dfrac{3}{2}\pi a^2$</td><td style="text-align:center" class="quiz-target">$8a$</td><td style="text-align:center" class="quiz-target">$\dfrac{8}{3}\pi a^3$</td><td style="text-align:center" class="quiz-target">$\dfrac{32}{5}\pi a^2$</td><td style="text-align:left" class="quiz-target">$ds = 2a\bigl|\cos\dfrac{\theta}{2}\bigr|\,d\theta$，<strong>必须取 $2\int_0^\pi$</strong>，直接 $[0,2\pi]$ 去绝对值会算成 $0$！</td></tr><tr><td style="text-align:left"><strong>双纽线</strong></td><td style="text-align:left" class="quiz-target">$r^2 = a^2\cos 2\theta$<br>（或 $\sin 2\theta$）</td><td style="text-align:center" class="quiz-target">单叶 $\dfrac{1}{2}a^2$<br>双叶 $a^2$</td><td style="text-align:center">—</td><td style="text-align:center">—</td><td style="text-align:center">—</td><td style="text-align:left" class="quiz-target">定义域要求 $\cos 2\theta\ge 0$，单叶 $\theta\in[-\frac{\pi}{4},\frac{\pi}{4}]$，<strong>不是 $[0,2\pi]$！</strong></td></tr><tr><td style="text-align:left"><strong>玫瑰线（奇 $n$）</strong></td><td style="text-align:left" class="quiz-target">$r = a\sin 3\theta$（共 <strong>3</strong> 叶）</td><td style="text-align:center" class="quiz-target">单叶 $\dfrac{\pi a^2}{12}$<br>全图 $\dfrac{\pi a^2}{4}$</td><td style="text-align:center">—</td><td style="text-align:center">—</td><td style="text-align:center">—</td><td style="text-align:left" class="quiz-target">奇 $n$ 共 $n$ 叶，总面积占 $\frac{1}{4}\pi a^2$</td></tr><tr><td style="text-align:left"><strong>玫瑰线（偶 $n$）</strong></td><td style="text-align:left" class="quiz-target">$r = a\sin 2\theta$（共 <strong>4</strong> 叶）</td><td style="text-align:center" class="quiz-target">单叶 $\dfrac{\pi a^2}{8}$<br>全图 $\dfrac{\pi a^2}{2}$</td><td style="text-align:center">—</td><td style="text-align:center">—</td><td style="text-align:center">—</td><td style="text-align:left" class="quiz-target">偶 $n$ 共 $2n$ 叶，总面积占 $\frac{1}{2}\pi a^2$</td></tr><tr><td style="text-align:left"><strong>对数螺线</strong></td><td style="text-align:left" class="quiz-target">$r = e^\theta,\; \theta\in[0,\pi]$</td><td style="text-align:center" class="quiz-target">$\dfrac{1}{4}(e^{2\pi}-1)$</td><td style="text-align:center" class="quiz-target">$\sqrt{2}(e^\pi - 1)$</td><td style="text-align:center" class="quiz-target">$\dfrac{\pi}{15}(e^{3\pi}+1)$</td><td style="text-align:center">—</td><td style="text-align:left" class="quiz-target">武忠祥 p.136 例 4；$ds = \sqrt{2}\,e^\theta\,d\theta$</td></tr><tr><td style="text-align:left"><strong>阿基米德螺线</strong></td><td style="text-align:left" class="quiz-target">$r = a\theta,\; \theta\in[0,2\pi]$</td><td style="text-align:center" class="quiz-target">$\dfrac{4}{3}\pi^3 a^2$</td><td style="text-align:center" class="quiz-target">$\frac{a}{2}\bigl[\theta\sqrt{1+\theta^2}+\ln(\theta+\sqrt{1+\theta^2})\bigr]$</td><td style="text-align:center">—</td><td style="text-align:center">—</td><td style="text-align:left" class="quiz-target">极坐标直接积；$ds = a\sqrt{1+\theta^2}\,d\theta$</td></tr><tr><td style="text-align:left"><strong>悬链线</strong></td><td style="text-align:left" class="quiz-target">$y = a\cosh\frac{x}{a},\; x\in[0,L]$</td><td style="text-align:center">—</td><td style="text-align:center" class="quiz-target">$a\sinh\dfrac{L}{a}$</td><td style="text-align:center">—</td><td style="text-align:center" class="quiz-target">$\pi a\!\left(L+\frac{a}{2}\sinh\frac{2L}{a}\right)$</td><td style="text-align:left" class="quiz-target">$\cosh^2 u - \sinh^2 u = 1 \implies \sqrt{1+y'^2} = \cosh\frac{x}{a}$</td></tr></tbody></table></div>
+<h3 id="sub-2-15">6.2 常用平面图形与立体初等公式（防算到一半卡壳）</h3>
+<ul>
+<li><strong>圆</strong>（半径 $R$）：$S = \pi R^2$，$C = 2\pi R$；偏心圆方程 $x^2+y^2=2ax \iff r=2a\cos\theta$，$x^2+y^2=2by \iff r=2b\sin\theta$。</li>
+<li><strong>扇形</strong>（圆心角 $\alpha$ 弧度）：弧长 $l = \alpha R$，面积 $S = \dfrac{1}{2}\alpha R^2 = \dfrac{1}{2}lR$。</li>
+<li><strong>椭圆</strong>（半轴 $a, b$）：$S = \pi ab$（旋转椭球体体积：绕 $x$ 轴 $\frac{4}{3}\pi ab^2$，绕 $y$ 轴 $\frac{4}{3}\pi a^2 b$）。</li>
+<li><strong>抛物线弓形</strong>（底宽 $b$，高 $h$）：$S = \dfrac{2}{3}bh$（如 $y=1-x^2$ 在 $[-1,1]$ 下面积 $\frac{2}{3}\cdot 2\cdot 1 = \frac{4}{3}$）。</li>
+<li><strong>球体</strong>（半径 $R$）：$V = \dfrac{4}{3}\pi R^3$，$S_{\text{表}} = 4\pi R^2$；球冠高 $h$ 面积 $2\pi Rh$；球缺高 $h$ 体积 $\pi h^2\!\left(R-\frac{h}{3}\right)$。</li>
+<li><strong>圆柱</strong>（$R, h$）：$V = \pi R^2 h$，$S_{\text{侧}} = 2\pi Rh$。</li>
+<li><strong>圆锥</strong>（$R, h$，母线 $l=\sqrt{R^2+h^2}$）：$V = \dfrac{1}{3}\pi R^2 h$，$S_{\text{侧}} = \pi Rl$。</li>
+<li><strong>圆台</strong>（$r, R, h$，母线 $l=\sqrt{h^2+(R-r)^2}$）：$V = \dfrac{1}{3}\pi h(r^2 + rR + R^2)$，$S_{\text{侧}} = \pi(r+R)l$。</li>
+</ul></section>
+      <section class="sec-card" id="sec-7" data-part="part1"><h2><span>七、初等工具箱急救包（三角 / 距离 / 求和 / Wallis）</span></h2><ul>
+<li><strong>点到直线距离</strong>：$P(x_0, y_0)$ 到 $Ax+By+C=0$：$d = \dfrac{|Ax_0 + By_0 + C|}{\sqrt{A^2 + B^2}}$。</li>
+<li><strong>三角形面积</strong>：$\frac{1}{2}ah = \frac{1}{2}ab\sin C = \sqrt{p(p-a)(p-b)(p-c)}$（$p=\frac{a+b+c}{2}$）；已知三点 $(0,0),(x_1,y_1),(x_2,y_2)$ 时 $S = \frac{1}{2}|x_1 y_2 - x_2 y_1|$。</li>
+<li><strong>三角降幂 / 半角（算面积、旋转体积、摆线/心形线弧长必用）</strong>：<div class="math-block quiz-target">$$\sin^2\theta = \frac{1-\cos 2\theta}{2},\quad \cos^2\theta = \frac{1+\cos 2\theta}{2},\quad 1-\cos\theta = 2\sin^2\frac{\theta}{2},\quad 1+\cos\theta = 2\cos^2\frac{\theta}{2}$$</div></li>
+<li><strong>双曲函数基础（悬链线/积分换元）</strong>：<div class="math-block quiz-target">$$\sinh x = \frac{e^x-e^{-x}}{2},\quad \cosh x = \frac{e^x+e^{-x}}{2},\quad \cosh^2 x - \sinh^2 x = 1,\quad (\sinh x)' = \cosh x,\quad (\cosh x)' = \sinh x$$</div></li>
+<li><strong>Wallis 点火公式</strong>（$I_n = \int_0^{\pi/2}\sin^n x\,dx = \int_0^{\pi/2}\cos^n x\,dx$）：<ul><li>$n$ 正偶：$\dfrac{n-1}{n}\cdot\dfrac{n-3}{n-2}\cdots\dfrac{1}{2}\cdot\dfrac{\pi}{2}$；</li><li>$n$ 正奇：$\dfrac{n-1}{n}\cdot\dfrac{n-3}{n-2}\cdots\dfrac{2}{3}\cdot 1$。</li></ul></li>
+<li><strong>区间再现</strong>：$\int_0^\pi x f(\sin x)\,dx = \frac{\pi}{2}\int_0^\pi f(\sin x)\,dx$（常用于心形线/摆线绕 $y$ 轴或形心计算，把烦人的 $x$ 一秒消掉！）。</li>
+<li><strong>常用级数/数列求和（振荡面积/阶梯体积）</strong>：<div class="math-block quiz-target">$$\sum_{k=0}^{n-1} aq^k = a\frac{1-q^n}{1-q}\;(q\ne 1),\qquad \sum_{k=1}^\infty aq^{k-1} = \frac{a}{1-q}\;(|q|&lt;1),\qquad \sum_{k=1}^n k^2 = \frac{n(n+1)(2n+1)}{6}$$</div></li>
+<li><strong>常用原函数补刀（弧长/阿基米德螺线/引力高频）</strong>：<div class="math-block quiz-target">$$\int \sqrt{x^2+a^2}\,dx = \frac{x}{2}\sqrt{x^2+a^2} + \frac{a^2}{2}\ln\bigl(x+\sqrt{x^2+a^2}\bigr) + C$$</div><div class="math-block quiz-target">$$\int \frac{dx}{(x^2+a^2)^{3/2}} = \frac{x}{a^2\sqrt{x^2+a^2}} + C, \qquad \int \sec^3 x\,dx = \frac{1}{2}\bigl(\sec x\tan x + \ln|\sec x + \tan x|\bigr) + C$$</div> （$e^{\alpha x}\sin\beta x$：$\int e^{\alpha x}\sin\beta x\,dx = \dfrac{e^{\alpha x}}{\alpha^2+\beta^2}(\alpha\sin\beta x - \beta\cos\beta x) + C$。）</li>
+</ul></section>
+      <section class="sec-card" id="sec-8" data-part="part1"><h2><span>八、考生专属：历年真题与模拟卷真实失分档案（14 条精准溯源）</span></h2><div class="table-wrap"><table><thead><tr><th style="text-align:left">年份/卷次与题号</th><th style="text-align:left">考点</th><th style="text-align:left">真实失分点（防复发！）</th><th style="text-align:left">状态 / 铁律</th></tr></thead><tbody><tr><td style="text-align:left"><strong>2009 Q20</strong></td><td style="text-align:left">微分方程几何＋光滑拼接</td><td style="text-align:left">二刷建模全对，最后分段誊抄漏写平方</td><td style="text-align:left">终稿回核常数与指数</td></tr><tr><td style="text-align:left"><strong>2011 Q18</strong></td><td style="text-align:left">切线倾角微分方程</td><td style="text-align:left">增根文字说明瑕疵（-1 分）</td><td style="text-align:left">解出后补一句检验增根/符号</td></tr><tr><td style="text-align:left"><strong>2012 Q17</strong></td><td style="text-align:left">对数切线＋旋转体体积</td><td style="text-align:left">一刷漏答绕 $y$ 轴旋转体积（二刷满分）</td><td style="text-align:left"><strong>圈出题干全部小问与旋转轴</strong></td></tr><tr><td style="text-align:left"><strong>2013 Q21(II)</strong></td><td style="text-align:left">平面图形形心坐标</td><td style="text-align:left">$\bar{x}$ 与 $\bar{y}$ 静力矩公式记混（二刷满分）</td><td style="text-align:left">竖条质心在 $(x, y/2)$，绝不记混</td></tr><tr><td style="text-align:left"><strong>2016 Q20</strong></td><td style="text-align:left">星形线旋转体体积＋侧面积</td><td style="text-align:left">一刷侧面积/微元笔误（-2，二刷满分）</td><td style="text-align:left">写完 $ds$ 先圈出常数系数 <strong>3</strong></td></tr><tr><td style="text-align:left"><strong>2017 Q21</strong></td><td style="text-align:left">切线/法线截距微分方程</td><td style="text-align:left">一阶齐次解出后对数隐式未化最简</td><td style="text-align:left">截距现场令 $X=0 / Y=0$</td></tr><tr><td style="text-align:left"><strong>2019 Q19</strong></td><td style="text-align:left">振荡曲线围成面积＋极限</td><td style="text-align:left"><strong>漏绝对值</strong>把面积算成代数积分（-8，二刷满分）</td><td style="text-align:left">见“所围面积”强制画波峰波谷分段</td></tr><tr><td style="text-align:left"><strong>2020 Q15</strong></td><td style="text-align:left">斜渐近线</td><td style="text-align:left">$b=\lim(f-kx)$ 的 $\infty-\infty$ 硬拆循环</td><td style="text-align:left">优先提主部 + 泰勒展开或通分</td></tr><tr><td style="text-align:left"><strong>2020 Q18</strong></td><td style="text-align:left">旋转体体积</td><td style="text-align:left">一刷漏 <strong>$2\pi$</strong>；二刷把与 <strong>$y$ 轴</strong>围成误看成与 <strong>$x$ 轴</strong>（-4）</td><td style="text-align:left"><strong>红笔圈“与哪条轴围成 ＋ 绕哪条轴转”</strong></td></tr><tr><td style="text-align:left"><strong>2023 Q17(2)</strong></td><td style="text-align:left">切线截距三角形面积极值</td><td style="text-align:left">面积式正确，求导把分子 $x_0^2$ 误抄成 $x$（二刷满分）</td><td style="text-align:left">列完目标函数抄到下一行必回看</td></tr><tr><td style="text-align:left"><strong>2024 Q15</strong></td><td style="text-align:left">平均速度（函数平均值）</td><td style="text-align:left">漏除时间间隔 $3-0=3$（-5）</td><td style="text-align:left">见“平均”先写 $\dfrac{1}{b-a}$！</td></tr><tr><td style="text-align:left"><strong>2024 Q19</strong></td><td style="text-align:left">旋转体体积最大值</td><td style="text-align:left">括号内算对，最终誊写漏外层 <strong>$\pi$</strong>（-1）</td><td style="text-align:left">体积/侧面积答卷末尾查有没有 $\pi$</td></tr><tr><td style="text-align:left"><strong>2025 超越模四 Q1</strong></td><td style="text-align:left">渐近线</td><td style="text-align:left">只查 $x\to+\infty$，<strong>漏查 $x\to-\infty$</strong>（-5）</td><td style="text-align:left">永远写两行：$+\infty$ 与 $-\infty$</td></tr><tr><td style="text-align:left"><strong>2025 超越模八 Q13</strong></td><td style="text-align:left">星形线第一象限绕 $y$ 轴</td><td style="text-align:left">漏乘参数求导系数 <strong>3</strong>（错写 $\frac{16}{315}\pi a^3$）</td><td style="text-align:left">$dx=-3a\cos^2 t\sin t\,dt$ 写完圈 <strong>3</strong></td></tr></tbody></table></div>
+<div class="callout info"><p>附：<strong>2026 真题刚刚考查过的几何/物理相关题</strong>：Q4（垂直平分线细棒引力）、Q5（凹函数割线斜率单调性）、Q13（隐函数曲率半径）、Q15（函数平均值 $\frac{1}{b-a}\int_a^b f(x)\,dx$）—— <strong>全部都在本文对应章节完整覆盖！</strong></p></div></section>
+      <section class="sec-card" id="sec-9" data-part="part1"><h2><span>九、考前 3 分钟闭眼默写 Check-list</span></h2><p>上考场前扫一眼下面 10 行，能瞬间报出答案就直接进考场：</p>
+<ol>
+<li>二阶参数导数分母是 $(\varphi'(t))^{\mathbf{3}}$，不是平方；铅直切线曲率用 $x = x(y)$ 反客为主。</li>
+<li>渐近线先查无定义点（铅直），再<strong>分 $+\infty$ 与 $-\infty$ 两条线</strong>查水平与斜渐近线。</li>
+<li>曲率圆圆心：$\alpha = x_0 - \frac{y'_0(1+y'^2_0)}{y''_0}$，$\beta = y_0 + \frac{1+y'^2_0}{y''_0}$（凹向上 $\beta &gt; y_0$）。</li>
+<li>面积必查绝对值；柱壳法与古尔丁是 <strong>$2\pi$</strong>，圆盘法是 <strong>$\pi$</strong>（先平方再相减！）；极坐标绕极轴是 <strong>$\frac{2\pi}{3}\int r^3\sin\theta\,d\theta$</strong>。</li>
+<li>绕任意斜线 $Ax+By+C=0$（不穿内部）：$V = 2\pi\iint_D \frac{|Ax+By+C|}{\sqrt{A^2+B^2}}\,d\sigma$。</li>
+<li>侧面积必乘斜边 <strong>$ds$</strong>，绝不是 $dx$；心形线 $ds = 2a|\cos\frac{\theta}{2}|\,d\theta$ 必须取 $2\int_0^\pi$。</li>
+<li>见“平均”必除 <strong>$(b-a)$</strong>；体积/侧面积答卷末尾必查有没有漏写 <strong>$\pi$</strong>。</li>
+<li>抽水 $dW = \rho g A(y) s(y)\,dy$（先反解液面高度上下限，验算 = 总水重 × 水质心上升距）；静压力 $dP = \rho g h(y) w(y)\,dy$（水平切条！完全浸没可秒验 $P = \rho g\bar{h}S$）。</li>
+<li>细棒引力 $dF = \frac{Gm\rho\,dx}{r^2}$ 先按 $x/y$ 投影（对称抵消再积）；克服引力做功别忘乘位移方向 $\cos\theta$。</li>
+<li>牛顿第二定律无时间 $t$ 立刻换 <strong>$a = v\frac{dv}{dx}$</strong>；冷却 $\frac{dT}{dt}=-k(T-T_0)$；排水 $S(y)\frac{dy}{dt}=-\mu a_0\sqrt{2gy}$；变限积分求导前先把被积函数里的 $x$ 移出来。</li>
+</ol></section>
+
+      <div class="part-banner" data-banner="part2">数二·下篇：考前必背核心公式总库（§十 ～ §十七）</div>
+      <section class="sec-card" id="sec-10" data-part="part2"><h2><span>十、泰勒公式与常用麦克劳林展开全景表</span></h2><h3 id="sub-0-1">10.1 两种泰勒余项与选型（《武忠祥》p.69）</h3>
+<p>在 $x_0$ 的邻域内，具有 $n$ 阶（或 $n+1$ 阶）导数的函数展开为：</p>
+<div class="math-block quiz-target">$$f(x) = f(x_0) + f'(x_0)(x-x_0) + \frac{f''(x_0)}{2!}(x-x_0)^2 + \cdots + \frac{f^{(n)}(x_0)}{n!}(x-x_0)^n + R_n(x)$$</div>
+<div class="table-wrap"><table><thead><tr><th style="text-align:left">余项类型</th><th style="text-align:left">表达式</th><th style="text-align:left">适用前提</th><th style="text-align:left">主战场</th></tr></thead><tbody><tr><td style="text-align:left"><strong>佩亚诺余项</strong>（局部）</td><td style="text-align:left" class="quiz-target">$R_n(x) = o\bigl((x-x_0)^n\bigr)$</td><td style="text-align:left" class="quiz-target">$f$ 在 $x_0$ 处 $n$ 阶可导</td><td style="text-align:left" class="quiz-target">求极限、判极值/拐点、反求 $f^{(n)}(x_0)$</td></tr><tr><td style="text-align:left"><strong>拉格朗日余项</strong>（整体）</td><td style="text-align:left" class="quiz-target">$R_n(x) = \dfrac{f^{(n+1)}(\xi)}{(n+1)!}(x-x_0)^{n+1}$（$\xi$ 在 $x, x_0$ 之间）</td><td style="text-align:left" class="quiz-target">邻域内 $n+1$ 阶可导</td><td style="text-align:left">中值定理证明题、函数不等式放缩、误差估计</td></tr></tbody></table></div>
+<div class="callout warn"><p><strong>选点与展开深度铁律</strong>：</p>
+<ol>
+<li><strong>求极限</strong>——<strong>上下同阶</strong>（分母是 $x^k$，分子各项展开到 $x^k$），加减法展到<strong>相减后系数不为 $0$ 的第一项</strong>；</li>
+<li><strong>证明题</strong>——优先在<strong>已知函数值/导数值最多</strong>的特殊点（端点、极值点 $f'(x_0)=0$、中点 $\frac{a+b}{2}$）展开；</li>
+<li><strong>反求高阶导数</strong>——若 $f(x) = \sum_{k=0}^n a_k (x-x_0)^k + o((x-x_0)^n)$，则 <strong>$f^{(k)}(x_0) = k! \cdot a_k$</strong>（别漏乘 $k!$！）；</li>
+<li>记熟以下展开后，遇到 $e^{u(x)}$、$\sin u(x)$ 等只需在 $u(x)\to 0$ 时<strong>整体代换</strong>（注意别漏交叉项和阶数对齐！）。</li>
+</ol></div>
+<h3 id="sub-5-17">10.2 必背麦克劳林展开式（$x \to 0$，均已 SymPy 验算）</h3>
+<div class="table-wrap"><table><thead><tr><th style="text-align:left">函数</th><th style="text-align:left">常用展开式（含关键高阶项与通项）</th><th style="text-align:center">有效范围参考（数二不考级数收敛域）</th></tr></thead><tbody><tr><td style="text-align:left">$e^x$</td><td style="text-align:left" class="quiz-target">$1 + x + \dfrac{x^2}{2!} + \dfrac{x^3}{3!} + \cdots + \dfrac{x^n}{n!} + o(x^n)$</td><td style="text-align:center" class="quiz-target">$(-\infty, +\infty)$</td></tr><tr><td style="text-align:left">$\sin x$</td><td style="text-align:left" class="quiz-target">$x - \dfrac{x^3}{3!} + \dfrac{x^5}{5!} - \cdots + (-1)^{m-1}\dfrac{x^{2m-1}}{(2m-1)!} + o(x^{2m})$</td><td style="text-align:center" class="quiz-target">$(-\infty, +\infty)$</td></tr><tr><td style="text-align:left">$\cos x$</td><td style="text-align:left" class="quiz-target">$1 - \dfrac{x^2}{2!} + \dfrac{x^4}{4!} - \cdots + (-1)^m\dfrac{x^{2m}}{(2m)!} + o(x^{2m+1})$</td><td style="text-align:center" class="quiz-target">$(-\infty, +\infty)$</td></tr><tr><td style="text-align:left">$\ln(1+x)$</td><td style="text-align:left" class="quiz-target">$x - \dfrac{x^2}{2} + \dfrac{x^3}{3} - \dfrac{x^4}{4} + \cdots + (-1)^{n-1}\dfrac{x^n}{n} + o(x^n)$</td><td style="text-align:center" class="quiz-target">$(-1, 1]$</td></tr><tr><td style="text-align:left">$\ln(1-x)$</td><td style="text-align:left" class="quiz-target">$-x - \dfrac{x^2}{2} - \dfrac{x^3}{3} - \cdots - \dfrac{x^n}{n} + o(x^n)$</td><td style="text-align:center" class="quiz-target">$[-1, 1)$</td></tr><tr><td style="text-align:left">$\ln\dfrac{1+x}{1-x}$</td><td style="text-align:left" class="quiz-target">$2\!\left(x + \dfrac{x^3}{3} + \dfrac{x^5}{5} + \cdots + \dfrac{x^{2m-1}}{2m-1}\right) + o(x^{2m})$</td><td style="text-align:center" class="quiz-target">$(-1, 1)$</td></tr><tr><td style="text-align:left">$(1+x)^\alpha$</td><td style="text-align:left" class="quiz-target">$1 + \alpha x + \dfrac{\alpha(\alpha-1)}{2!}x^2 + \dfrac{\alpha(\alpha-1)(\alpha-2)}{3!}x^3 + \cdots + \dfrac{\alpha(\alpha-1)\cdots(\alpha-n+1)}{n!}x^n + o(x^n)$</td><td style="text-align:center" class="quiz-target">$(-1, 1)$</td></tr><tr><td style="text-align:left">$\dfrac{1}{1-x}$</td><td style="text-align:left" class="quiz-target">$1 + x + x^2 + x^3 + \cdots + x^n + o(x^n)$</td><td style="text-align:center" class="quiz-target">$(-1, 1)$</td></tr><tr><td style="text-align:left">$\dfrac{1}{1+x}$</td><td style="text-align:left" class="quiz-target">$1 - x + x^2 - x^3 + \cdots + (-1)^n x^n + o(x^n)$</td><td style="text-align:center" class="quiz-target">$(-1, 1)$</td></tr><tr><td style="text-align:left">$\dfrac{1}{(1-x)^2}$</td><td style="text-align:left" class="quiz-target">$1 + 2x + 3x^2 + 4x^3 + \cdots + (n+1)x^n + o(x^n)$</td><td style="text-align:center" class="quiz-target">$(-1, 1)$</td></tr><tr><td style="text-align:left">$\sqrt{1+x}$</td><td style="text-align:left" class="quiz-target">$1 + \dfrac{1}{2}x - \dfrac{1}{8}x^2 + \dfrac{1}{16}x^3 + o(x^3)$</td><td style="text-align:center" class="quiz-target">$[-1, 1]$</td></tr><tr><td style="text-align:left">$\dfrac{1}{\sqrt{1+x}}$</td><td style="text-align:left" class="quiz-target">$1 - \dfrac{1}{2}x + \dfrac{3}{8}x^2 - \dfrac{5}{16}x^3 + o(x^3)$</td><td style="text-align:center" class="quiz-target">$(-1, 1]$</td></tr><tr><td style="text-align:left">$\tan x$</td><td style="text-align:left" class="quiz-target">$x + \dfrac{1}{3}x^3 + \dfrac{2}{15}x^5 + o(x^5)$</td><td style="text-align:center" class="quiz-target">$(-\frac{\pi}{2}, \frac{\pi}{2})$</td></tr><tr><td style="text-align:left">$\sec x$</td><td style="text-align:left" class="quiz-target">$1 + \dfrac{1}{2}x^2 + \dfrac{5}{24}x^4 + o(x^4)$</td><td style="text-align:center" class="quiz-target">$(-\frac{\pi}{2}, \frac{\pi}{2})$</td></tr><tr><td style="text-align:left">$\arcsin x$</td><td style="text-align:left" class="quiz-target">$x + \dfrac{1}{6}x^3 + \dfrac{3}{40}x^5 + o(x^5)$</td><td style="text-align:center" class="quiz-target">$[-1, 1]$</td></tr><tr><td style="text-align:left">$\arctan x$</td><td style="text-align:left" class="quiz-target">$x - \dfrac{1}{3}x^3 + \dfrac{1}{5}x^5 + \cdots + (-1)^{m-1}\dfrac{x^{2m-1}}{2m-1} + o(x^{2m})$</td><td style="text-align:center" class="quiz-target">$[-1, 1]$</td></tr><tr><td style="text-align:left">$\sinh x$</td><td style="text-align:left" class="quiz-target">$x + \dfrac{x^3}{3!} + \dfrac{x^5}{5!} + \cdots + \dfrac{x^{2m-1}}{(2m-1)!} + o(x^{2m})$</td><td style="text-align:center" class="quiz-target">$(-\infty, +\infty)$</td></tr><tr><td style="text-align:left">$\cosh x$</td><td style="text-align:left" class="quiz-target">$1 + \dfrac{x^2}{2!} + \dfrac{x^4}{4!} + \cdots + \dfrac{x^{2m}}{(2m)!} + o(x^{2m+1})$</td><td style="text-align:center" class="quiz-target">$(-\infty, +\infty)$</td></tr></tbody></table></div>
+<h3 id="sub-7-40">10.3 压轴极限常客：4 个高阶复合展开（直接秒杀）</h3>
+<ul>
+<li><strong>$(1+x)^{1/x}$</strong>（记前 3 项最香，第 4 项备用）：<div class="math-block quiz-target">$$(1+x)^{1/x} = e\!\left(1 - \frac{x}{2} + \frac{11}{24}x^2 - \frac{7}{16}x^3 + o(x^3)\right)$$</div> （现场推导 5 秒：$e^{\frac{\ln(1+x)}{x}} = e^{1 - \frac{x}{2} + \frac{x^2}{3} - \cdots} = e \cdot e^{-\frac{x}{2} + \frac{x^2}{3} + \cdots}$，再展 $e^u = 1 + u + \frac{u^2}{2} + \cdots$ 即可。）</li>
+<li><strong>$\ln(\cos x)$</strong>：$-\dfrac{1}{2}x^2 - \dfrac{1}{12}x^4 - \dfrac{1}{45}x^6 + o(x^6)$（注意：$-\int \tan x\,dx$ 逐项积分可得！）</li>
+<li><strong>$\ln\!\left(\dfrac{\sin x}{x}\right)$</strong>：$-\dfrac{1}{6}x^2 - \dfrac{1}{180}x^4 - \dfrac{1}{2835}x^6 + o(x^6)$</li>
+<li><strong>$\tan x - \sin x$</strong>：$\dfrac{1}{2}x^3 + \dfrac{1}{8}x^5 + o(x^5)$</li>
+</ul>
+<div class="callout tip"><p><strong>速记小窍门</strong>：$\arcsin x$、$\tan x$、$\arctan x$ 分别是 $x$ 的奇函数；$\ln(1+x)$ 没有阶乘（分母 $1,2,3,\dots$），$\sin/\cos/e^x$ 有阶乘（$2!,3!,4!,\dots$）；$\arctan x$ 与 $\sin x$ 前两项正负都是 $+-$，区别是 $\arctan$ 没阶乘（$-\frac{1}{3}x^3$）而 $\sin$ 有阶乘（$-\frac{1}{6}x^3$）！</p></div></section>
+      <section class="sec-card" id="sec-11" data-part="part2"><h2><span>十一、常用基本极限、等价无穷小与七种未定式</span></h2><h3 id="sub-0-1">11.1 必背基本极限（《武忠祥》p.16）</h3>
+<ul>
+<li>$\lim\limits_{x\to 0}\dfrac{\sin x}{x} = 1$；$\lim\limits_{x\to 0}(1+x)^{1/x} = e$；$\lim\limits_{x\to\infty}\!\left(1+\dfrac{1}{x}\right)^x = e$；</li>
+<li>$\lim\limits_{x\to 0}\dfrac{a^x - 1}{x} = \ln a\;(a&gt;0)$；$\lim\limits_{n\to\infty}\sqrt[n]{n} = 1$；$\lim\limits_{n\to\infty}\sqrt[n]{a} = 1\;(a&gt;0)$；</li>
+<li>$\lim\limits_{n\to\infty} x^n = \begin{cases} 0, &amp; |x|&lt;1 \\ 1, &amp; x=1 \\ \infty, &amp; |x|&gt;1 \\ \text{不存在}, &amp; x=-1 \end{cases}$；$\lim\limits_{n\to\infty} e^{nx} = \begin{cases} 0, &amp; x&lt;0 \\ 1, &amp; x=0 \\ +\infty, &amp; x&gt;0 \end{cases}$；</li>
+<li><strong>无穷大增长速度梯队（$x\to+\infty$，越往右越快）</strong>：<div class="math-block quiz-target">$$\ln^\beta x \;\ll\; x^\alpha \;\ll\; a^x \;\ll\; x! \;\ll\; x^x \qquad (\alpha &gt; 0,\; \beta &gt; 0,\; a &gt; 1)$$</div></li>
+<li><strong>定积分定义求数列极限（提“可爱因子” $\frac{1}{n}$）</strong>：$\lim\limits_{n\to\infty}\dfrac{1}{n}\sum\limits_{k=1}^n f\!\left(\dfrac{k}{n}\right) = \displaystyle\int_0^1 f(x)\,dx$。</li>
+</ul>
+<h3 id="sub-2-10">11.2 常用等价无穷小（$x\to 0$，《武忠祥》p.16–17）</h3>
+<ul>
+<li><strong>一阶基本组</strong>：<div class="math-block quiz-target">$$x \sim \sin x \sim \tan x \sim \arcsin x \sim \arctan x \sim \ln(1+x) \sim e^x - 1$$</div><div class="math-block quiz-target">$$(1+x)^\alpha - 1 \sim \alpha x,\qquad a^x - 1 \sim x\ln a,\qquad \log_a(1+x) \sim \frac{x}{\ln a}$$</div></li>
+<li><strong>二阶与推广组</strong>：<div class="math-block quiz-target">$$1 - \cos x \sim \frac{1}{2}x^2,\qquad 1 - \cos^\alpha x \sim \frac{\alpha}{2}x^2,\qquad x - \ln(1+x) \sim \frac{1}{2}x^2,\qquad e^x - 1 - x \sim \frac{1}{2}x^2$$</div></li>
+<li><strong>三阶差值黄金组（加减法高频）</strong>：<div class="math-block quiz-target">$$x - \sin x \sim \frac{1}{6}x^3,\qquad \arcsin x - x \sim \frac{1}{6}x^3,\qquad \tan x - x \sim \frac{1}{3}x^3,\qquad x - \arctan x \sim \frac{1}{3}x^3,\qquad \tan x - \sin x \sim \frac{1}{2}x^3$$</div></li>
+<li><strong>变限积分等价</strong>：若 $x\to 0$ 时 $f(x)\sim g(x)$ 且在 $0$ 附近连续，则 $\displaystyle\int_0^x f(t)\,dt \sim \int_0^x g(t)\,dt$（如 $\int_0^x \ln(1+t^2)\,dt \sim \frac{1}{3}x^3$）。</li>
+<li><strong>加减代换充要条件（《武忠祥》p.17）</strong>：若 $\alpha\sim\alpha_1,\; \beta\sim\beta_1$： （不满足时严禁直接换，<strong>改用泰勒展开！</strong>）<ul><li>当 $\lim\dfrac{\alpha_1}{\beta_1} \ne 1$ 时，$\alpha - \beta \sim \alpha_1 - \beta_1$；</li><li>当 $\lim\dfrac{\alpha_1}{\beta_1} \ne -1$ 时，$\alpha + \beta \sim \alpha_1 + \beta_1$。</li></ul></li>
+</ul>
+<h3 id="sub-4-25">11.3 七种未定式标准破局口诀</h3>
+<ul>
+<li>$\dfrac{0}{0}$：等价无穷小 / 泰勒 / 洛必达（先提非零极限因子！）；</li>
+<li>$\dfrac{\infty}{\infty}$：抓大头（提最高阶） / 洛必达（遇 $\sin/\cos$ 振荡禁用洛必达！）；</li>
+<li>$0\cdot\infty$：把简单的一方放分母化 $\frac{0}{0}$ 或 $\frac{\infty}{\infty}$；</li>
+<li>$\infty - \infty$：通分 / 有理化 / 提公因式（<strong>切忌硬拆成两个 $\infty$</strong>）；</li>
+<li><strong>$1^\infty$ 三步通法</strong>：$u \to 1, v \to \infty \implies \lim u^v = e^{\lim v(u-1)}$（先写标准型再算指数！）；</li>
+<li>$0^0,\; \infty^0$：恒等改写为 $e^{\lim v\ln u}$ 转化为 $0\cdot\infty$ 型。</li>
+</ul></section>
+      <section class="sec-card" id="sec-12" data-part="part2"><h2><span>十二、求导公式、求导法则与高阶导数全景表</span></h2><h3 id="sub-0-1">12.1 基本初等函数求导公式（16 + 2 式，《武忠祥》p.54）</h3>
+<div class="table-wrap"><table><thead><tr><th style="text-align:left">函数</th><th style="text-align:left">导数</th><th style="text-align:left">函数</th><th style="text-align:left">导数</th></tr></thead><tbody><tr><td style="text-align:left">$(C)'$</td><td style="text-align:left" class="quiz-target">$0$</td><td style="text-align:left" class="quiz-target">$(x^\alpha)'$</td><td style="text-align:left" class="quiz-target">$\alpha x^{\alpha - 1}$</td></tr><tr><td style="text-align:left">$(a^x)'$</td><td style="text-align:left" class="quiz-target">$a^x \ln a$</td><td style="text-align:left" class="quiz-target">$(e^x)'$</td><td style="text-align:left" class="quiz-target">$e^x$</td></tr><tr><td style="text-align:left">$(\log_a |x|)'$</td><td style="text-align:left" class="quiz-target">$\dfrac{1}{x\ln a}$</td><td style="text-align:left" class="quiz-target">$(\ln |x|)'$</td><td style="text-align:left" class="quiz-target">$\dfrac{1}{x}$</td></tr><tr><td style="text-align:left">$(\sin x)'$</td><td style="text-align:left" class="quiz-target">$\cos x$</td><td style="text-align:left" class="quiz-target">$(\cos x)'$</td><td style="text-align:left" class="quiz-target">$-\sin x$</td></tr><tr><td style="text-align:left">$(\tan x)'$</td><td style="text-align:left" class="quiz-target">$\sec^2 x$</td><td style="text-align:left" class="quiz-target">$(\cot x)'$</td><td style="text-align:left" class="quiz-target">$-\csc^2 x$</td></tr><tr><td style="text-align:left">$(\sec x)'$</td><td style="text-align:left" class="quiz-target">$\sec x \tan x$</td><td style="text-align:left" class="quiz-target">$(\csc x)'$</td><td style="text-align:left" class="quiz-target">$-\csc x \cot x$</td></tr><tr><td style="text-align:left">$(\arcsin x)'$</td><td style="text-align:left" class="quiz-target">$\dfrac{1}{\sqrt{1 - x^2}}$</td><td style="text-align:left" class="quiz-target">$(\arccos x)'$</td><td style="text-align:left" class="quiz-target">$-\dfrac{1}{\sqrt{1 - x^2}}$</td></tr><tr><td style="text-align:left">$(\arctan x)'$</td><td style="text-align:left" class="quiz-target">$\dfrac{1}{1 + x^2}$</td><td style="text-align:left" class="quiz-target">$(\operatorname{arccot} x)'$</td><td style="text-align:left" class="quiz-target">$-\dfrac{1}{1 + x^2}$</td></tr><tr><td style="text-align:left">$(\sinh x)'$</td><td style="text-align:left" class="quiz-target">$\cosh x$</td><td style="text-align:left" class="quiz-target">$(\cosh x)'$</td><td style="text-align:left" class="quiz-target">$\sinh x$</td></tr></tbody></table></div>
+<div class="callout info"><p><strong>符号记忆</strong>：凡“<strong>co-</strong>”开头的函数（$\cos, \cot, \csc, \arccos, \operatorname{arccot}$），导数全带<strong>负号</strong>！<br><strong>易忘</strong>：$(\sqrt{x})' = \dfrac{1}{2\sqrt{x}}$；$\left(\dfrac{1}{x}\right)' = -\dfrac{1}{x^2}$；$(\ln|x|)' = \dfrac{1}{x}$（原函数写 $\ln|x|$！）。</p></div>
+<h3 id="sub-3-18">12.2 六大求导法则（《武忠祥》p.55、69）</h3>
+<ul>
+<li><strong>四则</strong>：$(uv)' = u'v + uv'$；$\left(\dfrac{u}{v}\right)' = \dfrac{u'v - uv'}{v^2}$；</li>
+<li><strong>复合链式</strong>：$\dfrac{dy}{dx} = f'(u)\varphi'(x)$；</li>
+<li><strong>隐函数</strong> $F(x,y)=0$：$\dfrac{dy}{dx} = -\dfrac{F'_x}{F'_y}$（$F'_y\ne 0$）；</li>
+<li><strong>反函数</strong>：$\dfrac{dx}{dy} = \dfrac{1}{y'_x}$，$\dfrac{d^2 x}{dy^2} = -\dfrac{y''_{xx}}{(y'_x)^3}$（<strong>绝不是 $\dfrac{1}{y''}$！</strong>）；</li>
+<li><strong>参数方程</strong>：$y'_x = \dfrac{y'(t)}{x'(t)}$，$y''_{xx} = \dfrac{y''(t)x'(t) - y'(t)x''(t)}{[x'(t)]^3}$；</li>
+<li><strong>对数求导法</strong>（幂指函数 $u(x)^{v(x)}$、连乘/连除/开方）：先取 $\ln|y|$ 再求导；特别地：<div class="math-block quiz-target">$$\bigl(u(x)^{v(x)}\bigr)' = u^v\!\left(v'\ln u + v\frac{u'}{u}\right)$$</div></li>
+</ul>
+<h3 id="sub-5-28">12.3 常用 $n$ 阶高阶导数公式与莱布尼茨公式（《武忠祥》p.69–70）</h3>
+<div class="table-wrap"><table><thead><tr><th style="text-align:left">函数</th><th style="text-align:left">$n$ 阶导数 $y^{(n)}$</th><th style="text-align:left">备注</th></tr></thead><tbody><tr><td style="text-align:left">$e^{ax}$</td><td style="text-align:left" class="quiz-target">$a^n e^{ax}$</td><td style="text-align:left">—</td></tr><tr><td style="text-align:left">$a^x$</td><td style="text-align:left" class="quiz-target">$a^x (\ln a)^n$</td><td style="text-align:left" class="quiz-target">$a&gt;0$</td></tr><tr><td style="text-align:left">$\sin(ax+b)$</td><td style="text-align:left" class="quiz-target">$a^n \sin\!\left(ax + b + n\dfrac{\pi}{2}\right)$</td><td style="text-align:left">—</td></tr><tr><td style="text-align:left">$\cos(ax+b)$</td><td style="text-align:left" class="quiz-target">$a^n \cos\!\left(ax + b + n\dfrac{\pi}{2}\right)$</td><td style="text-align:left">—</td></tr><tr><td style="text-align:left">$\dfrac{1}{ax+b}$</td><td style="text-align:left" class="quiz-target">$(-1)^n \dfrac{n!\, a^n}{(ax+b)^{n+1}}$</td><td style="text-align:left">有理分式先裂项！</td></tr><tr><td style="text-align:left">$\ln(ax+b)$</td><td style="text-align:left" class="quiz-target">$(-1)^{n-1} \dfrac{(n-1)!\, a^n}{(ax+b)^n}$</td><td style="text-align:left" class="quiz-target">$n\ge 1$；注意是 <strong>$(n-1)!$</strong> 且符号是 $(-1)^{n-1}$</td></tr><tr><td style="text-align:left">$x^\mu$</td><td style="text-align:left" class="quiz-target">$\mu(\mu-1)\cdots(\mu-n+1)x^{\mu-n}$</td><td style="text-align:left" class="quiz-target">$\mu=n$ 得 $n!$；$\mu$ 为正整数且 $n&gt;\mu$ 得 $0$</td></tr><tr><td style="text-align:left">$e^{ax}\sin bx$</td><td style="text-align:left" class="quiz-target">$r^n e^{ax}\sin(bx + n\varphi)$</td><td style="text-align:left" class="quiz-target">$r = \sqrt{a^2+b^2},\; \cos\varphi=\frac{a}{r},\; \sin\varphi=\frac{b}{r}$</td></tr><tr><td style="text-align:left">$e^{ax}\cos bx$</td><td style="text-align:left" class="quiz-target">$r^n e^{ax}\cos(bx + n\varphi)$</td><td style="text-align:left" class="quiz-target">同上（如 $e^x\sin x$：$r=\sqrt{2},\; \varphi=\frac{\pi}{4}$）</td></tr></tbody></table></div>
+<ul>
+<li><strong>莱布尼茨公式</strong>（多用于 $u$ 是低次多项式，$v$ 是 $e^x/\sin/\cos/\ln$）：<div class="math-block quiz-target">$$(uv)^{(n)} = \sum_{k=0}^{n} \binom{n}{k} u^{(k)} v^{(n-k)}$$</div></li>
+<li><strong>奇偶性秒杀</strong>：奇函数在 $x=0$ 处的<strong>偶阶导数全为 $0$</strong>；偶函数在 $x=0$ 处的<strong>奇阶导数全为 $0$</strong>（前提是该阶导数存在）。</li>
+</ul>
+<h3 id="sub-8-46">12.4 变限积分求导三大公式（《武忠祥》p.108–109）</h3>
+<ol>
+<li>$\dfrac{d}{dx}\displaystyle\int_{\varphi(x)}^{\psi(x)} f(t)\,dt = f(\psi(x))\psi'(x) - f(\varphi(x))\varphi'(x)$；</li>
+<li>$\dfrac{d}{dx}\displaystyle\int_{\varphi(x)}^{\psi(x)} f(x, t)\,dt = f(x, \psi(x))\psi'(x) - f(x, \varphi(x))\varphi'(x) + \displaystyle\int_{\varphi(x)}^{\psi(x)} \dfrac{\partial f(x,t)}{\partial x}\,dt$； （<strong>实操更推荐</strong>：遇 $\int_0^x (x-t)f(t)\,dt$ 先拆出 $x$；遇 $\int_0^x f(x-t)\,dt$ 令 $u=x-t$ 换成 $\int_0^x f(u)\,du$！）</li>
+<li>$\dfrac{d}{dx}\displaystyle\int_a^b f(x,t)\,dt = \displaystyle\int_a^b \dfrac{\partial f(x,t)}{\partial x}\,dt$。</li>
+</ol></section>
+      <section class="sec-card" id="sec-13" data-part="part2"><h2><span>十三、不定积分、定积分与反常积分必背公式全集</span></h2><h3 id="sub-0-1">13.1 17 个基本不定积分公式表（完整对照《武忠祥》p.97–98）</h3>
+<div class="table-wrap"><table><thead><tr><th style="text-align:center">序号</th><th style="text-align:left">公式</th><th style="text-align:center">序号</th><th style="text-align:left">公式</th></tr></thead><tbody><tr><td style="text-align:center">(1)</td><td style="text-align:left" class="quiz-target">$\displaystyle\int x^\alpha\,dx = \dfrac{x^{\alpha+1}}{\alpha+1} + C\;(\alpha\ne -1)$</td><td style="text-align:center">(2)</td><td style="text-align:left" class="quiz-target">$\displaystyle\int \dfrac{dx}{x} = \ln|x| + C$</td></tr><tr><td style="text-align:center">(3)</td><td style="text-align:left" class="quiz-target">$\displaystyle\int a^x\,dx = \dfrac{a^x}{\ln a} + C\;(a&gt;0, a\ne 1)$</td><td style="text-align:center">(4)</td><td style="text-align:left" class="quiz-target">$\displaystyle\int e^x\,dx = e^x + C$</td></tr><tr><td style="text-align:center">(5)</td><td style="text-align:left" class="quiz-target">$\displaystyle\int \sin x\,dx = -\cos x + C$</td><td style="text-align:center">(6)</td><td style="text-align:left" class="quiz-target">$\displaystyle\int \cos x\,dx = \sin x + C$</td></tr><tr><td style="text-align:center">(7)</td><td style="text-align:left" class="quiz-target">$\displaystyle\int \sec^2 x\,dx = \tan x + C$</td><td style="text-align:center">(8)</td><td style="text-align:left" class="quiz-target">$\displaystyle\int \csc^2 x\,dx = -\cot x + C$</td></tr><tr><td style="text-align:center">(9)</td><td style="text-align:left" class="quiz-target">$\displaystyle\int \sec x\tan x\,dx = \sec x + C$</td><td style="text-align:center">(10)</td><td style="text-align:left" class="quiz-target">$\displaystyle\int \csc x\cot x\,dx = -\csc x + C$</td></tr><tr><td style="text-align:center">(11)</td><td style="text-align:left" class="quiz-target">$\displaystyle\int \sec x\,dx = \ln|\sec x + \tan x| + C$</td><td style="text-align:center">(12)</td><td style="text-align:left" class="quiz-target">$\displaystyle\int \csc x\,dx = -\ln|\csc x + \cot x| + C = \ln\left|\tan\dfrac{x}{2}\right| + C$</td></tr><tr><td style="text-align:center">(13)</td><td style="text-align:left" class="quiz-target">$\displaystyle\int \dfrac{dx}{a^2 + x^2} = \dfrac{1}{a}\arctan\dfrac{x}{a} + C$</td><td style="text-align:center">(14)</td><td style="text-align:left" class="quiz-target">$\displaystyle\int \dfrac{dx}{a^2 - x^2} = \dfrac{1}{2a}\ln\left|\dfrac{a+x}{a-x}\right| + C$</td></tr><tr><td style="text-align:center">(15)</td><td style="text-align:left" class="quiz-target">$\displaystyle\int \dfrac{dx}{\sqrt{a^2 - x^2}} = \arcsin\dfrac{x}{a} + C\;(a&gt;0)$</td><td style="text-align:center">(16)</td><td style="text-align:left" class="quiz-target">$\displaystyle\int \dfrac{dx}{\sqrt{x^2 + a^2}} = \ln\!\bigl(x + \sqrt{x^2+a^2}\bigr) + C$</td></tr><tr><td style="text-align:center">(17)</td><td style="text-align:left" class="quiz-target">$\displaystyle\int \dfrac{dx}{\sqrt{x^2 - a^2}} = \ln\!\bigl|x + \sqrt{x^2-a^2}\bigr| + C$</td><td style="text-align:center">—</td><td style="text-align:left" class="quiz-target"><em>(注：$\int\frac{dx}{x^2-a^2} = \frac{1}{2a}\ln\left|\frac{x-a}{x+a}\right| + C$，与 (14) 只差 $+C$ 中绝对值内符号反转！)</em></td></tr></tbody></table></div>
+<div class="callout warn"><p><strong>防错细节</strong>：① 不定积分结果<strong>绝不能漏 $+C$</strong>（且分段函数必须确保在各区间连续可导，常数合并要对）；② 写 $\ln|x|$ 时<strong>别漏绝对值</strong>（$x$ 恒正时才能去）；③ 记住 (13) 前面有 $\dfrac{1}{a}$，(15) <strong>没有</strong> $\dfrac{1}{a}$！</p></div>
+<h3 id="sub-3-17">13.2 高频进阶原函数（15 式，全部已 SymPy 验算）</h3>
+<ul>
+<li>$\displaystyle\int \tan x\,dx = -\ln|\cos x| + C$；$\displaystyle\int \cot x\,dx = \ln|\sin x| + C$；</li>
+<li>$\displaystyle\int \tan^2 x\,dx = \tan x - x + C$；$\displaystyle\int \cot^2 x\,dx = -\cot x - x + C$；</li>
+<li>$\displaystyle\int \sec^3 x\,dx = \dfrac{1}{2}\bigl(\sec x\tan x + \ln|\sec x + \tan x|\bigr) + C$；</li>
+<li>$\displaystyle\int \csc^3 x\,dx = \dfrac{1}{2}\!\left(-\csc x\cot x + \ln\left|\tan\dfrac{x}{2}\right|\right) + C$；</li>
+<li>$\displaystyle\int \sqrt{a^2 - x^2}\,dx = \dfrac{x}{2}\sqrt{a^2 - x^2} + \dfrac{a^2}{2}\arcsin\dfrac{x}{a} + C$；</li>
+<li>$\displaystyle\int \sqrt{x^2 + a^2}\,dx = \dfrac{x}{2}\sqrt{x^2 + a^2} + \dfrac{a^2}{2}\ln\!\bigl(x + \sqrt{x^2+a^2}\bigr) + C$；</li>
+<li>$\displaystyle\int \sqrt{x^2 - a^2}\,dx = \dfrac{x}{2}\sqrt{x^2 - a^2} - \dfrac{a^2}{2}\ln\!\bigl|x + \sqrt{x^2-a^2}\bigr| + C$；</li>
+<li>$\displaystyle\int e^{ax}\sin bx\,dx = \dfrac{e^{ax}}{a^2 + b^2}\bigl(a\sin bx - b\cos bx\bigr) + C$；</li>
+<li>$\displaystyle\int e^{ax}\cos bx\,dx = \dfrac{e^{ax}}{a^2 + b^2}\bigl(a\cos bx + b\sin bx\bigr) + C$；</li>
+<li>$\displaystyle\int \ln x\,dx = x\ln x - x + C$；</li>
+<li>$\displaystyle\int \arcsin x\,dx = x\arcsin x + \sqrt{1 - x^2} + C$；</li>
+<li>$\displaystyle\int \arctan x\,dx = x\arctan x - \dfrac{1}{2}\ln(1 + x^2) + C$；</li>
+<li>$\displaystyle\int \dfrac{dx}{(x^2 + a^2)^{3/2}} = \dfrac{x}{a^2\sqrt{x^2 + a^2}} + C$（万有引力题秒杀！）。</li>
+</ul>
+<h3 id="sub-5-33">13.3 积分方法四大金刚速查</h3>
+<ol>
+<li><strong>凑微分（第一换元）常见模板</strong>：<ul><li>$f'(x)\,dx = df(x)$；$\dfrac{dx}{x} = d(\ln|x|)$；$\dfrac{dx}{\sqrt{x}} = 2\,d(\sqrt{x})$；$\dfrac{dx}{x^2} = -d\!\left(\dfrac{1}{x}\right)$；</li><li>$\dfrac{dx}{1+x^2} = d(\arctan x)$；$\dfrac{dx}{\sqrt{1-x^2}} = d(\arcsin x)$；</li><li>$\sin x\,dx = -d(\cos x)$；$\cos x\,dx = d(\sin x)$；$\sec^2 x\,dx = d(\tan x)$；$\sec x\tan x\,dx = d(\sec x)$。</li></ul></li>
+<li><strong>第二类换元（三角代换三件套）</strong>：<ul><li>含 $\sqrt{a^2 - x^2}$ $\implies$ 令 $x = a\sin t\;\bigl(t\in[-\frac{\pi}{2}, \frac{\pi}{2}]\bigr)$，开方得 $a\cos t \ge 0$；</li><li>含 $\sqrt{a^2 + x^2}$ $\implies$ 令 $x = a\tan t\;\bigl(t\in(-\frac{\pi}{2}, \frac{\pi}{2})\bigr)$，开方得 $a\sec t &gt; 0$；</li><li>含 $\sqrt{x^2 - a^2}$ $\implies$ 令 $x = a\sec t$（$x&gt;a$ 取 $(0, \frac{\pi}{2})$；$x&lt;-a$ 取 $(\frac{\pi}{2}, \pi)$，<strong>注意绝对值符号！</strong>）；</li><li><strong>万能代换</strong>（三角有理函数兜底）：令 $u = \tan\dfrac{x}{2}$，则 $\sin x = \dfrac{2u}{1+u^2},\; \cos x = \dfrac{1-u^2}{1+u^2},\; dx = \dfrac{2\,du}{1+u^2}$。</li></ul></li>
+<li><strong>分部积分选 $u$ 优先级</strong>（「<strong>反对幂指三</strong>」/「<strong>反对幂三指</strong>」）：反三角 $&gt;$ 对数 $&gt;$ 幂函数 $&gt;$ 三角/指数（靠前的留作 $u$ 求导，靠后的凑进 $dv$ 积分）。<ul><li>多项式 $\times$ ($e^{ax}/\sin/\cos$) 用<strong>表格法</strong>（左列一直求导到 $0$，右列一直积分，斜线相乘正负交替！）。</li></ul></li>
+<li><strong>定积分换元铁律</strong>：<strong>换元必换上下限</strong>（且确认新变量值域覆盖原区间，别漏微元导数 $\varphi'(t)$！）。</li>
+</ol>
+<h3 id="sub-7-48">13.4 定积分特殊公式速查（含已验算名式）</h3>
+<ul>
+<li><strong>奇偶性</strong>（区间对称 $[-a, a]$）：偶倍奇零；<strong>周期性</strong>：$\int_a^{a+T} f(x)\,dx = \int_0^T f(x)\,dx$。</li>
+<li><strong>区间再现</strong>：$\int_a^b f(x)\,dx = \int_a^b f(a+b-x)\,dx$；<ul><li>$\displaystyle\int_0^\pi x f(\sin x)\,dx = \frac{\pi}{2}\int_0^\pi f(\sin x)\,dx$；</li><li>$\displaystyle\int_0^{\pi/2} f(\sin x, \cos x)\,dx = \int_0^{\pi/2} f(\cos x, \sin x)\,dx$；</li><li>$\displaystyle\int_0^\pi f(\sin x)\,dx = 2\int_0^{\pi/2} f(\sin x)\,dx$；</li><li>$\displaystyle\int_{-a}^a f(x)\,dx = \int_0^a [f(x) + f(-x)]\,dx$（<strong>消去 $\frac{1}{1+e^x}$ 型神技</strong>：因为 $\frac{1}{1+e^x} + \frac{1}{1+e^{-x}} = 1$！）。</li></ul></li>
+<li><strong>Wallis 点火公式</strong>（见 §七）：$\int_0^{\pi/2}\sin^n x\,dx = \int_0^{\pi/2}\cos^n x\,dx$（偶尾乘 $\frac{\pi}{2}$，奇尾乘 $1$）；<ul><li>推论：$\int_0^\pi \sin^n x\,dx = 2I_n$；$\int_0^{2\pi}\sin^{2k} x\,dx = 4I_{2k}$；$\int_0^{2\pi}\sin^{2k+1} x\,dx = 0$。</li></ul></li>
+<li><strong>四大经典定积分数值（直接核对答案）</strong>：<ul><li>$\displaystyle\int_0^{\pi/2} \ln(\sin x)\,dx = \int_0^{\pi/2} \ln(\cos x)\,dx = -\frac{\pi}{2}\ln 2$；</li><li>$\displaystyle\int_0^{\pi/2} x\cot x\,dx = \frac{\pi}{2}\ln 2$；</li><li>$\displaystyle\int_0^{+\infty} \frac{dx}{1+x^4} = \int_0^{+\infty}\frac{x^2\,dx}{1+x^4} = \frac{\pi}{2\sqrt{2}}$（《武忠祥》p.131 例 4）；</li><li>$\displaystyle\int_{-\infty}^{+\infty} e^{-x^2}\,dx = \sqrt{\pi}$（即 $\int_0^{+\infty} e^{-x^2}\,dx = \frac{\sqrt{\pi}}{2}$）。</li></ul></li>
+</ul>
+<h3 id="sub-9-64">13.5 反常积分敛散判据（《武忠祥》p.127–128）</h3>
+<div class="table-wrap"><table><thead><tr><th style="text-align:left">类型</th><th style="text-align:left">标准比较尺</th><th style="text-align:center">收敛条件</th><th style="text-align:center">发散条件</th></tr></thead><tbody><tr><td style="text-align:left"><strong>无穷区间</strong></td><td style="text-align:left" class="quiz-target">$\displaystyle\int_a^{+\infty}\dfrac{dx}{x^p}\;(a&gt;0)$</td><td style="text-align:center" class="quiz-target">$p &gt; 1$</td><td style="text-align:center" class="quiz-target">$p \le 1$</td></tr><tr><td style="text-align:left"><strong>瑕积分（有限端）</strong></td><td style="text-align:left" class="quiz-target">$\displaystyle\int_a^b\dfrac{dx}{(x-a)^p}$</td><td style="text-align:center" class="quiz-target">$p &lt; 1$</td><td style="text-align:center" class="quiz-target">$p \ge 1$</td></tr><tr><td style="text-align:left"><strong>对数混合（无穷端）</strong></td><td style="text-align:left" class="quiz-target">$\displaystyle\int_e^{+\infty}\dfrac{dx}{x^p \ln^q x}$</td><td style="text-align:center" class="quiz-target">$p &gt; 1$（任意 $q$）；或 $p=1,\; q &gt; 1$</td><td style="text-align:center">其余</td></tr><tr><td style="text-align:left"><strong>对数混合（$0^+$ 瑕点）</strong></td><td style="text-align:left" class="quiz-target">$\displaystyle\int_0^{1/e}\dfrac{dx}{x^p |\ln x|^q}$</td><td style="text-align:center" class="quiz-target">$p &lt; 1$（任意 $q$）；或 $p=1,\; q &gt; 1$</td><td style="text-align:center">其余</td></tr></tbody></table></div>
+<div class="callout warn"><p><strong>铁律</strong>：区间含<strong>多个</strong>瑕点或双向无穷 $(-\infty, +\infty)$ 时，必须<strong>拆开逐段判敛</strong>，<strong>全部收敛</strong>整体才收敛；遇到 $x\to \frac{\pi}{2}$ 的 $1-\sin x$ 别当 1 阶，令 $t=\frac{\pi}{2}-x$ 变 $1-\cos t \sim \frac{1}{2}t^2$（<strong>2 阶</strong>）！</p></div></section>
+      <section class="sec-card" id="sec-14" data-part="part2"><h2><span>十四、常用必背不等式与中值定理辅助函数</span></h2><h3 id="sub-0-1">14.1 八组高频放缩不等式</h3>
+<ol>
+<li><strong>三角 / 反三角</strong>：<ul><li>$0 &lt; x &lt; \dfrac{\pi}{2}$：$\sin x &lt; x &lt; \tan x$；</li><li>$0 \le x \le \dfrac{\pi}{2}$：$\dfrac{2}{\pi}x \le \sin x \le x$（<strong>Jordan 不等式</strong>，放缩 $\int_0^{\pi/2} e^{-n\sin x}\,dx$ 利器！）；</li><li>一切实数 $x$：$|\sin x| \le |x|$；$1 - \dfrac{x^2}{2} \le \cos x \le 1$；</li><li>$0 \le x \le 1$：$\arctan x \le x \le \arcsin x$（对 $x&gt;0$ 恒有 $\arctan x &lt; x$）。</li></ul></li>
+<li><strong>指数 / 对数</strong>：<ul><li>一切实数 $x$：$e^x \ge 1 + x$（仅 $x=0$ 取等）；</li><li>$x &gt; -1$：$\dfrac{x}{1+x} \le \ln(1+x) \le x$（连乘取对数夹逼王牌！）；</li><li>$x &gt; 0$：$\ln x \le x - 1$（即 $1 - \frac{1}{x} \le \ln x \le x - 1$）。</li></ul></li>
+<li><strong>绝对值三角不等式</strong>：$\bigl|\,|a| - |b|\,\bigr| \le |a \pm b| \le |a| + |b|$；</li>
+<li><strong>均值不等式（$a_i &gt; 0$）</strong>：$\dfrac{n}{\sum 1/a_i} \le \sqrt[n]{a_1\cdots a_n} \le \dfrac{a_1+\cdots+a_n}{n} \le \sqrt{\dfrac{a_1^2+\cdots+a_n^2}{n}}$；</li>
+<li><strong>柯西-施瓦茨不等式（积分形式）</strong>：$\left(\displaystyle\int_a^b f(x)g(x)\,dx\right)^2 \le \displaystyle\int_a^b f^2(x)\,dx \cdot \int_a^b g^2(x)\,dx$。</li>
+</ol>
+<h3 id="sub-2-16">14.2 罗尔定理辅助函数构造速查（逆向积分法）</h3>
+<div class="table-wrap"><table><thead><tr><th style="text-align:left">待证结论（含 $\xi$）</th><th style="text-align:left">构造函数 $F(x)$</th></tr></thead><tbody><tr><td style="text-align:left">$f'(\xi) + k f(\xi) = 0$</td><td style="text-align:left" class="quiz-target">$F(x) = f(x) e^{kx}$</td></tr><tr><td style="text-align:left">$f'(\xi) + g(\xi) f(\xi) = 0$</td><td style="text-align:left" class="quiz-target">$F(x) = f(x) e^{\int g(x)\,dx}$</td></tr><tr><td style="text-align:left">$x f'(\xi) + n f(\xi) = 0$</td><td style="text-align:left" class="quiz-target">$F(x) = x^n f(x)$</td></tr><tr><td style="text-align:left">$f'(\xi) g(\xi) + f(\xi) g'(\xi) = 0$</td><td style="text-align:left" class="quiz-target">$F(x) = f(x) g(x)$</td></tr><tr><td style="text-align:left">$f'(\xi) g(\xi) - f(\xi) g'(\xi) = 0$</td><td style="text-align:left" class="quiz-target">$F(x) = \dfrac{f(x)}{g(x)}$（注意 $g\ne 0$！）</td></tr><tr><td style="text-align:left">$f'(\xi) + \dfrac{f(\xi)}{g(\xi)}g'(\xi) = 0$（对数化）</td><td style="text-align:left" class="quiz-target">取 $\ln F = \ln|f| + \ln|g| \implies F(x) = f(x)g(x)$</td></tr></tbody></table></div></section>
+      <section class="sec-card" id="sec-15" data-part="part2"><h2><span>十五、常微分方程通解与特解必背总表（数二法定范围）</span></h2><div class="table-wrap"><table><thead><tr><th style="text-align:left">方程类型</th><th style="text-align:left">标准形式</th><th style="text-align:left">求解公式 / 核心步骤</th></tr></thead><tbody><tr><td style="text-align:left"><strong>可分离变量</strong></td><td style="text-align:left" class="quiz-target">$\dfrac{dy}{dx} = f(x)g(y)$</td><td style="text-align:left" class="quiz-target">先查常值解 $g(y)=0$，再 $\displaystyle\int\frac{dy}{g(y)} = \int f(x)\,dx + C$</td></tr><tr><td style="text-align:left"><strong>齐次方程</strong></td><td style="text-align:left" class="quiz-target">$\dfrac{dy}{dx} = \varphi\!\left(\dfrac{y}{x}\right)$</td><td style="text-align:left" class="quiz-target">令 $u = \dfrac{y}{x} \implies y'=u+xu'$，化为可分离变量</td></tr><tr><td style="text-align:left"><strong>一阶线性</strong></td><td style="text-align:left" class="quiz-target">$y' + P(x)y = Q(x)$</td><td style="text-align:left" class="quiz-target">$y = e^{-\int P(x)\,dx}\!\left[\displaystyle\int Q(x)e^{\int P(x)\,dx}\,dx + C\right]$（<strong>别漏最外层负号！</strong>）</td></tr><tr><td style="text-align:left"><strong>可降阶 ①</strong></td><td style="text-align:left" class="quiz-target">$y^{(n)} = f(x)$</td><td style="text-align:left" class="quiz-target">连续积分 $n$ 次</td></tr><tr><td style="text-align:left"><strong>可降阶 ②</strong></td><td style="text-align:left" class="quiz-target">$y'' = f(x, y')$（<strong>缺 $y$</strong>）</td><td style="text-align:left" class="quiz-target">令 $p = y' \implies y'' = p'(x)$</td></tr><tr><td style="text-align:left"><strong>可降阶 ③</strong></td><td style="text-align:left" class="quiz-target">$y'' = f(y, y')$（<strong>缺 $x$</strong>）</td><td style="text-align:left" class="quiz-target">令 $p = y' \implies y'' = p\dfrac{dp}{dy}$</td></tr><tr><td style="text-align:left"><strong>二阶常系数齐次</strong></td><td style="text-align:left" class="quiz-target">$y'' + py' + qy = 0$</td><td style="text-align:left" class="quiz-target">特征方程 $r^2+pr+q=0$：<br>① 两不等实根 $r_1\ne r_2$：$C_1 e^{r_1 x} + C_2 e^{r_2 x}$<br>② 二重实根 $r_1=r_2=r$：$(C_1 + C_2 x)e^{rx}$<br>③ 共轭复根 $\alpha\pm i\beta$：$e^{\alpha x}(C_1\cos\beta x + C_2\sin\beta x)$</td></tr><tr><td style="text-align:left"><strong>非齐次特解 I</strong></td><td style="text-align:left" class="quiz-target">$P_m(x)e^{\lambda x}$</td><td style="text-align:left" class="quiz-target">设 $y^* = x^k Q_m(x)e^{\lambda x}$，$k$ 为 $\lambda$ 作特征根的重数（$0, 1, 2$）</td></tr><tr><td style="text-align:left"><strong>非齐次特解 II</strong></td><td style="text-align:left" class="quiz-target">$e^{\alpha x}\bigl[P_l(x)\cos\beta x + Q_n(x)\sin\beta x\bigr]$</td><td style="text-align:left" class="quiz-target">设 $y^* = x^k e^{\alpha x}\bigl[R_m(x)\cos\beta x + S_m(x)\sin\beta x\bigr]$，$m=\max(l,n)$，$k$ 为 $\alpha\pm i\beta$ 作特征根重数（$0, 1$）</td></tr></tbody></table></div>
+<div class="callout danger"><p><strong>叠加原理</strong>：若 $y_1^*, y_2^*$ 分别是 $f_1(x), f_2(x)$ 的特解，则 $y_1^*+y_2^*$ 是 $f_1+f_2$ 的特解；两非齐次解之差是对应齐次方程的解；<strong>反求微分方程</strong>时，记住有几个独立常数就代表至少几阶。<br><strong>红线</strong>：数二<strong>不考</strong>伯努利方程、全微分方程、欧拉方程、差分方程（遇到可变量代换化为上表方程的常规题按提示换元即可）。</p></div></section>
+      <section class="sec-card" id="sec-16" data-part="part2"><h2><span>十六、三角与反三角恒等式补全（配合 §七）</span></h2><ul>
+<li><strong>倍角与三倍角</strong>：<div class="math-block quiz-target">$$\sin 2x = 2\sin x\cos x,\qquad \cos 2x = \cos^2 x - \sin^2 x = 2\cos^2 x - 1 = 1 - 2\sin^2 x,\qquad \tan 2x = \frac{2\tan x}{1 - \tan^2 x}$$</div><div class="math-block quiz-target">$$\sin 3x = 3\sin x - 4\sin^3 x,\qquad \cos 3x = 4\cos^3 x - 3\cos x$$</div></li>
+<li><strong>积化和差</strong>（遇到 $\int\sin mx\cos nx\,dx$ 必用！）：<div class="math-block quiz-target">$$\sin\alpha\cos\beta = \frac{1}{2}[\sin(\alpha+\beta)+\sin(\alpha-\beta)]$$</div><div class="math-block quiz-target">$$\cos\alpha\cos\beta = \frac{1}{2}[\cos(\alpha+\beta)+\cos(\alpha-\beta)],\qquad \sin\alpha\sin\beta = -\frac{1}{2}[\cos(\alpha+\beta)-\cos(\alpha-\beta)]$$</div></li>
+<li><strong>反三角三大恒等式（极限、渐近线、积分高频）</strong>：<div class="math-block quiz-target">$$\arcsin x + \arccos x = \frac{\pi}{2}\;(|x|\le 1),\qquad \arctan x + \operatorname{arccot} x = \frac{\pi}{2}\;(x\in\mathbb{R})$$</div><div class="math-block quiz-target">$$\arctan x + \arctan\frac{1}{x} = \begin{cases} \dfrac{\pi}{2}, &amp; x &gt; 0 \\ -\dfrac{\pi}{2}, &amp; x &lt; 0 \end{cases} \qquad\text{（《武忠祥》p.79 例 5 斜渐近线秒杀！）}$$</div></li>
+<li><strong>平方关系</strong>：$\sin^2 x + \cos^2 x = 1$；$1 + \tan^2 x = \sec^2 x$；$1 + \cot^2 x = \csc^2 x$。</li>
+<li><strong>诱导口诀</strong>：「奇变偶不变，符号看象限」（看 $\frac{k\pi}{2}\pm\alpha$ 中 $k$ 的奇偶，符号以原函数在 $\alpha$ 为锐角时所在象限为准）。</li>
+</ul></section>
+      <section class="sec-card" id="sec-17" data-part="part2"><h2><span>十七、附赠：线性代数考前易忘核心公式口袋卡（约 30 分）</span></h2><div class="callout info"><p>详版见 <code>kaoyan-math2</code> 技能参考卡，这里仅摘<strong>考前 3 天最易忘、一忘丢 5 分</strong>的公式：</p></div>
+<ol>
+<li><strong>行列式</strong>：<ul><li>$|kA| = k^n |A|$（$n$ 阶！）；$|A^*| = |A|^{n-1}$；$|A^{-1}| = |A|^{-1}$；$|AB| = |A||B|$；</li><li><strong>范德蒙德</strong>：$V_n = \prod\limits_{1\le j&lt;i\le n}(x_i - x_j)$（<strong>大下标减小下标！</strong>）；</li><li><strong>反分块</strong>：$\begin{vmatrix} O &amp; A \\ B &amp; C \end{vmatrix} = (-1)^{mn}|A||B|$（$A$ 为 $m$ 阶，$B$ 为 $n$ 阶）。</li></ul></li>
+<li><strong>伴随矩阵 $A^*$</strong>：<ul><li>$AA^* = A^*A = |A|E$；$(kA)^* = k^{n-1}A^*$；$(A^*)^* = |A|^{n-2}A\;(n\ge 2)$；$(AB)^* = B^*A^*$；$(A^*)^{-1}=(A^{-1})^*=\frac{1}{|A|}A$；</li><li><strong>秩三分法</strong>：$r(A^*) = \begin{cases} n, &amp; r(A)=n \\ 1, &amp; r(A)=n-1 \\ 0, &amp; r(A)\le n-2 \end{cases}$；特征值：若 $|A|\ne 0$，则 $A^*$ 对应 $\dfrac{|A|}{\lambda}$。</li></ul></li>
+<li><strong>秩不等式</strong>：<ul><li>$r(A) = r(A^T) = r(AA^T) = r(A^TA)$；$r(AB)\le\min(r(A),r(B))$；</li><li><strong>Sylvester</strong>：$r(A_{m\times n} B_{n\times s}) \ge r(A) + r(B) - n$；特别地 $AB = O \implies r(A) + r(B) \le n$；</li><li>$A_{m\times n}$ 齐次解基础解系个数 $= n - r(A)$（<strong>看列数 $n$，别看行数 $m$！</strong>）。</li></ul></li>
+<li><strong>特征值与相似 / 合同</strong>：<ul><li>$\sum\lambda_i = \mathrm{tr}(A)$；$\prod\lambda_i = |A|$；$f(A)$ 特征值为 $f(\lambda)$；</li><li><strong>可相似对角化充要</strong>：每个 $k$ 重特征值满足 $n - r(\lambda_i E - A) = k$；</li><li><strong>实对称矩阵</strong>：特征值全实、不同特征值特征向量天然正交、<strong>必可正交相似对角化</strong>（<strong>只对重根正交化，最后全部单位化！</strong>）；</li><li><strong>三大关系</strong>（实对称下）：相似 $\implies$ 合同 $\implies$ 等价（相似保迹/行列式/特征值/秩；合同保正负惯性指数/秩/正定性；等价只保同型与秩）。</li></ul></li>
+<li><strong>正定与半正定（经典陷阱！）</strong>：<ul><li><strong>正定</strong> $\iff$ 所有特征值 $&gt;0$ $\iff$ <strong>各阶顺序主子式全 $&gt;0$</strong> $\iff$ $p=n$ $\iff$ 存在可逆阵 $C$ 使 $A=C^T C$；</li><li><strong>半正定</strong> $\iff$ 所有特征值 $\ge 0$ $\iff$ <strong>全部 $2^n-1$ 个各阶主子式全 $\ge 0$</strong>（<strong>光看顺序主子式 $\ge 0$ 是错的！</strong> 反例：$\operatorname{diag}(0, -1)$）。</li><li><strong>红线</strong>：数二<strong>不考</strong>向量空间、基变换与过渡矩阵。</li></ul></li>
+</ol></section>
+
+      <div class="part-banner" data-banner="part408">408 篇：全科性能公式与必背常数总库（§十八 ～ §二十二 · 周六晚专攻）</div>
+      <section class="sec-card" id="sec-18" data-part="part408"><h2><span>十八、数据结构（DS）必背公式、性质与复杂度全景（45 分）</span></h2><h3 id="sub-0-1">18.1 算法复杂度梯队与常用求和公式</h3>
+<ul>
+<li><strong>常见时间复杂度增长速度（从快到慢）</strong>：<div class="math-block quiz-target">$$O(1) &lt; O(\log_2 n) &lt; O(\sqrt{n}) &lt; O(n) &lt; O(n\log_2 n) &lt; O(n^2) &lt; O(n^3) &lt; O(2^n) &lt; O(n!) &lt; O(n^n)$$</div></li>
+<li><strong>常用循环求和</strong>：$\sum_{i=1}^n i = \dfrac{n(n+1)}{2}$；$\sum_{i=1}^n i^2 = \dfrac{n(n+1)(2n+1)}{6}$；$\sum_{i=0}^n 2^i = 2^{n+1}-1$；$\sum_{k=1}^{\log_2 n} 2^k = 2n-2$（如等比外循环 <code>i*=2</code>、内循环 <code>j&lt;i</code> 仍是 <strong>$O(n)$</strong>，不是 $O(n\log n)$！）。</li>
+<li><strong>高频递推复杂度</strong>：$T(n)=T(n-1)+O(1)\to O(n)$；$T(n)=T(n/2)+O(1)\to O(\log n)$；$T(n)=2T(n/2)+O(n)\to O(n\log n)$；$T(n)=2T(n/2)+O(1)\to O(n)$；$T(n)=T(n-1)+O(n)\to O(n^2)$。</li>
+<li><strong>空间复杂度</strong>：递归算法别忘算<strong>系统调用栈深度</strong>（如二叉树先/中/后序递归空间 $O(h)$，快排最好 $O(\log n)$、最坏 $O(n)$）。</li>
+</ul>
+<h3 id="sub-2-9">18.2 线性表、栈、队列、压缩矩阵与 KMP</h3>
+<div class="table-wrap"><table><thead><tr><th style="text-align:left">模块</th><th style="text-align:left">核心公式 / 规则</th><th style="text-align:left">易错提醒</th></tr></thead><tbody><tr><td style="text-align:left"><strong>顺序表插删平均移动</strong></td><td style="text-align:left" class="quiz-target">插入：$\dfrac{n}{2}$；删除：$\dfrac{n-1}{2}$</td><td style="text-align:left" class="quiz-target">插入有 $n+1$ 个合法位置，删除有 $n$ 个</td></tr><tr><td style="text-align:left"><strong>循环队列（容量 $M$）</strong></td><td style="text-align:left" class="quiz-target">牺牲 1 单元：空 <code>rear==front</code>，满 <code>(rear+1)%M==front</code>，长 <code>(rear-front+M)%M</code>（最多存 $M-1$ 个）；增设 <code>size</code>：空 <code>size==0</code>，满 <code>size==M</code>；增设 <code>tag</code>：入队置 1，出队置 0，空 <code>front==rear &amp;&amp; tag==0</code>，满 <code>front==rear &amp;&amp; tag==1</code></td><td style="text-align:left"><strong>注意题干是否说 <code>rear</code> 指向队尾元素还是下一空位！</strong></td></tr><tr><td style="text-align:left"><strong>卡特兰数 $C_n$</strong></td><td style="text-align:left" class="quiz-target">$C_n = \dfrac{1}{n+1}\binom{2n}{n}$；前 6 项：<strong>1, 2, 5, 14, 42, 132</strong></td><td style="text-align:left" class="quiz-target">适用：$n$ 元素合法出栈序列数、$n$ 结点不同二叉树形态数、$n$ 对括号合法匹配数、凸 $(n+2)$ 边形三角剖分数</td></tr><tr><td style="text-align:left"><strong>对称矩阵压缩</strong>（$n$ 阶，<strong>1-based $(i,j)\to$ 0-based $k$</strong>，1-based 数组则 $+1$）</td><td style="text-align:left" class="quiz-target">下三角行优先（$i\ge j$）：$k = \dfrac{i(i-1)}{2}+j-1$<br>上三角列优先（$i\le j$）：$k = \dfrac{j(j-1)}{2}+i-1$<br>下三角列优先（$i\ge j$）：$k = \dfrac{(2n-j+2)(j-1)}{2}+(i-j)$<br>上三角行优先（$i\le j$）：$k = \dfrac{(2n-i+2)(i-1)}{2}+(j-i)$</td><td style="text-align:left" class="quiz-target">总存 $\dfrac{n(n+1)}{2}$ 项；<strong>考场必代 $(1,1),(2,1),(2,2)$ 三点验算！</strong></td></tr><tr><td style="text-align:left"><strong>三角矩阵压缩</strong></td><td style="text-align:left" class="quiz-target">与对称矩阵相同，末尾多存 <strong>1</strong> 个常量 $c$（总存 $\dfrac{n(n+1)}{2}+1$ 项）</td><td style="text-align:left">访问另一三角区直接返回末尾常量</td></tr><tr><td style="text-align:left"><strong>三对角矩阵（行优先）</strong></td><td style="text-align:left" class="quiz-target">1-based $(i,j)\to$ 0-based $k = 2i + j - 3$；反解 $i = \lfloor(k+1)/3\rfloor + 1,\; j = k - 2i + 3$</td><td style="text-align:left" class="quiz-target">总存 $3n - 2$ 项（首尾行 2 项，中间行 3 项）</td></tr><tr><td style="text-align:left"><strong>KMP <code>next</code> 与 <code>nextval</code></strong></td><td style="text-align:left" class="quiz-target"><strong>408 默认 1-based</strong>：<code>next[1]=0, next[2]=1</code>，<code>next[j]</code> = <code>p[1..j-1]</code> 最长相等真前后缀长度 $+1$；若 <code>p[j]==p[next[j]]</code> 则 <code>nextval[j]=nextval[next[j]]</code>，否则 <code>nextval[j]=next[j]</code></td><td style="text-align:left">若题干明示 0-based，全体减 1（<code>next[0]=-1, next[1]=0</code>）</td></tr></tbody></table></div>
+<h3 id="sub-4-21">18.3 树、二叉树、哈夫曼树与并查集</h3>
+<div class="table-wrap"><table><thead><tr><th style="text-align:left">模块</th><th style="text-align:left">核心公式 / 性质</th><th style="text-align:left">易错提醒</th></tr></thead><tbody><tr><td style="text-align:left"><strong>通用树 / $k$ 叉树守恒</strong></td><td style="text-align:left" class="quiz-target">边数 $e = n - 1 = \sum i\cdot n_i$；结点数 $n = \sum n_i = 1 + \sum i\cdot n_i$</td><td style="text-align:left" class="quiz-target">森林 $c$ 棵树：$e = n - c$</td></tr><tr><td style="text-align:left"><strong>二叉树度守恒</strong></td><td style="text-align:left" class="quiz-target">非空二叉树：<strong>$n_0 = n_2 + 1$</strong>；分支数 $n - 1 = n_1 + 2n_2$</td><td style="text-align:left" class="quiz-target">叶结点数 $n_0$ 与 $n_1$ <strong>无关</strong>！</td></tr><tr><td style="text-align:left"><strong>完全二叉树（根第 1 层）</strong></td><td style="text-align:left" class="quiz-target">高度 $h = \lfloor\log_2 n\rfloor + 1 = \lceil\log_2(n+1)\rceil$；1-based 编号 $i$：双亲 $\lfloor i/2\rfloor$、左子 $2i$、右子 $2i+1$；最后分支结点 $\lfloor n/2\rfloor$；$n$ 偶 $\implies n_1=1$，$n$ 奇 $\implies n_1=0$；叶数 $\lceil n/2\rceil$</td><td style="text-align:left" class="quiz-target">若题干定义空树高 $-1$、单结点高 $0$，则整体 $-1$</td></tr><tr><td style="text-align:left"><strong>空指针 / 线索数</strong></td><td style="text-align:left" class="quiz-target">二叉链表（$n$ 结点）：<strong>$n+1$</strong> 个空指针（$n-1$ 个非空）；<strong>三叉链表：$n+2$</strong> 个空指针</td><td style="text-align:left">树转二叉树：<strong>左孩子右兄弟</strong>；先序(树)=先序(二)，后序(树)=<strong>中序</strong>(二)</td></tr><tr><td style="text-align:left"><strong>满 $k$ 叉树</strong></td><td style="text-align:left" class="quiz-target">第 $i$ 层有 $k^{i-1}$ 个结点；高 $h$ 总结点 $\dfrac{k^h - 1}{k - 1}$</td><td style="text-align:left" class="quiz-target">二叉树第 $i$ 层至多 $2^{i-1}$，总至多 $2^h-1$</td></tr><tr><td style="text-align:left"><strong>正则 $k$ 叉树</strong>（每结点度为 0 或 $k$）</td><td style="text-align:left" class="quiz-target">叶结点数 $n_0 = (k-1)n_k + 1$</td><td style="text-align:left" class="quiz-target">哈夫曼树满足正则 $k$ 叉！</td></tr><tr><td style="text-align:left"><strong>哈夫曼树与 $WPL$</strong></td><td style="text-align:left" class="quiz-target">$n$ 个叶结点共 <strong>$2n-1$</strong> 个结点，无度为 1 结点；$WPL = \sum w_i l_i = \sum(\text{所有非叶结点权值})$</td><td style="text-align:left" class="quiz-target">$k$ 叉最佳归并树：若 $u = (r-1)\bmod(k-1) \ne 0$，补 <strong>$(k-1)-u$</strong> 个权 0 虚段，先并虚段与最小实段！</td></tr><tr><td style="text-align:left"><strong>并查集</strong></td><td style="text-align:left" class="quiz-target">双亲数组表示（根存负的树大小/负高度）；仅按秩合并 $O(\log n)$；路径压缩+按秩合并单次近 $O(\alpha(n))$</td><td style="text-align:left">树形反演常考</td></tr></tbody></table></div>
+<h3 id="sub-6-34">18.4 图论极值公式与算法复杂度大表（$n=|V|,\; e=|E|$）</h3>
+<ul>
+<li><strong>握手定理</strong>：无向图 $\sum \deg(v) = 2e$；有向图 $\sum \text{in}(v) = \sum \text{out}(v) = e$。</li>
+<li><strong>极值边数（简单图）</strong>：<ul><li>无向完全图：$\dfrac{n(n-1)}{2}$；无向连通最少：$n-1$；<strong>任何情况必连通的最少边数：$\dfrac{(n-1)(n-2)}{2} + 1$</strong>；</li><li>有向完全图：$n(n-1)$；强连通有向图最少：<strong>$n$</strong>（形成一个单环）；</li><li>邻接矩阵 $A^k$ 中元素 $A^k[i][j]$ = 从 $i$ 到 $j$ <strong>长度恰为 $k$ 的路径条数</strong>。</li></ul></li>
+</ul>
+<div class="table-wrap"><table><thead><tr><th style="text-align:left">算法 / 存储</th><th style="text-align:center">邻接矩阵</th><th style="text-align:center">邻接表</th><th style="text-align:left">适用条件 / 核心公式</th></tr></thead><tbody><tr><td style="text-align:left"><strong>存储空间</strong></td><td style="text-align:center" class="quiz-target">$O(n^2)$</td><td style="text-align:center" class="quiz-target">无向 $O(n+2e)$ / 有向 $O(n+e)$</td><td style="text-align:left">稀疏图用邻接表；十字链表（有向）、邻接多重表（无向）</td></tr><tr><td style="text-align:left"><strong>BFS / DFS</strong></td><td style="text-align:center" class="quiz-target">$O(n^2)$</td><td style="text-align:center" class="quiz-target">$O(n+e)$</td><td style="text-align:left">单源无权最短路用 BFS；拓扑/判环/强连通相关用 DFS</td></tr><tr><td style="text-align:left"><strong>Prim（MST）</strong></td><td style="text-align:center" class="quiz-target"><strong>$O(n^2)$</strong></td><td style="text-align:center" class="quiz-target">$O((n+e)\log n)$</td><td style="text-align:left" class="quiz-target">适合<strong>稠密图</strong>；与边数 $e$ 无关</td></tr><tr><td style="text-align:left"><strong>Kruskal（MST）</strong></td><td style="text-align:center">—</td><td style="text-align:center" class="quiz-target"><strong>$O(e\log e)$</strong></td><td style="text-align:left">适合<strong>稀疏图</strong>；按边权升序 + 并查集判环</td></tr><tr><td style="text-align:left"><strong>Dijkstra（单源最短路）</strong></td><td style="text-align:center" class="quiz-target"><strong>$O(n^2)$</strong></td><td style="text-align:center" class="quiz-target">$O((n+e)\log n)$</td><td style="text-align:left"><strong>不允许负权边！</strong>（贪心选最小 <code>dist</code>）</td></tr><tr><td style="text-align:left"><strong>Floyd（多源最短路）</strong></td><td style="text-align:center" class="quiz-target"><strong>$O(n^3)$</strong></td><td style="text-align:center">—</td><td style="text-align:left" class="quiz-target">允许负权边，<strong>不允许负权回路！</strong> 空间 $O(n^2)$</td></tr><tr><td style="text-align:left"><strong>拓扑排序（AOV）</strong></td><td style="text-align:center" class="quiz-target">$O(n^2)$</td><td style="text-align:center" class="quiz-target">$O(n+e)$</td><td style="text-align:left">判 DAG 环；拓扑序列唯一需留意每步唯一入度 0 顶点</td></tr><tr><td style="text-align:left"><strong>关键路径（AOE）</strong></td><td style="text-align:center" class="quiz-target">$O(n^2)$</td><td style="text-align:center" class="quiz-target">$O(n+e)$</td><td style="text-align:left" class="quiz-target">$ve$ 顺拓扑取 <strong>max</strong>；$vl$ 逆拓扑取 <strong>min</strong>；活动 $e(k)=ve(i)$，$l(k)=vl(j)-w(i,j)$，<strong>余量 $d=l-e=0$ 为关键活动</strong></td></tr></tbody></table></div>
+<h3 id="sub-9-53">18.5 查找公式与平衡树 / B 树 / 散列表参数</h3>
+<div class="table-wrap"><table><thead><tr><th style="text-align:left">结构 / 算法</th><th style="text-align:left">核心公式 / 性能指标</th><th style="text-align:left">易错提醒</th></tr></thead><tbody><tr><td style="text-align:left"><strong>顺序查找 ASL</strong></td><td style="text-align:left" class="quiz-target">成功：$\dfrac{n+1}{2}$；失败（无序）：$n$（有哨兵 $n+1$）；失败（有序判定树）：$\dfrac{n}{2} + \dfrac{n}{n+1}$</td><td style="text-align:left">看清是否算哨兵比较</td></tr><tr><td style="text-align:left"><strong>折半查找</strong></td><td style="text-align:left" class="quiz-target">成功 $ASL \approx \log_2(n+1)-1$；最多比较 $\lceil\log_2(n+1)\rceil$（即判定树高 $h$）；失败结点数 <strong>$n+1$</strong></td><td style="text-align:left" class="quiz-target"><code>mid=⌊(low+high)/2⌋</code> 时任意结点：<strong>右子树结点数 $-$ 左子树结点数 $\in\{0,1\}$！</strong></td></tr><tr><td style="text-align:left"><strong>分块查找</strong></td><td style="text-align:left" class="quiz-target">块长 $s$，块数 $b = \lceil n/s\rceil$；均用顺序查时 $ASL = \dfrac{b+1}{2}+\dfrac{s+1}{2}$；<strong>最优 $s=\sqrt{n} \implies ASL_{\min}=\sqrt{n}+1$</strong></td><td style="text-align:left" class="quiz-target">块间折半 + 块内顺序：$ASL \approx \log_2(b+1)-1 + \dfrac{s+1}{2}$</td></tr><tr><td style="text-align:left"><strong>AVL 平衡树</strong></td><td style="text-align:left" class="quiz-target">平衡因子 $\in\{-1,0,1\}$；高 $h$ 最少结点 $N_0=0, N_1=1, N_2=2, N_h = N_{h-1}+N_{h-2}+1$（<strong>0, 1, 2, 4, 7, 12, 20, 33</strong>）</td><td style="text-align:left">删除后再插同一关键字树形<strong>不一定</strong>还原</td></tr><tr><td style="text-align:left"><strong>红黑树</strong></td><td style="text-align:left" class="quiz-target">根黑、叶（NULL）黑、不红红、黑高相同；内部结点 $n \ge 2^{bh}-1$；<strong>树高 $h \le 2\log_2(n+1)$</strong></td><td style="text-align:left">插入至多 <strong>2</strong> 次旋转，删除至多 <strong>3</strong> 次旋转</td></tr><tr><td style="text-align:left"><strong>$m$ 阶 B 树</strong></td><td style="text-align:left" class="quiz-target">根关键字 $[1, m-1]$；非根非叶关键字 $[\lceil m/2\rceil-1, m-1]$；子树 $[\lceil m/2\rceil, m]$；失败叶数 <strong>$n+1$</strong><br>高度：<strong>$\lceil\log_m(n+1)\rceil \le h \le \lfloor\log_{\lceil m/2\rceil}\frac{n+1}{2}\rfloor + 1$</strong></td><td style="text-align:left">B+ 树支持范围/顺序查，叶节点链成有序链表；非叶存索引冗余</td></tr><tr><td style="text-align:left"><strong>散列表（Hash）</strong></td><td style="text-align:left" class="quiz-target"><strong>装填因子 $\alpha = \dfrac{n}{m}$</strong>（$n$ 填入记录数，$m$ 表长）；除留余数 $H(k)=k\bmod p$（$p\le m$ 取最大质数）</td><td style="text-align:left" class="quiz-target"><strong><code>ASL_fail</code> 分母是 $p$，绝不是表长 $m$！</strong> 线性探测空单元算 1 次比较</td></tr></tbody></table></div>
+<h3 id="sub-11-65">18.6 九大内部排序 ＋ 外部排序性能终极表</h3>
+<div class="callout tip"><p><strong>稳定性口诀：「快些选一堆」不稳定</strong>（快速、希尔、简单选择、堆排序不稳定；其余稳定！）</p></div>
+<div class="table-wrap"><table><thead><tr><th style="text-align:left">算法</th><th style="text-align:center">最好</th><th style="text-align:center">平均</th><th style="text-align:center">最坏</th><th style="text-align:center">空间</th><th style="text-align:center">稳定</th><th style="text-align:left">关键特性 / 与初始序列无关项</th></tr></thead><tbody><tr><td style="text-align:left"><strong>直接插入</strong></td><td style="text-align:center" class="quiz-target">$O(n)$</td><td style="text-align:center" class="quiz-target">$O(n^2)$</td><td style="text-align:center" class="quiz-target">$O(n^2)$</td><td style="text-align:center" class="quiz-target">$O(1)$</td><td style="text-align:center">✅</td><td style="text-align:left" class="quiz-target">趟数（$n-1$）无关；<strong>不保证</strong>每趟定 1 个最终位</td></tr><tr><td style="text-align:left"><strong>折半插入</strong></td><td style="text-align:center" class="quiz-target">$O(n\log n)$</td><td style="text-align:center" class="quiz-target">$O(n^2)$</td><td style="text-align:center" class="quiz-target">$O(n^2)$</td><td style="text-align:center" class="quiz-target">$O(1)$</td><td style="text-align:center">✅</td><td style="text-align:left" class="quiz-target"><strong>比较次数与初始序列无关</strong>；移动仍 $O(n^2)$</td></tr><tr><td style="text-align:left"><strong>希尔排序</strong></td><td style="text-align:center">—</td><td style="text-align:center" class="quiz-target">$O(n^{1.3})$</td><td style="text-align:center" class="quiz-target">$O(n^2)$</td><td style="text-align:center" class="quiz-target">$O(1)$</td><td style="text-align:center">❌</td><td style="text-align:left">仅顺序存储；末趟增量必为 1</td></tr><tr><td style="text-align:left"><strong>冒泡排序</strong></td><td style="text-align:center" class="quiz-target">$O(n)$</td><td style="text-align:center" class="quiz-target">$O(n^2)$</td><td style="text-align:center" class="quiz-target">$O(n^2)$</td><td style="text-align:center" class="quiz-target">$O(1)$</td><td style="text-align:center">✅</td><td style="text-align:left"><strong>每趟确定 1 个全局极值最终位</strong></td></tr><tr><td style="text-align:left"><strong>简单选择</strong></td><td style="text-align:center" class="quiz-target">$O(n^2)$</td><td style="text-align:center" class="quiz-target">$O(n^2)$</td><td style="text-align:center" class="quiz-target">$O(n^2)$</td><td style="text-align:center" class="quiz-target">$O(1)$</td><td style="text-align:center">❌</td><td style="text-align:left" class="quiz-target"><strong>比较次数恒 $\frac{n(n-1)}{2}$ 无关</strong>；移动最少 $O(n)$；每趟定 1 位</td></tr><tr><td style="text-align:left"><strong>快速排序</strong></td><td style="text-align:center" class="quiz-target">$O(n\log n)$</td><td style="text-align:center" class="quiz-target">$O(n\log n)$</td><td style="text-align:center" class="quiz-target">$O(n^2)$</td><td style="text-align:center" class="quiz-target">$O(\log n)\sim O(n)$</td><td style="text-align:center">❌</td><td style="text-align:left">有序最坏；<strong>每趟确定枢轴最终位</strong>；平均比较最少</td></tr><tr><td style="text-align:left"><strong>堆排序</strong></td><td style="text-align:center" class="quiz-target">$O(n\log n)$</td><td style="text-align:center" class="quiz-target">$O(n\log n)$</td><td style="text-align:center" class="quiz-target">$O(n\log n)$</td><td style="text-align:center" class="quiz-target">$O(1)$</td><td style="text-align:center">❌</td><td style="text-align:left" class="quiz-target"><strong>批量建堆 $O(n)$，逐插建堆 $O(n\log n)$</strong>；时间无关；每趟定 1 位</td></tr><tr><td style="text-align:left"><strong>二路归并</strong></td><td style="text-align:center" class="quiz-target">$O(n\log n)$</td><td style="text-align:center" class="quiz-target">$O(n\log n)$</td><td style="text-align:center" class="quiz-target">$O(n\log n)$</td><td style="text-align:center" class="quiz-target">$O(n)$</td><td style="text-align:center">✅</td><td style="text-align:left" class="quiz-target">趟数 $\lceil\log_2 n\rceil$、时间与初始序列无关</td></tr><tr><td style="text-align:left"><strong>基数排序</strong></td><td style="text-align:center" class="quiz-target">$O(d(n+r))$</td><td style="text-align:center" class="quiz-target">$O(d(n+r))$</td><td style="text-align:center" class="quiz-target">$O(d(n+r))$</td><td style="text-align:center" class="quiz-target">$O(r)$</td><td style="text-align:center">✅</td><td style="text-align:left" class="quiz-target">非比较；$d$ 趟收集分配，时间与初始序列无关；适合链表</td></tr></tbody></table></div>
+<ul>
+<li><strong>外部排序全部公式</strong>（共 $n$ 块数据，初始归并段数 $r$，做 $k$ 路平衡归并）：<ul><li><strong>归并趟数</strong>：$S = \lceil\log_k r\rceil$；</li><li><strong>总读写磁盘块数（I/O 次数）</strong>：初始生成 $2n$ ＋ 归并 $2nS$ ＝ <strong>$2n(1 + S)$</strong>；</li><li><strong>败者树</strong>：单次选出最小值比较 <strong>$\lceil\log_2 k\rceil$</strong> 次（与 $r$ 无关，仅与归并路数 $k$ 有关！）；</li><li><strong>置换-选择排序</strong>：内存工作区容量 $M$ 时，生成的初始归并段<strong>平均长度 $= 2M$</strong>；</li><li><strong>最佳归并树（哈夫曼 $k$ 叉）</strong>：归并阶段 I/O 总次数 $= 2\times WPL$（<strong>补虚段公式同 §18.3！</strong>）。</li></ul></li>
+</ul></section>
+      <section class="sec-card" id="sec-19" data-part="part408"><h2><span>十九、计算机组成原理（CO）全部性能公式与硬件位域（45 分）</span></h2><h3 id="sub-0-1">19.1 CPU 性能指标与系统加速比全公式（《王道 2027》p.11–13）</h3>
+<div class="table-wrap"><table><thead><tr><th style="text-align:left">性能指标</th><th style="text-align:left">核心公式</th><th style="text-align:left">考场注意</th></tr></thead><tbody><tr><td style="text-align:left"><strong>时钟周期与主频</strong></td><td style="text-align:left" class="quiz-target">$\tau = \dfrac{1}{f}$（$f$ 为主频 Hz）</td><td style="text-align:left"><code>1/MHz = 1μs</code>，<code>1/GHz = 1ns</code></td></tr><tr><td style="text-align:left"><strong>加权平均 CPI</strong></td><td style="text-align:left" class="quiz-target">$\overline{\text{CPI}} = \sum\limits_i (\text{CPI}_i \times p_i)$</td><td style="text-align:left" class="quiz-target">$p_i$ 为该类指令执行<strong>占比</strong>（不是指令种类占比！）</td></tr><tr><td style="text-align:left"><strong>CPU 执行时间（铁律）</strong></td><td style="text-align:left" class="quiz-target">$T_{\text{exe}} = N \times \text{CPI} \times \tau = \dfrac{N \times \text{CPI}}{f} = \dfrac{\text{总时钟周期数}}{f}$</td><td style="text-align:left" class="quiz-target">$N$ 为<strong>执行</strong>指令条数（IC），非代码静态行数</td></tr><tr><td style="text-align:left"><strong>IPS（每秒指令数）</strong></td><td style="text-align:left" class="quiz-target">$\text{IPS} = \dfrac{f}{\overline{\text{CPI}}} = \dfrac{N}{T_{\text{exe}}}$</td><td style="text-align:left">单位：条/秒</td></tr><tr><td style="text-align:left"><strong>MIPS（百万指令/秒）</strong></td><td style="text-align:left" class="quiz-target">$\text{MIPS} = \dfrac{N}{T_{\text{exe}}\times 10^6} = \dfrac{f}{\overline{\text{CPI}}\times 10^6}$</td><td style="text-align:left">不同 ISA 机器不可仅凭 MIPS 对比快慢！</td></tr><tr><td style="text-align:left"><strong>FLOPS（浮点次/秒）</strong></td><td style="text-align:left" class="quiz-target">词头严格按 $10^3$：M($10^6$)、G($10^9$)、T($10^{12}$)、P($10^{15}$)、E($10^{18}$)、Z($10^{21}$)</td><td style="text-align:left" class="quiz-target">注意与存储容量 $2^{10}$ 区分！</td></tr><tr><td style="text-align:left"><strong>相对性能 / 快多少倍</strong></td><td style="text-align:left" class="quiz-target">$M_1$ 比 $M_2$ 快 $k$ 倍 $\iff \dfrac{\text{性能}_1}{\text{性能}_2} = \dfrac{T_2}{T_1} = k$</td><td style="text-align:left">吞吐量越高越好，响应时间越短越好</td></tr><tr><td style="text-align:left"><strong>Amdahl 定律（加速比）</strong></td><td style="text-align:left" class="quiz-target">$S = \dfrac{T_{\text{旧}}}{T_{\text{新}}} = \dfrac{1}{(1 - f) + \dfrac{f}{k}}$</td><td style="text-align:left" class="quiz-target">$f$ = 被加速部分占<strong>原总时间</strong>比例，$k$ = 该部分加速倍数；极限 <strong>$S_{\max} = \dfrac{1}{1-f}$</strong></td></tr></tbody></table></div>
+<h3 id="sub-2-14">19.2 定点数编码范围与四大条件标志位</h3>
+<div class="table-wrap"><table><thead><tr><th style="text-align:left">$n$ 位编码</th><th style="text-align:center">真值范围</th><th style="text-align:center">0 的表示</th><th style="text-align:left">特别注意</th></tr></thead><tbody><tr><td style="text-align:left"><strong>无符号数</strong></td><td style="text-align:center" class="quiz-target">$[0,\; 2^n - 1]$</td><td style="text-align:center">唯一（全 0）</td><td style="text-align:left">8 位 <code>0~255</code>；32 位 <code>0~2^32-1</code></td></tr><tr><td style="text-align:left"><strong>原码（定点整）</strong></td><td style="text-align:center" class="quiz-target">$[-(2^{n-1}-1),\; 2^{n-1}-1]$</td><td style="text-align:center">2 种（<code>+0/-0</code>）</td><td style="text-align:left" class="quiz-target">定点小数：$[-(1-2^{-(n-1)}),\; 1-2^{-(n-1)}]$</td></tr><tr><td style="text-align:left"><strong>反码（定点整）</strong></td><td style="text-align:center" class="quiz-target">$[-(2^{n-1}-1),\; 2^{n-1}-1]$</td><td style="text-align:center">2 种（<code>+0/-0</code>）</td><td style="text-align:left">—</td></tr><tr><td style="text-align:left"><strong>补码（定点整）</strong></td><td style="text-align:center" class="quiz-target">$[-2^{n-1},\; 2^{n-1}-1]$</td><td style="text-align:center">唯一（全 0）</td><td style="text-align:left">8 位 <code>-128=80H</code>；32 位 <code>-2^31=80000000H</code>；<strong><code>idiv</code> 异常：除 0 与 <code>-2^31 / -1</code>！</strong></td></tr><tr><td style="text-align:left"><strong>移码（偏置 $2^{n-1}$）</strong></td><td style="text-align:center" class="quiz-target">$[-2^{n-1},\; 2^{n-1}-1]$</td><td style="text-align:center">唯一（<code>100...0</code>）</td><td style="text-align:left" class="quiz-target">补码<strong>符号位取反</strong>即移码；可直接按无符号比较大小！（IEEE 754 偏置为 $2^{n-1}-1$）</td></tr></tbody></table></div>
+<ul>
+<li><strong>四大条件标志位（ALU 硬件生成式）</strong>：<ul><li>$ZF = 1 \iff$ 结果全 0；$SF = F_{n-1}$（结果最高位，仅对有符号有意义）；</li><li><strong>溢出 $OF$（有符号）</strong>：$OF = C_n \oplus C_{n-1}$（最高位进位 $\oplus$ 次高位进位；等价于“同号相加变异号”）；</li><li><strong>进/借位 $CF$（无符号）</strong>：<strong>$CF = C_{\text{out}} \oplus \text{Sub}$</strong>（<strong>王道 2027 勘误重灾区！</strong> 减法 <code>Sub=1</code> 时 $C_{\text{out}}=1 \implies CF=0$ 无借位；$C_{\text{out}}=0 \implies CF=1$ 有借位！）。</li></ul></li>
+<li><strong>C 语言类型转换铁律</strong>：① 等长 <code>signed↔unsigned</code> <strong>位模式不变</strong>，仅改变解释；② 短→长：无符号零扩展、有符号<strong>符号扩展</strong>；③ 长→短：直接截断丢高位；④ <code>int</code>(32b) 转 <code>float</code>(尾数 24b 有效) <strong>可能丢精度</strong>，转 <code>double</code>(53b) 绝不丢精度。</li>
+</ul>
+<h3 id="sub-5-30">19.3 IEEE 754 浮点数位域与极限范围</h3>
+<div class="table-wrap"><table><thead><tr><th style="text-align:left">精度</th><th style="text-align:center">布局（总位宽）</th><th style="text-align:center">偏置值 Bias</th><th style="text-align:center">规格化 $E$ 范围</th><th style="text-align:left">规格化真值公式</th></tr></thead><tbody><tr><td style="text-align:left"><strong>float（单精度）</strong></td><td style="text-align:center">1S + 8E + 23M（32 位）</td><td style="text-align:center"><strong>127</strong></td><td style="text-align:center" class="quiz-target">$1\sim 254$（阶码 $-126\sim 127$）</td><td style="text-align:left" class="quiz-target">$(-1)^S \times (1.M)_2 \times 2^{E - 127}$</td></tr><tr><td style="text-align:left"><strong>double（双精度）</strong></td><td style="text-align:center">1S + 11E + 52M（64 位）</td><td style="text-align:center"><strong>1023</strong></td><td style="text-align:center" class="quiz-target">$1\sim 2046$（阶码 $-1022\sim 1023$）</td><td style="text-align:left" class="quiz-target">$(-1)^S \times (1.M)_2 \times 2^{E - 1023}$</td></tr></tbody></table></div>
+<ul>
+<li><strong>5 类编码状态</strong>（以 <code>float</code> 为例，<code>double</code> 相应换 2047 与 1022）：<ul><li>$1\le E\le 254$：规格化数；最大正数 <strong>$(2 - 2^{-23})\times 2^{127}$</strong>，最小正规格化数 <strong>$2^{-126}$</strong>；</li><li>$E=0,\; M\ne 0$：<strong>非规格化数</strong> $(-1)^S\times (0.M)_2\times 2^{\mathbf{-126}}$（<strong>注意指数是 $-126$ 不是 $-127$！</strong>），最小正非规格化数 <strong>$2^{-149}$</strong>（<code>double</code> 为 $2^{-1074}$）；</li><li>$E=0,\; M=0$：$\pm 0$；$E=255,\; M=0$：$\pm\infty$；$E=255,\; M\ne 0$：$\text{NaN}$。</li></ul></li>
+<li><strong>浮点加减 5 步</strong>：对阶（<strong>小阶向大阶看齐</strong>，尾数右移）→ 尾数加减 → 规格化（左规阶码减，右规阶码加）→ 舍入（0 舍 1 入 / 就近偶数）→ <strong>溢出判阶码</strong>（上溢异常，下溢置 0）。</li>
+</ul>
+<h3 id="sub-8-43">19.4 存储系统全部性能公式（芯片 / DRAM / 多体 / Cache / 磁盘）</h3>
+<div class="table-wrap"><table><thead><tr><th style="text-align:left">模块</th><th style="text-align:left">核心公式</th><th style="text-align:left">易错提醒</th></tr></thead><tbody><tr><td style="text-align:left"><strong>芯片扩展片数</strong></td><td style="text-align:left" class="quiz-target">总片数 $= \dfrac{\text{总容量(位)}}{\text{单片容量(位)}} = \underbrace{\dfrac{\text{总字数}}{\text{单片字数}}}_{\text{字扩展}} \times \underbrace{\dfrac{\text{总位宽}}{\text{单片位宽}}}_{\text{位扩展}}$</td><td style="text-align:left" class="quiz-target">位扩展共用地址/片选；字扩展用高位地址译码产生 $\overline{\text{CS}}$</td></tr><tr><td style="text-align:left"><strong>DRAM 引脚与刷新</strong></td><td style="text-align:left" class="quiz-target">地址引脚复用：$\text{行} + \text{列} = n \implies$ 复用引脚 $\max(\text{行},\text{列}) = \lceil n/2\rceil$；<br>刷新开销 $= \dfrac{\text{刷新行数}\times\text{单次刷新周期}}{\text{刷新间隔(常 2ms)}}$</td><td style="text-align:left">刷新以<strong>行</strong>为单位，仅占刷新期间访存带宽（集中/分散/异步三方式）</td></tr><tr><td style="text-align:left"><strong>多体低位交叉</strong></td><td style="text-align:left" class="quiz-target">模块数 <strong>$m \ge \dfrac{T}{\tau}$</strong>（$T$ 存取周期，$\tau$ 总线传送周期）；<br>连续读 $k$ 个字总时间：<strong>$t = T + (k - 1)\tau$</strong>；带宽 $= \dfrac{k\cdot w}{T+(k-1)\tau}$</td><td style="text-align:left" class="quiz-target">稳态最大带宽 $\to w/\tau$；若 $k$ 很大且 $m &lt; T/\tau$ 需分段加等待</td></tr><tr><td style="text-align:left"><strong>Cache 地址切分</strong></td><td style="text-align:left" class="quiz-target">块内偏移 $b = \log_2 B$；行数 $C = \dfrac{\text{Cache 数据区}}{B}$；$r$ 路组相联组数 $Q = \dfrac{C}{r}$；组号 $s = \log_2 Q$；<strong>$\text{Tag} = \text{PA 位宽} - s - b$</strong></td><td style="text-align:left" class="quiz-target">直接映射 $r=1$；全相联 $s=0$；<strong>组号/行号一律从 0 计（王道勘误！）</strong></td></tr><tr><td style="text-align:left"><strong>Cache 总容量</strong></td><td style="text-align:left" class="quiz-target">每行 $= \text{数据块}(8B\text{ 位}) + 1\text{V} + \text{Tag} + [1\text{D（仅写回法）}] + [\lceil\log_2 r\rceil\text{ LRU}]$</td><td style="text-align:left"><strong>写回法配写分配；全写法配非写分配！</strong></td></tr><tr><td style="text-align:left"><strong>平均访存时间 AMAT</strong></td><td style="text-align:left" class="quiz-target">命中率 $h = \dfrac{N_{\text{hit}}}{N_{\text{hit}}+N_{\text{miss}}}$；<br>① 先查 Cache 未中再读主存：$t_{\text{avg}} = h t_c + (1-h)(t_c + t_m) = t_c + (1-h)t_m$<br>② 若题给“未命中总访存时间 $T_m$”（含查 Cache）：$t_{\text{avg}} = h t_c + (1-h)T_m$</td><td style="text-align:left" class="quiz-target">多级 Cache：$\text{AMAT} = t_1 + m_1\bigl(t_2 + m_2\cdot P_2\bigr)$</td></tr><tr><td style="text-align:left"><strong>带 Cache 缺失 CPI</strong></td><td style="text-align:left" class="quiz-target">$\text{CPI}_{\text{实际}} = \text{CPI}_{\text{理想}} + \text{每指令平均访存次数}\times \text{MissRate}\times \text{MissPenalty}$</td><td style="text-align:left">取指 I-Cache 与数据 D-Cache 缺失<strong>分别算再相加！</strong></td></tr><tr><td style="text-align:left"><strong>磁盘存取与传输率</strong></td><td style="text-align:left" class="quiz-target">格式化容量 $= \text{柱面}\times\text{磁头}\times\text{扇区}\times\text{扇区字节}$；<br>存取时间 <strong>$T_{\text{disk}} = T_s(\text{寻道}) + T_r(\text{平均半圈 } \frac{30}{\text{RPM}}) + T_t(\text{传输})$</strong>；<br>传输率 $R = \text{RPS}\times\text{每道字节}$，传输 $b$ 字节 $T_t = \dfrac{b}{R}$</td><td style="text-align:left" class="quiz-target">$\text{RPS} = \text{RPM}/60$；随机读 $N$ 个扇区必把 <strong>$T_s+T_r$ 乘 $N$！</strong></td></tr></tbody></table></div>
+<h3 id="sub-10-56">19.5 指令系统、微程序控存与流水线性能公式</h3>
+<ul>
+<li><strong>扩展操作码</strong>：本级留出 $R$ 个编码作扩展前缀，若下级地址码占 $w$ 位，则下级最多可扩展 <strong>$R \times 2^w$</strong> 条指令。</li>
+<li><strong>相对寻址有效地址</strong>：$EA = \text{PC}_{\text{下条指令}} + \text{SEXT}(\text{offset})\times \text{步长}$（取指后 PC 已自增！）。</li>
+<li><strong>控存 CM 容量</strong>：$\text{容量} = \text{微指令条数} \times \text{微指令字长}$；分段直接编码中若某组有 $m$ 个互斥微命令，需 <strong>$\lceil\log_2(m+1)\rceil$</strong> 位（留 1 个编码表示“不发操作”！）。</li>
+<li><strong>理想 $k$ 段流水线（执行 $n$ 条指令，段周期 $\Delta t = \max(\text{各段耗时}) + \text{锁存器延迟}$）</strong>：<ul><li>总执行时间：$T = (k + n - 1)\Delta t$；</li><li>吞吐率：$TP = \dfrac{n}{(k + n - 1)\Delta t} \xrightarrow{n\to\infty} \dfrac{1}{\Delta t}$；</li><li>加速比：$S = \dfrac{n k \Delta t}{(k + n - 1)\Delta t} = \dfrac{kn}{k + n - 1} \xrightarrow{n\to\infty} k$（非等段耗时分子应改用 $n\sum_{i=1}^k t_i$！）；</li><li>效率：$E = \dfrac{\text{有效时空面积}}{\text{总时空面积}} = \dfrac{n}{k + n - 1} = \dfrac{S}{k}$。</li></ul></li>
+<li><strong>非理想流水线（含冒险停顿）</strong>：<ul><li>$T_{\text{实际}} = (k + n - 1 + \text{总气泡数})\Delta t$；实际 $\text{CPI} = 1 + \dfrac{\text{总气泡数}}{n}$；</li><li><strong>408 口径气泡数</strong>：有转发时 ALU→ALU <strong>0 拍</strong>、<strong>Load-Use 1 拍</strong>；<strong><code>BEQ</code> 在 MEM 修改 PC</strong>，硬件阻塞 <strong>3 拍</strong>（<code>2023·Q19</code>）；无条件 <code>J</code> / <code>JR</code> <strong>2 拍</strong>。</li></ul></li>
+</ul>
+<h3 id="sub-12-70">19.6 总线带宽与 I/O 方式 CPU 开销公式</h3>
+<ul>
+<li><strong>总线带宽（最大数据传输率）</strong>：<div class="math-block quiz-target">$$B = f_{\text{bus}} \times \text{每时钟周期传送次数} \times \frac{\text{数据总线位宽(bit)}}{8}$$</div> （注：突发 Burst 传输连续传送 $k$ 拍数据时，仅首拍付地址/握手开销，其余各拍连续送数。）</li>
+<li><strong>三种 I/O 方式 CPU 时间占比</strong>（设备数据传输率 $R_{\text{dev}}$ B/s，CPU 主频 $f_{\text{CPU}}$ Hz）：<ul><li><strong>定时查询</strong>：$\dfrac{\text{每秒查询次数} \times \text{单次查询周期数}}{f_{\text{CPU}}}$（注意每秒查询次数 $\ge R_{\text{dev}}/\text{缓冲字长}$！）；</li><li><strong>程序中断</strong>：$\dfrac{(R_{\text{dev}} / \text{每次中断字节数}) \times (\text{中断响应+服务周期数})}{f_{\text{CPU}}}$；</li><li><strong>DMA</strong>：$\dfrac{(R_{\text{dev}} / \text{每次 DMA 块字节数}) \times (\text{预处理+后处理周期数})}{f_{\text{CPU}}}$（数据传送期仅周期挪用总线，一般不计入 CPU 中断开销；若问总线占用率则另加挪用周期）。</li></ul></li>
+</ul></section>
+      <section class="sec-card" id="sec-20" data-part="part408"><h2><span>二十、操作系统（OS）全部性能公式与必背规则常数（35 分）</span></h2><h3 id="sub-0-1">20.1 CPU 调度性能公式</h3>
+<div class="table-wrap"><table><thead><tr><th style="text-align:left">指标</th><th style="text-align:left">公式</th><th style="text-align:left">易错提醒</th></tr></thead><tbody><tr><td style="text-align:left"><strong>周转时间</strong></td><td style="text-align:left" class="quiz-target">$T = t_{\text{完成}} - t_{\text{到达}}$</td><td style="text-align:left" class="quiz-target">平均周转 $\bar{T} = \frac{1}{n}\sum T_i$</td></tr><tr><td style="text-align:left"><strong>带权周转时间</strong></td><td style="text-align:left" class="quiz-target">$W = \dfrac{T}{T_{\text{服务(运行)}}}$</td><td style="text-align:left" class="quiz-target">恒 $\ge 1$；平均 $\bar{W} = \frac{1}{n}\sum W_i$</td></tr><tr><td style="text-align:left"><strong>等待时间</strong></td><td style="text-align:left" class="quiz-target">$T_{\text{wait}} = T - T_{\text{服务}}$</td><td style="text-align:left">单处理器无 I/O 时成立</td></tr><tr><td style="text-align:left"><strong>高响应比（HRRN）</strong></td><td style="text-align:left" class="quiz-target">$R = \dfrac{\text{等待时间} + \text{要求服务时间}}{\text{要求服务时间}} = 1 + \dfrac{\text{等待}}{\text{服务}}$</td><td style="text-align:left">非抢占；每次调度前必须按当前时刻重算！</td></tr><tr><td style="text-align:left"><strong>CPU 利用率 / 吞吐量</strong></td><td style="text-align:left" class="quiz-target">$U = \dfrac{T_{\text{忙}}}{T_{\text{总}}}$；吞吐量 $= \dfrac{\text{完成作业数}}{T_{\text{总}}}$</td><td style="text-align:left" class="quiz-target"><strong>多道程序粗估</strong>：$n$ 道进程各等待 I/O 概率 $p \implies U = 1 - p^n$</td></tr></tbody></table></div>
+<h3 id="sub-2-11">20.2 死锁预防最少资源数 &amp; 银行家算法 &amp; PV 模板</h3>
+<ul>
+<li><strong>防死锁最少资源数</strong>：$n$ 个进程竞争同类资源，各进程最大需求分别为 $m_1, \dots, m_n$，<strong>一定不发生死锁</strong>的最少资源数：<div class="math-block quiz-target">$$R_{\min} = \sum_{i=1}^n (m_i - 1) + 1$$</div> （若需求全为 $m$，则 $R_{\min} = n(m-1) + 1$；<em>逆向问最多几个进程不死锁</em>：$n_{\max} = \left\lfloor\dfrac{R - 1}{m - 1}\right\rfloor$。）</li>
+<li><strong>银行家算法</strong>：$\text{Need}[i] = \text{Max}[i] - \text{Allocation}[i]$；试分配检查 ① $\text{Req}\le \text{Need}$，② $\text{Req}\le \text{Available}$，③ 安全性算法存在安全序列 $\implies$ 安全（<strong>安全必无死锁；不安全未必立即死锁</strong>）。</li>
+<li><strong>PV 死锁铁律</strong>：<strong>先 <code>P(同步资源)</code>，后 <code>P(互斥锁 mutex)</code></strong>！生产者-消费者：<code>empty=n, full=0, mutex=1</code>；公平读者-写者：<code>rw=1, mutex=1, w=1, count=0</code>；前驱图每条边 $A\to B$ 设 <code>s=0</code>（A 尾 <code>V</code>，B 首 <code>P</code>）。</li>
+</ul>
+<h3 id="sub-4-19">20.3 分页地址切分与 TLB / 缺页有效访问时间（EAT）</h3>
+<ul>
+<li><strong>单级分页计算</strong>：页大小 $L$（字节），逻辑地址 $A$ $\implies$ 页号 $P = \lfloor A / L\rfloor$，页内偏移 $W = A \bmod L$；物理地址 $= \text{页框号}\times L + W$。</li>
+<li><strong>多级页表切分四步 SOP（防 2010 Q46 重演！）</strong>：<ol><li>页内偏移位数 $b = \log_2 L$；</li><li>单页容纳页表项数 $K = \dfrac{L}{\text{PTE 字节数}}$，每级页号占 $\log_2 K$ 位；</li><li>顶级页表项数须 $\le K$（顶级页表不超过 1 页），确定层数 $k$；</li><li>页表项物理地址 $= \text{该级页表基址} + \text{索引}\times \text{PTE 字节数}$（<strong>切勿漏乘 PTE 字节数！</strong>）。</li></ol></li>
+<li><strong>有效访问时间 EAT</strong>（内存存取时间 $t_m$，TLB 时间 $t_{\text{TLB}}$，TLB 命中率 $h$，$k$ 级页表）：<div class="math-block quiz-target">$$\text{EAT} = h(t_{\text{TLB}} + t_m) + (1 - h)\bigl(t_{\text{TLB}} + (k + 1)t_m\bigr) = t_{\text{TLB}} + t_m + (1 - h)k t_m$$</div><ul><li><strong>无 TLB</strong>：$\text{EAT} = (k + 1)t_m$（查 $k$ 级页表 + 访目标数据 1 次）；</li><li><strong>有 TLB（串行：先查 TLB，未中再查页表）</strong>：</li><li><strong>有 TLB（并行：同时启动 TLB 与第 1 级页表）</strong>：$\text{EAT} = h(t_{\text{TLB}} + t_m) + (1 - h)(k + 1)t_m$（<em>严格按题干给的是“同时查找”还是“先查快表”！</em>）；</li><li><strong>含缺页率 $p$</strong>：$\text{EAT} = (1 - p)\cdot T_{\text{内存访问}} + p\cdot T_{\text{缺页处理}}$（$T_{\text{缺页}}$ 往往含写回脏页概率）。</li></ul></li>
+<li><strong>页面置换</strong>：缺页率 $= \dfrac{\text{缺页次数}}{\text{总访页次数}}$（<strong>题干说“初始已调入内存”绝不算缺页！</strong>）；改进型 CLOCK 优先级 <strong>$(0,0) &gt; (0,1) &gt; (1,0) &gt; (1,1)$</strong>（第 1 轮找 $(0,0)$ 不改位 → 第 2 轮找 $(0,1)$ 并把扫过页 $A\leftarrow 0$ → 第 3/4 轮重复）；<strong>Belady 异常仅 FIFO 可能发生</strong>。</li>
+<li><strong>VIPT 判定</strong>：<code>Cache 组号位 + 块内偏移位 &lt;= 页内偏移位</code> $\implies$ 可与 TLB 并行索引 Cache！</li>
+</ul>
+<h3 id="sub-6-36">20.4 文件系统容量、位示图与访盘次数</h3>
+<ul>
+<li><strong>UNIX inode 混合索引</strong>：每盘块存地址项数 $K = \dfrac{B}{\text{块指针字节}}$，最大文件字节数：<div class="math-block quiz-target">$$S_{\max} = \bigl(N_{\text{直接}} + N_1\cdot K + N_2\cdot K^2 + N_3\cdot K^3\bigr)\times B$$</div><ul><li>已知 inode 已在内存，随机读某一块所需访盘次数：直接 <strong>1 次</strong>、一级间址 <strong>2 次</strong>、二级 <strong>3 次</strong>、三级 <strong>4 次</strong>（inode 在外存再 $+1$！）。</li></ul></li>
+<li><strong>空闲空间管理 · 位示图（每字 $w$ 位）</strong>：<ul><li><strong>0-based</strong>（字号 $i\ge 0$，位号 $j\ge 0$，盘块号 $b\ge 0$）：$b = iw + j$；反解 $i = \lfloor b/w\rfloor,\; j = b\bmod w$；</li><li><strong>1-based</strong>（字号 $i\ge 1$，位号 $j\ge 1$，盘块号 $b\ge 1$）：$b = (i-1)w + j$；反解 $i = \lfloor(b-1)/w\rfloor + 1,\; j = (b-1)\bmod w + 1$。</li></ul></li>
+<li><strong>FAT 表</strong>：常驻内存 $\implies$ 沿链找下一簇号 <strong>0 次访盘</strong>；表总大小 $= \text{总簇数}\times \text{表项字节}$。</li>
+</ul>
+<h3 id="sub-8-46">20.5 I/O 缓冲（单/双缓冲）与磁盘调度（已 <code>py -3.11</code> 仿真验证！）</h3>
+<p>设从磁盘读 1 块入缓冲耗时 $T$，缓冲送用户工作区耗时 $M$，CPU 处理 1 块耗时 $C$（1 块磁盘设备 + 1 个用户工作区），处理 $N$ 块总时间：</p>
+<div class="table-wrap"><table><thead><tr><th style="text-align:left">缓冲策略</th><th style="text-align:center">处理 $N$ 块总时间（精确闭式）</th><th style="text-align:center">每块稳态平均耗时</th><th style="text-align:left">考场防坑</th></tr></thead><tbody><tr><td style="text-align:left"><strong>单缓冲</strong></td><td style="text-align:center" class="quiz-target">$(N - 1)\bigl(\max(C, T) + M\bigr) + (T + M + C)$</td><td style="text-align:center" class="quiz-target"><strong>$\max(C, T) + M$</strong></td><td style="text-align:left" class="quiz-target">等价于 $N(\max(C,T)+M)+\min(C,T)$</td></tr><tr><td style="text-align:left"><strong>双缓冲</strong></td><td style="text-align:center" class="quiz-target">$(N - 1)\max(C + M,\; T) + (T + M + C)$</td><td style="text-align:center" class="quiz-target"><strong>$\max(C + M,\; T)$</strong></td><td style="text-align:left" class="quiz-target">若题目忽略 $M$ 才简写为 $\max(C, T)$；<strong>拿不准就画 3 块时间轴！</strong></td></tr></tbody></table></div>
+<ul>
+<li><strong>磁盘调度算法</strong>：<code>FCFS</code>、<code>SSTF</code>（最近优先，可能饥饿）、<strong><code>SCAN</code>（电梯，撞端点 <code>0</code> 或 <code>Max</code> 才折返）vs <code>LOOK</code>（到最远请求即折返）</strong>、<code>C-SCAN</code> / <code>C-LOOK</code>（单向服务，回程空跑是否计入寻道总长按题干定义！）；平均寻道长度 $= \dfrac{\text{总移动磁道数}}{\text{请求数}}$。</li>
+</ul>
+<h3 id="sub-12-57">20.6 OS 必背易混结论 4 连击</h3>
+<ul>
+<li><strong>断点保存</strong>：Fault（缺页/除 0）保存<strong>当前指令 PC</strong>（重执）；Trap（系统调用/断点）与外中断保存<strong>下条指令 PC</strong>；</li>
+<li><strong>进程上下文切换不变寄存器</strong>：<strong><code>IDTR</code>（中断向量表基址寄存器）</strong>全系统共享不变；必换 PC/PSW/GPRs/SP/<code>CR3</code>(PTBR)；</li>
+<li><strong>重定位</strong>：静态靠装入软件一次性修改；<strong>动态重定位必须靠硬件（重定位寄存器 + 地址变换加法器）</strong>（王道 2027 勘误！）；</li>
+<li><strong>MLFQ（多级反馈队列）</strong>：王道 2027 最新口径各队内部均用 <strong>RR</strong>（考场优先以题干说明为准）。</li>
+</ul></section>
+      <section class="sec-card" id="sec-21" data-part="part408"><h2><span>二十一、计算机网络（CN）全部性能公式、字段单位与协议端口（25 分）</span></h2><h3 id="sub-0-1">21.1 网络时延、吞吐与三种交换方式总时延（《王道 2027》p.7–8）</h3>
+<ul>
+<li><strong>速率 vs 存储红线</strong>：网络速率/带宽与频率严格按 <strong>$10^3$</strong>（<code>1 kb/s = 10^3 b/s</code>, <code>1 Mb/s = 10^6 b/s</code>）；存储/文件/内存多按 <strong>$2^{10}$</strong>（题干有括号注明以题干为准！）。</li>
+<li><strong>四大时延</strong>：<ul><li>发送（传输）时延：$d_{\text{trans}} = \dfrac{L(\text{bit})}{R(\text{bit/s})}$；</li><li>传播时延：$d_{\text{prop}} = \dfrac{D(\text{m})}{v(\text{m/s})}$（光纤 $2\times 10^8$，铜缆 $2.3\times 10^8$，无线 $3\times 10^8\text{ m/s}$）；</li><li>处理时延、排队时延；</li><li><strong>时延带宽积</strong> $= d_{\text{prop}} \times R$（链路“管道”可容纳的总比特数）；</li><li><strong>RTT（往返时延）</strong>：<strong>不含数据分组本身的发送时延</strong>（$RTT = 2 d_{\text{prop}} + t_{\text{处理}}$）。</li></ul></li>
+<li><strong>三种交换总时延对比</strong>（总报文 $M$ bit，切成 $k=M/L$ 个分组，首部 $h$ bit，经 <strong>$m$ 段链路</strong>即 $m-1$ 个交换节点，每段速率 $R$，忽略处理排队）：<div class="math-block quiz-target">$$L_{\text{opt}} = \sqrt{\frac{Mh}{m - 1}} \qquad\text{（}m - 1\text{ 为中间转发节点数）}$$</div><ul><li><strong>电路交换</strong>：$t_{\text{建链}} + \dfrac{M}{R} + m\cdot d_{\text{prop}}$；</li><li><strong>报文交换</strong>：$m\cdot\dfrac{M + h}{R} + m\cdot d_{\text{prop}}$；</li><li><strong>分组交换（流水！）</strong>：$(k + m - 1)\dfrac{L + h}{R} + m\cdot d_{\text{prop}}$；</li><li><strong>最优分组载荷长度</strong>（使分组交换总时延最小，SymPy 已验算）：</li></ul></li>
+</ul>
+<h3 id="sub-2-17">21.2 物理层双极限与编码速率</h3>
+<div class="table-wrap"><table><thead><tr><th style="text-align:left">公式</th><th style="text-align:left">适用场景</th><th style="text-align:left">易错提醒</th></tr></thead><tbody><tr><td style="text-align:left">$R_b = B\log_2 V$</td><td style="text-align:left" class="quiz-target">波特率 $B$（Baud）转比特率 $R_b$（b/s）</td><td style="text-align:left" class="quiz-target">$V$ 为每个码元的电平/相位状态数</td></tr><tr><td style="text-align:left"><strong>奈奎斯特</strong>：$C = 2W\log_2 V$</td><td style="text-align:left"><strong>无噪声</strong>理想低通信道</td><td style="text-align:left" class="quiz-target">$W$ 为信道带宽（Hz）</td></tr><tr><td style="text-align:left"><strong>香农</strong>：$C = W\log_2\!\left(1 + \dfrac{S}{N}\right)$</td><td style="text-align:left"><strong>有噪声</strong>信道</td><td style="text-align:left" class="quiz-target">$\text{SNR(dB)} = 10\lg(S/N) \iff S/N = 10^{\text{dB}/10}$</td></tr><tr><td style="text-align:left"><strong>同时给 $V$ 与 SNR</strong></td><td style="text-align:left" class="quiz-target">$C_{\max} = \min(C_{\text{奈}}, C_{\text{香}})$</td><td style="text-align:left"><strong>两个都算，取较小值！</strong></td></tr><tr><td style="text-align:left"><strong>曼彻斯特 / 差分曼彻斯特</strong></td><td style="text-align:left" class="quiz-target">效率 <strong>50%</strong>，波特率 $= 2 \times R_b$</td><td style="text-align:left"><strong>勘误</strong>：RZ 中间归零，NRZ 全周期不归零！</td></tr></tbody></table></div>
+<h3 id="sub-4-27">21.3 数据链路层公式大全</h3>
+<ul>
+<li><strong>差错控制</strong>：最小码距 $d \implies$ 100% 检错 <strong>$d - 1$</strong> 位、纠错 <strong>$\lfloor(d-1)/2\rfloor$</strong> 位；海明码校验位 $k$ 满足 <strong>$2^k \ge m + k + 1$</strong>；CRC 校验位数 = 生成多项式 $G(x)$ <strong>最高次数 $r$</strong>。</li>
+<li><strong>滑动窗口约束（序号占 $n$ 位）</strong>：<ul><li>停止-等待（SW）：$W_T = 1,\; W_R = 1$（满足 $W_T+W_R\le 2^n$）；</li><li>后退 N 帧（GBN）：<strong>$1 &lt; W_T \le 2^n - 1,\; W_R = 1$</strong>（绝不是 $2^n$！）；</li><li>选择重传（SR）：<strong>$W_T + W_R \le 2^n$</strong> 且一般对称取 $W_T \le 2^{n-1}$。</li></ul></li>
+<li><strong>信道利用率与好吞吐</strong>：<div class="math-block quiz-target">$$U = \min\!\left(1,\; \frac{W_T\cdot T_{\text{fr}}}{T_{\text{fr}} + RTT + T_{\text{ack}}}\right), \qquad \text{有效数据率} = \min\!\left(R\frac{L_{\text{载荷}}}{L_{\text{总}}},\; \frac{W_T\cdot L_{\text{载荷}}}{T_{\text{fr}} + RTT + T_{\text{ack}}}\right)$$</div> （注意：停等即 $W_T=1$，<strong>分母是 $T_{\text{fr}} + RTT + T_{\text{ack}}$，切忌写成 $+2RTT$！</strong>）</li>
+<li><strong>随机访问与以太网</strong>：<ul><li>纯 ALOHA 最大吞吐 $\dfrac{1}{2e}\approx 18.4\%$；时隙 ALOHA 最大吞吐 $\dfrac{1}{e}\approx 36.8\%$；</li><li>CSMA/CD <strong>争用期 $= 2\tau$</strong>；<strong>最小帧长 $L_{\min} = 2\tau R$</strong>（以太网最小帧 <strong>64B</strong>，载荷 <strong>46~1500B</strong>，最大帧 <strong>1518B</strong>；802.1Q VLAN 插 4B 标签后最大 <strong>1522B</strong>，VID 12b 有效 <code>1~4094</code>）；</li><li>截断二进制指数退避：$k = \min(\text{重传次数}, 10)$，随机取 $r\in[0, 2^k-1]$，退避 $r\times 2\tau$，重传 <strong>16 次</strong>失败放弃。</li></ul></li>
+<li><strong>802.11 无线帧地址口诀（<code>ToDS / FromDS</code>）</strong>：<ul><li>去 AP（<code>1 / 0</code>）：址 1 = AP、址 2 = 源主机、址 3 = 目的主机；</li><li>离 AP（<code>0 / 1</code>）：址 1 = 目的主机、址 2 = AP、址 3 = 源主机。</li></ul></li>
+</ul>
+<h3 id="sub-6-45">21.4 网络层 IPv4 / 分片 / CIDR / IPv6</h3>
+<ul>
+<li><strong>IPv4 首部四单位</strong>：<strong>总长度 1B、首部长度 4B（固定 20B=5，最大 60B=15）、片偏移 8B（非末片数据载荷必为 8 的倍数！）、TTL 1 跳</strong>。</li>
+<li><strong>IP 分片公式</strong>：每片最大数据载荷 $D_{\max} = \left\lfloor\dfrac{\text{MTU} - H_{\text{IP}}}{8}\right\rfloor \times 8$（如 <code>MTU=1500, H=20</code> $\implies$ <strong>$D_{\max} = 1480\text{ B}$</strong>）；片数 $k = \lceil D_{\text{原}} / D_{\max}\rceil$；第 $i$ 片（$i=0,1,\dots$）片偏移 $= \dfrac{i\cdot D_{\max}}{8}$；除末片 <code>MF=0</code> 外其余 <code>MF=1</code>。</li>
+<li><strong>CIDR 与子网</strong>：主机位 $h = 32 - \text{前缀长}$，可用主机数 <strong>$2^h - 2$</strong>（扣除全 0 网络号与全 1 广播号）；子网汇总找<strong>最长公共前缀</strong>；转发查表按<strong>最长前缀匹配</strong>。</li>
+<li><strong>三大私网 IP 段</strong>：<code>10.0.0.0/8</code>、<code>172.16.0.0/12</code>（172.16~172.31）、<code>192.168.0.0/16</code>。</li>
+<li><strong>跨跳变化</strong>：普通路由器（<strong>IP 不变、MAC 逐跳变、TTL $-1$、重算 IP 首部校验和</strong>）；NAT 路由器（<strong>改写私网源 IP 与源端口，并重算 IP 与 TCP/UDP 校验和</strong>）。</li>
+<li><strong>IPv6</strong>：128 位地址，<strong>固定首部 40B</strong>，无校验和、中途不分片。</li>
+</ul>
+<h3 id="sub-8-54">21.5 传输层 TCP / UDP 全部公式与状态机</h3>
+<ul>
+<li><strong>首部常数</strong>：UDP 首部 <strong>8B</strong>（+ 伪首部 12B，IP 协议号 <strong>17</strong>）；TCP 首部 <strong>20~60B</strong>（数据偏移单位 <strong>4B</strong>，IP 协议号 <strong>6</strong>）；$MSS = MTU - H_{\text{IP}} - H_{\text{TCP}} = \mathbf{1460\text{ B}}$。</li>
+<li><strong>TCP RTT 估算与 RTO</strong>：<div class="math-block quiz-target">$$RTT_s = (1 - \alpha)RTT_s + \alpha\cdot RTT_{\text{sample}}\;\bigl(\alpha = \tfrac{1}{8}\bigr),\quad RTT_D = (1 - \beta)RTT_D + \beta|RTT_s - RTT_{\text{sample}}|\;\bigl(\beta = \tfrac{1}{4}\bigr)$$</div><div class="math-block quiz-target">$$RTO = RTT_s + 4\,RTT_D$$</div></li>
+<li><strong>序号与窗口</strong>：<code>SYN</code> 和 <code>FIN</code> <strong>各占 1 个序号</strong>；纯 ACK 不占序号；<strong>实际发送窗口 $= \min(\text{cwnd}, \text{rwnd})$</strong>；<code>ack = 收到的最高连续 seq + len</code>。</li>
+<li><strong>TCP 拥塞控制双分支</strong>：<ul><li>慢开始：每 RTT <code>cwnd</code> 翻倍（收到 1 个新确认 $+1$ MSS）；到 <code>ssthresh</code> 转拥塞避免（每 RTT $+1$ MSS）；</li><li><strong>超时（Timeout）</strong>：<code>ssthresh = ⌊cwnd/2⌋</code>，<strong><code>cwnd = 1</code></strong>（重启慢开始）；</li><li><strong>3 个冗余 ACK</strong>：<code>ssthresh = ⌊cwnd/2⌋</code>，<strong><code>cwnd = ssthresh</code></strong>（快恢复转拥塞避免）。</li></ul></li>
+<li><strong>TCP 四次挥手状态机</strong>：主动关闭 <code>FIN_WAIT_1 → FIN_WAIT_2 → TIME_WAIT(2MSL)</code>；被动关闭 <code>CLOSE_WAIT → LAST_ACK → CLOSED</code>。</li>
+</ul>
+<h3 id="sub-10-67">21.6 应用层 HTTP 时延 &amp; 熟知端口协议总表</h3>
+<ul>
+<li><strong>HTTP 获取主文档 + $N$ 个对象总时延</strong>（不含 DNS；若未命中缓存另加 DNS RTT）：<ul><li>非持续串行：<strong>$(2 + 2N)\text{RTT}$</strong>（开 $M$ 条并行 TCP：$2\text{RTT} + 2\lceil N/M\rceil\text{RTT}$）；</li><li>持续非流水：<strong>$(2 + N)\text{RTT}$</strong>；</li><li>持续流水：<strong>$3\text{RTT}$</strong>（1 握手 + 1 HTML + 1 并发拉全部对象）。</li></ul></li>
+</ul>
+<div class="table-wrap"><table><thead><tr><th style="text-align:left">协议</th><th style="text-align:center">载体</th><th style="text-align:center">熟知端口 / 协议号</th><th style="text-align:left">必记特点</th></tr></thead><tbody><tr><td style="text-align:left"><strong>FTP</strong></td><td style="text-align:center">TCP</td><td style="text-align:center"><strong>21（控制）/ 20（主动数据）</strong></td><td style="text-align:left">双连接；PORT 服 20 连客；PASV 客连服高位</td></tr><tr><td style="text-align:left"><strong>SSH / Telnet</strong></td><td style="text-align:center">TCP</td><td style="text-align:center">22 / 23</td><td style="text-align:left">远程登录（Telnet 明文）</td></tr><tr><td style="text-align:left"><strong>SMTP</strong></td><td style="text-align:center">TCP</td><td style="text-align:center"><strong>25</strong></td><td style="text-align:left">推协议；仅 7 位 ASCII，MIME 传附件</td></tr><tr><td style="text-align:left"><strong>DNS</strong></td><td style="text-align:center"><strong>UDP（主）/ TCP（区传）</strong></td><td style="text-align:center"><strong>53</strong></td><td style="text-align:left">主机→本地递归；本地→根/顶级/权威迭代</td></tr><tr><td style="text-align:left"><strong>DHCP</strong></td><td style="text-align:center"><strong>UDP</strong></td><td style="text-align:center"><strong>67（服）/ 68（客）</strong></td><td style="text-align:left">应用层；Discover/Request 广播 <code>0.0.0.0→255.255.255.255</code></td></tr><tr><td style="text-align:left"><strong>HTTP / HTTPS</strong></td><td style="text-align:center">TCP</td><td style="text-align:center"><strong>80 / 443</strong></td><td style="text-align:left">无状态；Cookie 维持状态；条件 GET 返回 <code>304</code></td></tr><tr><td style="text-align:left"><strong>POP3 / IMAP</strong></td><td style="text-align:center">TCP</td><td style="text-align:center"><strong>110 / 143</strong></td><td style="text-align:left">拉协议；POP3 单向，IMAP 双向同步</td></tr><tr><td style="text-align:left"><strong>RIP</strong></td><td style="text-align:center"><strong>UDP</strong>（应用层）</td><td style="text-align:center"><strong>520</strong></td><td style="text-align:left">IGP；距离向量；跳数（16 不可达）；30s 换表</td></tr><tr><td style="text-align:left"><strong>OSPF</strong></td><td style="text-align:center"><strong>IP</strong>（网络层）</td><td style="text-align:center"><strong>IP 协议号 89</strong></td><td style="text-align:left">IGP；链路状态 Dijkstra；触发泛洪；Area 0</td></tr><tr><td style="text-align:left"><strong>BGP-4</strong></td><td style="text-align:center"><strong>TCP</strong>（应用层）</td><td style="text-align:center"><strong>179</strong></td><td style="text-align:left">EGP；路径向量；AS-PATH 防环</td></tr><tr><td style="text-align:left"><strong>ICMP</strong></td><td style="text-align:center"><strong>IP</strong>（网络层）</td><td style="text-align:center"><strong>IP 协议号 1</strong></td><td style="text-align:left">4 种差错（无源点抑制）+ 询问（Ping/Traceroute）</td></tr></tbody></table></div>
+<h3 id="sub-13-88">21.7 王道 2027 勘误 ＋ 408 特殊口径 10 条速排雷</h3>
+<ol>
+<li><strong>补码减法标志</strong>：$CF = C_{\text{out}} \oplus \text{Sub}$（<code>Sub=1</code> 有进位反而无借位！）；</li>
+<li><strong>带符号除法 <code>idiv</code> 异常</strong>：除 0，或 <strong><code>-2^31 / -1</code></strong>（<code>80000000H / FFFFFFFFH</code>）；</li>
+<li><strong>Cache 行/组号</strong>：一律从 <strong>0</strong> 开始计；写回配写分配，全写配非写分配；</li>
+<li><strong><code>BEQ</code> 修改 PC</strong>：408 口径在 <strong>MEM 段</strong>（硬件阻塞 <strong>3 拍</strong>，<code>2023·Q19</code>）；</li>
+<li><strong>动态重定位</strong>：必须依赖<strong>硬件</strong>（重定位寄存器 + 加法器）；</li>
+<li><strong>上下文切换不变寄存器</strong>：<strong><code>IDTR</code></strong> 全系统唯一共享；</li>
+<li><strong>MLFQ 队内调度</strong>：王道 2027 均采用 <strong>RR</strong>；</li>
+<li><strong>散列表 <code>ASL_fail</code> 分母</strong>：除留余数法取 <strong>$p$</strong>，绝非表长 $m$；</li>
+<li><strong>物理层编码图</strong>：王道 2027 图 2.2 标反——<strong>RZ 周期中间跳回零电平，NRZ 保持不变</strong>；</li>
+<li><strong>交换机 vs 路由器</strong>：交换机隔冲突域、<strong>不隔广播域</strong>；路由器隔冲突域<strong>也隔广播域</strong>。</li>
+</ol></section>
+      <section class="sec-card" id="sec-22" data-part="part408"><h2><span>二十二、周六晚终极 5 分钟：单位换算、$2^n$ 速查与睡前叮嘱</span></h2><h3 id="sub-0-1">22.1 词头双口径与倒数秒换表</h3>
+<div class="table-wrap"><table><thead><tr><th style="text-align:left">量级</th><th style="text-align:center">存储/内存（多按 $2^{10}$）</th><th style="text-align:center">速率/频率/FLOPS（按 $10^3$）</th><th style="text-align:left">时间小单位与主频倒数</th></tr></thead><tbody><tr><td style="text-align:left">K / k</td><td style="text-align:center" class="quiz-target">$2^{10} = 1024$</td><td style="text-align:center" class="quiz-target">$10^3$</td><td style="text-align:left" class="quiz-target"><code>1 ms = 10^-3 s</code> $\iff$ <code>1 / kHz</code></td></tr><tr><td style="text-align:left">M</td><td style="text-align:center" class="quiz-target">$2^{20} \approx 1.05\times 10^6$</td><td style="text-align:center" class="quiz-target">$10^6$</td><td style="text-align:left" class="quiz-target"><code>1 μs = 10^-6 s</code> $\iff$ <code>1 / MHz</code></td></tr><tr><td style="text-align:left">G</td><td style="text-align:center" class="quiz-target">$2^{30} \approx 1.07\times 10^9$</td><td style="text-align:center" class="quiz-target">$10^9$</td><td style="text-align:left" class="quiz-target"><code>1 ns = 10^-9 s</code> $\iff$ <code>1 / GHz</code></td></tr><tr><td style="text-align:left">T</td><td style="text-align:center" class="quiz-target">$2^{40} \approx 1.10\times 10^{12}$</td><td style="text-align:center" class="quiz-target">$10^{12}$</td><td style="text-align:left" class="quiz-target"><code>1 ps = 10^-12 s</code> $\iff$ <code>1 / THz</code></td></tr></tbody></table></div>
+<h3 id="sub-2-10">22.2 常用 $2^n$ 幂次速查（切地址位秒用）</h3>
+<div class="table-wrap"><table><thead><tr><th style="text-align:center">$n$</th><th style="text-align:center">10</th><th style="text-align:center">11</th><th style="text-align:center">12</th><th style="text-align:center">16</th><th style="text-align:center">20</th><th style="text-align:center">24</th><th style="text-align:center">30</th><th style="text-align:center">31</th><th style="text-align:center">32</th></tr></thead><tbody><tr><td style="text-align:center">$2^n$</td><td style="text-align:center">1024 (1K)</td><td style="text-align:center">2K</td><td style="text-align:center">4K</td><td style="text-align:center">64K (65536)</td><td style="text-align:center">1M</td><td style="text-align:center">16M</td><td style="text-align:center">1G</td><td style="text-align:center">2G (<code>2147483648</code>)</td><td style="text-align:center">4G</td></tr></tbody></table></div>
+<h3 id="sub-4-16">22.3 周六晚睡前最后 8 句叮嘱</h3>
+<ol>
+<li><strong>单位动笔写指数</strong>：<code>Mbps</code> 除 <code>8</code> 才是 <code>MB/s</code>；<code>KB</code> 是 <code>2^10 B</code>，<code>kb</code> 是 <code>10^3 bit</code>，差着 $8.192$ 倍！</li>
+<li><strong>双刻度尺画到底</strong>：虚实地址题同时画 <code>VA</code> 与 <code>PA</code> 两把尺，绝不漏乘 PTE 字节数，也别漏 <code>Valid/Dirty/LRU</code> 位。</li>
+<li><strong>PV 先同步后互斥</strong>：逐个写清信号量初值与物理含义；DS 大题想不出最优解，立刻写零 Bug 暴力保底解。</li>
+<li><strong>计网算两遍取小</strong>：物理层同时给 $V$ 与 dB 必取 $\min$；TCP 发送窗口必取 $\min(\text{cwnd}, \text{rwnd})$；<code>RTT</code> 不含发送时延。</li>
+<li><strong>数二别丢白送分</strong>：平均除 $(b-a)$、面积加绝对值、柱壳/古尔丁是 $2\pi$、侧面积乘 $ds$、体积答卷末查 $\pi$。</li>
+<li><strong>渐近线写两行</strong>：$x\to+\infty$ 与 $x\to-\infty$ 分开查；二阶参数导分母是 $(\varphi')^3$。</li>
+<li><strong>过程豁免别多话</strong>：408 没问“说明理由”直接写准确答案；数二大题关键前提（未定型/区间对称/端点符号）写清楚。</li>
+<li><strong>周六晚早点睡</strong>：把模糊的那 5～10 格用网页「🧠 盲背自测」点两遍就合上电脑，考场手感比多熬 1 小时值钱十倍！</li>
+</ol></section>
+
+      <div id="empty-state">没有找到匹配的章节，试试搜 <code>心形线</code>、<code>曲率</code>、<code>泰勒</code>、<code>Amdahl</code>、<code>Cache</code>、<code>单缓冲</code>、<code>IP 分片</code> 或 <code>OSPF</code>。</div>
+    </main>
+  </div>
+</div>
+
+<button type="button" id="totop" aria-label="回到顶部" title="回到顶部">↑</button>
+
+<script defer src="../错题专题大复盘/_assets/katex/katex.min.js"></script>
+<script defer src="../错题专题大复盘/_assets/katex/auto-render.min.js"></script>
+<script>
+(function () {
+  // 1. Live countdown to 2026-12-19
+  const exam = new Date(2026, 11, 19);
+  const now = new Date();
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const diff = Math.round((exam - today) / 86400000);
+  const cdEl = document.getElementById("cd-days");
+  if (cdEl) cdEl.textContent = diff >= 0 ? String(diff) : "已开考";
+
+  // 2. Theme toggle with persistence
+  const root = document.documentElement;
+  const themeBtn = document.getElementById("theme-btn");
+  function applyTheme(t) {
+    root.setAttribute("data-theme", t);
+    themeBtn.textContent = t === "dark" ? "☀️ 日间" : "🌙 夜间";
+    try { localStorage.setItem("math2-bible-theme", t); } catch (e) {}
+  }
+  const saved = (() => { try { return localStorage.getItem("math2-bible-theme"); } catch (e) { return null; } })();
+  applyTheme(saved || (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
+  themeBtn.addEventListener("click", () => applyTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark"));
+
+  // 3. Mobile drawer
+  const sidebar = document.getElementById("sidebar");
+  const backdrop = document.getElementById("backdrop");
+  const menuBtn = document.getElementById("menu-btn");
+  function closeDrawer() { sidebar.classList.remove("open"); backdrop.classList.remove("open"); }
+  menuBtn.addEventListener("click", () => { sidebar.classList.toggle("open"); backdrop.classList.toggle("open"); });
+  backdrop.addEventListener("click", closeDrawer);
+  sidebar.querySelectorAll(".nav-link").forEach(a => a.addEventListener("click", closeDrawer));
+
+  // 4. Filter by part + live search
+  const cards = Array.from(document.querySelectorAll(".sec-card"));
+  const banners = Array.from(document.querySelectorAll(".part-banner"));
+  const partBtns = Array.from(document.querySelectorAll(".part-tabs .tool-btn"));
+  const searchInput = document.getElementById("search-input");
+  const searchBadge = document.getElementById("search-badge");
+  const emptyState = document.getElementById("empty-state");
+  let activePart = "all";
+
+  function applyFilter() {
+    const q = searchInput.value.trim().toLowerCase();
+    let visible = 0;
+    const visParts = { part1: 0, part2: 0, part408: 0 };
+    cards.forEach(card => {
+      const partOk = activePart === "all" || card.dataset.part === activePart;
+      const textOk = !q || card.dataset.search.includes(q);
+      const show = partOk && textOk;
+      card.classList.toggle("hidden-by-filter", !show);
+      if (show) { visible++; visParts[card.dataset.part]++; }
+    });
+    banners.forEach(b => {
+      b.style.display = visParts[b.dataset.banner] > 0 ? "" : "none";
+    });
+    searchBadge.textContent = `${visible} 节`;
+    emptyState.style.display = visible === 0 ? "block" : "none";
+  }
+
+  cards.forEach(c => { c.dataset.search = c.textContent.toLowerCase(); });
+  partBtns.forEach(btn => btn.addEventListener("click", () => {
+    activePart = btn.dataset.part;
+    partBtns.forEach(b => b.classList.toggle("active", b === btn));
+    applyFilter();
+  }));
+  searchInput.addEventListener("input", applyFilter);
+  document.addEventListener("keydown", e => {
+    if (e.key === "/" && document.activeElement !== searchInput && !e.ctrlKey && !e.metaKey) {
+      e.preventDefault();
+      searchInput.focus();
+    } else if (e.key === "Escape" && document.activeElement === searchInput) {
+      searchInput.value = "";
+      applyFilter();
+      searchInput.blur();
+    }
+  });
+
+  // 5. Blind quiz mode
+  const quizBtn = document.getElementById("quiz-btn");
+  quizBtn.addEventListener("click", () => {
+    const on = document.body.classList.toggle("quiz-mode");
+    quizBtn.setAttribute("aria-pressed", String(on));
+    quizBtn.classList.toggle("quiz-on", on);
+    if (!on) document.querySelectorAll(".quiz-target.revealed").forEach(el => el.classList.remove("revealed"));
+  });
+  document.addEventListener("click", e => {
+    if (!document.body.classList.contains("quiz-mode")) return;
+    const t = e.target.closest(".quiz-target");
+    if (t) t.classList.toggle("revealed");
+  });
+
+  // 6. Print
+  document.getElementById("print-btn").addEventListener("click", () => window.print());
+
+  // 7. Back to top + scroll spy
+  const totop = document.getElementById("totop");
+  window.addEventListener("scroll", () => { totop.classList.toggle("show", window.scrollY > 400); }, { passive: true });
+  totop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+
+  const navMap = new Map();
+  document.querySelectorAll(".nav-link").forEach(a => navMap.set(a.getAttribute("href").slice(1), a));
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(en => {
+        if (en.isIntersecting) {
+          navMap.forEach(a => a.classList.remove("active"));
+          const link = navMap.get(en.target.id);
+          if (link) link.classList.add("active");
+        }
+      });
+    }, { rootMargin: "-15% 0px -75% 0px" });
+    cards.forEach(c => io.observe(c));
+  }
+
+  // 8. Interactive 6-tab micro-element atlas in §二
+  const MODELS = {
+    disk: {
+      formula: "dV = π [ f²(x) − g²(x) ] dx  （先平方再相减！）",
+      trap: "本质：圆环面积 × 厚度 dx；绝不能写成 [f(x)−g(x)]²",
+      svg: `
+        <defs>
+          <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="var(--muted)"/></marker>
+          <marker id="arrA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="var(--chart-2)"/></marker>
+        </defs>
+        <line x1="50" y1="125" x2="540" y2="125" stroke="var(--muted)" stroke-width="1.3" marker-end="url(#arr)"/>
+        <line x1="90" y1="210" x2="90" y2="20" stroke="var(--muted)" stroke-width="1.3" marker-end="url(#arr)"/>
+        <text x="546" y="129" font-size="13" fill="var(--muted)">x</text>
+        <text x="96" y="25" font-size="13" fill="var(--muted)">y</text>
+        <path d="M160,62 C230,28 360,34 450,58 L450,92 C360,82 230,96 160,88 Z" fill="var(--chart-1)" fill-opacity="0.16"/>
+        <path d="M160,62 C230,28 360,34 450,58" fill="none" stroke="var(--chart-1)" stroke-width="2.2"/>
+        <path d="M160,88 C230,96 360,82 450,92" fill="none" stroke="var(--chart-3)" stroke-width="2"/>
+        <text x="458" y="61" font-size="12" fill="var(--chart-1)">y = f(x) (外)</text>
+        <text x="458" y="96" font-size="12" fill="var(--chart-3)">y = g(x) (内)</text>
+        <line x1="160" y1="62" x2="160" y2="125" stroke="var(--muted)" stroke-width="1" stroke-dasharray="4 3"/>
+        <line x1="450" y1="58" x2="450" y2="125" stroke="var(--muted)" stroke-width="1" stroke-dasharray="4 3"/>
+        <text x="156" y="142" font-size="12" fill="var(--muted)">a</text>
+        <text x="446" y="142" font-size="12" fill="var(--muted)">b</text>
+        <ellipse cx="305" cy="125" rx="22" ry="86" fill="var(--chart-2)" fill-opacity="0.18" stroke="var(--chart-2)" stroke-width="1.8"/>
+        <ellipse cx="305" cy="125" rx="10" ry="36" fill="var(--surface)" fill-opacity="0.78" stroke="var(--chart-3)" stroke-width="1.4" stroke-dasharray="3 2"/>
+        <rect x="299" y="39" width="12" height="50" fill="var(--chart-2)" fill-opacity="0.55" stroke="var(--chart-2)" stroke-width="1.2"/>
+        <line x1="305" y1="125" x2="305" y2="41" stroke="var(--chart-2)" stroke-width="1.5" marker-start="url(#arrA)" marker-end="url(#arrA)"/>
+        <text x="334" y="72" font-size="12" font-weight="600" fill="var(--chart-2)">R = |f(x)|</text>
+        <text x="334" y="108" font-size="12" fill="var(--chart-3)">r = |g(x)|</text>
+        <text x="296" y="29" font-size="12" font-weight="600" fill="var(--chart-2)">dx</text>
+        <text x="290" y="142" font-size="12" fill="var(--text)">x</text>
+        <path d="M510,103 A10,22 0 1,1 510,147" fill="none" stroke="var(--muted)" stroke-width="1.3" marker-end="url(#arr)"/>
+        <text x="488" y="168" font-size="12" fill="var(--muted)">绕 x 轴</text>`
+    },
+    shell: {
+      formula: "dV = 2π · |x| · |f(x) − g(x)| · dx",
+      trap: "本质：展开长方形 (周长 2πr × 高 h) × 厚 dx；绕 x=c 时 r = |x−c|",
+      svg: `
+        <defs>
+          <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="var(--muted)"/></marker>
+          <marker id="arrP" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="var(--chart-2)"/></marker>
+        </defs>
+        <line x1="65" y1="184" x2="545" y2="184" stroke="var(--muted)" stroke-width="1.3" marker-end="url(#arr)"/>
+        <line x1="255" y1="212" x2="255" y2="20" stroke="var(--muted)" stroke-width="1.3" marker-end="url(#arr)"/>
+        <text x="551" y="188" font-size="13" fill="var(--muted)">x</text>
+        <text x="262" y="25" font-size="13" fill="var(--muted)">y</text>
+        <path d="M232,36 A23,8 0 1,1 278,36" fill="none" stroke="var(--muted)" stroke-width="1.3" marker-end="url(#arr)"/>
+        <text x="284" y="40" font-size="12" fill="var(--muted)">绕 y 轴</text>
+        <ellipse cx="255" cy="72" rx="115" ry="18" fill="none" stroke="var(--chart-2)" stroke-width="1.5" stroke-dasharray="4 3"/>
+        <path d="M140,72 L140,164 A115,18 0 0,0 370,164 L370,72" fill="var(--chart-2)" fill-opacity="0.14" stroke="var(--chart-2)" stroke-width="1.6"/>
+        <path d="M140,72 A115,18 0 0,0 370,72" fill="none" stroke="var(--chart-2)" stroke-width="2"/>
+        <path d="M140,164 A115,18 0 0,1 370,164" fill="none" stroke="var(--chart-2)" stroke-width="1.1" stroke-dasharray="3 3"/>
+        <path d="M312,102 C345,58 415,52 465,86 L465,164 L312,164 Z" fill="var(--chart-1)" fill-opacity="0.14"/>
+        <path d="M312,102 C345,58 415,52 465,86" fill="none" stroke="var(--chart-1)" stroke-width="2.2"/>
+        <text x="456" y="75" font-size="12" fill="var(--chart-1)">y = f(x)</text>
+        <rect x="364" y="72" width="12" height="92" fill="var(--chart-2)" fill-opacity="0.6" stroke="var(--chart-2)" stroke-width="1.2"/>
+        <text x="362" y="201" font-size="12" font-weight="600" fill="var(--text)">x</text>
+        <text x="381" y="198" font-size="12" fill="var(--chart-2)">dx</text>
+        <line x1="257" y1="126" x2="362" y2="126" stroke="var(--chart-2)" stroke-width="1.5" marker-start="url(#arrP)" marker-end="url(#arrP)"/>
+        <text x="278" y="119" font-size="12" font-weight="600" fill="var(--chart-2)">r = x (距轴)</text>
+        <line x1="392" y1="73" x2="392" y2="163" stroke="var(--chart-1)" stroke-width="1.5" marker-start="url(#arrP)" marker-end="url(#arrP)"/>
+        <text x="400" y="122" font-size="12" font-weight="600" fill="var(--chart-1)">h = |f(x)|</text>
+        <text x="40" y="115" font-size="12" fill="var(--muted)">剪开长 = 2πr</text>
+        <text x="40" y="133" font-size="12" fill="var(--muted)">高 = h，厚 = dx</text>`
+    },
+    surface: {
+      formula: "dS侧 = 2π · |y| · ds  （ds = √(1+y'²) dx 或 √(x'²+y'²) dt）",
+      trap: "头号陷阱：乘的是斜边弧微分 ds，不是水平的 dx！",
+      svg: `
+        <defs>
+          <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="var(--muted)"/></marker>
+          <marker id="arrS" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="var(--chart-2)"/></marker>
+        </defs>
+        <line x1="50" y1="125" x2="540" y2="125" stroke="var(--muted)" stroke-width="1.3" marker-end="url(#arr)"/>
+        <line x1="90" y1="212" x2="90" y2="20" stroke="var(--muted)" stroke-width="1.3" marker-end="url(#arr)"/>
+        <text x="546" y="129" font-size="13" fill="var(--muted)">x</text>
+        <text x="96" y="25" font-size="13" fill="var(--muted)">y</text>
+        <path d="M140,100 C210,85 270,55 340,42 C400,32 455,34 490,46" fill="none" stroke="var(--chart-1)" stroke-width="2"/>
+        <path d="M140,150 C210,165 270,195 340,208 C400,218 455,216 490,204" fill="none" stroke="var(--chart-1)" stroke-width="1" stroke-dasharray="4 4" opacity="0.55"/>
+        <path d="M250,67 L298,51 C312,51 312,199 298,199 L250,183 C262,183 262,67 250,67 Z" fill="var(--chart-2)" fill-opacity="0.18" stroke="var(--chart-2)" stroke-width="1.5"/>
+        <ellipse cx="250" cy="125" rx="14" ry="58" fill="none" stroke="var(--chart-2)" stroke-width="1.3" stroke-dasharray="3 3"/>
+        <ellipse cx="298" cy="125" rx="16" ry="74" fill="none" stroke="var(--chart-2)" stroke-width="1.6"/>
+        <line x1="250" y1="67" x2="298" y2="67" stroke="var(--chart-3)" stroke-width="1.8" stroke-dasharray="3 2"/>
+        <line x1="298" y1="67" x2="298" y2="51" stroke="var(--chart-3)" stroke-width="1.8"/>
+        <line x1="250" y1="67" x2="298" y2="51" stroke="var(--chart-2)" stroke-width="3.2"/>
+        <text x="267" y="81" font-size="12" fill="var(--chart-3)">dx</text>
+        <text x="304" y="62" font-size="12" fill="var(--chart-3)">dy</text>
+        <text x="238" y="46" font-size="13" font-weight="700" fill="var(--chart-2)">ds = √(dx²+dy²)</text>
+        <line x1="250" y1="125" x2="250" y2="69" stroke="var(--chart-2)" stroke-width="1.5" marker-start="url(#arrS)" marker-end="url(#arrS)"/>
+        <text x="190" y="102" font-size="12" font-weight="600" fill="var(--chart-2)">r = |y|</text>
+        <text x="355" y="100" font-size="12" fill="var(--text)">圆台窄带面积：</text>
+        <text x="355" y="118" font-size="12" fill="var(--muted)">周长 2π|y| × 斜长 ds</text>
+        <text x="355" y="146" font-size="12" fill="var(--chart-1)">极坐标：ds = √(r²+r'²) dθ</text>`
+    },
+    arb: {
+      formula: "V = 2π ∬_D r(x,y) dσ = 2π · r(x̄, ȳ) · S_D",
+      trap: "古尔丁定理：绕轴不穿内部！斜线 r = |Ax+By+C|/√(A²+B²)",
+      svg: `
+        <defs>
+          <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="var(--muted)"/></marker>
+          <marker id="arrG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="var(--chart-2)"/></marker>
+        </defs>
+        <line x1="50" y1="192" x2="540" y2="192" stroke="var(--muted)" stroke-width="1.2" marker-end="url(#arr)"/>
+        <line x1="90" y1="214" x2="90" y2="20" stroke="var(--muted)" stroke-width="1.2" marker-end="url(#arr)"/>
+        <text x="546" y="196" font-size="13" fill="var(--muted)">x</text>
+        <text x="96" y="25" font-size="13" fill="var(--muted)">y</text>
+        <line x1="120" y1="205" x2="480" y2="35" stroke="var(--chart-1)" stroke-width="2.4"/>
+        <text x="415" y="34" font-size="12" font-weight="600" fill="var(--chart-1)">轴 L: Ax+By+C=0</text>
+        <path d="M290,145 C300,115 360,108 395,126 C420,140 412,172 372,176 C332,180 282,172 290,145 Z" fill="var(--chart-2)" fill-opacity="0.18" stroke="var(--chart-2)" stroke-width="1.9"/>
+        <text x="396" y="168" font-size="12" fill="var(--chart-2)">区域 D (面积 S)</text>
+        <rect x="346" y="140" width="12" height="12" fill="var(--chart-2)" stroke="var(--text)" stroke-width="1"/>
+        <circle cx="352" cy="146" r="2.2" fill="var(--text)"/>
+        <text x="364" y="150" font-size="12" font-weight="600" fill="var(--text)">(x, y), dσ</text>
+        <line x1="351" y1="143" x2="329" y2="107" stroke="var(--chart-2)" stroke-width="1.8" marker-start="url(#arrG)" marker-end="url(#arrG)"/>
+        <path d="M337,103 L341,110 L333,114" fill="none" stroke="var(--chart-2)" stroke-width="1.3"/>
+        <text x="192" y="96" font-size="12" font-weight="600" fill="var(--chart-2)">r = |Ax+By+C| / √(A²+B²)</text>
+        <text x="115" y="48" font-size="12" fill="var(--muted)">旋转体积 = 周长 2πr · 截面 dσ</text>
+        <text x="115" y="66" font-size="12" fill="var(--muted)">绕 x=c 或 y=c 用圆盘/柱壳更直接</text>`
+    },
+    pressure: {
+      formula: "dP = ρg · h(y) · w(y) · dy  （水平切条！）",
+      trap: "同深度压强才相等，务必水平切！完全浸没可秒验 P = ρg · h̄ · S",
+      svg: `
+        <defs>
+          <marker id="arrB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="var(--chart-1)"/></marker>
+          <marker id="arrO" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="var(--chart-2)"/></marker>
+        </defs>
+        <rect x="60" y="44" width="480" height="162" fill="var(--chart-1)" fill-opacity="0.09" rx="4"/>
+        <path d="M60,44 Q90,39 120,44 T180,44 T240,44 T300,44 T360,44 T420,44 T480,44 T540,44" fill="none" stroke="var(--chart-1)" stroke-width="2.2"/>
+        <text x="68" y="34" font-size="12" font-weight="600" fill="var(--chart-1)">水面 (y = H)</text>
+        <path d="M210,82 L410,82 L355,186 L245,186 Z" fill="var(--surface)" fill-opacity="0.78" stroke="var(--text)" stroke-width="1.8"/>
+        <text x="275" y="102" font-size="12" fill="var(--muted)">竖直闸门</text>
+        <rect x="228" y="128" width="157" height="11" fill="var(--chart-2)" fill-opacity="0.55" stroke="var(--chart-2)" stroke-width="1.5"/>
+        <text x="394" y="138" font-size="12" font-weight="600" fill="var(--chart-2)">厚 dy</text>
+        <line x1="230" y1="154" x2="383" y2="154" stroke="var(--chart-2)" stroke-width="1.5" marker-start="url(#arrO)" marker-end="url(#arrO)"/>
+        <text x="255" y="170" font-size="12" font-weight="600" fill="var(--chart-2)">w(y) = x₂(y) − x₁(y)</text>
+        <line x1="175" y1="46" x2="175" y2="132" stroke="var(--chart-1)" stroke-width="1.8" marker-start="url(#arrB)" marker-end="url(#arrB)"/>
+        <text x="72" y="94" font-size="12" font-weight="600" fill="var(--chart-1)">深度 h(y) = H − y</text>
+        <text x="422" y="98" font-size="12" fill="var(--muted)">压强：p = ρg h(y)</text>
+        <text x="422" y="116" font-size="12" fill="var(--muted)">面积：dA = w(y) dy</text>
+        <text x="422" y="168" font-size="12" fill="var(--muted)">也可 y 轴朝下：</text>
+        <text x="422" y="185" font-size="12" fill="var(--muted)">此时 h(y) = y</text>`
+    },
+    pump: {
+      formula: "dW = ρg · A(y) dy · s(y)  （重力微元 × 提升距离）",
+      trap: "审题：抽空全池还是部分？抽到池沿还是高出池沿？验算 = 总水重 × 质心升距",
+      svg: `
+        <defs>
+          <marker id="arrW" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="var(--chart-2)"/></marker>
+        </defs>
+        <path d="M165,58 L240,192 L340,192 L415,58" fill="var(--chart-1)" fill-opacity="0.08" stroke="var(--text)" stroke-width="2"/>
+        <ellipse cx="290" cy="58" rx="125" ry="14" fill="none" stroke="var(--text)" stroke-width="1.6"/>
+        <text x="426" y="62" font-size="12" font-weight="600" fill="var(--text)">抽水口 (y = H)</text>
+        <ellipse cx="290" cy="96" rx="104" ry="11" fill="var(--chart-1)" fill-opacity="0.16" stroke="var(--chart-1)" stroke-width="1.4" stroke-dasharray="4 3"/>
+        <text x="405" y="100" font-size="12" fill="var(--chart-1)">初始水面 (上限 b)</text>
+        <ellipse cx="290" cy="146" rx="76" ry="9" fill="var(--chart-2)" fill-opacity="0.38" stroke="var(--chart-2)" stroke-width="1.5"/>
+        <ellipse cx="290" cy="136" rx="76" ry="9" fill="var(--chart-2)" fill-opacity="0.48" stroke="var(--chart-2)" stroke-width="1.5"/>
+        <text x="255" y="142" font-size="12" font-weight="600" fill="var(--text)">截面 A(y)</text>
+        <text x="374" y="146" font-size="12" font-weight="600" fill="var(--chart-2)">厚 dy</text>
+        <text x="260" y="210" font-size="12" fill="var(--muted)">池底 (下限 a)</text>
+        <line x1="125" y1="60" x2="125" y2="139" stroke="var(--chart-2)" stroke-width="2" marker-start="url(#arrW)" marker-end="url(#arrW)"/>
+        <line x1="120" y1="58" x2="163" y2="58" stroke="var(--muted)" stroke-width="1" stroke-dasharray="3 3"/>
+        <line x1="120" y1="141" x2="213" y2="141" stroke="var(--muted)" stroke-width="1" stroke-dasharray="3 3"/>
+        <text x="26" y="96" font-size="12" font-weight="600" fill="var(--chart-2)">提升距离</text>
+        <text x="26" y="113" font-size="12" font-weight="600" fill="var(--chart-2)">s(y) = H − y</text>
+        <text x="415" y="164" font-size="12" fill="var(--muted)">口诀：总做功 =</text>
+        <text x="415" y="182" font-size="12" fill="var(--muted)">总水重 × 水质心上升距</text>`
+    }
+  };
+
+  const atlasSvg = document.getElementById("atlas-svg");
+  const atlasFormula = document.getElementById("atlas-formula");
+  const atlasTrap = document.getElementById("atlas-trap");
+  const atlasBtns = Array.from(document.querySelectorAll(".atlas-btn"));
+  function renderAtlas(k) {
+    const m = MODELS[k];
+    if (!m || !atlasSvg) return;
+    atlasSvg.innerHTML = m.svg;
+    atlasFormula.textContent = m.formula;
+    atlasTrap.textContent = m.trap;
+    atlasBtns.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.model === k)));
+  }
+  atlasBtns.forEach(b => b.addEventListener("click", () => renderAtlas(b.dataset.model)));
+  renderAtlas("disk");
+
+  // 9. Offline KaTeX render
+  window.addEventListener("DOMContentLoaded", () => {
+    if (typeof renderMathInElement === "function") {
+      renderMathInElement(document.body, {
+        delimiters: [
+          { left: "$$", right: "$$", display: true },
+          { left: "$", right: "$", display: false }
+        ],
+        throwOnError: false,
+        strict: false
+      });
+    }
+  });
+})();
+</script>
+</body>
+</html>

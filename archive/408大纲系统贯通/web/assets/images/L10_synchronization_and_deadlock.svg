@@ -1,0 +1,249 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 930" width="1240" height="930" style="background:#0b1120; font-family:'Segoe UI',-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;">
+  <defs>
+    <linearGradient id="headerGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0284c7" />
+      <stop offset="50%" stop-color="#38bdf8" />
+      <stop offset="100%" stop-color="#818cf8" />
+    </linearGradient>
+    <linearGradient id="cardGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b" />
+      <stop offset="100%" stop-color="#0f172a" />
+    </linearGradient>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000000" flood-opacity="0.5"/>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#4ade80"/>
+    </marker>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#f87171"/>
+    </marker>
+    <marker id="arrowYellow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#facc15"/>
+    </marker>
+    <marker id="arrowPurple" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#c084fc"/>
+    </marker>
+  </defs>
+
+  <!-- 顶部主标题栏 -->
+  <rect x="20" y="16" width="1200" height="54" rx="10" fill="#1e293b" stroke="#334155" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="40" y="50" font-size="22" font-weight="bold" fill="url(#headerGrad)">L10｜并发的正确性：同步、互斥与死锁 (408大纲全景图解)</text>
+  <rect x="915" y="28" width="135" height="28" rx="6" fill="#0284c7" fill-opacity="0.3" stroke="#38bdf8" stroke-width="1"/>
+  <text x="925" y="47" font-size="12" font-weight="bold" fill="#38bdf8">2027考纲全覆盖</text>
+  <rect x="1060" y="28" width="145" height="28" rx="6" fill="#a855f7" fill-opacity="0.3" stroke="#c084fc" stroke-width="1"/>
+  <text x="1070" y="47" font-size="12" font-weight="bold" fill="#c084fc">PV 与银行家全歼</text>
+
+  <!-- ======================== 卡片 1 (左上)：互斥准则与软硬件方法 ======================== -->
+  <g transform="translate(20, 85)">
+    <rect width="585" height="400" rx="12" fill="url(#cardGrad)" stroke="#334155" stroke-width="1.5" filter="url(#shadow)"/>
+    <rect x="15" y="14" width="8" height="20" rx="3" fill="#38bdf8"/>
+    <text x="32" y="30" font-size="16" font-weight="bold" fill="#f8fafc">一、临界区互斥准则与软硬件互斥算法</text>
+
+    <!-- 临界区四大准则 -->
+    <rect x="20" y="46" width="545" height="66" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="1"/>
+    <text x="30" y="66" font-size="11" font-weight="bold" fill="#38bdf8">【临界区互斥四大神圣准则】</text>
+    <text x="30" y="86" font-size="10" fill="#e2e8f0">① <tspan fill="#4ade80" font-weight="bold">空闲让进：</tspan>临界区空闲时，应允许请求进入的进程立即进入临界区</text>
+    <text x="30" y="102" font-size="10" fill="#e2e8f0">② <tspan fill="#f87171" font-weight="bold">忙则等待：</tspan>已有进程进入临界区时，其他试图进入的进程必须等待</text>
+    <text x="300" y="86" font-size="10" fill="#e2e8f0">③ <tspan fill="#facc15" font-weight="bold">有限等待：</tspan>保证在有限时间内能进入，避免饥饿死等</text>
+    <text x="300" y="102" font-size="10" fill="#c084fc" font-weight="bold">④ 让权等待：<tspan fill="#94a3b8" font-weight="normal">不能进临界区时，应立即释放 CPU (防忙等)</tspan></text>
+
+    <!-- 软件互斥四算法 -->
+    <rect x="20" y="122" width="265" height="260" rx="8" fill="#1e293b" stroke="#475569" stroke-width="1.2"/>
+    <rect x="20" y="122" width="265" height="24" rx="8" fill="#334155" fill-opacity="0.5"/>
+    <text x="30" y="139" font-size="11" font-weight="bold" fill="#facc15">【软件互斥四算法缺陷与推演】</text>
+
+    <text x="28" y="160" font-size="10" fill="#38bdf8" font-weight="bold">1. 单标志法 (turn 轮流翻牌):</text>
+    <text x="35" y="175" font-size="9" fill="#94a3b8">必须由前一个进程出区后翻牌交权；</text>
+    <text x="35" y="189" font-size="9" fill="#f87171">致命缺陷: 违背“空闲让进”！(他不来谁也进不去)</text>
+
+    <text x="28" y="209" font-size="10" fill="#4ade80" font-weight="bold">2. 双标志先检查法 (flag[i]=true):</text>
+    <text x="35" y="224" font-size="9" fill="#94a3b8">先检查对方 flag，若对方不用自己再设 flag；</text>
+    <text x="35" y="238" font-size="9" fill="#f87171">致命缺陷: 检查与赋值非原子！违背“忙则等待”同时进</text>
+
+    <text x="28" y="258" font-size="10" fill="#facc15" font-weight="bold">3. 双标志后检查法:</text>
+    <text x="35" y="273" font-size="9" fill="#94a3b8">先立 flag[i]=true 表示想用，再检查对方 flag；</text>
+    <text x="35" y="287" font-size="9" fill="#f87171">致命缺陷: 两人同时立牌，同时死等对方！违背“空闲让进”</text>
+
+    <text x="28" y="307" font-size="10" fill="#c084fc" font-weight="bold">4. Peterson 算法 (旗帜 + 谦让牌 turn):</text>
+    <text x="35" y="322" font-size="9" fill="#e2e8f0">flag[i]=true; turn=j; while(flag[j] &amp;&amp; turn==j);</text>
+    <text x="35" y="336" font-size="9" fill="#4ade80">“后谦让者必须等待”，完美解决空闲让进与忙则等待；</text>
+    <text x="35" y="350" font-size="9" fill="#facc15">缺点: 仍未满足“让权等待”(在 while 循环中忙等 CPU)</text>
+
+    <!-- 硬件互斥方案 -->
+    <rect x="295" y="122" width="270" height="260" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="1.2"/>
+    <rect x="295" y="122" width="270" height="24" rx="8" fill="#0284c7" fill-opacity="0.3"/>
+    <text x="305" y="139" font-size="11" font-weight="bold" fill="#38bdf8">【硬件原子指令方案 (消灭竞态)】</text>
+
+    <text x="305" y="162" font-size="10" fill="#facc15" font-weight="bold">• 关中断指令 (CLI / STI):</text>
+    <text x="315" y="177" font-size="9.5" fill="#94a3b8">进入临界区前关中断，出区后开中断；</text>
+    <text x="315" y="191" font-size="9.5" fill="#f87171">缺点: 仅限单核内核使用！滥用会导致时钟中断失效；</text>
+    <text x="315" y="205" font-size="9.5" fill="#f87171">多核 CPU 无法阻断其他 CPU 核心的访存！</text>
+
+    <text x="305" y="228" font-size="10" fill="#4ade80" font-weight="bold">• Test-and-Set 指令 (TSL):</text>
+    <text x="315" y="243" font-size="9.5" fill="#e2e8f0">硬件总线锁保证原子性：读旧值并写入 TRUE；</text>
+    <text x="315" y="257" font-size="9.5" fill="#38bdf8">while(TSL(&amp;lock)); // 谁读到旧值 false 谁进临界区</text>
+    <text x="315" y="271" font-size="9.5" fill="#facc15">缺点: 依然是忙等待 (自旋锁 Spinlock)</text>
+
+    <text x="305" y="294" font-size="10" fill="#c084fc" font-weight="bold">• Swap / XCHG 指令 (原子对换):</text>
+    <text x="315" y="309" font-size="9.5" fill="#e2e8f0">硬件原子交换寄存器与内存锁变量的值；</text>
+    <text x="315" y="323" font-size="9.5" fill="#94a3b8">与 TSL 逻辑等价，硬件实现稍有差异，同样有忙等。</text>
+
+    <rect x="305" y="342" width="250" height="30" rx="4" fill="#0f172a" stroke="#ef4444" stroke-width="0.8"/>
+    <text x="312" y="361" font-size="9.5" fill="#fca5a5" font-weight="bold">硬件方案共性: 简单高效多核适用，但不满足让权等待！</text>
+  </g>
+
+  <!-- ======================== 卡片 2 (右上)：记录型信号量与 PV 题型 ======================== -->
+  <g transform="translate(635, 85)">
+    <rect width="585" height="400" rx="12" fill="url(#cardGrad)" stroke="#334155" stroke-width="1.5" filter="url(#shadow)"/>
+    <rect x="15" y="14" width="8" height="20" rx="3" fill="#4ade80"/>
+    <text x="32" y="30" font-size="16" font-weight="bold" fill="#f8fafc">二、记录型信号量机制与五大经典 PV 模型</text>
+
+    <!-- 记录型信号量定义与微操作 -->
+    <rect x="20" y="46" width="545" height="120" rx="8" fill="#1e293b" stroke="#4ade80" stroke-width="1.2"/>
+    <rect x="20" y="46" width="545" height="24" rx="8" fill="#15803d" fill-opacity="0.4"/>
+    <text x="30" y="63" font-size="11" font-weight="bold" fill="#86efac">【记录型信号量：彻底解决“让权等待”】</text>
+
+    <rect x="30" y="76" width="250" height="80" rx="6" fill="#0f172a" stroke="#38bdf8" stroke-width="0.8"/>
+    <text x="40" y="94" font-size="10" font-weight="bold" fill="#38bdf8">P(S) 操作 (wait 原语: 申请资源)</text>
+    <text x="40" y="112" font-size="9.5" fill="#e2e8f0">S.value--; // 先减减！</text>
+    <text x="40" y="128" font-size="9.5" fill="#f87171">if (S.value &lt; 0) {</text>
+    <text x="50" y="144" font-size="9.5" fill="#f87171">  block(S.L); // 进程自我阻塞让权！</text>
+    <text x="40" y="152" font-size="8.5" fill="#94a3b8">}</text>
+
+    <rect x="295" y="76" width="260" height="80" rx="6" fill="#0f172a" stroke="#4ade80" stroke-width="0.8"/>
+    <text x="305" y="94" font-size="10" font-weight="bold" fill="#4ade80">V(S) 操作 (signal 原语: 释放资源)</text>
+    <text x="305" y="112" font-size="9.5" fill="#e2e8f0">S.value++; // 先加加！</text>
+    <text x="305" y="128" font-size="9.5" fill="#4ade80">if (S.value &lt;= 0) {</text>
+    <text x="315" y="144" font-size="9.5" fill="#4ade80">  wakeup(S.L); // 唤醒队首等待进程！</text>
+    <text x="305" y="152" font-size="8.5" fill="#94a3b8">}</text>
+
+    <!-- 下半部分：五大经典 PV 模型 -->
+    <rect x="20" y="175" width="545" height="210" rx="8" fill="#1e293b" stroke="#a855f7" stroke-width="1.2"/>
+    <rect x="20" y="175" width="545" height="24" rx="8" fill="#7e22ce" fill-opacity="0.3"/>
+    <text x="30" y="192" font-size="11" font-weight="bold" fill="#c084fc">【408 大题命题母体：五大经典同步互斥解构】</text>
+
+    <text x="28" y="215" font-size="10" fill="#38bdf8" font-weight="bold">1. 生产者-消费者模型:</text>
+    <text x="35" y="230" font-size="9" fill="#94a3b8">信号量: empty=N (空位), full=0 (满位), mutex=1 (互斥入缓冲)</text>
+    <text x="35" y="244" font-size="9" fill="#f87171">铁律顺序: 先 P(empty/full) 再 P(mutex)！逆序必导致死锁！</text>
+
+    <text x="28" y="264" font-size="10" fill="#4ade80" font-weight="bold">2. 读者-写者模型 (读写互斥 / 读读共享):</text>
+    <text x="35" y="279" font-size="9" fill="#94a3b8">读优先: 首读 P(rw) 尾读 V(rw)；写优先/公平: 引入 w 队列门闩</text>
+
+    <text x="28" y="299" font-size="10" fill="#facc15" font-weight="bold">3. 哲学家就餐模型 (防死锁方案):</text>
+    <text x="35" y="314" font-size="9" fill="#94a3b8">① 至多允许 4 位入座 (限制信号量 limit=4)；② 奇数先左后右，偶数先右后左</text>
+
+    <text x="28" y="334" font-size="10" fill="#c084fc" font-weight="bold">4. 多生产者-多消费者 (复杂前驱与多条件协调):</text>
+    <text x="35" y="349" font-size="9" fill="#94a3b8">爸爸放苹果/妈妈放橘子/儿子吃橘子/女儿吃苹果 (盘子容量为1时盘子互斥可省略)</text>
+
+    <text x="28" y="369" font-size="9.5" fill="#f43f5e" font-weight="bold">5. 吸烟者问题: <tspan fill="#94a3b8" font-weight="normal">单亲轮流供应三种复合材料组合，单向触发唤醒特定吸烟者</tspan></text>
+  </g>
+
+  <!-- ======================== 卡片 3 (左下)：管程机制与死锁四大条件 ======================== -->
+  <g transform="translate(20, 500)">
+    <rect width="585" height="410" rx="12" fill="url(#cardGrad)" stroke="#334155" stroke-width="1.5" filter="url(#shadow)"/>
+    <rect x="15" y="14" width="8" height="20" rx="3" fill="#facc15"/>
+    <text x="32" y="30" font-size="16" font-weight="bold" fill="#f8fafc">三、管程 (Monitor) 结构与死锁四大必要条件</text>
+
+    <!-- 管程结构 -->
+    <rect x="20" y="46" width="265" height="345" rx="8" fill="#1e293b" stroke="#facc15" stroke-width="1.2"/>
+    <rect x="20" y="46" width="265" height="24" rx="8" fill="#a16207" fill-opacity="0.3"/>
+    <text x="30" y="63" font-size="11" font-weight="bold" fill="#fde047">【管程 Monitor 架构原理】</text>
+
+    <rect x="30" y="78" width="245" height="110" rx="6" fill="#0f172a" stroke="#facc15" stroke-width="0.8"/>
+    <text x="38" y="96" font-size="10" font-weight="bold" fill="#facc15">管程的四部分构成:</text>
+    <text x="38" y="112" font-size="9.5" fill="#e2e8f0">1. 管程的名字与局部共享变量说明</text>
+    <text x="38" y="128" font-size="9.5" fill="#e2e8f0">2. 对该共享数据结构操作的一组过程(函数)</text>
+    <text x="38" y="144" font-size="9.5" fill="#e2e8f0">3. 对局部数据的初始化代码段</text>
+    <text x="38" y="160" font-size="9.5" fill="#38bdf8">4. 条件变量 (Condition Variables: x, y)</text>
+    <text x="46" y="176" font-size="9" fill="#94a3b8">• x.wait(): 阻塞并释放管程互斥权</text>
+    <text x="46" y="190" font-size="9" fill="#94a3b8">• x.signal(): 唤醒等待 x 条件的进程</text>
+
+    <text x="28" y="210" font-size="10" fill="#4ade80" font-weight="bold">【管程的核心神圣特性】</text>
+    <text x="28" y="228" font-size="9.5" fill="#e2e8f0">• <tspan fill="#38bdf8" font-weight="bold">互斥由编译器保证：</tspan>任何时刻只允许</text>
+    <text x="35" y="244" font-size="9.5" fill="#38bdf8" font-weight="bold">一个进程进入管程执行！(程序员免写 P/V)</text>
+    
+    <text x="28" y="268" font-size="9.5" fill="#e2e8f0">• <tspan fill="#facc15" font-weight="bold">面向对象封装：</tspan>外部进程只能通过</text>
+    <text x="35" y="284" font-size="9.5" fill="#94a3b8">调用管程暴露的入口过程访问共享数据</text>
+
+    <text x="28" y="308" font-size="9.5" fill="#e2e8f0">• <tspan fill="#c084fc" font-weight="bold">Java synchronized 关键字</tspan> 是管程的典型工业界映射实现</text>
+    <text x="28" y="340" font-size="8.5" fill="#64748b">Hoare 管程 vs Mesa 管程: 唤醒后立即交权 vs 进入就绪</text>
+
+    <!-- 死锁四大必要条件 -->
+    <rect x="295" y="46" width="270" height="345" rx="8" fill="#1e293b" stroke="#f87171" stroke-width="1.2"/>
+    <rect x="295" y="46" width="270" height="24" rx="8" fill="#be123c" fill-opacity="0.3"/>
+    <text x="305" y="63" font-size="11" font-weight="bold" fill="#fca5a5">【死锁产生的四大必要条件】</text>
+
+    <rect x="305" y="78" width="250" height="60" rx="5" fill="#0f172a" stroke="#f87171" stroke-width="0.8"/>
+    <text x="315" y="96" font-size="10" font-weight="bold" fill="#f87171">1. 互斥条件 (Mutual Exclusion)</text>
+    <text x="315" y="112" font-size="9" fill="#94a3b8">资源具有排他性，同一时刻只能被一个进程使用</text>
+    <text x="315" y="126" font-size="8.5" fill="#4ade80">破除方案: SPOOLing 虚拟化技术改独占为共享</text>
+
+    <rect x="305" y="146" width="250" height="60" rx="5" fill="#0f172a" stroke="#fb923c" stroke-width="0.8"/>
+    <text x="315" y="164" font-size="10" font-weight="bold" fill="#fb923c">2. 不剥夺条件 (No Preemption)</text>
+    <text x="315" y="180" font-size="9" fill="#94a3b8">已获得的资源在未主动释放前，不能被强行抢夺</text>
+    <text x="315" y="194" font-size="8.5" fill="#4ade80">破除方案: 申请失败时强行剥夺所持全部资源</text>
+
+    <rect x="305" y="214" width="250" height="60" rx="5" fill="#0f172a" stroke="#facc15" stroke-width="0.8"/>
+    <text x="315" y="232" font-size="10" font-weight="bold" fill="#facc15">3. 请求并保持 (Hold and Wait)</text>
+    <text x="315" y="248" font-size="9" fill="#94a3b8">手握已有资源不放，同时提出新资源申请</text>
+    <text x="315" y="262" font-size="8.5" fill="#4ade80">破除方案: 一次性静态预分配所有需要资源</text>
+
+    <rect x="305" y="282" width="250" height="60" rx="5" fill="#0f172a" stroke="#c084fc" stroke-width="0.8"/>
+    <text x="315" y="300" font-size="10" font-weight="bold" fill="#c084fc">4. 循环等待 (Circular Wait)</text>
+    <text x="315" y="316" font-size="9" fill="#94a3b8">存在进程资源申请闭环链: P0等P1, P1等P2...Pn等P0</text>
+    <text x="315" y="330" font-size="8.5" fill="#4ade80">破除方案: 资源顺序分配法 (按编号升序申请)</text>
+
+    <text x="305" y="360" font-size="9.5" fill="#fca5a5" font-weight="bold">注意: 循环等待 ≠ 死锁！仅当每种资源只有1个时等价！</text>
+  </g>
+
+  <!-- ======================== 卡片 4 (右下)：银行家算法与死锁检测 ======================== -->
+  <g transform="translate(635, 500)">
+    <rect width="585" height="410" rx="12" fill="url(#cardGrad)" stroke="#334155" stroke-width="1.5" filter="url(#shadow)"/>
+    <rect x="15" y="14" width="8" height="20" rx="3" fill="#c084fc"/>
+    <text x="32" y="30" font-size="16" font-weight="bold" fill="#f8fafc">四、死锁避免 (银行家算法) 与死锁检测化简</text>
+
+    <!-- 银行家算法矩阵模型 -->
+    <rect x="20" y="46" width="545" height="160" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="1.2"/>
+    <rect x="20" y="46" width="545" height="24" rx="8" fill="#0284c7" fill-opacity="0.3"/>
+    <text x="30" y="63" font-size="11" font-weight="bold" fill="#38bdf8">【银行家算法 (Banker's Algorithm) 核心矩阵推导】</text>
+
+    <text x="30" y="85" font-size="10" fill="#facc15" font-weight="bold">1. 核心四大状态矩阵:</text>
+    <text x="30" y="102" font-size="9.5" fill="#e2e8f0">• <tspan fill="#4ade80" font-weight="bold">Max 矩阵:</tspan> 进程最大资源需求 | • <tspan fill="#38bdf8" font-weight="bold">Allocation 矩阵:</tspan> 已分配资源量</text>
+    <text x="30" y="118" font-size="9.5" fill="#e2e8f0">• <tspan fill="#f87171" font-weight="bold">Need 矩阵: Need = Max - Allocation (还需多少资源)</tspan></text>
+    <text x="30" y="134" font-size="9.5" fill="#e2e8f0">• <tspan fill="#c084fc" font-weight="bold">Available 向量:</tspan> 系统当前剩余可用物理资源</text>
+
+    <text x="30" y="156" font-size="10" fill="#38bdf8" font-weight="bold">2. 资源分配与安全性判定核心三步:</text>
+    <text x="30" y="172" font-size="9.5" fill="#94a3b8">① 试探性分配: 若 Request &lt;= Need &amp;&amp; Request &lt;= Available，虚拟分配；</text>
+    <text x="30" y="188" font-size="9.5" fill="#4ade80">② 安全性检查: 循环寻找一个 Need &lt;= Work 的进程，假设其顺利完成，回收资源</text>
+    <text x="30" y="202" font-size="9.5" fill="#facc15">③ 判定: 若能找到一个【安全序列 (Safe Sequence)】，正式分配；否则拒绝！</text>
+
+    <!-- 资源分配图与死锁定理 -->
+    <rect x="20" y="215" width="545" height="175" rx="8" fill="#1e293b" stroke="#a855f7" stroke-width="1.2"/>
+    <rect x="20" y="215" width="545" height="24" rx="8" fill="#7e22ce" fill-opacity="0.3"/>
+    <text x="30" y="232" font-size="11" font-weight="bold" fill="#c084fc">【死锁检测：资源分配图 (RAG) 化简法与死锁定理】</text>
+
+    <rect x="30" y="248" width="250" height="130" rx="6" fill="#0f172a" stroke="#a855f7" stroke-width="0.8"/>
+    <text x="40" y="266" font-size="10" font-weight="bold" fill="#c084fc">RAG 图元符号定义:</text>
+    <text x="40" y="284" font-size="9.5" fill="#e2e8f0">• 圆圈表示 <tspan fill="#38bdf8" font-weight="bold">进程 (Process)</tspan></text>
+    <text x="40" y="300" font-size="9.5" fill="#e2e8f0">• 方框表示 <tspan fill="#facc15" font-weight="bold">资源类 (Resource)</tspan>，内有点</text>
+    <text x="40" y="318" font-size="9.5" fill="#e2e8f0">• <tspan fill="#f87171">请求边: P -&gt; R</tspan> (进程申请资源)</text>
+    <text x="40" y="336" font-size="9.5" fill="#e2e8f0">• <tspan fill="#4ade80">分配边: R -&gt; P</tspan> (资源分给进程)</text>
+    <text x="40" y="356" font-size="8.5" fill="#94a3b8">消元法则: 找一个申请资源能被满足的非孤立点消边</text>
+
+    <rect x="290" y="248" width="265" height="130" rx="6" fill="#0f172a" stroke="#f43f5e" stroke-width="0.8"/>
+    <text x="300" y="266" font-size="10" font-weight="bold" fill="#fca5a5">死锁定理 (Sreenivasan's Theorem):</text>
+    <text x="300" y="284" font-size="9.5" fill="#4ade80" font-weight="bold">状态处于死锁的充要条件是：</text>
+    <text x="300" y="300" font-size="9.5" fill="#fca5a5">当且仅当系统的资源分配图是【不可完全简化的】！</text>
+    
+    <text x="300" y="324" font-size="9.5" fill="#e2e8f0">• 孤立进程全部释放，连线消光 ⇒ 无死锁</text>
+    <text x="300" y="340" font-size="9.5" fill="#f87171">• 存在消不掉的闭环死结 ⇒ 必定存在死锁！</text>
+    <text x="300" y="360" font-size="8.5" fill="#94a3b8">解除死锁: 资源剥夺法 / 撤销进程法 / 进程回退法</text>
+  </g>
+
+  <!-- 底部注脚与来源标示 (符合 9.1 规范) -->
+  <text x="30" y="920" font-size="11" fill="#64748b">按 408 考纲口径自绘，非教材原图 ｜ 注意看：Peterson 软件互斥逻辑、记录型信号量让权机制、五大经典 PV 模型、银行家算法矩阵检查与 RAG 拓扑化简</text>
+</svg>

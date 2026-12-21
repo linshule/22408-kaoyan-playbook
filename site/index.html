@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>22408 考研初试 · 离线互动学习中心</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --emerald: #059669;
+      --amber: #d97706;
+      --rose: #e11d48;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b1120;
+        --card: #111827;
+        --text: #f1f5f9;
+        --muted: #94a3b8;
+        --border: #1e293b;
+        --accent: #60a5fa;
+        --accent-soft: #1e3a5f;
+        --emerald: #34d399;
+        --amber: #fbbf24;
+        --rose: #fb7185;
+        --shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    .wrap {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 48px 20px 64px;
+    }
+    header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+    h1 {
+      margin: 0 0 12px;
+      font-size: clamp(26px, 4vw, 38px);
+      letter-spacing: -0.02em;
+    }
+    .subtitle {
+      margin: 0 auto;
+      max-width: 680px;
+      color: var(--muted);
+      font-size: 15.5px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 20px;
+      margin-top: 32px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.16s ease, border-color 0.16s ease;
+    }
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent);
+    }
+    .tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 6px;
+      margin-bottom: 12px;
+      width: fit-content;
+    }
+    .t-blue { background: rgba(37, 99, 235, 0.12); color: var(--accent); }
+    .t-green { background: rgba(5, 150, 105, 0.12); color: var(--emerald); }
+    .t-amber { background: rgba(217, 119, 6, 0.14); color: var(--amber); }
+    .t-rose { background: rgba(225, 29, 72, 0.12); color: var(--rose); }
+    .card h2 {
+      margin: 0 0 8px;
+      font-size: 19px;
+    }
+    .card p {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 14.5px;
+      flex: 1;
+    }
+    .card ul {
+      margin: 0 0 20px;
+      padding-left: 18px;
+      color: var(--muted);
+      font-size: 13.5px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 16px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14px;
+      transition: opacity 0.15s ease;
+    }
+    .btn:hover { opacity: 0.9; }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+      margin-top: 36px;
+    }
+    .stat {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+      text-align: center;
+    }
+    .stat strong {
+      display: block;
+      font-size: 20px;
+      color: var(--accent);
+    }
+    .stat span {
+      font-size: 13px;
+      color: var(--muted);
+    }
+    footer {
+      margin-top: 44px;
+      text-align: center;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="badge">22408 Open-Source Study Playbook</div>
+      <h1>22408 考研初试 · 离线互动学习中心</h1>
+      <p class="subtitle">
+        纯静态 HTML + 离线 KaTeX 渲染，无需后端与外网依赖。克隆仓库后双击本页或开启 GitHub Pages 即可直接使用全部交互式复习站。
+      </p>
+    </header>
+
+    <section class="grid">
+      <article class="card">
+        <span class="tag t-blue">408 计算机综合</span>
+        <h2>408 大纲系统贯通 · 复习控制台</h2>
+        <p>跳出单科章节割裂，用“从硅到应用”纵向栈与八大母题打通 DS / 计组 / OS / 计网四科。</p>
+        <ul>
+          <li>24 讲教材级自足讲义 + 24 张原创 SVG 架构图</li>
+          <li>考前防爆三件套（22 项零考红宝书 / 勘误避坑 / 口袋书）</li>
+          <li>内置 142 张 408 高频盲刷卡片与全文离线搜索</li>
+        </ul>
+        <a class="btn" href="../archive/408大纲系统贯通/web/index.html">进入 408 复习站 →</a>
+      </article>
+
+      <article class="card">
+        <span class="tag t-green">数学二 (302)</span>
+        <h2>数学二 12+1 专题折叠互动刷题站</h2>
+        <p>聚合高数 8 大专题与线代 4 大专题共 303 项高频易错题，默认全折叠 0 剧透盲刷，支持本地打卡记忆。</p>
+        <ul>
+          <li>高数 8 专题 + 线代 4 专题 + 模拟卷集中复盘</li>
+          <li>离线 KaTeX 渲染与暗色护眼模式切换</li>
+          <li>同步配套 Markdown 纯题盲刷本与完整解析本</li>
+        </ul>
+        <a class="btn" href="../archive/错题专题大复盘/00_考研数学二_错题专题大复盘_互动主页.html">进入数二刷题站 →</a>
+      </article>
+
+      <article class="card">
+        <span class="tag t-amber">数学二专项</span>
+        <h2>几何与物理应用全考纲建模宝典</h2>
+        <p>严格收敛在数二法定考纲内，覆盖平面面积/旋转体体积/弧长/曲率与功/引力/静压力/形心四大物理应用。</p>
+        <ul>
+          <li>单页离线速查，彻底杜绝数一超纲内容干扰</li>
+          <li>微元法第一性原理推导 + 高频易错边界警示</li>
+        </ul>
+        <a class="btn" href="../archive/数学二_常用反例与速查/考研数学二_几何与物理应用全考纲公式与建模宝典.html">打开公式建模站 →</a>
+      </article>
+
+      <article class="card">
+        <span class="tag t-rose">思想政治 (101)</span>
+        <h2>工科生政治大题抄材料终极实战教程</h2>
+        <p>面向零基础工科生，把政治分析大题拆解为“审题定位 → 材料划刀 → 语义改写 → 踩词收尾”可复现流程。</p>
+        <ul>
+          <li>由浅入深分阶拆解，配合真题材料手把手示范</li>
+          <li>轻量阅读排版，考前速刷与复盘两相宜</li>
+        </ul>
+        <a class="btn" href="../archive/政治/2027考研政治大题抄材料终极实战教程_网页阅读版.html">打开政治实战站 →</a>
+      </article>
+    </section>
+
+    <section class="stats" aria-label="可复用学习资产概览">
+      <div class="stat"><strong>24 讲 + 24 SVG</strong><span>408 纵向栈自足体系与静态站</span></div>
+      <div class="stat"><strong>12+1 专题</strong><span>数学二 0 剧透折叠互动盲刷</span></div>
+      <div class="stat"><strong>15 套乐高骨架</strong><span>英语二大小作文全题型通解</span></div>
+      <div class="stat"><strong>8 Skills + 3 Rules</strong><span>根目录 `.agents/` 开箱即用</span></div>
+    </section>
+
+    <footer>
+      完整方法论、复刻路线图与 AI 工具箱请查看
+      <a href="../README.md">README.md</a> · <a href="../docs/03-replication-roadmap.md">复刻路线图</a> · <a href="../AGENTS.md">AI Agent 导读协议</a>。
+    </footer>
+  </div>
+</body>
+</html>

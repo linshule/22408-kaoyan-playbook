@@ -1,0 +1,203 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 680" width="1000" height="680" style="background:#0f172a; font-family:'Segoe UI',-apple-system,BlinkMacSystemFont,Roboto,Helvetica,sans-serif;">
+  <defs>
+    <linearGradient id="blueGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#0284c7"/>
+    </linearGradient>
+    <linearGradient id="purpleGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#c084fc"/>
+      <stop offset="100%" stop-color="#9333ea"/>
+    </linearGradient>
+    <linearGradient id="emeraldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#34d399"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+    <linearGradient id="amberGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbbf24"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </linearGradient>
+    <marker id="arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#94a3b8"/>
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f59e0b"/>
+    </marker>
+    <marker id="arrowEmerald" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981"/>
+    </marker>
+  </defs>
+
+  <!-- Title Banner -->
+  <rect x="20" y="15" width="960" height="50" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1.5"/>
+  <text x="500" y="47" text-anchor="middle" fill="#f8fafc" font-size="20" font-weight="bold" letter-spacing="1">
+    L03-P4 · 面向外存的败者树、置换选择与最佳归并树全景图
+  </text>
+
+  <!-- Panel 1: 败者树机制 (Tree of Losers) -->
+  <g transform="translate(20, 80)">
+    <rect x="0" y="0" width="960" height="280" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5"/>
+    <rect x="0" y="0" width="960" height="32" rx="8" fill="#0284c7" fill-opacity="0.3"/>
+    <text x="15" y="22" fill="#38bdf8" font-size="13" font-weight="bold">① 败者树（Tree of Losers）：k 路归并内部比较从 O(k) 降至 O(log k) 的神器</text>
+
+    <!-- Winner on top: ls[0] -->
+    <g transform="translate(480, 50)">
+      <rect x="-60" y="0" width="120" height="26" rx="4" fill="#0369a1" stroke="#38bdf8" stroke-width="1.5"/>
+      <text x="0" y="18" fill="#fde047" font-size="11" font-weight="bold" text-anchor="middle">ls[0] 胜者: 段2 (10)</text>
+      <line x1="0" y1="26" x2="0" y2="45" stroke="#38bdf8" stroke-width="1.5"/>
+    </g>
+
+    <!-- Tree internal nodes (losers) -->
+    <!-- ls[1] -->
+    <g transform="translate(480, 95)">
+      <circle cx="0" cy="0" r="14" fill="#1e293b" stroke="#94a3b8" stroke-width="1.5"/>
+      <text x="0" y="4" fill="#fff" font-size="9" text-anchor="middle">ls[1]:段3</text>
+      <!-- branches -->
+      <line x1="-12" y1="8" x2="-140" y2="40" stroke="#64748b" stroke-width="1.5"/>
+      <line x1="12" y1="8" x2="140" y2="40" stroke="#64748b" stroke-width="1.5"/>
+    </g>
+
+    <!-- ls[2] & ls[3] -->
+    <g transform="translate(340, 135)">
+      <circle cx="0" cy="0" r="14" fill="#1e293b" stroke="#94a3b8" stroke-width="1.5"/>
+      <text x="0" y="4" fill="#fff" font-size="9" text-anchor="middle">ls[2]:段0</text>
+      <line x1="-10" y1="10" x2="-60" y2="40" stroke="#64748b" stroke-width="1.5"/>
+      <line x1="10" y1="10" x2="60" y2="40" stroke="#64748b" stroke-width="1.5"/>
+    </g>
+    <g transform="translate(620, 135)">
+      <circle cx="0" cy="0" r="14" fill="#1e293b" stroke="#94a3b8" stroke-width="1.5"/>
+      <text x="0" y="4" fill="#fff" font-size="9" text-anchor="middle">ls[3]:段4</text>
+      <line x1="-10" y1="10" x2="-40" y2="40" stroke="#64748b" stroke-width="1.5"/>
+      <line x1="10" y1="10" x2="40" y2="40" stroke="#64748b" stroke-width="1.5"/>
+    </g>
+
+    <!-- ls[4] -->
+    <g transform="translate(400, 175)">
+      <circle cx="0" cy="0" r="14" fill="#1e293b" stroke="#94a3b8" stroke-width="1.5"/>
+      <text x="0" y="4" fill="#fff" font-size="9" text-anchor="middle">ls[4]:段1</text>
+      <line x1="-8" y1="10" x2="-30" y2="30" stroke="#64748b" stroke-width="1.5"/>
+      <line x1="8" y1="10" x2="30" y2="30" stroke="#64748b" stroke-width="1.5"/>
+    </g>
+
+    <!-- Leaf input blocks (k=5 runs) -->
+    <g transform="translate(230, 215)" font-size="10" text-anchor="middle">
+      <!-- Run 0 -->
+      <rect x="20" y="0" width="70" height="28" rx="3" fill="#0f172a" stroke="#64748b"/>
+      <text x="55" y="18" fill="#e2e8f0">段0: [17]</text>
+      <!-- Run 1 -->
+      <rect x="110" y="0" width="70" height="28" rx="3" fill="#0f172a" stroke="#64748b"/>
+      <text x="145" y="18" fill="#e2e8f0">段1: [12]</text>
+      <!-- Run 2 (Champion Winner!) -->
+      <rect x="200" y="0" width="80" height="28" rx="3" fill="#065f46" stroke="#34d399" stroke-width="2"/>
+      <text x="240" y="18" fill="#34d399" font-weight="bold">段2: [10]★</text>
+      <!-- Run 3 -->
+      <rect x="300" y="0" width="70" height="28" rx="3" fill="#0f172a" stroke="#64748b"/>
+      <text x="335" y="18" fill="#e2e8f0">段3: [15]</text>
+      <!-- Run 4 -->
+      <rect x="390" y="0" width="70" height="28" rx="3" fill="#0f172a" stroke="#64748b"/>
+      <text x="425" y="18" fill="#e2e8f0">段4: [20]</text>
+    </g>
+
+    <!-- Side Explanation Box -->
+    <g transform="translate(730, 50)">
+      <rect x="0" y="0" width="210" height="205" rx="6" fill="#0f172a" stroke="#475569" stroke-width="1"/>
+      <text x="15" y="24" fill="#38bdf8" font-size="11" font-weight="bold">败者树核心操作铁律：</text>
+      <text x="15" y="46" fill="#cbd5e1" font-size="10">1. <tspan fill="#facc15">内部节点记录败者</tspan>；</text>
+      <text x="15" y="64" fill="#cbd5e1" font-size="10">2. <tspan fill="#34d399">胜者继续向上挑战</tspan>；</text>
+      <text x="15" y="82" fill="#cbd5e1" font-size="10">3. 树顶 ls[0] 记录全局冠军；</text>
+      <path d="M 15 95 L 195 95" stroke="#334155" stroke-width="1"/>
+      <text x="15" y="115" fill="#bae6fd" font-size="10" font-weight="bold">新元素进入只需比较：</text>
+      <text x="15" y="133" fill="#facc15" font-size="12" font-weight="bold">⌈log₂ k⌉ 次！</text>
+      <text x="15" y="152" fill="#94a3b8" font-size="9">沿叶子到根单链一路向上即可</text>
+      <text x="15" y="170" fill="#94a3b8" font-size="9">不用与其他未动子树重比！</text>
+      <text x="15" y="190" fill="#4ade80" font-size="10" font-weight="bold">总比较开销与 k 无关！</text>
+    </g>
+
+    <text x="30" y="260" fill="#facc15" font-size="11" font-weight="bold">
+      外存读写总次数 = 2 × 记录数 × 归并趟数 S，其中 S = ⌈log_k r⌉ ｜ 增大 k 可压缩 S，败者树封死比较开销！
+    </text>
+  </g>
+
+  <!-- Panel 2: 置换-选择排序 (Replacement-Selection) -->
+  <g transform="translate(20, 380)">
+    <rect x="0" y="0" width="460" height="280" rx="8" fill="#1e293b" stroke="#fbbf24" stroke-width="1.5"/>
+    <rect x="0" y="0" width="460" height="32" rx="8" fill="#d97706" fill-opacity="0.3"/>
+    <text x="15" y="22" fill="#fde68a" font-size="13" font-weight="bold">② 置换-选择排序：突破内存容量的超长初始段 (平均 2w)</text>
+
+    <!-- Work Area WA: w=6 slots -->
+    <g transform="translate(20, 50)">
+      <text x="0" y="14" fill="#bae6fd" font-size="11" font-weight="bold">内存工作区 WA (容量 w = 6)：</text>
+      <!-- Slots -->
+      <g transform="translate(0, 24)" stroke="#fbbf24" stroke-width="1" text-anchor="middle" font-size="11" font-weight="bold">
+        <rect x="0" y="0" width="60" height="30" fill="#1e293b"/><text x="30" y="20" fill="#fff">19</text>
+        <rect x="60" y="0" width="60" height="30" fill="#1e293b"/><text x="90" y="20" fill="#fff">38</text>
+        <rect x="120" y="0" width="60" height="30" fill="#1e293b"/><text x="150" y="20" fill="#fff">61</text>
+        <rect x="180" y="0" width="60" height="30" fill="#1e293b"/><text x="210" y="20" fill="#fff">97</text>
+        <rect x="240" y="0" width="60" height="30" fill="#7f1d1d" stroke="#f87171"/><text x="270" y="20" fill="#fca5a5">[12]*</text>
+        <rect x="300" y="0" width="60" height="30" fill="#7f1d1d" stroke="#f87171"/><text x="330" y="20" fill="#fca5a5">[14]*</text>
+      </g>
+      <text x="390" y="44" fill="#f87171" font-size="10" font-weight="bold">(*被冻结)</text>
+    </g>
+
+    <!-- Rules Box -->
+    <rect x="20" y="125" width="420" height="135" rx="6" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+    <text x="30" y="146" fill="#fbbf24" font-size="11" font-weight="bold">置换-选择核心运行法则：</text>
+    <text x="30" y="166" fill="#cbd5e1" font-size="10">1. 在未冻结记录中选出最小值 <tspan fill="#34d399">MIN（如 19）</tspan> 输出到当前归并段；</text>
+    <text x="30" y="185" fill="#cbd5e1" font-size="10">2. 读入新元素 x 填补空位：</text>
+    <text x="45" y="202" fill="#4ade80" font-size="10">✓ 若 x ≥ MIN：正常参与当前归并段比对；</text>
+    <text x="45" y="219" fill="#f87171" font-size="10">✗ 若 x &lt; MIN：打上【冻结标记 *】，留给下一归并段！</text>
+    <text x="30" y="244" fill="#facc15" font-size="10" font-weight="bold">
+      ★ 核心神迹：初始归并段长度突破内存 w 限制，数学期望达到 2w！
+    </text>
+  </g>
+
+  <!-- Panel 3: 最佳归并树 (Optimal Merge Tree) -->
+  <g transform="translate(500, 380)">
+    <rect x="0" y="0" width="480" height="280" rx="8" fill="#1e293b" stroke="#10b981" stroke-width="1.5"/>
+    <rect x="0" y="0" width="480" height="32" rx="8" fill="#059669" fill-opacity="0.3"/>
+    <text x="15" y="22" fill="#34d399" font-size="13" font-weight="bold">③ 最佳归并树：哈夫曼树同构 ＆ 虚构空段补齐判据</text>
+
+    <!-- Mini 3-way tree -->
+    <g transform="translate(140, 50)">
+      <!-- Root 48 -->
+      <circle cx="100" cy="15" r="14" fill="#065f46" stroke="#34d399" stroke-width="1.5"/>
+      <text x="100" y="19" fill="#fff" font-size="10" font-weight="bold" text-anchor="middle">48</text>
+
+      <!-- Branches to layer 2 -->
+      <line x1="90" y1="25" x2="30" y2="55" stroke="#64748b" stroke-width="1.5"/>
+      <line x1="100" y1="29" x2="100" y2="55" stroke="#64748b" stroke-width="1.5"/>
+      <line x1="110" y1="25" x2="170" y2="55" stroke="#64748b" stroke-width="1.5"/>
+
+      <!-- Leaves & Branch 18 -->
+      <rect x="15" y="55" width="30" height="20" rx="2" fill="#1e293b" stroke="#38bdf8"/>
+      <text x="30" y="69" fill="#bae6fd" font-size="9" text-anchor="middle">12</text>
+
+      <!-- Internal node 18 -->
+      <circle cx="100" cy="65" r="13" fill="#0f766e" stroke="#2dd4bf" stroke-width="1.5"/>
+      <text x="100" y="69" fill="#fff" font-size="9" font-weight="bold" text-anchor="middle">18</text>
+
+      <rect x="155" y="55" width="30" height="20" rx="2" fill="#1e293b" stroke="#38bdf8"/>
+      <text x="170" y="69" fill="#bae6fd" font-size="9" text-anchor="middle">18</text>
+
+      <!-- Children of 18: 3, 5, 10 -->
+      <line x1="92" y1="75" x2="60" y2="100" stroke="#64748b" stroke-width="1.5"/>
+      <line x1="100" y1="78" x2="100" y2="100" stroke="#64748b" stroke-width="1.5"/>
+      <line x1="108" y1="75" x2="140" y2="100" stroke="#64748b" stroke-width="1.5"/>
+
+      <rect x="45" y="100" width="30" height="20" rx="2" fill="#1e293b" stroke="#38bdf8"/>
+      <text x="60" y="114" fill="#bae6fd" font-size="9" text-anchor="middle">3</text>
+      <rect x="85" y="100" width="30" height="20" rx="2" fill="#1e293b" stroke="#38bdf8"/>
+      <text x="100" y="114" fill="#bae6fd" font-size="9" text-anchor="middle">5</text>
+      <rect x="125" y="100" width="30" height="20" rx="2" fill="#1e293b" stroke="#38bdf8"/>
+      <text x="140" y="114" fill="#bae6fd" font-size="9" text-anchor="middle">10</text>
+    </g>
+
+    <!-- Formula Box -->
+    <rect x="15" y="185" width="450" height="80" rx="6" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+    <text x="25" y="205" fill="#34d399" font-size="11" font-weight="bold">虚构空归并段 (Dummy Runs) 补充铁律（必考计算）：</text>
+    <text x="25" y="224" fill="#cbd5e1" font-size="10">若 (初始段数 r - 1) % (k - 1) != 0，说明不足以构成满 k 叉哈夫曼树；</text>
+    <text x="25" y="241" fill="#facc15" font-size="10" font-weight="bold">
+      必须补充虚段数 u = (k - 1) - [(r - 1) % (k - 1)] 个权值为 0 的空段！
+    </text>
+    <text x="25" y="257" fill="#94a3b8" font-size="9">（虚段作为权值 0 参与最底层合并，绝对不能漏加导致非最优解！）</text>
+  </g>
+</svg>

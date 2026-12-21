@@ -1,0 +1,177 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 620" width="100%" height="100%">
+  <defs>
+    <style>
+      .bg { fill: #fcfcfc; }
+      .box { fill: #f8fafc; stroke: #334155; stroke-width: 1.5; rx: 6px; }
+      .accent-box { fill: #eff6ff; stroke: #2563eb; stroke-width: 1.5; rx: 4px; }
+      .highlight-box { fill: #fef08a; stroke: #ca8a04; stroke-width: 1.5; rx: 4px; }
+      .title { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif; font-weight: 700; fill: #0f172a; }
+      .text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #334155; font-size: 13px; }
+      .code-text { font-family: "Consolas", "Courier New", monospace; font-size: 13px; fill: #0f172a; font-weight: bold; }
+      .label { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 11px; fill: #64748b; }
+      .arrow { stroke: #2563eb; stroke-width: 1.5; fill: none; marker-end: url(#arrowhead); }
+      .h-arrow { stroke: #ea580c; stroke-width: 2; fill: none; marker-end: url(#arrowhead-orange); }
+      .v-arrow { stroke: #16a34a; stroke-width: 2; fill: none; marker-end: url(#arrowhead-green); }
+    </style>
+    <marker id="arrowhead" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#2563eb" />
+    </marker>
+    <marker id="arrowhead-orange" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#ea580c" />
+    </marker>
+    <marker id="arrowhead-green" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#16a34a" />
+    </marker>
+  </defs>
+
+  <!-- 背景 -->
+  <rect width="960" height="620" class="bg" />
+
+  <!-- 主标题 -->
+  <text x="480" y="32" class="title" font-size="18" text-anchor="middle">408 图结构高阶全景：十字链表出入同存与邻接矩阵幂物理意义</text>
+  <text x="480" y="52" class="label" text-anchor="middle">按 408 考纲口径自绘 · 考查点：十字链表双指针网、邻接多重表边共享、矩阵 A^k 路径计数、DFS/BFS 机制</text>
+
+  <!-- 分割线 -->
+  <line x1="40" y1="65" x2="920" y2="65" stroke="#cbd5e1" stroke-width="1.5" />
+
+  <!-- ==================== 左半区：十字链表与邻接多重表 ==================== -->
+  <text x="48" y="90" class="title" font-size="14" fill="#1e293b">一、图链式高级形态：十字链表（有向）与邻接多重表（无向）</text>
+  <text x="48" y="110" class="text" font-size="11">普通邻接表求有向图入度需扫描全表；十字链表让同一弧结点同时被“出弧链（横向）”和“入弧链（纵向）”穿过！</text>
+
+  <!-- 十字链表结点示意 -->
+  <g transform="translate(48, 125)">
+    <rect x="0" y="0" width="410" height="155" class="box" fill="#ffffff" />
+    <text x="205" y="20" class="title" font-size="12" fill="#2563eb" text-anchor="middle">十字链表 (Orthogonal List) 弧结点结构与穿线</text>
+
+    <!-- 弧结点 4 域骨架 -->
+    <g transform="translate(70, 35)">
+      <rect x="0" y="0" width="60" height="28" fill="#fef08a" stroke="#ca8a04" />
+      <text x="30" y="18" class="code-text" font-size="11" text-anchor="middle">tailvex</text>
+      <rect x="60" y="0" width="60" height="28" fill="#fef08a" stroke="#ca8a04" />
+      <text x="90" y="18" class="code-text" font-size="11" text-anchor="middle">headvex</text>
+      <rect x="120" y="0" width="70" height="28" fill="#dcfce7" stroke="#16a34a" />
+      <text x="155" y="18" class="code-text" font-size="11" fill="#166534" text-anchor="middle">hlink (入)</text>
+      <rect x="190" y="0" width="70" height="28" fill="#ffedd5" stroke="#ea580c" />
+      <text x="225" y="18" class="code-text" font-size="11" fill="#c2410c" text-anchor="middle">tlink (出)</text>
+    </g>
+
+    <!-- 纵横穿线示意 -->
+    <path d="M 295 90 L 335 90" class="h-arrow" />
+    <text x="345" y="94" class="label" fill="#ea580c">tlink：顺着它走遍历【出边】(求出度)</text>
+
+    <path d="M 225 70 L 225 110" class="v-arrow" />
+    <text x="235" y="125" class="label" fill="#16a34a">hlink：顺着它走遍历【入边】(求入度)</text>
+    
+    <text x="20" y="145" class="text" font-size="11">★ 彻底解决普通邻接表“求出度 O(1)，求入度 O(V+E)”的严重偏科问题！</text>
+  </g>
+
+  <!-- ==================== 右半区：邻接矩阵的幂 A^k 的物理本质 ==================== -->
+  <g transform="translate(500, 75)">
+    <text x="0" y="15" class="title" font-size="14" fill="#1e293b">二、邻接矩阵的乘方：离散与线代的绝妙咬合</text>
+    <text x="0" y="35" class="text" font-size="11">邻接矩阵 A 的 k 次方中，元素 $A^k[i][j]$ 严格表示从顶点 $i$ 到 $j$ 长度为 $k$ 的路径数目！</text>
+
+    <rect x="0" y="50" width="410" height="205" class="box" fill="#ffffff" />
+    
+    <!-- 物理路径乘法图解 -->
+    <g transform="translate(20, 65)">
+      <circle cx="30" cy="50" r="16" fill="#eff6ff" stroke="#2563eb" stroke-width="2" />
+      <text x="30" y="55" class="code-text" text-anchor="middle">i</text>
+      
+      <!-- 中间中继点 p -->
+      <circle cx="150" cy="20" r="14" fill="#fef08a" stroke="#ca8a04" stroke-width="1.5" />
+      <text x="150" y="24" class="code-text" text-anchor="middle">p1</text>
+      <circle cx="150" cy="50" r="14" fill="#fef08a" stroke="#ca8a04" stroke-width="1.5" />
+      <text x="150" y="54" class="code-text" text-anchor="middle">p2</text>
+      <circle cx="150" cy="80" r="14" fill="#fef08a" stroke="#ca8a04" stroke-width="1.5" />
+      <text x="150" y="84" class="code-text" text-anchor="middle">p3</text>
+
+      <!-- 终点 j -->
+      <circle cx="270" cy="50" r="16" fill="#f0fdf4" stroke="#16a34a" stroke-width="2" />
+      <text x="270" y="55" class="code-text" text-anchor="middle">j</text>
+
+      <!-- 连线 -->
+      <line x1="46" y1="45" x2="136" y2="23" stroke="#2563eb" stroke-width="1.5" />
+      <line x1="164" y1="23" x2="254" y2="45" stroke="#16a34a" stroke-width="1.5" />
+      <line x1="46" y1="50" x2="136" y2="50" stroke="#2563eb" stroke-width="1.5" />
+      <line x1="164" y1="50" x2="254" y2="50" stroke="#16a34a" stroke-width="1.5" />
+      <line x1="46" y1="55" x2="136" y2="77" stroke="#2563eb" stroke-width="1.5" />
+      <line x1="164" y1="77" x2="254" y2="55" stroke="#16a34a" stroke-width="1.5" />
+    </g>
+
+    <!-- 离散数学矩阵乘法公式解析 -->
+    <g transform="translate(20, 160)">
+      <text x="0" y="15" class="code-text" font-size="12" fill="#0f172a">(A^2)[i][j] = ∑ (A[i][p] × A[p][j])</text>
+      <text x="0" y="35" class="text" font-size="11">矩阵乘法的每一项乘积，正是“从 i 到 p 有边”与“从 p 到 j 有边”的<tspan font-weight="bold">逻辑与</tspan>；</text>
+      <text x="0" y="52" class="text" font-size="11">累加求和正是遍历所有可能的中继点 p，把所有长度为 2 的通路全数清点！</text>
+      <text x="0" y="70" class="label" fill="#ea580c">★ 推广：A^k[i][j] 即为长度恰好为 k 的路径总数！</text>
+    </g>
+  </g>
+
+  <!-- 分割线 -->
+  <line x1="40" y1="295" x2="920" y2="295" stroke="#cbd5e1" stroke-width="1.5" />
+
+  <!-- ==================== 下半区：DFS 与 BFS 对比 ==================== -->
+  <text x="48" y="322" class="title" font-size="14" fill="#1e293b">三、图的遍历时空模型：BFS 水波扩散 vs DFS 垂直下钻</text>
+  <text x="48" y="342" class="text" font-size="11">图有环，必须用 visited[] 数组防死循环；遍历所走过的边构成了原图的生成树或生成森林。</text>
+
+  <g transform="translate(48, 355)">
+    <!-- BFS 广度优先 (队列模型) -->
+    <rect x="0" y="0" width="410" height="225" class="box" fill="#ffffff" />
+    <text x="205" y="24" class="title" font-size="13" text-anchor="middle" fill="#2563eb">BFS (广度优先搜索) —— 队列与水波层扩散</text>
+    
+    <g transform="translate(20, 45)">
+      <!-- 同心圆层级 -->
+      <circle cx="100" cy="70" r="16" fill="#fef08a" stroke="#ca8a04" stroke-width="2" />
+      <text x="100" y="75" class="code-text" text-anchor="middle">起点</text>
+      
+      <circle cx="100" cy="70" r="45" fill="none" stroke="#93c5fd" stroke-width="1.5" stroke-dasharray="3,3" />
+      <text x="100" y="18" class="label" fill="#2563eb">距离 1 层 (d=1)</text>
+
+      <circle cx="100" cy="70" r="75" fill="none" stroke="#60a5fa" stroke-width="1.5" stroke-dasharray="4,4" />
+      <text x="100" y="-8" class="label" fill="#2563eb">距离 2 层 (d=2)</text>
+    </g>
+
+    <g transform="translate(210, 45)">
+      <text x="0" y="15" class="code-text" fill="#2563eb">核心算法属性：</text>
+      <text x="0" y="35" class="text">1. 辅助数据结构：<tspan class="code-text">Queue (队列)</tspan></text>
+      <text x="0" y="55" class="text">2. 空间复杂度：<tspan class="code-text">O(V)</tspan> (单层最多顶点)</text>
+      <text x="0" y="75" class="text">3. 时间复杂度：邻接矩阵 <tspan class="code-text">O(V²)</tspan></text>
+      <text x="18" y="93" class="text">邻接表 <tspan class="code-text">O(V + E)</tspan></text>
+      <text x="0" y="115" class="title" font-size="12" fill="#16a34a">★ 经典应用：单源无权图最短路径</text>
+      <text x="0" y="135" class="label" fill="#64748b">从起点首遇到某顶点的层数就是最短距离！</text>
+    </g>
+  </g>
+
+  <g transform="translate(500, 355)">
+    <!-- DFS 深度优先 (递归/栈模型) -->
+    <rect x="0" y="0" width="410" height="225" class="box" fill="#ffffff" />
+    <text x="205" y="24" class="title" font-size="13" text-anchor="middle" fill="#ea580c">DFS (深度优先搜索) —— 栈与一竿子插到底</text>
+
+    <g transform="translate(30, 45)">
+      <!-- 垂直探底图 -->
+      <circle cx="50" cy="20" r="14" fill="#fef08a" stroke="#ca8a04" stroke-width="2" />
+      <text x="50" y="24" class="code-text" text-anchor="middle">v1</text>
+      <line x1="50" y1="34" x2="50" y2="60" stroke="#ea580c" stroke-width="2" />
+      <circle cx="50" cy="74" r="14" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5" />
+      <text x="50" y="78" class="code-text" text-anchor="middle">v2</text>
+      <line x1="50" y1="88" x2="50" y2="114" stroke="#ea580c" stroke-width="2" />
+      <circle cx="50" cy="128" r="14" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5" />
+      <text x="50" y="132" class="code-text" text-anchor="middle">v3</text>
+      
+      <!-- 碰壁回溯虚线 -->
+      <path d="M 64 128 Q 90 74 64 25" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="3,3" fill="none" marker-end="url(#arrowhead-red)" />
+      <text x="95" y="80" class="label" fill="#dc2626">无路可走回溯</text>
+    </g>
+
+    <g transform="translate(180, 45)">
+      <text x="0" y="15" class="code-text" fill="#ea580c">核心算法属性：</text>
+      <text x="0" y="35" class="text">1. 辅助数据结构：<tspan class="code-text">Stack (调用栈)</tspan></text>
+      <text x="0" y="55" class="text">2. 空间复杂度：<tspan class="code-text">O(V)</tspan> (栈最大递归深度)</text>
+      <text x="0" y="75" class="text">3. 时间复杂度：邻接矩阵 <tspan class="code-text">O(V²)</tspan></text>
+      <text x="18" y="93" class="text">邻接表 <tspan class="code-text">O(V + E)</tspan></text>
+      <text x="0" y="115" class="title" font-size="12" fill="#b91c1c">★ 经典应用：有向图环路检测</text>
+      <text x="0" y="135" class="label" fill="#64748b">探访中遇到当前栈中正在活跃的祖先即有环！</text>
+    </g>
+  </g>
+
+</svg>

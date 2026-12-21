@@ -1,0 +1,2277 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>高数专题六：常微分方程与几何综合应用 · 折叠互动刷题版</title>
+<link rel="stylesheet" href="../_assets/katex/katex.min.css">
+<style>
+:root {
+  --bg: #f6f8fb;
+  --surface: #ffffff;
+  --surface-2: #f1f5f9;
+  --text: #1e293b;
+  --muted: #64748b;
+  --border: #e2e8f0;
+  --primary: #2563eb;
+  --primary-soft: #eff6ff;
+  --danger: #dc2626;
+  --danger-soft: #fef2f2;
+  --success: #16a34a;
+  --success-soft: #f0fdf4;
+  --warn: #d97706;
+  --warn-soft: #fffbeb;
+  --purple: #7c3aed;
+  --purple-soft: #f5f3ff;
+  --shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+  --radius: 12px;
+}
+[data-theme="dark"] {
+  --bg: #0f172a;
+  --surface: #1e293b;
+  --surface-2: #273449;
+  --text: #e2e8f0;
+  --muted: #94a3b8;
+  --border: #334155;
+  --primary: #60a5fa;
+  --primary-soft: #1e3a5f;
+  --danger: #f87171;
+  --danger-soft: #3b1d24;
+  --success: #4ade80;
+  --success-soft: #153425;
+  --warn: #fbbf24;
+  --warn-soft: #3b2e14;
+  --purple: #c084fc;
+  --purple-soft: #2e1d44;
+  --shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.75;
+  font-size: 15.5px;
+}
+a { color: var(--primary); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* Layout */
+.layout { display: flex; min-height: 100vh; }
+.sidebar {
+  width: 260px;
+  flex-shrink: 0;
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  padding: 20px 16px;
+}
+.sidebar h2 { font-size: 15px; margin: 0 0 12px; color: var(--text); }
+.nav-link {
+  display: block;
+  padding: 7px 10px;
+  border-radius: 8px;
+  color: var(--text);
+  font-size: 13.5px;
+  margin-bottom: 4px;
+  transition: background 0.15s;
+}
+.nav-link:hover { background: var(--surface-2); text-decoration: none; }
+.nav-link.home { background: var(--primary-soft); color: var(--primary); font-weight: 600; margin-bottom: 12px; }
+.nav-sep { height: 1px; background: var(--border); margin: 12px 0; }
+.nav-meta { font-size: 12.5px; color: var(--muted); padding: 0 6px; }
+
+.main { flex: 1; min-width: 0; padding: 0 28px 64px; max-width: 1080px; margin: 0 auto; }
+
+/* Sticky Toolbar */
+.toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+  padding: 10px 16px;
+  margin: 0 -28px 22px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+}
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.btn {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  padding: 5px 11px;
+  border-radius: 8px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.15s;
+  font-weight: 500;
+}
+.btn:hover { border-color: var(--primary); color: var(--primary); }
+.btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+.btn.primary { background: var(--primary-soft); color: var(--primary); border-color: transparent; }
+.progress-pill {
+  font-size: 13px;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--success-soft);
+  color: var(--success);
+}
+
+/* Header & Guide Card */
+.hero {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px 26px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow);
+}
+.hero h1 { margin: 0 0 10px; font-size: 24px; line-height: 1.35; }
+.hero-meta { display: flex; flex-wrap: wrap; gap: 10px; font-size: 13.5px; color: var(--muted); }
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: var(--surface-2);
+  padding: 4px 10px;
+  border-radius: 999px;
+  color: var(--text);
+}
+
+.guide-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--primary);
+  border-radius: var(--radius);
+  padding: 18px 22px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow);
+}
+.guide-card h2 { margin-top: 0; font-size: 18px; }
+.syllabus-warn {
+  background: var(--warn-soft);
+  border-left: 3px solid var(--warn);
+  padding: 10px 14px;
+  border-radius: 6px;
+  margin: 12px 0;
+  font-size: 14px;
+}
+
+/* Tier Heading */
+.tier-heading {
+  margin: 30px 0 14px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--border);
+  font-size: 19px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Question Card */
+.q-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px 22px;
+  margin-bottom: 18px;
+  box-shadow: var(--shadow);
+  transition: border-color 0.2s, opacity 0.2s;
+}
+.q-card.done { border-left: 4px solid var(--success); }
+.q-card.tier-T1_SAN { border-top: 3px solid var(--danger); }
+.q-card.tier-SUPP { border-top: 3px solid var(--purple); }
+.q-card.hidden { display: none; }
+
+.q-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px dashed var(--border);
+}
+.q-title-wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.q-num {
+  font-weight: 700;
+  font-size: 14px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  padding: 2px 9px;
+  border-radius: 6px;
+}
+.q-card.tier-T1_SAN .q-num { background: var(--danger-soft); color: var(--danger); }
+.q-card.tier-SUPP .q-num { background: var(--purple-soft); color: var(--purple); }
+.q-title { font-weight: 700; font-size: 15.5px; }
+.q-badge {
+  font-size: 12px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--muted);
+}
+.check-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  cursor: pointer;
+  user-select: none;
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: var(--surface-2);
+}
+.check-label input { width: 16px; height: 16px; cursor: pointer; accent-color: var(--success); }
+
+.q-statement {
+  font-size: 15.5px;
+  padding: 4px 2px 10px;
+  overflow-x: auto;
+}
+.q-statement > p:first-child { margin-top: 0; }
+.q-statement > p:last-child { margin-bottom: 0; }
+
+/* Real Collapsible Details Panel */
+details.fold-panel {
+  margin-top: 10px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface-2);
+  overflow: hidden;
+}
+details.fold-panel[open] {
+  background: var(--surface);
+  border-color: color-mix(in srgb, var(--primary) 40%, var(--border));
+}
+details.fold-panel > summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 11px 16px;
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  user-select: none;
+  background: var(--surface-2);
+}
+details.fold-panel > summary::-webkit-details-marker { display: none; }
+details.fold-panel > summary::before {
+  content: "▶";
+  font-size: 11px;
+  transition: transform 0.18s ease;
+  display: inline-block;
+}
+details.fold-panel[open] > summary::before { transform: rotate(90deg); }
+details.fold-panel > summary:hover { filter: brightness(0.97); }
+.fold-body {
+  padding: 16px 20px;
+  border-top: 1px solid var(--border);
+  overflow-x: auto;
+}
+.fold-body h4, .fold-body h5, .fold-body h6 { margin: 16px 0 8px; color: var(--text); }
+.fold-body blockquote {
+  margin: 10px 0;
+  padding: 8px 14px;
+  border-left: 3px solid var(--primary);
+  background: var(--surface-2);
+  border-radius: 0 6px 6px 0;
+}
+.fold-body table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 12px 0;
+  font-size: 13.5px;
+}
+.fold-body th, .fold-body td {
+  border: 1px solid var(--border);
+  padding: 7px 10px;
+  text-align: left;
+}
+.fold-body th { background: var(--surface-2); }
+.fold-body pre {
+  background: #0f172a;
+  color: #e2e8f0;
+  padding: 12px 14px;
+  border-radius: 8px;
+  overflow-x: auto;
+  font-size: 13px;
+}
+.fold-body code {
+  background: var(--surface-2);
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-size: 0.92em;
+}
+.fold-body pre code { background: transparent; padding: 0; }
+.katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
+
+/* Overview grid */
+.topic-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  gap: 16px;
+  margin-top: 18px;
+}
+.topic-tile {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+}
+.topic-tile h3 { margin: 0 0 6px; font-size: 16.5px; }
+.tile-pages { font-size: 13px; color: var(--muted); }
+.tile-stats { font-size: 13px; display: flex; flex-wrap: wrap; gap: 6px; }
+.tile-bar { height: 7px; background: var(--surface-2); border-radius: 999px; overflow: hidden; }
+.tile-bar > div { height: 100%; background: var(--success); width: 0%; transition: width 0.25s; }
+.tile-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.tile-actions a {
+  font-size: 12.5px;
+  padding: 5px 10px;
+  border-radius: 7px;
+  font-weight: 600;
+  border: 1px solid var(--border);
+}
+.tile-actions a.primary-btn {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+}
+
+@media (max-width: 900px) {
+  .sidebar { display: none; }
+  .main { padding: 0 14px 48px; }
+  .toolbar { margin: 0 -14px 16px; }
+}
+</style>
+<script defer src="../_assets/katex/katex.min.js"></script>
+<script defer src="../_assets/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar">
+    <h2>📚 T06 专题导航</h2>
+    <a class="nav-link home" href="../00_考研数学二_错题专题大复盘_互动主页.html">🏠 返回 12 专题互动主页</a><a class="nav-link" href="#sec-guide">📖 强化讲义页码与病灶</a><a class="nav-link" href="#sec-T1_SAN">🔴 第一梯队 (1)</a><a class="nav-link" href="#sec-T2_REAL">📗 第二梯队 (7)</a><a class="nav-link" href="#sec-T3_MOCK">📘 第三梯队 (4)</a><a class="nav-link" href="#sec-T4_EXTRA">💡 第四梯队 (2)</a><a class="nav-link" href="#sec-SUPP">🌟 精选补充模拟题 (5)</a><div class="nav-sep"></div><div class="nav-meta">快速切换其他专题</div><a class="nav-link" href="../01_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E4%B8%80_%E5%87%BD%E6%95%B0%E6%9E%81%E9%99%90%E4%B8%8E%E8%BF%9E%E7%BB%AD/03_01_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E4%B8%80_%E5%87%BD%E6%95%B0%E6%9E%81%E9%99%90%E4%B8%8E%E8%BF%9E%E7%BB%AD_%E6%8A%98%E5%8F%A0%E4%BA%92%E5%8A%A8%E5%88%B7%E9%A2%98%E7%89%88.html">T01 函数、极限与连续</a><a class="nav-link" href="../02_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E4%BA%8C_%E4%B8%80%E5%85%83%E5%BE%AE%E5%88%86%E6%A6%82%E5%BF%B5%E8%AE%A1%E7%AE%97%E4%B8%8E%E5%87%A0%E4%BD%95%E6%80%A7%E6%80%81/03_02_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E4%BA%8C_%E4%B8%80%E5%85%83%E5%BE%AE%E5%88%86%E6%A6%82%E5%BF%B5%E8%AE%A1%E7%AE%97%E4%B8%8E%E5%87%A0%E4%BD%95%E6%80%A7%E6%80%81_%E6%8A%98%E5%8F%A0%E4%BA%92%E5%8A%A8%E5%88%B7%E9%A2%98%E7%89%88.html">T02 一元微分概念、计算与几何性态</a><a class="nav-link" href="../03_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E4%B8%89_%E4%B8%AD%E5%80%BC%E5%AE%9A%E7%90%86%E4%B8%8D%E7%AD%89%E5%BC%8F%E4%B8%8E%E5%AF%BC%E6%95%B0%E8%AF%81%E6%98%8E/03_03_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E4%B8%89_%E4%B8%AD%E5%80%BC%E5%AE%9A%E7%90%86%E4%B8%8D%E7%AD%89%E5%BC%8F%E4%B8%8E%E5%AF%BC%E6%95%B0%E8%AF%81%E6%98%8E_%E6%8A%98%E5%8F%A0%E4%BA%92%E5%8A%A8%E5%88%B7%E9%A2%98%E7%89%88.html">T03 中值定理、不等式与导数证明</a><a class="nav-link" href="../04_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E5%9B%9B_%E4%B8%80%E5%85%83%E7%A7%AF%E5%88%86%E8%AE%A1%E7%AE%97%E4%B8%8E%E5%8F%98%E9%99%90%E7%A7%AF%E5%88%86/03_04_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E5%9B%9B_%E4%B8%80%E5%85%83%E7%A7%AF%E5%88%86%E8%AE%A1%E7%AE%97%E4%B8%8E%E5%8F%98%E9%99%90%E7%A7%AF%E5%88%86_%E6%8A%98%E5%8F%A0%E4%BA%92%E5%8A%A8%E5%88%B7%E9%A2%98%E7%89%88.html">T04 一元积分计算与变限积分</a><a class="nav-link" href="../05_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E4%BA%94_%E5%8F%8D%E5%B8%B8%E7%A7%AF%E5%88%86%E4%B8%8E%E5%AE%9A%E7%A7%AF%E5%88%86%E5%87%A0%E4%BD%95%E7%89%A9%E7%90%86%E5%BA%94%E7%94%A8/03_05_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E4%BA%94_%E5%8F%8D%E5%B8%B8%E7%A7%AF%E5%88%86%E4%B8%8E%E5%AE%9A%E7%A7%AF%E5%88%86%E5%87%A0%E4%BD%95%E7%89%A9%E7%90%86%E5%BA%94%E7%94%A8_%E6%8A%98%E5%8F%A0%E4%BA%92%E5%8A%A8%E5%88%B7%E9%A2%98%E7%89%88.html">T05 反常积分与定积分几何物理应用</a><a class="nav-link" href="../06_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E5%85%AD_%E5%B8%B8%E5%BE%AE%E5%88%86%E6%96%B9%E7%A8%8B%E4%B8%8E%E5%87%A0%E4%BD%95%E7%BB%BC%E5%90%88%E5%BA%94%E7%94%A8/03_06_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E5%85%AD_%E5%B8%B8%E5%BE%AE%E5%88%86%E6%96%B9%E7%A8%8B%E4%B8%8E%E5%87%A0%E4%BD%95%E7%BB%BC%E5%90%88%E5%BA%94%E7%94%A8_%E6%8A%98%E5%8F%A0%E4%BA%92%E5%8A%A8%E5%88%B7%E9%A2%98%E7%89%88.html">👉 T06 常微分方程与几何综合应用</a><a class="nav-link" href="../07_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E4%B8%83_%E5%A4%9A%E5%85%83%E5%87%BD%E6%95%B0%E5%BE%AE%E5%88%86%E5%AD%A6%E4%B8%8E%E5%81%8F%E5%BE%AE%E5%88%86%E6%96%B9%E7%A8%8B/03_07_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E4%B8%83_%E5%A4%9A%E5%85%83%E5%87%BD%E6%95%B0%E5%BE%AE%E5%88%86%E5%AD%A6%E4%B8%8E%E5%81%8F%E5%BE%AE%E5%88%86%E6%96%B9%E7%A8%8B_%E6%8A%98%E5%8F%A0%E4%BA%92%E5%8A%A8%E5%88%B7%E9%A2%98%E7%89%88.html">T07 多元函数微分学与偏微分方程</a><a class="nav-link" href="../08_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E5%85%AB_%E4%BA%8C%E9%87%8D%E7%A7%AF%E5%88%86%E8%AE%A1%E7%AE%97%E4%B8%8E%E7%BB%BC%E5%90%88%E5%BA%94%E7%94%A8/03_08_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E5%85%AB_%E4%BA%8C%E9%87%8D%E7%A7%AF%E5%88%86%E8%AE%A1%E7%AE%97%E4%B8%8E%E7%BB%BC%E5%90%88%E5%BA%94%E7%94%A8_%E6%8A%98%E5%8F%A0%E4%BA%92%E5%8A%A8%E5%88%B7%E9%A2%98%E7%89%88.html">T08 二重积分计算与综合应用</a><a class="nav-link" href="../09_%E7%BA%BF%E4%BB%A3%E4%B8%93%E9%A2%98%E4%B8%80_%E8%A1%8C%E5%88%97%E5%BC%8F%E4%B8%8E%E5%88%9D%E7%AD%89%E5%8F%98%E6%8D%A2%E7%9F%A9%E9%98%B5%E7%BB%BC%E5%90%88/03_09_%E7%BA%BF%E4%BB%A3%E4%B8%93%E9%A2%98%E4%B8%80_%E8%A1%8C%E5%88%97%E5%BC%8F%E4%B8%8E%E5%88%9D%E7%AD%89%E5%8F%98%E6%8D%A2%E7%9F%A9%E9%98%B5%E7%BB%BC%E5%90%88_%E6%8A%98%E5%8F%A0%E4%BA%92%E5%8A%A8%E5%88%B7%E9%A2%98%E7%89%88.html">T09 行列式与初等变换、矩阵综合</a><a class="nav-link" href="../10_%E7%BA%BF%E4%BB%A3%E4%B8%93%E9%A2%98%E4%BA%8C_%E5%90%91%E9%87%8F%E7%BB%84%E4%B8%8E%E7%BA%BF%E6%80%A7%E6%96%B9%E7%A8%8B%E7%BB%84/03_10_%E7%BA%BF%E4%BB%A3%E4%B8%93%E9%A2%98%E4%BA%8C_%E5%90%91%E9%87%8F%E7%BB%84%E4%B8%8E%E7%BA%BF%E6%80%A7%E6%96%B9%E7%A8%8B%E7%BB%84_%E6%8A%98%E5%8F%A0%E4%BA%92%E5%8A%A8%E5%88%B7%E9%A2%98%E7%89%88.html">T10 向量组与线性方程组</a><a class="nav-link" href="../11_%E7%BA%BF%E4%BB%A3%E4%B8%93%E9%A2%98%E4%B8%89_%E7%89%B9%E5%BE%81%E5%80%BC%E7%89%B9%E5%BE%81%E5%90%91%E9%87%8F%E4%B8%8E%E7%9B%B8%E4%BC%BC%E5%AF%B9%E8%A7%92%E5%8C%96/03_11_%E7%BA%BF%E4%BB%A3%E4%B8%93%E9%A2%98%E4%B8%89_%E7%89%B9%E5%BE%81%E5%80%BC%E7%89%B9%E5%BE%81%E5%90%91%E9%87%8F%E4%B8%8E%E7%9B%B8%E4%BC%BC%E5%AF%B9%E8%A7%92%E5%8C%96_%E6%8A%98%E5%8F%A0%E4%BA%92%E5%8A%A8%E5%88%B7%E9%A2%98%E7%89%88.html">T11 特征值、特征向量与相似对角化</a><a class="nav-link" href="../12_%E7%BA%BF%E4%BB%A3%E4%B8%93%E9%A2%98%E5%9B%9B_%E4%BA%8C%E6%AC%A1%E5%9E%8B%E4%B8%8E%E5%90%88%E5%90%8C%E6%AD%A3%E5%AE%9A%E6%80%A7/03_12_%E7%BA%BF%E4%BB%A3%E4%B8%93%E9%A2%98%E5%9B%9B_%E4%BA%8C%E6%AC%A1%E5%9E%8B%E4%B8%8E%E5%90%88%E5%90%8C%E6%AD%A3%E5%AE%9A%E6%80%A7_%E6%8A%98%E5%8F%A0%E4%BA%92%E5%8A%A8%E5%88%B7%E9%A2%98%E7%89%88.html">T12 二次型与合同、正定性</a>
+  </aside>
+  <main class="main">
+    <div class="toolbar">
+      <div class="toolbar-group">
+        <button class="btn primary" onclick="foldAll(false)">📂 全部折叠</button>
+        <button class="btn" onclick="foldAll(true)">📖 全部展开</button>
+        <button class="btn filter-btn active" data-filter="ALL" onclick="applyFilter('ALL')">全部</button>
+        <button class="btn filter-btn" data-filter="T1_SAN" onclick="applyFilter('T1_SAN')">🔴 三刷高危</button>
+        <button class="btn filter-btn" data-filter="T2_REAL" onclick="applyFilter('T2_REAL')">📗 真题</button>
+        <button class="btn filter-btn" data-filter="T3_MOCK" onclick="applyFilter('T3_MOCK')">📘 超越</button>
+        <button class="btn filter-btn" data-filter="SUPP" onclick="applyFilter('SUPP')">🌟 补充题</button>
+        <button class="btn filter-btn" data-filter="UNDONE" onclick="applyFilter('UNDONE')">⬜ 仅未打卡</button>
+      </div>
+      <div class="toolbar-group">
+        <span class="progress-pill" id="progress-pill">已打卡 0 / 19</span>
+        <button class="btn" onclick="toggleTheme()">🌓 暗/浅</button>
+      </div>
+    </div>
+
+    <section class="hero">
+      <h1>📘 高数专题六：常微分方程与几何综合应用</h1>
+      <div class="hero-meta">
+        <span class="hero-badge">📅 建议排期：Day 6（12月3日）</span>
+        <span class="hero-badge">📕 历史错题 14 项（🔴1 / 📗7 / 📘4 / 💡2）</span>
+        <span class="hero-badge">🌟 精选模拟 5 题</span>
+        <a class="hero-badge" href="#" title="商业强化讲义未上传，请自备正版" target="_blank">📖 直达强化讲义 PDF（第 154 页）</a>
+      </div>
+    </section>
+
+    <section class="guide-card" id="sec-guide">
+      <h2>📖 复习前必读：强化讲义精准页码与病灶聚焦</h2>
+      <p><strong>对应讲义</strong>：<a href="#" title="商业强化讲义未上传，请自备正版" target="_blank">26武忠祥《高等数学辅导讲义》.pdf</a>（点击新标签页直达 PDF 第 154 页）</p>
+      <div><p>第四章 全章（跳过数一专属项）· 书页 <strong>P143–P156</strong>（PDF 实际页码 <strong>P154–P167</strong>，偏移 <code>+11</code>）</p>
+</div>
+      <ul>
+<li><strong>考试内容要点精讲</strong>（一阶可分离/齐次/线性、可降阶二阶、二阶常系数齐次/非齐次线性方程）：书页 <code>P143–P146</code>（PDF <code>P154–P157</code>）</li>
+<li><strong>题型一：微分方程求解</strong>（含变量代换、反客为主、已知特解降阶）：书页 <code>P147–P150</code>（PDF <code>P158–P161</code>）</li>
+<li><strong>题型二：综合题</strong>（与变限积分、极值、曲线性质结合）：书页 <code>P151–P152</code>（PDF <code>P162–P163</code>）</li>
+<li><strong>题型三：应用题</strong>（几何切线/法线截距建模、光滑拼接、数二法定物理建模）：书页 <code>P153–P156</code>（PDF <code>P164–P167</code>）</li>
+</ul>
+
+      <div class="syllabus-warn"><strong>数二考纲与跳读提示：</strong><p>⚠️ <strong>跳读预警</strong>：【四大失分病灶 #2】严守数二考纲，阅读第四章时直接跳过<strong>伯努利方程</strong>（书页 P143 标明仅数一要求）、<strong>全微分方程积分因子理论</strong>及<strong>欧拉方程</strong>（数一专属）；但能直接凑全微分的简单一阶方程（如 2025 真题 Q15）属于多元微分/微分方程基本功，务必掌握！</p>
+</div>
+      <h3>🎯 本考生本专题历史高频失分病灶 TOP 3</h3>
+      <ol>
+<li><strong>几何建模增根剔除、光滑拼接与隐式最简化</strong>（如 <code>MATH-04</code> 光滑曲线分支正负拼接、<code>MATH-18</code> 增根剔除、<code>MATH-44</code> 对数隐式最简化）</li>
+<li><strong>二阶变系数降阶与反客为主视角切换</strong>（如 <code>MATH-20</code> 视 $x$ 为 $y$ 的函数、<code>MATH-39</code> 已知特解 $y=uy_1$ 降阶、<code>2024 Q13</code> 变量替换特解）</li>
+<li><strong>常系数非齐次反求方程与特解代回左端</strong>（如 <code>25超越模七 Q14</code> 误把特解当右端项、<code>25超越模十 Q14</code> 右端项误含任意常数 $C$、<code>24超越模一 Q12</code> 由通解反求方程）</li>
+</ol>
+
+    </section>
+
+    <h2 class="tier-heading" id="sec-T1_SAN"><span>🔴 第一梯队：三刷攻坚 &amp; 二刷失分核心顽疾题（最高优先级）</span><span class="q-badge">1 项</span></h2>
+<article class="q-card tier-T1_SAN" data-tier="T1_SAN" id="q-MATH-04">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">【01】</span>
+      <span class="q-title">MATH-04｜2009年 第 20 题</span>
+      <span class="q-badge">🟠 二刷微扣回炉</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="MATH-04"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><blockquote>
+<p>设 $y = y(x)$ 是区间 $(-\pi, \pi)$ 内过点 $\left(-\frac{\pi}{\sqrt{2}}, \frac{\pi}{\sqrt{2}}\right)$ 的光滑曲线。当 $-\pi &lt; x &lt; 0$ 时，曲线上任一点处的法线都过原点；当 $0 \le x &lt; \pi$ 时，函数 $y(x)$ 满足 $y'' + y + x = 0$。求 $y(x)$ 的表达式。</p>
+</blockquote>
+</div>
+  <details class="fold-panel">
+    <summary>👉 闭卷做完后，点击展开：原错题集完整表述（含错误还原、错因诊断、标准解答与二/三刷原录）</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>原错题集原标题</strong>：📌 【MATH-04】2009 年数二 第 20 题：微分方程几何应用与光滑曲线拼接</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th style="text-align:center">题目唯一编号</th>
+<th style="text-align:center">考查科目板块</th>
+<th style="text-align:center">题型与满分</th>
+<th style="text-align:center">历史实得分</th>
+<th style="text-align:center">考场失分</th>
+<th style="text-align:center">核心病灶标签</th>
+<th style="text-align:center">专题分类归属</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center"><strong><code>MATH-04</code></strong></td>
+<td style="text-align:center">高等数学 · 微分方程</td>
+<td style="text-align:center">第 20 题 (12分 / 实得 6分)</td>
+<td style="text-align:center">实得 6分</td>
+<td style="text-align:center"><strong>失 6 分</strong></td>
+<td style="text-align:center"><code>[审题遗漏光滑性/分支正负混淆]</code></td>
+<td style="text-align:center">专题四：微分方程应用</td>
+</tr>
+</tbody>
+</table>
+<h5>2. ❌ 考场手写作答与思维还原</h5>
+<ul>
+<li><strong>手本作答记录</strong>：
+<blockquote>
+<p>即 $y = \pm\sqrt{-x^2+C_1}$，过点 $(-\frac{\pi}{\sqrt{2}}, \frac{\pi}{\sqrt{2}})$，即 $-\frac{\pi}{\sqrt{2}} = \sqrt{-\frac{\pi^2}{2} + C_1} \implies C_1 = \pi^2$<br />
+即 $y = -\sqrt{-x^2 + \pi^2}$ （开方取错负分支）<br />
+当 $0 \le x &lt; \pi$ 时，通解为 $C_2\cos x + C_3\sin x - x$<br />
+综上 $y(x) = \begin{cases} -\sqrt{\pi^2 - x^2}, &amp; -\pi &lt; x &lt; 0 \\ C_2\cos x + C_3\sin x - x, &amp; 0 \le x &lt; \pi \end{cases}$ ($C_2, C_3$ 为任意常数)</p>
+</blockquote>
+</li>
+<li><strong>当时思维盲区</strong>：
+<ol>
+<li><strong>符号感知失真</strong>：代入点 $(-\frac{\pi}{\sqrt{2}}, \frac{\pi}{\sqrt{2}})$ 时，由于横坐标是负数，下笔误将纵坐标也看作负数，强行选了负分支 $y = -\sqrt{\pi^2-x^2}$。</li>
+<li><strong>严重漏读核心考点</strong>：完全无视题干中的关键限制词**“光滑曲线”<strong>！在高等数学中，“光滑曲线”的数学定义是</strong>一阶导数连续**（即函数不仅连续，且一阶导数连续）。分段函数在分界点 $x=0$ 处必须同时满足 $\lim_{x\to 0^-} y(x) = y(0)$ 和 $y'_-(0) = y'_+(0)$，这两个方程刚好唯一确定两个待定常数 $C_2$ 和 $C_3$。考生将其作为任意常数保留，导致后半题采分点全部丢失。</li>
+</ol>
+</li>
+</ul>
+<h5>3. 🎯 错因病理解剖与失分诊断</h5>
+<ul>
+<li><strong>错因标签</strong>：<code>[审题遗漏光滑性/分支正负混淆]</code></li>
+<li><strong>失分环节</strong>：负半圆分支符号扣 1 分；漏掉 $x=0$ 处连续性条件（扣 2 分）；漏掉 $x=0$ 处导数可导性条件（扣 2 分）；最终表达式错误（扣 1 分）。</li>
+</ul>
+<h5>4. ✅ 官方标准规范解答（分步采分）</h5>
+<p><strong>【解】</strong></p>
+<p><strong>1. 当 $-\pi &lt; x &lt; 0$ 时：</strong><br />
+设曲线上任一点为 $(x, y)$，切线斜率为 $y'$，法线斜率为 $-\frac{1}{y'}$。<br />
+法线方程为：$Y - y = -\frac{1}{y'}(X - x)$。<br />
+法线过原点 $(0, 0)$，代入得：$-y = \frac{x}{y'} \implies y dy = -x dx$。<br />
+两边积分得：$x^2 + y^2 = C_1$。<br />
+由于曲线过点 $\left(-\frac{\pi}{\sqrt{2}}, \frac{\pi}{\sqrt{2}}\right)$，代入得：
+$$C_1 = \left(-\frac{\pi}{\sqrt{2}}\right)^2 + \left(\frac{\pi}{\sqrt{2}}\right)^2 = \pi^2$$
+因该点纵坐标 $y = \frac{\pi}{\sqrt{2}} &gt; 0$，故取正根号分支：
+$$y(x) = \sqrt{\pi^2 - x^2} \quad (-\pi &lt; x &lt; 0)$$</p>
+<p><strong>2. 当 $0 \le x &lt; \pi$ 时：</strong><br />
+方程为 $y'' + y = -x$。<br />
+对应齐次方程 $y'' + y = 0$ 的特征方程为 $\lambda^2 + 1 = 0 \implies \lambda = \pm i$。<br />
+齐次通解为 $Y = C_2\cos x + C_3\sin x$。<br />
+设非齐次特解 $y^* = ax + b$，代入原方程得：
+$$0 + (ax + b) = -x \implies a = -1, \ b = 0 \implies y^* = -x$$
+故通解为：
+$$y(x) = C_2\cos x + C_3\sin x - x$$</p>
+<p><strong>3. 利用“光滑曲线”在分界点 $x = 0$ 处的衔接条件（连续且一阶导数连续）：</strong></p>
+<ul>
+<li>
+<p><strong>(i) 连续性条件</strong>：
+$$\lim_{x\to 0^-} y(x) = \lim_{x\to 0^-} \sqrt{\pi^2 - x^2} = \pi$$
+$$y(0) = \left.(C_2\cos x + C_3\sin x - x)\right|_{x=0} = C_2$$
+由连续性知：$C_2 = \pi$。</p>
+</li>
+<li>
+<p><strong>(ii) 可导性条件</strong>：
+当 $x \to 0^-$ 时，由导数定义：
+$$y'_-(0) = \lim_{x\to 0^-} \frac{\sqrt{\pi^2 - x^2} - \pi}{x} = \lim_{x\to 0^-} \frac{-x^2}{x(\sqrt{\pi^2 - x^2} + \pi)} = 0$$
+当 $x \to 0^+$ 时：
+$$y'(x) = -C_2\sin x + C_3\cos x - 1$$
+$$y'_+(0) = -C_2\sin 0 + C_3\cos 0 - 1 = C_3 - 1$$
+由光滑可导性 $y'_+(0) = y'_-(0)$ 知：
+$$C_3 - 1 = 0 \implies C_3 = 1$$</p>
+</li>
+</ul>
+<p><strong>4. 综合可得所求曲线表达式为：</strong>
+$$
+y(x) = \begin{cases}
+\sqrt{\pi^2 - x^2}, &amp; -\pi &lt; x &lt; 0 \\
+\pi\cos x + \sin x - x, &amp; 0 \le x &lt; \pi
+\end{cases}
+$$</p>
+<h5>5. 🔑 提分避坑口诀与核心心法</h5>
+<blockquote>
+<p>🔑 <strong>核心记忆法</strong>：<br />
+<strong>“光滑曲线两道关：先通连续值等齐，再过可导导数平；任意常数全定死，分段函数合为一！”</strong></p>
+</blockquote>
+<hr />
+<h5>🎯 二刷实战打卡与闭环自测</h5>
+<ul>
+<li>[x] <strong>二刷记录（MATH-04）</strong>：完成日期 <code>2026年11月01日</code> ｜ 订正得分 <code>11分</code> ｜ 判定：<code>🟡</code> ｜ [01批改报告](../../批改与错题库/考研数学二_错题二刷_第1批/01_批改报告_考研数学二_错题二刷_第1批.md)</li>
+<li><strong>复做卡点与反思记录</strong>：________________________________________________</li>
+</ul>
+<hr />
+<hr />
+<h5>🔁 二刷批改原录（第 1～7 批追踪实况）</h5>
+<ul>
+<li><strong>二刷第 1 批成绩总表原行</strong>：
+<blockquote>
+<p>| <strong><code>MATH-04</code></strong> | 2009 第20题 | 高数 · 微分方程 | 12分 | 6分 | <strong>11分</strong> | <strong>扣1分</strong>：几何法线建模+二阶常系数微分方程求解全对，最后分段函数誊抄漏写平方写成 $\sqrt{-x^2+\pi}$ | 🟡 <strong>轻微笔误闭环</strong> |</p>
+</blockquote>
+</li>
+</ul>
+<p><strong>【二刷第 1 批逐题批改原录】</strong></p>
+<h6>🏷️ 【MATH-04】2009 年第 20 题：微分方程几何应用与光滑曲线拼接（满分 12分 ｜ 实得 11分 🟡）</h6>
+<ul>
+<li><strong>考查考点</strong>：法线方程建模、分离变量微分方程、二阶常系数非齐次线性微分方程待定特解、分段光滑拼接（连续且导数连续）。</li>
+<li><strong>考生答卷表现与扣分诊断</strong>：
+<ul>
+<li><strong>答题亮点</strong>：
+<ol>
+<li>前半段法线过原点建模 $-y = \frac{x}{y'} \implies y dy = -x dx$ 求解 $y = \sqrt{\pi^2 - x^2}$ 完全正确；</li>
+<li>后半段特征方程 $\lambda^2+1=0$ 与待定特解 $y^* = -x$ 求通解 $-x + C_2\cos x + C_3\sin x$ 完全正确；</li>
+<li>利用光滑曲线在 $x=0$ 处连续且导数连续求出 $C_2 = \pi, C_3 = 1$ 严丝合缝！</li>
+</ol>
+</li>
+<li><strong>扣分点（-1分，誊抄笔误）</strong>：
+<ul>
+<li>在正文中已经算出 <code>即 -\pi &lt; x &lt; 0 时，y = \sqrt{-x^2+\pi^2}</code>；</li>
+<li>但在最后大括号总结分段函数表达式时，把第一段漏抄了平方，写成了 <code>\sqrt{-x^2+\pi}</code>！</li>
+<li>属于考场典型的“终局誊抄手滑笔误”，按严判区阅卷细则扣 1 分终局分。</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong>采分点评定</strong>：
+<ul>
+<li>前半段几何建模与定解条件：4 分</li>
+<li>后半段二阶非齐次方程通解求解：4 分</li>
+<li>光滑拼接确定常数 $C_2, C_3$：3 分</li>
+<li>最终分段表达式汇总（终局漏抄平方扣 1 分）：0 / 1 分</li>
+<li><strong>实得分</strong>：<strong>11 / 12 分（轻微笔误闭环）</strong>。</li>
+</ul>
+</li>
+</ul>
+<hr />
+</div>
+  </details>
+</article><h2 class="tier-heading" id="sec-T2_REAL"><span>📗 第二梯队：历年真题历史错题（2009～2026）</span><span class="q-badge">7 项</span></h2>
+<article class="q-card tier-T2_REAL" data-tier="T2_REAL" id="q-MATH-18">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">【02】</span>
+      <span class="q-title">MATH-18｜2011年 第 18 题</span>
+      <span class="q-badge">🟢 一刷错 / 二刷：9分 ⚪</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="MATH-18"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><blockquote>
+<p>设函数 $y(x)$ 具有二阶导数，且曲线 $l: y=y(x)$ 与直线 $y=x$ 相切于原点。记 $\alpha$ 为曲线 $l$ 在点 $(x,y)$ 处切线的倾角，若 $\frac{d\alpha}{dx} = \frac{dy}{dx}$，求 $y(x)$ 的表达式。</p>
+</blockquote>
+</div>
+  <details class="fold-panel">
+    <summary>👉 闭卷做完后，点击展开：原错题集完整表述（含错误还原、错因诊断、标准解答与二/三刷原录）</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>原错题集原标题</strong>：📌 【MATH-18】2011 年数二 第 18 题：几何微分方程与增根剔除</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th style="text-align:center">题目唯一编号</th>
+<th style="text-align:center">考查科目板块</th>
+<th style="text-align:center">题型与满分</th>
+<th style="text-align:center">历史实得分</th>
+<th style="text-align:center">考场失分</th>
+<th style="text-align:center">核心病灶标签</th>
+<th style="text-align:center">专题分类归属</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center"><strong><code>MATH-18</code></strong></td>
+<td style="text-align:center">高等数学 · 微分方程</td>
+<td style="text-align:center">第 18 题 (10分 / 实得 9分)</td>
+<td style="text-align:center">实得 9分</td>
+<td style="text-align:center"><strong>失 1 分</strong></td>
+<td style="text-align:center"><code>[几何切线方程增根未检验剔除]</code></td>
+<td style="text-align:center">专题四：微分方程应用</td>
+</tr>
+</tbody>
+</table>
+<h5>2. ❌ 考场手写作答与思维还原</h5>
+<ul>
+<li><strong>手写作答</strong>：
+解出 $y(x) = \arcsin\frac{e^x}{\sqrt{2}} - \frac{\pi}{4}$ 或 $y(x) = \arcsin\frac{e^x}{-\sqrt{2}} + \frac{\pi}{4}$。</li>
+<li><strong>草稿思维还原</strong>：
+考生在代入 $y'(0)=1$ 求常数 $C_1$ 时，方程为 $\frac{1}{C_1 \sqrt{1 - 1/C_1^2}} = 1$。考生两边平方后解出 $C_1^2 = 2 \Rightarrow C_1 = \pm\sqrt{2}$，忽略了开平方方程的符号限制，直接将负值分支带入并作为答案并列输出。</li>
+</ul>
+<h5>3. 🎯 错因病理解剖与失分诊断</h5>
+<ul>
+<li><strong>错因分类</strong>：<code>[运算疏漏 / 增根未检验剔除]</code></li>
+<li><strong>扣分环节</strong>：解答题最终结论包含无效增根，扣 1 分结果分。</li>
+</ul>
+<h5>4. ✅ 官方标准规范解答（分步采分）</h5>
+<ol>
+<li>由题意，曲线与 $y=x$ 相切于原点，故：
+$$y(0) = 0, \quad y'(0) = 1$$</li>
+<li>由导数的几何意义，$y'(x) = \tan\alpha$，故 $\alpha = \arctan y'$。
+从而 $\frac{d\alpha}{dx} = \frac{y''}{1+y'^2}$。
+由题设 $\frac{d\alpha}{dx} = \frac{dy}{dx} = y'$，得：
+$$\frac{y''}{1+y'^2} = y'$$</li>
+<li>令 $p = y'$，则 $p' = \frac{dp}{dx}$，方程化为：
+$$\frac{dp}{dx} = p(1+p^2) \Rightarrow \frac{dp}{p(1+p^2)} = dx$$
+拆分分式积分：
+$$\int \left( \frac{1}{p} - \frac{p}{1+p^2} \right) dp = \int dx \Rightarrow \ln|p| - \frac{1}{2}\ln(1+p^2) = x + C_1$$
+$$\ln \frac{p^2}{1+p^2} = 2x + 2C_1$$
+代入初始条件 $x=0$ 时 $p = y'(0) = 1$：
+$$\ln \frac{1}{2} = 0 + 2C_1 \Rightarrow e^{2C_1} = \frac{1}{2}$$
+故：
+$$\frac{p^2}{1+p^2} = \frac{1}{2}e^{2x} \Rightarrow p^2 = \frac{e^{2x}}{2 - e^{2x}}$$
+因为 $p(0) = 1 &gt; 0$，所以在 $x=0$ 邻域内 $p &gt; 0$，必须取正根（<strong>负根舍去</strong>）：
+$$p = y' = \frac{e^x}{\sqrt{2 - e^{2x}}}$$</li>
+<li>积分求 $y(x)$：
+$$y(x) = \int \frac{e^x}{\sqrt{2 - (e^x)^2}} dx = \arcsin\frac{e^x}{\sqrt{2}} + C_2$$
+代入初始条件 $y(0) = 0$：
+$$0 = \arcsin\frac{1}{\sqrt{2}} + C_2 = \frac{\pi}{4} + C_2 \Rightarrow C_2 = -\frac{\pi}{4}$$
+故所求曲线表达式唯一为：
+$$y(x) = \arcsin\frac{e^x}{\sqrt{2}} - \frac{\pi}{4} \quad \left( x &lt; \frac{1}{2}\ln 2 \right)$$</li>
+</ol>
+<h5>5. 🔑 提分避坑口诀与核心心法</h5>
+<blockquote>
+<p>🔑 <strong>核心避坑指南</strong>：<strong>平方解常数，必验导数符</strong>！
+凡是推导过程中有过“两边平方”、“去绝对值”的操作，求出的常数必须立即代回原一阶式检验符号是否满足初值条件，随手验算 5 秒即可挽回 1 分！</p>
+</blockquote>
+<hr />
+<h5>🎯 二刷实战打卡与闭环自测</h5>
+<ul>
+<li>[x] <strong>二刷记录（MATH-18）</strong>：完成日期 <code>2026年11月02日</code> ｜ 订正得分 <code>9分(考生自认掌握免测)</code> ｜ 判定：<code>⚪免测留白·保留初刷9分</code> ｜ [01批改报告](../../批改与错题库/考研数学二_错题二刷_第2批/01_批改报告_考研数学二_错题二刷_第2批.md)</li>
+<li><strong>复做卡点与反思记录</strong>：________________________________________________</li>
+</ul>
+<hr />
+<hr />
+<h5>🔁 二刷批改原录（第 1～7 批追踪实况）</h5>
+<ul>
+<li><strong>二刷第 2 批成绩总表原行</strong>：
+<blockquote>
+<p>| <strong><code>MATH-18</code></strong> | 2011 第18题 | 高数 · 微分方程几何 | 10分 | 9分 | <strong>免测(9分)</strong> | 考生手写注“同上”。初刷得 9 分（仅增根文字陈述瑕疵），自认掌握 | ⚪ <strong>自认闭环·不入三刷</strong> |</p>
+</blockquote>
+</li>
+</ul>
+<p><strong>【二刷第 2 批逐题批改原录】</strong></p>
+<h6>🏷️ 【MATH-17 &amp; 18】2011 年第 15 题、第 18 题（自认掌握·免测留白 ⚪）</h6>
+<ul>
+<li><strong>考生答卷批注</strong>：
+<ul>
+<li><code>(17) 原是规范问题，不写了</code></li>
+<li><code>(18) 同上</code></li>
+</ul>
+</li>
+<li><strong>判定与处理</strong>：
+<ul>
+<li>两题初刷得分均为 <strong>9 / 10 分</strong>，失分原因仅为区间开闭与正负号说明的微小规范瑕疵，考生已完全掌握核心数学推导。</li>
+<li>遵照考生指令，<strong>不作为新错题处理，坚决不收录进三刷攻坚本</strong>。</li>
+</ul>
+</li>
+</ul>
+<hr />
+</div>
+  </details>
+</article>
+<article class="q-card tier-T2_REAL" data-tier="T2_REAL" id="q-MATH-20">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">【03】</span>
+      <span class="q-title">MATH-20｜2012年 第 12 题</span>
+      <span class="q-badge">🟢 一刷错 / 二刷：4分 🟢</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="MATH-20"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><p>微分方程 $y dx + (x - 3y^2) dy = 0$ 满足条件 $y\Big|_{x=1} = 1$ 的解为 $y = \underline{\hspace{3em}}$。</p>
+</div>
+  <details class="fold-panel">
+    <summary>👉 闭卷做完后，点击展开：原错题集完整表述（含错误还原、错因诊断、标准解答与二/三刷原录）</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>原错题集原标题</strong>：📌 【MATH-20】2012 年数二 第 12 题：全微分方程/一阶微分方程初值求解 (填空)</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th style="text-align:center">题目唯一编号</th>
+<th style="text-align:center">考查科目板块</th>
+<th style="text-align:center">题型与满分</th>
+<th style="text-align:center">历史实得分</th>
+<th style="text-align:center">考场失分</th>
+<th style="text-align:center">核心病灶标签</th>
+<th style="text-align:center">专题分类归属</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center"><strong><code>MATH-20</code></strong></td>
+<td style="text-align:center">高等数学 · 微分方程</td>
+<td style="text-align:center">第 12 题 (4分 / 实得 0分)</td>
+<td style="text-align:center">实得 0分</td>
+<td style="text-align:center"><strong>失 4 分</strong></td>
+<td style="text-align:center"><code>[反解x对y求导或积分因子遗漏]</code></td>
+<td style="text-align:center">专题四：微分方程应用</td>
+</tr>
+</tbody>
+</table>
+<h5>2. ❌ 考场手写作答与思维还原</h5>
+<ul>
+<li><strong>考生手写记录</strong>：
+将方程化为以 $y$ 为自变量的一阶线性微分方程：
+$\frac{dx}{dy} + \frac{1}{y}x = 3y$，积分求得通解 $x = y^2 + \frac{C}{y}$。
+代入 $x=1, y=1$ 算得 $C=0 \implies x = y^2$。
+在此之后，考生盲目两边开方，在答卷上写下：
+$$y = \pm\sqrt{x}$$</li>
+<li><strong>病因精准定位</strong>：
+<strong>忽略了初值条件对函数值域符号的唯一确定性</strong>！初值条件明确给出 $y(1) = 1 &gt; 0$。如果 $y = -\sqrt{x}$，则 $x=1$ 时 $y = -1 \neq 1$，负分支根本不满足微分方程的初值条件！根据常微分方程解的存在唯一性定理，在满足初值处必须为单值连续正函数 $y = \sqrt{x}$。</li>
+</ul>
+<h5>3. 🎯 错因病理解剖与失分诊断</h5>
+<p>将原方程变形为：
+$$\frac{dx}{dy} + \frac{1}{y}x = 3y$$
+由一阶线性常微分方程通解公式：
+$$x(y) = e^{-\int \frac{1}{y}dy} \left(\int 3y e^{\int \frac{1}{y}dy} dy + C\right) = \frac{1}{y} \left(\int 3y^2 dy + C\right) = \frac{1}{y}(y^3 + C) = y^2 + \frac{C}{y}$$
+代入初始条件 $y\Big|_{x=1} = 1$（即 $x(1) = 1$）：
+$$1 = 1^2 + \frac{C}{1} \implies C = 0$$
+故特解为 $x = y^2$。
+因初始条件 $y(1) = 1 &gt; 0$，故解为：
+$$y = \sqrt{x} \quad (\text{或 } x = y^2)$$</p>
+<h5>4. ✅ 官方标准规范解答（分步采分）</h5>
+<blockquote>
+<p><strong>开方反解必回头，初值正负定去留！</strong>
+任何微分方程在反解 $y$ 时开平方，必须立即代入初值条件检验符号，绝对不能随手多写“$\pm$”！</p>
+</blockquote>
+<hr />
+<h5>🎯 二刷实战打卡与闭环自测</h5>
+<ul>
+<li>[x] <strong>二刷记录（MATH-20）</strong>：完成日期 <code>2026年11月02日</code> ｜ 订正得分 <code>4分</code> ｜ 判定：<code>🟢满分闭环</code> ｜ [01批改报告](../../批改与错题库/考研数学二_错题二刷_第2批/01_批改报告_考研数学二_错题二刷_第2批.md)</li>
+<li><strong>复做卡点与反思记录</strong>：________________________________________________</li>
+</ul>
+<hr />
+<hr />
+<h5>🔁 二刷批改原录（第 1～7 批追踪实况）</h5>
+<ul>
+<li><strong>二刷第 2 批成绩总表原行</strong>：
+<blockquote>
+<p>| <strong><code>MATH-20</code></strong> | 2012 第12题 | 高数 · 微分方程初值 | 4分 | 0分 | <strong>4分</strong> | 满分！视 $x$ 为因变量解一阶线性方程，代入初值精确剔除负根，答 $y=\sqrt{x}$ | 🟢 <strong>满分闭环</strong> |</p>
+</blockquote>
+</li>
+</ul>
+<p><strong>【二刷第 2 批逐题批改原录】</strong></p>
+<h6>🏷️ 【MATH-20】2012 年第 12 题：一阶微分方程初值求解 (填空)（满分 4分 ｜ 实得 4分 🟢）</h6>
+<ul>
+<li><strong>考查考点</strong>：变量反转（视 $x$ 为 $y$ 的函数）一阶线性常微分方程、开方初值去留。</li>
+<li><strong>考生答卷表现</strong>：
+<ul>
+<li>敏锐反转导数写为 $x' + \frac{1}{y}x = 3y$；</li>
+<li>求解得 $x = y^2 + C y^{-1}$，由 $y(1)=1$ 定出 $C=0$；</li>
+<li>面对 $y = \pm\sqrt{x}$，严格代入初值 $y(1)=1&gt;0$ 剔除负支，写出唯一正解 $y = \sqrt{x}$。</li>
+</ul>
+</li>
+<li><strong>采分点评定</strong>：
+<ul>
+<li>答案完全正确。</li>
+<li><strong>实得分</strong>：<strong>4 / 4 分（满分闭环）</strong>。</li>
+</ul>
+</li>
+</ul>
+<hr />
+</div>
+  </details>
+</article>
+<article class="q-card tier-T2_REAL" data-tier="T2_REAL" id="q-MATH-39">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">【04】</span>
+      <span class="q-title">MATH-39｜2016年 第 19 题</span>
+      <span class="q-badge">🟢 一刷错 / 二刷：10分 🟢</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="MATH-39"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><p>已知 $y_1(x) = e^x, y_2(x) = u(x)e^x$ 是二阶微分方程
+$$(2x-1)y'' - (2x+1)y' + 2y = 0$$
+的两个解。若 $u(-1) = e, u(0) = -1$，求 $u(x)$，并写出该微分方程的通解。</p>
+</div>
+  <details class="fold-panel">
+    <summary>👉 闭卷做完后，点击展开：原错题集完整表述（含错误还原、错因诊断、标准解答与二/三刷原录）</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>原错题集原标题</strong>：📌 【MATH-39】2016 年数二 第 19 题：二阶变系数齐次方程降阶法求解</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th style="text-align:center">题目唯一编号</th>
+<th style="text-align:center">考查科目板块</th>
+<th style="text-align:center">题型与满分</th>
+<th style="text-align:center">历史实得分</th>
+<th style="text-align:center">考场失分</th>
+<th style="text-align:center">核心病灶标签</th>
+<th style="text-align:center">专题分类归属</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center"><strong><code>MATH-39</code></strong></td>
+<td style="text-align:center">高等数学 · 微分方程</td>
+<td style="text-align:center">第 19 题 (10分 / 实得 2分)</td>
+<td style="text-align:center">实得 2分</td>
+<td style="text-align:center"><strong>失 8 分</strong></td>
+<td style="text-align:center"><code>[已知特解y1设y=u*y1降阶公式推导卡壳]</code></td>
+<td style="text-align:center">专题四：微分方程应用</td>
+</tr>
+</tbody>
+</table>
+<h5>2. ❌ 考场手写作答与思维还原</h5>
+<ul>
+<li><strong>手写轨迹</strong>：
+考生正确设出 $y_2(x) = u(x)e^x$，并计算出求导式：
+$$y_2' = e^x(u' + u), \quad y_2'' = e^x(u'' + 2u' + u)$$
+然而，在代入原方程 $(2x-1)y'' - (2x+1)y' + 2y = 0$ 时，草稿写为：
+$$(2x-1)e^x(u'' + 2u' + u) - (2x+1)e^x(u' + u) + u(x)e^x = 0$$
+<strong>致命笔误</strong>：末项 $+2y$ 中的常数系数 $2$ 漏抄，误写为 $+u$！</li>
+<li><strong>失误后果</strong>：
+展开后得到 $(2x-1)u'' + (2x-3)u' - u = 0$。由于末项多出了一个 $-u$，导致降阶法最核心的标志——<strong>$u$ 的零阶导数项完全抵消</strong>没有发生！方程无法化为一阶可分离变量方程，考生在草稿纸上被困住，最终完全留白放弃。</li>
+<li><strong>思维盲区剖析</strong>：
+已知二阶齐次线性方程的一个非零解 $y_1$ 时，设 $y_2 = u y_1$，代入原方程后，<strong>$u$ 本身的系数必定恒等于 0</strong>（因为 $y_1$ 本身就是方程的解，其系数正是代入原方程后左端的值）。
+<blockquote>
+<p>💡 <strong>防错铁律</strong>：<strong>“降阶必抵消，不消必有鬼！”</strong><br />
+代入后若发现 $u$ 的项无法消去，<strong>绝对不要继续盲目死算</strong>，第一反应必须是回头核对原方程各项系数是否抄错！</p>
+</blockquote>
+</li>
+</ul>
+<hr />
+<h5>3. 🎯 错因病理解剖与失分诊断</h5>
+<p>将 $y_2 = u(x)e^x, y_2' = e^x(u'+u), y_2'' = e^x(u''+2u'+u)$ 代入微分方程：
+$$(2x-1)e^x(u'' + 2u' + u) - (2x+1)e^x(u' + u) + 2u e^x = 0$$
+两边同除以 $e^x \ne 0$ 并整理：
+$$(2x-1)u'' + [2(2x-1) - (2x+1)]u' + [(2x-1) - (2x+1) + 2]u = 0$$
+注意 $u$ 的系数：$(2x-1) - (2x+1) + 2 = 0$ 恒成立！
+整理得：
+$$(2x-1)u'' + (2x-3)u' = 0$$</p>
+<p>令 $p(x) = u'(x)$，则 $u''(x) = p'(x)$，方程化为一阶可分离变量方程：
+$$(2x-1)\frac{dp}{dx} + (2x-3)p = 0 \implies \frac{dp}{p} = -\frac{2x-3}{2x-1}dx = \left(-1 + \frac{2}{2x-1}\right)dx$$
+两边积分得：
+$$\ln|p| = -x + \ln|2x-1| + C_0 \implies p(x) = C_1 (2x-1)e^{-x}$$
+即：
+$$u'(x) = C_1 (2x-1)e^{-x}$$
+对 $u'(x)$ 积分（利用分部积分法）：
+$$u(x) = C_1 \int (2x-1)e^{-x}dx = C_1 \left[ -(2x-1)e^{-x} + 2\int e^{-x}dx \right] + C_2 = -C_1(2x+1)e^{-x} + C_2$$</p>
+<p>代入初始条件：</p>
+<ul>
+<li>$u(0) = -C_1(1) + C_2 = -C_1 + C_2 = -1$</li>
+<li>$u(-1) = -C_1(-2+1)e^1 + C_2 = C_1 e + C_2 = e$
+联立解得：
+$$C_1 = 1, \quad C_2 = 0$$
+因此：
+$$u(x) = -(2x+1)e^{-x}$$</li>
+</ul>
+<p>从而得到方程的另一个特解：
+$$y_2(x) = u(x)e^x = -(2x+1)e^{-x} \cdot e^x = -(2x+1)$$
+由于 $\frac{y_2(x)}{y_1(x)} = -(2x+1)e^{-x} \ne \text{常数}$，故 $y_1(x), y_2(x)$ 线性无关。
+因此，该二阶微分方程的通解为：
+$$y = C_1 e^x + C_2(2x+1) \quad (C_1, C_2 \text{ 为任意常数})$$</p>
+<hr />
+<h5>🎯 二刷实战打卡与闭环自测</h5>
+<ul>
+<li>[x] <strong>二刷记录（MATH-39）</strong>：完成日期 <code>2026年11月04日</code> ｜ 订正得分 <code>10 / 10分</code> ｜ 判定：<code>🟢满分闭环</code> ｜ [01批改报告](../../批改与错题库/考研数学二_错题二刷_第4批/01_批改报告_考研数学二_错题二刷_第4批.md)</li>
+<li><strong>复做卡点与反思记录</strong>：________________________________________________</li>
+</ul>
+<hr />
+<hr />
+<h5>🔁 二刷批改原录（第 1～7 批追踪实况）</h5>
+<ul>
+<li><strong>二刷第 4 批成绩总表原行</strong>：
+<blockquote>
+<p>| <strong><code>MATH-39</code></strong> | 2016 第 19 题 | 高等数学 · 微分方程 | 解答题 (10分) | 2分 | <strong>10分</strong> 🟢 | +8 | <strong>满分闭环</strong>（$y_2=ue^x$ 降阶零次项抵消，定解通解无一笔误） |</p>
+</blockquote>
+</li>
+</ul>
+</div>
+  </details>
+</article>
+<article class="q-card tier-T2_REAL" data-tier="T2_REAL" id="q-MATH-44">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">【05】</span>
+      <span class="q-title">MATH-44｜2017年 第 21 题</span>
+      <span class="q-badge">🟢 一刷错 / 二刷：10(11)分 🟢</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="MATH-44"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><blockquote>
+<p>求满足下列条件的曲线方程：曲线上任意一点 $P(x,y)\ (x&gt;0)$ 处的切线在 $y$ 轴上的截距等于该点处的法线在 $x$ 轴上的截距，且曲线经过点 $(1,0)$。</p>
+</blockquote>
+</div>
+  <details class="fold-panel">
+    <summary>👉 闭卷做完后，点击展开：原错题集完整表述（含错误还原、错因诊断、标准解答与二/三刷原录）</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>原错题集原标题</strong>：📌 【MATH-44】2017 年数二 第 21 题：导数几何截距应用与一阶齐次方程隐式最简化</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th style="text-align:center">题目唯一编号</th>
+<th style="text-align:center">考查科目板块</th>
+<th style="text-align:center">题型与满分</th>
+<th style="text-align:center">历史实得分</th>
+<th style="text-align:center">考场失分</th>
+<th style="text-align:center">核心病灶标签</th>
+<th style="text-align:center">专题分类归属</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center"><strong><code>MATH-44</code></strong></td>
+<td style="text-align:center">高等数学 · 微分方程</td>
+<td style="text-align:center">第 21 题 (11分 / 实得 10分)</td>
+<td style="text-align:center">实得 10分</td>
+<td style="text-align:center"><strong>失 1 分</strong></td>
+<td style="text-align:center"><code>[隐式对数方程未移项合并最简化扣格式分]</code></td>
+<td style="text-align:center">专题四：微分方程应用</td>
+</tr>
+</tbody>
+</table>
+<h6>1. 📌 问题回顾与规范建议</h6>
+<p>在求解曲线方程时，考生通过齐次方程分离变量积分，并代入初值 $y(1)=0$ 求得 $C=1$，最后写出：
+$$\frac{1}{2}\ln\left(\frac{y^2}{x^2} + 1\right) + \arctan\frac{y}{x} = -\ln x$$</p>
+<ul>
+<li><strong>规范诊断</strong>：虽然该方程与标准答案在数学曲线上完全等价，但在考研采分点中，对于隐式方程有“最简式”的要求。</li>
+<li><strong>化简动作</strong>：
+$$\frac{1}{2}\ln\left(\frac{x^2+y^2}{x^2}\right) = \frac{1}{2}\ln(x^2+y^2) - \frac{1}{2}\ln(x^2) = \frac{1}{2}\ln(x^2+y^2) - \ln x \quad (x &gt; 0)$$
+两边同时加上 $\ln x$，即可瞬间化简为极为干净对称的形式：
+$$\frac{1}{2}\ln(x^2+y^2) + \arctan\frac{y}{x} = 0 \quad \text{或} \quad \ln\sqrt{x^2+y^2} + \arctan\frac{y}{x} = 0$$</li>
+<li><strong>提分微习惯</strong>：凡是算出含对数项的隐式方程，<strong>停顿 5 秒检查是否有可以移项吸收的 $\ln x$ 或常数项</strong>，保证卷面 100% 满分无争议。</li>
+</ul>
+<hr />
+<h5>🎯 二刷实战打卡与闭环自测</h5>
+<ul>
+<li>[x] <strong>二刷记录（MATH-44）</strong>：完成日期 <code>2026年11月05日</code> ｜ 订正得分 <code>10(11) / 11分</code> ｜ 判定：<code>🟢自认闭环免测</code> ｜ [01批改报告](../../批改与错题库/考研数学二_错题二刷_第5批/01_批改报告_考研数学二_错题二刷_第5批.md)</li>
+<li><strong>复做卡点与反思记录</strong>：________________________________________________</li>
+</ul>
+<hr />
+<hr />
+<hr />
+<h5>🔁 二刷批改原录（第 1～7 批追踪实况）</h5>
+<ul>
+<li><strong>二刷第 5 批成绩总表原行</strong>：
+<blockquote>
+<p>| <strong><code>MATH-44</code></strong> | 2017 第 21 题 | 高等数学 · 微分方程 | 解答题 (11分) | 10分 | <strong>10(11)分</strong> 🟢 | 0(+1) | <strong>自认闭环免测</strong>（考生注“规范问题，已掌握”，初刷实得 10 分仅隐式简化瑕疵，自认掌握不入三刷） |</p>
+</blockquote>
+</li>
+</ul>
+<p><strong>【二刷第 5 批逐题批改原录】</strong></p>
+<h6>🏷️ 【MATH-44】2017 年第 21 题：导数几何截距与一阶齐次方程（满分 11分 ｜ 实得 10(11)分 🟢）</h6>
+<ul>
+<li><strong>考查考点</strong>：切线截距与法线截距方程建立、一阶齐次微分方程换元求解、对数隐式简化。</li>
+<li><strong>考生答卷表现</strong>：
+<ul>
+<li>考生在答卷上明确标注：<code>规范问题，已掌握</code>。</li>
+<li><strong>初刷核实</strong>：初刷得 10 / 11 分，列式、齐次换元、分离变量、积分与初值完全正确，仅失分 1 分于最终对数方程未将常数与未知数移项合并（最简化形式）。</li>
+<li>遵照考生指令，确属格式规范记忆问题，<strong>自认闭环免测，不入三刷攻坚本</strong>。</li>
+</ul>
+</li>
+<li><strong>采分点评定</strong>：
+<ul>
+<li><strong>实得分</strong>：<strong>10(11) / 11 分（自认闭环·不入三刷）</strong>。</li>
+</ul>
+</li>
+</ul>
+<hr />
+</div>
+  </details>
+</article>
+<article class="q-card tier-T2_REAL" data-tier="T2_REAL" id="q-MATH-67">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">【06】</span>
+      <span class="q-title">MATH-67｜2023年 Q17 (2)</span>
+      <span class="q-badge">🟢 一刷错 / 二刷：5分 🟢</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="MATH-67"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><p>设曲线 $L: y = y(x)\;(x &gt; e)$ 经过点 $(e^2, 0)$，$L$ 上任一点 $P(x,y)$ 到 $y$ 轴的距离等于该点处的切线在 $y$ 轴上的截距。<br />
+(1) 求 $y(x)$；<br />
+(2) 在 $L$ 上求一点，使该点处的切线与两坐标轴所围三角形的面积最小，并求此最小面积。</p>
+</div>
+  <details class="fold-panel">
+    <summary>👉 闭卷做完后，点击展开：原错题集完整表述（含错误还原、错因诊断、标准解答与二/三刷原录）</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>原错题集原标题</strong>：📌 【MATH-67】2023 年数二 Q17 (2)：曲线法线截距几何微分方程与三角形面积极值</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th style="text-align:center">题目唯一编号</th>
+<th style="text-align:center">考查科目板块</th>
+<th style="text-align:center">题型与满分</th>
+<th style="text-align:center">历史实得分</th>
+<th style="text-align:center">考场失分</th>
+<th style="text-align:center">核心病灶标签</th>
+<th style="text-align:center">专题分类归属</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center"><strong><code>MATH-67</code></strong></td>
+<td style="text-align:center">高等数学 · 微分方程</td>
+<td style="text-align:center">Q17 (2) (5分 / 实得 2分)</td>
+<td style="text-align:center">实得 2分</td>
+<td style="text-align:center"><strong>失 3 分</strong></td>
+<td style="text-align:center"><code>[复合函数求导商法则分子分母展开代数笔误]</code></td>
+<td style="text-align:center">专题四：微分方程应用</td>
+</tr>
+</tbody>
+</table>
+<h5>2. ❌ 考场手写作答与思维还原</h5>
+<ol>
+<li><strong>第 (1) 问完全满分</strong>：精准求出 $y(x) = x(2 - \ln x)$。</li>
+<li><strong>第 (2) 问列面积公式完全满分</strong>：
+<ul>
+<li>切线方程：$Y - y_0 = (1 - \ln x_0)(X - x_0)$；</li>
+<li>$Y$ 轴截距：$Y = x_0$；</li>
+<li>$X$ 轴截距：$X = \frac{x_0}{\ln x_0 - 1}$；</li>
+<li>三角形面积：$S(x_0) = \frac{1}{2}|X \cdot Y| = \frac{1}{2}\frac{x_0^2}{\ln x_0 - 1}$（$x_0 &gt; e$）。</li>
+</ul>
+</li>
+<li><strong>致命笔误引发雪崩</strong>：
+就在写出正确面积公式后，下一行求导时，你写成了：
+$$\text{令 } f(x) = \frac{1}{2}\frac{\mathbf{x}}{\ln x - 1} \implies f'(x) = \frac{1}{2}\frac{\ln x - 2}{(\ln x - 1)^2} = 0 \implies x = e^2$$
+<strong>硬生生把分子上的 $x_0^2$ 误抄成了 $x$</strong>！导致驻点算出 $e^2$，进而算出最小点 $(e^2, 0)$ 和最小面积 $\frac{e^2}{2}$，直接丢掉了后两步的采分点（扣 3 分）。</li>
+</ol>
+<hr />
+<h5>3. 🎯 错因病理解剖与失分诊断</h5>
+<p>面积函数为：
+$$S(x) = \frac{x^2}{2(\ln x - 1)}\quad (x &gt; e)$$</p>
+<p>求导（注意分子是 $x^2$）：
+$$S'(x) = \frac{2x \cdot 2(\ln x - 1) - x^2 \cdot \frac{2}{x}}{4(\ln x - 1)^2} = \frac{4x(\ln x - 1) - 2x}{4(\ln x - 1)^2} = \frac{2x(2\ln x - 3)}{4(\ln x - 1)^2} = \frac{x(2\ln x - 3)}{2(\ln x - 1)^2}$$</p>
+<p>令 $S'(x) = 0$：
+因 $x &gt; e &gt; 0$，只有 $2\ln x - 3 = 0 \implies \ln x = \frac{3}{2} \implies x = e^{3/2}$。</p>
+<ul>
+<li>当 $e &lt; x &lt; e^{3/2}$ 时，$S'(x) &lt; 0$，$S(x)$ 单调递减；</li>
+<li>当 $x &gt; e^{3/2}$ 时，$S'(x) &gt; 0$，$S(x)$ 单调递增。</li>
+</ul>
+<p>故 $x = e^{3/2}$ 为唯一极小值点，也是最小值点：</p>
+<ul>
+<li>对应纵坐标：$y(e^{3/2}) = e^{3/2}(2 - \frac{3}{2}) = \frac{1}{2}e^{3/2}$；</li>
+<li>所求切点为：$\left(e^{3/2}, \frac{1}{2}e^{3/2}\right)$；</li>
+<li>最小面积为：
+$$S(e^{3/2}) = \frac{(e^{3/2})^2}{2(\frac{3}{2} - 1)} = \frac{e^3}{2 \cdot \frac{1}{2}} = e^3$$</li>
+</ul>
+<hr />
+<h5>🎯 二刷实战打卡与闭环自测</h5>
+<ul>
+<li>[x] <strong>二刷记录（MATH-67）</strong>：完成日期 <code>2026年11月07日</code> ｜ 独立手写耗时 <code>掐表实战</code> 分钟 ｜ 订正得分 <code>5 / 5分</code> ｜ 判定：<code>🟢满分闭环</code></li>
+<li><strong>复做卡点与反思记录</strong>：________________________________________________</li>
+</ul>
+<hr />
+<hr />
+<h5>🔁 二刷批改原录（第 1～7 批追踪实况）</h5>
+<ul>
+<li><strong>二刷第 7 批成绩总表原行</strong>：
+<blockquote>
+<p>| <strong><code>MATH-67</code></strong> | 2023 第 17 题(2) | 高等数学 · 微分方程 | 解答题 (5分) | 2分 | <strong>5分</strong> 🟢 | +3 | <strong>满分翻盘</strong>（切线在坐标轴截距完全正确，面积函数 $S(x) = \frac{x^2}{2(\ln x - 1)}$ 求导无抄写笔误，准确求得切点 $(e^{3/2}, \frac{1}{2}e^{3/2})$ 与最小面积 $e^3$） |</p>
+</blockquote>
+</li>
+</ul>
+<p><strong>【二刷第 7 批逐题批改原录】</strong></p>
+<h6>🏷️ 【MATH-67】2023 年第 17 题(2)：曲线切线截距三角形面积极值（满分 5分 ｜ 实得 5分 🟢）</h6>
+<ul>
+<li><strong>考查考点</strong>：曲线切线方程、截距几何三角形面积函数、单变量函数极值。</li>
+<li><strong>考生答卷表现</strong>：
+<ul>
+<li>准确求出切线方程在坐标轴的截距 $Y = x_0$ 与 $X = \frac{x_0}{\ln x_0 - 1}$；</li>
+<li>面积函数列式为：$S(x_0) = \frac{1}{2}\frac{x_0^2}{\ln x_0 - 1}$（克服了初刷误抄为 $\frac{x_0}{\ln x_0 - 1}$ 的致命失误！）；</li>
+<li>商法则求导 $S'(x) = \frac{x(2\ln x - 3)}{2(\ln x - 1)^2} = 0 \implies x = e^{3/2}$；</li>
+<li>列表/单调性判断其为极小值点兼最小值点；</li>
+<li>准确求出切点坐标 $(e^{3/2}, \frac{1}{2}e^{3/2})$ 与最小面积 $S = e^3$！</li>
+</ul>
+</li>
+<li><strong>采分点评定</strong>：
+<ul>
+<li>切线截距与面积函数 $S(x)$ 建立：2 分</li>
+<li>求导解出唯一驻点 $x = e^{3/2}$ 并说明极小值：2 分</li>
+<li>得出切点坐标与最小面积 $e^3$：1 分</li>
+<li><strong>实得分</strong>：<strong>5 / 5 分（满分闭环）</strong>。</li>
+</ul>
+</li>
+</ul>
+<hr />
+</div>
+  </details>
+</article>
+<article class="q-card tier-T2_REAL" data-tier="T2_REAL" id="q-REAL-2024-02">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">【07】</span>
+      <span class="q-title">2024年真题 第 13 题（`REAL-2024-02`）</span>
+      <span class="q-badge">📗 真题一刷错题</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="REAL-2024-02"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><p>已知微分方程 $y' = \dfrac{1}{(x+y)^2}$，满足 $y(1)=0$ 的解为 $\underline{\hspace{4em}}$。</p>
+</div>
+  <details class="fold-panel">
+    <summary>👉 闭卷做完后，点击展开：原错题集完整表述（含错误还原、错因诊断、标准解答与二/三刷原录）</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>原错题集原标题</strong>：📌 错题二：第 13 题（一阶可降阶/变量替换微分方程特解）</p>
+</blockquote>
+<h5>2. 考生考场作答与思维误区还原</h5>
+<ul>
+<li><strong>考场作答</strong>：$x+y - \arctan(x+y) = 1 - \frac{\pi}{4}$ （不得分，0分）</li>
+<li><strong>错误还原与病因解剖</strong>：
+考生令 $u = x+y$，则 $\frac{du}{dx} = 1 + y' = 1 + \frac{1}{u^2} = \frac{u^2+1}{u^2}$。
+分离变量得：$\frac{u^2}{u^2+1}du = dx$。
+两端积分得：$u - \arctan u = x + C$。
+但在接下来的常数代入与整理过程中，考生误把右端的 $x+C$ 中的 $x$ 当成了常数 $1$ 或直接把 $x$ 漏掉，写成了 $u - \arctan u = C$。代入 $x=1, y=0 \implies u=1$，得出 $C = 1 - \arctan 1 = 1 - \frac{\pi}{4}$，最终写出 $x+y - \arctan(x+y) = 1 - \frac{\pi}{4}$。
+如果对该式两边关于 $x$ 求导，右端导数为 $0$，左端导数不为 $0$，已经不满足原微分方程！</li>
+</ul>
+<h5>3. 教育部官方标准解答</h5>
+<p>令 $u = x+y$，则 $y = u - x$，$y' = \frac{du}{dx} - 1$。
+代入原方程：
+$$\frac{du}{dx} - 1 = \frac{1}{u^2} \implies \frac{du}{dx} = 1 + \frac{1}{u^2} = \frac{1+u^2}{u^2}$$
+分离变量：
+$$\frac{u^2}{1+u^2}du = dx \implies \left(1 - \frac{1}{1+u^2}\right)du = dx$$
+两边积分：
+$$\int \left(1 - \frac{1}{1+u^2}\right)du = \int dx \implies u - \arctan u = x + C$$
+将 $u = x+y$ 回代：
+$$(x+y) - \arctan(x+y) = x + C \implies y - \arctan(x+y) = C$$
+代入初始条件 $x=1, y=0$：
+$$0 - \arctan(1+0) = C \implies C = -\frac{\pi}{4}$$
+故微分方程的特解为：
+$$\arctan(x+y) = y + \frac{\pi}{4} \quad \text{（或 } y - \arctan(x+y) = -\frac{\pi}{4} \text{，或 } x+y - \arctan(x+y) = x - \frac{\pi}{4} \text{）}$$</p>
+<h5>4. 核心避坑口诀与长效防御</h5>
+<blockquote>
+<p>🔑 <strong>避坑口诀</strong>：不定积分 $\int dx = x + C$，变量与常数绝不混同！写完隐式特解，务必心中求导反验：$(1+y') \frac{(x+y)^2}{1+(x+y)^2} = 1$ 是否恒等于 $y' = \frac{1}{(x+y)^2}$。</p>
+</blockquote>
+<h5>5. 💡 考生复盘深度追问与导师精髓小结（常见微分方程换元手段与识别指纹全景大盘点）</h5>
+<ul>
+<li>
+<p>❓ <strong>考生真实提问记录</strong>：“第十三题给我讲讲常见的微分方程换元手段和识别特征”</p>
+</li>
+<li>
+<p>🔍 <strong>数学机理定论（换元的本质：把非标准方程拍扁打回三大基本型）</strong>：
+考研大纲中能直接求解的底层标准微分方程只有两类：<strong>可分离变量方程</strong>和<strong>一阶线性微分方程</strong>。一切变量替换的本质目的，就是通过代换消除非线性干扰或捆绑项，将其转化为这两种标准型！</p>
+<p>📊 <strong>考研常微分方程【六大核心换元流派与识别指纹速查表】</strong>：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">换元流派</th>
+<th style="text-align:left">视觉识别指纹（方程长相）</th>
+<th style="text-align:left">换元令法</th>
+<th style="text-align:left">导数转化关系</th>
+<th style="text-align:left">转化后的目标标准型</th>
+<th style="text-align:left">典型真题与原型</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>1. 线性组合整体打包</strong></td>
+<td style="text-align:left">$y' = f(ax+by+c)$<br>（$x, y$ 被死锁在一次多项式内）</td>
+<td style="text-align:left"><strong>令 $u = ax+by+c$</strong></td>
+<td style="text-align:left">$\frac{du}{dx} = a + by' = a + bf(u)$</td>
+<td style="text-align:left">$\frac{du}{a+bf(u)} = dx$<br>（<strong>可分离变量方程</strong>）</td>
+<td style="text-align:left">2024年第13题 $y' = \frac{1}{(x+y)^2}$<br>$y' = (x+y)^2$<br>$y' = \sin(x-y)$</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>2. 同次比值齐次换元</strong></td>
+<td style="text-align:left">$y' = f\left(\frac{y}{x}\right)$<br>（各项次数相同或全为 $\frac{y}{x}$、$\ln y - \ln x$）</td>
+<td style="text-align:left"><strong>令 $u = \frac{y}{x}$</strong><br>（即 $y = ux$）</td>
+<td style="text-align:left">$y' = u'x + u$<br>（乘积求导法则）</td>
+<td style="text-align:left">$x\frac{du}{dx} = f(u)-u \implies \frac{du}{f(u)-u} = \frac{dx}{x}$<br>（<strong>可分离变量方程</strong>）</td>
+<td style="text-align:left">$xy' - y = \sqrt{x^2+y^2}$<br>$y' = \frac{y}{x} + \tan\frac{y}{x}$<br>若为 $\frac{x}{y}$ 则令 $u=\frac{x}{y}$</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>3. 幂次压缩降维换元</strong><br>（伯努利方程 Bernoulli）</td>
+<td style="text-align:left">$y' + P(x)y = Q(x)y^n$<br>（线性外表带非线性尾巴 $y^n, n\ne 0,1$）</td>
+<td style="text-align:left">两端同除 $y^n$ 后<br><strong>令 $z = y^{1-n}$</strong></td>
+<td style="text-align:left">$\frac{dz}{dx} = (1-n)y^{-n}y'$</td>
+<td style="text-align:left">$\frac{dz}{dx} + (1-n)P(x)z = (1-n)Q(x)$<br>（<strong>一阶线性微分方程</strong>）</td>
+<td style="text-align:left">$y' + \frac{1}{x}y = x y^2$<br>$y' - y = y^3 \sin x$</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>4. 导数伴随整体换元</strong><br>（广义伯努利 / 复合函数）</td>
+<td style="text-align:left">$f'(y)y' + P(x)f(y) = Q(x)$<br>（$y'$ 前恰好乘着 $f(y)$ 的导数）</td>
+<td style="text-align:left"><strong>令 $u = f(y)$</strong></td>
+<td style="text-align:left">$\frac{du}{dx} = f'(y)y'$</td>
+<td style="text-align:left">$\frac{du}{dx} + P(x)u = Q(x)$<br>（<strong>一阶线性微分方程</strong>）</td>
+<td style="text-align:left">$e^y y' + P(x)e^y = Q(x)$<br>$\sec^2 y \cdot y' + P(x)\tan y = Q(x)$<br>$\frac{y'}{y} + P(x)\ln y = Q(x)$</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>5. 反函数角色对调</strong><br>（$x, y$ 互换身份）</td>
+<td style="text-align:left">$y'$ 落在复杂分母，无法分离；<br>但关于 $x$ 却极其干净、是一次的</td>
+<td style="text-align:left"><strong>视 $x$ 为因变量</strong><br>令 $y' = \frac{1}{x'}$ 即 $\frac{dy}{dx} = \frac{1}{\frac{dx}{dy}}$</td>
+<td style="text-align:left">$\frac{dx}{dy} = \frac{1}{y'}$</td>
+<td style="text-align:left">$\frac{dx}{dy} + P(y)x = Q(y)$<br>（<strong>关于 $x(y)$ 的一阶线性方程</strong>）</td>
+<td style="text-align:left">$\frac{dy}{dx} = \frac{1}{x-y^2} \implies \frac{dx}{dy}-x=-y^2$<br>$(y+\sin y)y'=1$<br>$(x+e^y)dy-dx=0$</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>6. 缺 $y$ 型高阶降阶</strong></td>
+<td style="text-align:left">$y'' = f(x, y')$<br>（方程中完全不出现原函数 $y$）</td>
+<td style="text-align:left"><strong>令 $p = y' = \frac{dy}{dx}$</strong></td>
+<td style="text-align:left">$y'' = p' = \frac{dp}{dx}$</td>
+<td style="text-align:left">$\frac{dp}{dx} = f(x, p)$<br>（<strong>关于 $p(x)$ 的一阶微分方程</strong>）</td>
+<td style="text-align:left">$x y'' + y' = x^2$<br>解出 $p$ 后再积分一次 $y = \int p dx$</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>7. 缺 $x$ 型高阶降阶</strong></td>
+<td style="text-align:left">$y'' = f(y, y')$<br>（方程中完全不出现自变量 $x$）</td>
+<td style="text-align:left"><strong>令 $p = y'$</strong><br>关键：视 $p$ 为 $y$ 的函数</td>
+<td style="text-align:left">$y'' = \frac{dp}{dx} = \frac{dp}{dy}\frac{dy}{dx} = p\frac{dp}{dy}$<br>（链式法则核心转化！）</td>
+<td style="text-align:left">$p\frac{dp}{dy} = f(y, p)$<br>（<strong>关于 $p(y)$ 的一阶微分方程</strong>）</td>
+<td style="text-align:left">$y y'' - (y')^2 = 0$<br>解出 $p(y)$ 后再由 $\frac{dy}{p(y)}=dx$ 积分</td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>
+<p>🔑 <strong>一句话避坑金句</strong>：</p>
+<blockquote>
+<p><strong>“一次打包令为 $u$，同次分式 $\frac{y}{x}$ 求；伯努利除 $y^n$ 降，伴随导数整体兜；分母复杂倒自变，缺项二阶 $p$ 降流！”</strong></p>
+</blockquote>
+</li>
+</ul>
+</div>
+  </details>
+</article>
+<article class="q-card tier-T2_REAL" data-tier="T2_REAL" id="q-REAL-2025-03">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">【08】</span>
+      <span class="q-title">2025年真题 第 15 题（`REAL-2025-03`）</span>
+      <span class="q-badge">📗 真题一刷错题</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="REAL-2025-03"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><p>微分方程 $(2y - 3x)dx + (2x - 5y)dy = 0$ 满足条件 $y(1) = 1$ 的解为 $\underline{\hspace{2cm}}$。</p>
+</div>
+  <details class="fold-panel">
+    <summary>👉 闭卷做完后，点击展开：原错题集完整表述（含错误还原、错因诊断、标准解答与二/三刷原录）</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>原错题集原标题</strong>：📌 错题三：第 15 题（全微分方程通解与初值特解计算）</p>
+</blockquote>
+<h5>2. 考生考场作答与思维误区还原</h5>
+<ul>
+<li><strong>考场作答</strong>：填入 <strong>$3x^2 - 8xy + 5y^2 = 0$</strong>（失 5 分，实得 0 分）</li>
+<li><strong>错误还原与病因解剖</strong>：
+考生在考场上能够看出方程属于对称二次型全微分方程，并且做出了 $3x^2$ 和 $5y^2$ 的结构，但是：
+<ol>
+<li>交叉项算错：$\int 2y dx = 2xy$，全微分原函数展开通解为 $2xy - \frac{3}{2}x^2 - \frac{5}{2}y^2 = C$，同乘以 $-2$ 得到 $3x^2 - 4xy + 5y^2 = C'$。考生误将 $2xy$ 在去分母时多乘了一个 2，写成了 $-8xy$；</li>
+<li>凑常数巧合陷阱：考生误把右端常数项定为了 $0$。碰巧的是，当 $x=1, y=1$ 时，$3(1)^2 - 8(1)(1) + 5(1)^2 = 3 - 8 + 5 = 0$，使得 $(1,1)$ 刚好代入算得 0，这个“假自洽”让考生以为自己算对了，未做微分逆向检验，导致丢分！</li>
+</ol>
+</li>
+</ul>
+<h5>3. 教育部官方标准解答</h5>
+<h6>步骤一：全微分方程判定与通解求解</h6>
+<p>令 $P(x,y) = 2y - 3x$，$Q(x,y) = 2x - 5y$。
+因为：
+$$\frac{\partial P}{\partial y} = 2, \quad \frac{\partial Q}{\partial x} = 2$$
+满足 $\frac{\partial P}{\partial y} = \frac{\partial Q}{\partial x}$，故原方程为<strong>全微分方程</strong>。</p>
+<p>求原函数 $u(x,y)$：</p>
+<ol>
+<li>对 $P(x,y)$ 沿 $x$ 偏积分：
+$$u(x,y) = \int (2y - 3x)dx = 2xy - \frac{3}{2}x^2 + \varphi(y)$$</li>
+<li>对 $y$ 求偏导并与 $Q(x,y)$ 对比：
+$$\frac{\partial u}{\partial y} = 2x + \varphi'(y) = 2x - 5y \implies \varphi'(y) = -5y \implies \varphi(y) = -\frac{5}{2}y^2$$</li>
+<li>方程通解为：
+$$2xy - \frac{3}{2}x^2 - \frac{5}{2}y^2 = C_1$$
+两端同乘 $-2$ 整理得：
+$$3x^2 - 4xy + 5y^2 = C$$</li>
+</ol>
+<h6>步骤二：代入初始条件确定特解</h6>
+<p>将 $x = 1, y = 1$ 代入通解：
+$$3(1)^2 - 4(1)(1) + 5(1)^2 = 3 - 4 + 5 = 4 \implies C = 4$$
+故所求特解方程为：
+$$3x^2 - 4xy + 5y^2 = 4 \quad (\text{或 } 5y^2 - 4xy + 3x^2 = 4)$$</p>
+<h5>4. 核心避坑口诀与长效防御</h5>
+<blockquote>
+<p>🔑 <strong>避坑口诀</strong>：全微偏积算原函，两边系数看真章；特解代入求常数，五秒微分验得当！</p>
+</blockquote>
+<h5>5. 💡 考生复盘深度追问与导师精髓小结：考场真实思维全景解剖 &amp; 不用全微分公式的正常通法</h5>
+<ul>
+<li>
+<p>❓ <strong>考生真实提问记录</strong>：</p>
+<blockquote>
+<p>“第十四题（实为第十五题）用微分方程的正常方法能解吗，怎么解，就是不用到全微分的任何公式。我的做法是 $d(2xy - \frac{3}{2}x^2) + d(2xy - \frac{5}{2}y^2)$ 为什么不能这样做，问题出在哪，我看这个展开之后也是原式呀”</p>
+</blockquote>
+</li>
+<li>
+<p>🔍 <strong>数学机理定论与病灶解剖（彻底击破“展开也是原式”的视觉假象）</strong>：
+考生的提问直接还原了考场上写出 $3x^2 - 8xy + 5y^2 = 0$ 的<strong>真正思维链条</strong>！<br />
+<strong>为什么 $d(2xy - \frac{3}{2}x^2) + d(2xy - \frac{5}{2}y^2)$ 展开绝对不是原式？</strong>
+关键在于乘积项 $2xy$ 的全微分公式：
+$$d(2xy) = 2y dx + 2x dy$$
+它<strong>天然同时自带一个 $dx$ 项和一个 $dy$ 项</strong>！
+我们严格按照微分运算法则展开考生的式子：</p>
+<ol>
+<li>第一部分展开：
+$$d\left(2xy - \frac{3}{2}x^2\right) = d(2xy) - d\left(\frac{3}{2}x^2\right) = (2y dx + 2x dy) - 3x dx = (2y - 3x)dx + \mathbf{2x dy}$$
+（注意：这里已经包含了完整的 $(2y - 3x)dx$ 以及一个额外的 $2x dy$！）</li>
+<li>第二部分展开：
+$$d\left(2xy - \frac{5}{2}y^2\right) = d(2xy) - d\left(\frac{5}{2}y^2\right) = (2y dx + 2x dy) - 5y dy = \mathbf{2y dx} + (2x - 5y)dy$$
+（注意：这里已经包含了完整的 $(2x - 5y)dy$ 以及一个额外的 $2y dx$！）</li>
+<li>两部分直接相加：
+$$d\left(2xy - \frac{3}{2}x^2\right) + d\left(2xy - \frac{5}{2}y^2\right) = [(2y - 3x)dx + (2x - 5y)dy] + \mathbf{(2y dx + 2x dy)}$$
+$$= (4y - 3x)dx + (4x - 5y)dy \neq (2y - 3x)dx + (2x - 5y)dy！$$</li>
+</ol>
+<ul>
+<li><strong>真相大白</strong>：
+考生把 $d(2xy)$ <strong>重复算了两遍</strong>！
+左边加了一次 $2xy$，右边又加了一次 $2xy$，合起来是 $4xy - \frac{3}{2}x^2 - \frac{5}{2}y^2 = C$。
+两端乘以 $-2$ 得到：$3x^2 - \mathbf{8xy} + 5y^2 = C'$。
+碰巧代入 $(1,1)$ 时 $3 - 8 + 5 = 0$，让考生误以为常数是 0，从而酿成考场悲剧！</li>
+</ul>
+</li>
+<li>
+<p>📐 <strong>不用全微分任何公式的考场标准通法：一阶齐次微分方程</strong>：
+若考场上不习惯全微分，高数大纲法定标准通法是<strong>齐次微分方程</strong>（教材第七章标准题型）：</p>
+<ol>
+<li><strong>化为导数形式</strong>：
+$$(2x - 5y)dy = (3x - 2y)dx \implies \frac{dy}{dx} = \frac{3x - 2y}{2x - 5y} = \frac{3 - 2\left(\frac{y}{x}\right)}{2 - 5\left(\frac{y}{x}\right)}$$</li>
+<li><strong>标准齐次换元</strong>：
+令 $u = \frac{y}{x}$，则 $y = ux \implies \frac{dy}{dx} = u + x\frac{du}{dx}$。
+代入方程：
+$$u + x\frac{du}{dx} = \frac{3 - 2u}{2 - 5u}$$</li>
+<li><strong>分离变量</strong>：
+$$x\frac{du}{dx} = \frac{3 - 2u}{2 - 5u} - u = \frac{3 - 2u - 2u + 5u^2}{2 - 5u} = \frac{5u^2 - 4u + 3}{2 - 5u}$$
+$$\frac{2 - 5u}{5u^2 - 4u + 3} du = \frac{1}{x} dx$$</li>
+<li><strong>两端积分（分子正好是分母导数的 $-\frac{1}{2}$ 倍！）</strong>：
+因为 $(5u^2 - 4u + 3)' = 10u - 4 = -2(2 - 5u)$，所以：
+$$-\frac{1}{2} \int \frac{d(5u^2 - 4u + 3)}{5u^2 - 4u + 3} = \int \frac{1}{x} dx$$
+$$-\frac{1}{2} \ln(5u^2 - 4u + 3) = \ln|x| + C_1$$</li>
+<li><strong>去对数还原</strong>：
+$$\ln(5u^2 - 4u + 3) = -2\ln|x| - 2C_1 = \ln\left(\frac{1}{x^2}\right) + C_2 \implies 5u^2 - 4u + 3 = \frac{C}{x^2}$$
+把 $u = \frac{y}{x}$ 代回：
+$$5\left(\frac{y}{x}\right)^2 - 4\left(\frac{y}{x}\right) + 3 = \frac{C}{x^2} \implies 5y^2 - 4xy + 3x^2 = C$$</li>
+<li><strong>代入初值 $y(1) = 1$ 定常数</strong>：
+$$C = 5(1)^2 - 4(1)(1) + 3(1)^2 = 5 - 4 + 3 = 4$$
+特解方程直接得出：<strong>$3x^2 - 4xy + 5y^2 = 4$</strong>！</li>
+</ol>
+</li>
+<li>
+<p>⚡ <strong>最简便的纠偏做法：正确的分组凑微分（只需 10 秒）</strong>：
+$$(2y dx + 2x dy) - 3x dx - 5y dy = 0$$
+$$d(2xy) - d\left(\frac{3}{2}x^2\right) - d\left(\frac{5}{2}y^2\right) = 0$$
+直接放入同一个微分号：
+$$d\left(2xy - \frac{3}{2}x^2 - \frac{5}{2}y^2\right) = 0 \implies 2xy - \frac{3}{2}x^2 - \frac{5}{2}y^2 = C_0$$
+乘 $-2$ 得到 $3x^2 - 4xy + 5y^2 = C$。全卷只需一个 $2xy$，绝不可拆分重复叠加！</p>
+</li>
+<li>
+<p>🔑 <strong>一句话避坑金句</strong>：</p>
+<blockquote>
+<p><strong>乘积微分带双项，切莫两端重复装；齐次换元稳通杀，分组凑微单一放！</strong></p>
+</blockquote>
+</li>
+<li>
+<p>💡 <strong>深度延伸追问（全微分这里到底能不能把 $y$ 当作常数？）</strong>：</p>
+<ul>
+<li>❓ <strong>考生真实追问记录</strong>：“哦全微分这里是不是不能把 $y$ 当成常数”</li>
+<li>🔍 <strong>数学机理定论（直击概念灵魂的核心分界线）</strong>：
+<ol>
+<li><strong>当你写出微分算子 $d(\dots)$ 时，绝对不能把 $y$ 当成常数！</strong>
+$d$ 代表的是“<strong>全微分</strong>”，不是“偏微分”。如果 $u = u(x, y)$ 是二元函数，那么对它求全微分必须对<strong>每一个变量都要求导并乘上对应的微分</strong>：
+$$d(2xy) = 2y\,dx + 2x\,dy$$
+如果你把 $y$ 当常数，你算出的根本不是全微分 $d(2xy)$，而只是偏微分 $\frac{\partial(2xy)}{\partial x} dx = 2y\,dx$！</li>
+<li><strong>什么时候可以把 $y$ 当成常数？——只有在做“偏积分”的那一瞬间！</strong>
+在官方标准做法求原函数 $u(x, y)$ 时：
+$$u(x, y) = \int P(x, y) dx = \int (2y - 3x) dx = 2xy - \frac{3}{2}x^2 + \mathbf{\varphi(y)}$$
+此时是在对 $x$ 做偏积分，确实把 $y$ 暂时看作常数。<strong>但核心关键在于后面的常数项不是常数 $C$，而是一个关于 $y$ 的未知函数 $\varphi(y)$！</strong></li>
+<li><strong>为什么不能两边分别把对方看成常数再相加？</strong>
+因为多元函数里的交叉项 $2xy$，在对 $x$ 求偏导时产生了 $2y$，在对 $y$ 求偏导时产生了 $2x$。
+<strong>同一个项 $2xy$，在 $dx$ 前面和 $dy$ 前面都在起作用（“一鱼两吃”）！</strong>
+如果你在 $x$ 这边把 $y$ 当常数积出一个 $2xy$，在 $y$ 这边又把 $x$ 当常数积出一个 $2xy$，然后直接把它们加起来，你就把这条鱼吃了整整两次，导致交叉项活生生被你人工翻倍成了 $4xy$（去分母后变成 $8xy$）！</li>
+<li><strong>一句话定心丸</strong>：
+<blockquote>
+<p><strong>“全微分里无常数，$d$ 号一出两头顾；偏积分法才固常，补齐 $\varphi(y)$ 莫重叠！”</strong></p>
+</blockquote>
+</li>
+</ol>
+</li>
+</ul>
+</li>
+<li>
+<p>💡 <strong>深度延伸追问（全微分方程的严格验证条件到底有哪些？）</strong>：</p>
+<ul>
+<li>❓ <strong>考生真实追问记录</strong>：“能表示这是全微分方程需要有哪些验证条件”</li>
+<li>🔍 <strong>数学机理定论（数二考纲法定判据与考场三大验证条件）</strong>：
+要判定一个一阶微分形式方程 $P(x,y)dx + Q(x,y)dy = 0$ 是<strong>全微分方程</strong>（即存在二元函数 $u(x,y)$ 使得 $du = P dx + Q dy = 0$），在数学二考纲内必须严格满足以下三大条件：
+<ol>
+<li><strong>条件一：交叉偏导数相等（核心计算条件 · 充要代数指标）</strong>：
+$$\frac{\partial P}{\partial y} = \frac{\partial Q}{\partial x}$$
+<ul>
+<li><strong>记忆口诀</strong>：“$dx$ 前面的 $P$ 对 $y$ 求偏导，$dy$ 前面的 $Q$ 对 $x$ 求偏导，两边算完必须 100% 相同！”</li>
+<li><strong>底层数学原理（为什么是交叉？）</strong>：
+因为若存在原函数 $u(x,y)$，则由全微分定义 $du = \frac{\partial u}{\partial x}dx + \frac{\partial u}{\partial y}dy$ 可知：
+$$P = \frac{\partial u}{\partial x}, \quad Q = \frac{\partial u}{\partial y}$$
+根据二元函数高阶混合偏导数定理（二阶连续偏导数与求导次序无关）：
+$$\frac{\partial P}{\partial y} = \frac{\partial^2 u}{\partial y \partial x}, \quad \frac{\partial Q}{\partial x} = \frac{\partial^2 u}{\partial x \partial y}$$
+因为 $\frac{\partial^2 u}{\partial y \partial x} \equiv \frac{\partial^2 u}{\partial x \partial y}$，所以必有 $\frac{\partial P}{\partial y} = \frac{\partial Q}{\partial x}$！</li>
+</ul>
+</li>
+<li><strong>条件二：偏导数的连续性（平滑度条件）</strong>：
+$P(x,y), Q(x,y)$ 以及一阶偏导数 $\frac{\partial P}{\partial y}, \frac{\partial Q}{\partial x}$ 在研究的平面区域 $D$ 内必须<strong>处处连续</strong>。
+（在考研数学中，$P, Q$ 通常为多项式或常规初等函数，只要定义域内没有无定义点，该条件自动满足）。</li>
+<li><strong>条件三：区域的单连通性（几何拓扑条件 · 无空洞与奇点）</strong>：
+方程所在的区域 $D$ 必须是<strong>单连通区域</strong>（直观说就是：区域内部是实心的，“没有被挖去孤立点或洞”）。
+<ul>
+<li><strong>典型反例警示</strong>：对于著名的反例 $\frac{-y}{x^2+y^2}dx + \frac{x}{x^2+y^2}dy = 0$，虽然在除原点外的任意点都有 $\frac{\partial P}{\partial y} = \frac{\partial Q}{\partial x}$，但因为原点 $(0,0)$ 是未定义的“奇点（分母为0的空心洞）”，在包含原点的区域内就不是全微分方程（原函数是极角 $\theta = \arctan(y/x)$，绕原点一圈有 $2\pi$ 跳跃）！</li>
+<li><strong>考场操作准则</strong>：遇到没有分母的整式多项式（比如本题 $2y - 3x$ 与 $2x - 5y$），定义域是全平面 $\mathbb{R}^2$，天然是单连通域，直接算条件一即可！</li>
+</ul>
+</li>
+</ol>
+</li>
+</ul>
+</li>
+</ul>
+</div>
+  </details>
+</article><h2 class="tier-heading" id="sec-T3_MOCK"><span>📘 第三梯队：合工大超越模拟卷错题（2025 模 1～10 &amp; 2024 模 1～3）</span><span class="q-badge">4 项</span></h2>
+<article class="q-card tier-T3_MOCK" data-tier="T3_MOCK" id="q-CY25-M2-X02">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">【09】</span>
+      <span class="q-title">2025超越模拟二（选填） 第 4 题（`CY25-M2-X02`）</span>
+      <span class="q-badge">📘 模拟卷一刷错题</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="CY25-M2-X02"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><ul>
+<li><strong>【原题重现】</strong>：<br />
+设 $y = f(x)$ 是微分方程 $y' - P(x) y = \dfrac{1}{2} e^x - 1$ 满足 $y(0) = 1$ 的解，其中 $P(x) = \displaystyle\int_0^1 |x - t| \, dt$，则有 ( )<br />
+(A) 在点 $x = 0$ 处 $f(x)$ 取极大值<br />
+(B) 在点 $x = 0$ 处 $f(x)$ 取极小值<br />
+(C) $(0, f(0))$ 为曲线 $y = f(x)$ 的拐点<br />
+(D) 点 $x = 0$ 不是 $f(x)$ 的极值点，点 $(0, f(0))$ 也不是曲线 $y = f(x)$ 的拐点</li>
+</ul>
+</div>
+  <details class="fold-panel">
+    <summary>👉 闭卷做完后，点击展开：原错题集完整表述（含错误还原、错因诊断、标准解答与二/三刷原录）</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>原错题集原标题</strong>：🌟 经典好题与核心母题模型：第 4 题（选择题 · 5分 · 绝对值核与微分方程初值极值）</p>
+</blockquote>
+<ul>
+<li><strong>【官方答案】</strong>：<strong>(A)</strong></li>
+<li><strong>【考生实战高光技巧】</strong>：
+考生在考场上独立使用平移换元法秒杀绝对值积分核：
+令 $u = x - t$，将 $P(x)$ 瞬间转化为 $P(x) = \displaystyle\int_{x-1}^x |u| \, du$！<br />
+由此无需分段讨论，直接根据微积分基本定理秒出导数：
+$$P'(x) = |x| - |x - 1| \implies P'(0) = 0 - |-1| = -1$$</li>
+<li><strong>【正解与破局关键】</strong>：
+<ol>
+<li>代入初值定一阶导：$y'(0) - P(0)y(0) = \frac{1}{2} - 1 \implies y'(0) - \frac{1}{2} = -\frac{1}{2} \implies y'(0) = 0$（驻点）；</li>
+<li>方程两端对 $x$ 直接求导（绝不求解通解）：$y'' - P'(x)y - P(x)y' = \frac{1}{2}e^x$；</li>
+<li>代入初值定二阶导：$y''(0) - (-1)\times 1 - \frac{1}{2}\times 0 = \frac{1}{2} \implies y''(0) = -\frac{1}{2} &lt; 0$；</li>
+<li>由二阶充分条件直接锁定：$x = 0$ 处取得严格<strong>极大值</strong>（选 A）。</li>
+</ol>
+</li>
+<li><strong>【避坑金规与模型卡片】</strong>：
+<ol>
+<li><strong>不解方程求性态</strong>：选择题问微分方程解在初值点是否为极值/拐点，永远不要解通解，直接将方程求导算 $y''(x_0)$！</li>
+<li><strong>绝对值核平移定理</strong>：$\int_a^b |x - t| dt = \int_{x-b}^{x-a} |u| du$，导数恒为 $|x - a| - |x - b|$！</li>
+</ol>
+</li>
+</ul>
+</div>
+  </details>
+</article>
+<article class="q-card tier-T3_MOCK" data-tier="T3_MOCK" id="q-CY25-M7-02">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">【10】</span>
+      <span class="q-title">2025超越模拟七（选填） 第 (14) 题（`CY25-M7-02`）</span>
+      <span class="q-badge">📘 模拟卷一刷错题</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="CY25-M7-02"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><p>(14) 设 $y_1 = e^x - e^{-x}\sin 2x, y_2 = e^x$ 是某二阶常系数非齐次线性方程的两个解，则该微分方程是 $\underline{\quad\quad\quad\quad\quad\quad\quad\quad}$。</p>
+</div>
+  <details class="fold-panel">
+    <summary>👉 闭卷做完后，点击展开：原错题集完整表述（含错误还原、错因诊断、标准解答与二/三刷原录）</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>原错题集原标题</strong>：📌 错题 2：第 (14) 题（填空题 · 5 分）</p>
+</blockquote>
+<h5>🎯 结论 ＆ 题型定位</h5>
+<ul>
+<li><strong>官方标准答案</strong>：<strong>$y'' + 2y' + 5y = 8e^x$</strong></li>
+<li><strong>题型定位</strong>：常微分方程 · 根据解的结构与性质反求二阶常系数非齐次线性微分方程。</li>
+</ul>
+<hr />
+<h5>🔍 这类题长什么样（识别信号与特征指纹）</h5>
+<ul>
+<li><strong>特征指纹</strong>：
+<ol>
+<li>题干给出非齐次微分方程的两个解 $y_1, y_2$（或者 3 个解 $y_1, y_2, y_3$）；</li>
+<li>解的形式中包含特定指数项、三角函数项（如 $e^{\alpha x}\cos\beta x$、$e^{\alpha x}\sin\beta x$），或者明显看出包含特解与齐次解；</li>
+<li>目标要求反写出原微分方程。</li>
+</ol>
+</li>
+</ul>
+<hr />
+<h5>💡 核心数学思想（本质逻辑与解题原理）</h5>
+<ol>
+<li><strong>解的线性性质（非齐次解之差等于齐次解）</strong>：
+若 $y_1, y_2$ 均满足非齐次方程 $L[y] = f(x)$，则根据微分算子的线性性质：
+$$L[y_2 - y_1] = L[y_2] - L[y_1] = f(x) - f(x) = 0$$
+差值 $Y = y_2 - y_1 = e^{-x}\sin 2x$ 必然是对应<strong>齐次线性方程 $L[y]=0$ 的一个非零解</strong>！</li>
+<li><strong>齐次解与特征根对应原理</strong>：
+形如 $e^{-x}\sin 2x$ 的解，对应共轭复特征根 $r = -1 \pm 2i$。
+根据根与系数关系，特征多项式为 $(r - (-1 + 2i))(r - (-1 - 2i)) = (r+1)^2 + 4 = r^2 + 2r + 5 = 0$。
+由此 100% 确定左端微分算子为：$L[y] = y'' + 2y' + 5y$。</li>
+<li><strong>特解代入得右端非齐次项（绝非直接照抄！）</strong>：
+既然 $y_2 = e^x$ 是方程 $L[y] = f(x)$ 的解，那么<strong>必须将 $y_2$ 代入左端算子 $L[y_2]$，计算出的结果才是真正的右端 $f(x)$</strong>：
+$$f(x) = L[e^x] = (e^x)'' + 2(e^x)' + 5(e^x) = e^x + 2e^x + 5e^x = 8e^x$$</li>
+</ol>
+<hr />
+<h5>📐 标准做法（考场保底通法）</h5>
+<ol>
+<li>
+<p><strong>第一步：做差求齐次方程特征根</strong>
+由解的结构性质：
+$$Y(x) = y_2 - y_1 = e^x - (e^x - e^{-x}\sin 2x) = e^{-x}\sin 2x$$
+为对应齐次方程 $y'' + py' + qy = 0$ 的非零解。
+因为实常系数线性微分方程的虚根成对出现，其共轭特征根为：
+$$r_{1,2} = -1 \pm 2i$$</p>
+</li>
+<li>
+<p><strong>第二步：根据特征根还原微分算子左端</strong>
+特征方程为：
+$$(r - (-1+2i))(r - (-1-2i)) = (r+1)^2 + 2^2 = r^2 + 2r + 5 = 0$$
+故齐次微分方程左端算子为：
+$$L[y] = y'' + 2y' + 5y$$</p>
+</li>
+<li>
+<p><strong>第三步：代入特解求解右端非齐次项</strong>
+由于 $y_2 = e^x$ 是非齐次方程的解，代入方程左边：
+$$f(x) = y_2'' + 2y_2' + 5y_2 = (e^x)'' + 2(e^x)' + 5(e^x) = 1\cdot e^x + 2\cdot e^x + 5\cdot e^x = 8e^x$$
+因此所求方程为：
+$$y'' + 2y' + 5y = 8e^x$$</p>
+</li>
+</ol>
+<hr />
+<h5>✍️ 这题走一遍（草稿真迹诊断 ＆ SymPy 严密核验）</h5>
+<h6>🩺 考生草稿深度诊断</h6>
+<ul>
+<li><strong>真迹还原</strong>：
+考生的逻辑极其通畅，甚至列出了特征根公式：
+$$\lambda = -1 \pm 2i, \quad \left\{ \begin{aligned} -\frac{b}{2} &amp;= -1 \Rightarrow b=2 \\ b^2-4c &amp;= -16 \Rightarrow c=5 \end{aligned} \right.$$
+成功求得 $y''+2y'+5y$。
+然而在写最终方程时，考生草稿纸上赫然写着：
+$$y'' + 2y' + 5y = e^x$$</li>
+<li><strong>卡点病因剖析</strong>：
+考生在考场上产生了<strong>心理惯性滑坡</strong>：看见 $y_2=e^x$ 是一个简单的单项指数函数，潜意识里顺手把它当成了“方程右边”。
+忘记了最基础的定义——<strong>特解是未知数 $y$ 的一个取值，它必须通过左边求导加权运算后，才能生成等号右边的非齐次激励项</strong>！</li>
+</ul>
+<h6>💻 SymPy 符号核验验证</h6>
+<pre><code class="language-python">import sympy as sp
+x = sp.Symbol('x')
+y2 = sp.exp(x)
+lhs = sp.diff(y2, x, 2) + 2*sp.diff(y2, x, 1) + 5*y2</code></pre>
+</div>
+  </details>
+</article>
+<article class="q-card tier-T3_MOCK" data-tier="T3_MOCK" id="q-CY25-M10-07">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">【11】</span>
+      <span class="q-title">2025超越模拟十（选填） Q14（`CY25-M10-07`）</span>
+      <span class="q-badge">📘 模拟卷一刷错题</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="CY25-M10-07"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><p>已知微分方程 $y' + y = \sin x + \cos x$ 的解均为微分方程 $y'' + y' + ay = f(x)$ 的解，其中 $a$ 为常数，则 $f(x) = \underline{\hspace{2.5cm}}$。</p>
+</div>
+  <details class="fold-panel">
+    <summary>👉 闭卷做完后，点击展开：原错题集完整表述（含错误还原、错因诊断、标准解答与二/三刷原录）</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>原错题集原标题</strong>：📌 错题七：Q14 · 微分方程右端项误含任意常数 $C$</p>
+</blockquote>
+<h5>2. 考场真实草稿痕迹诊断</h5>
+<ul>
+<li><strong>考生草稿</strong>：
+考生算出了 $y = \sin x + C e^{-x}$，求导算出 $y', y''$ 代入后得到：
+$$(a-1)\sin x + \cos x + a C e^{-x}$$
+并将其直接写在答题横线上！</li>
+<li><strong>致命病根</strong>：
+<strong>一个已知的非齐次常微分方程，其自由项 $f(x)$ 怎么能包含解的任意常数 $C$ 呢？！</strong>
+题干说“该方程的解<strong>均为</strong>二阶方程的解”，这意味着无论 $C$ 取什么实数，恒等式必须永久成立！
+既然对任意 $C$ 都成立，含有 $C$ 的项系数必须为 0！即 $a C = 0 \implies a = 0$！
+一旦 $a = 0$，带入立即得到 $f(x) = \cos x - \sin x$！</li>
+</ul>
+<hr />
+<h5>3. 通俗彻底讲透（更快的考场秒杀解法）</h5>
+<p>题目说：$y' + y = \sin x + \cos x$ 的任何解都满足 $y'' + y' + ay = f(x)$。
+我们直接把原方程两边对 $x$ 求导：
+$$(y' + y)' = (\sin x + \cos x)' \implies y'' + y' = \cos x - \sin x$$
+对比题目给出的方程：
+$$y'' + y' + ay = f(x)$$
+直接两式对比！原方程导出的式子左边根本没有 $y$ 项（即系数 $a = 0$），右边就是：
+$$f(x) = \cos x - \sin x$$
+<strong>两行搞定！</strong></p>
+<ul>
+<li><strong>官方正确答案</strong>：<strong>$\cos x - \sin x$</strong>。</li>
+</ul>
+<hr />
+<h5>4. 💡 考生复盘深度追问与导师精髓小结（2026-11-20 实时沉淀）</h5>
+<h6>❓ 考生真实追问记录：</h6>
+<blockquote>
+<p>“这道题我的做法有什么问题？为什么算不出 $a$ 的值和 $C$，$C$ 取多少都可以吗？我以为 $a$ 是参数，为什么不能留在答案里？”</p>
+</blockquote>
+<h6>🔍 导师定论与底层数学诊断：</h6>
+<ol>
+<li><strong>你的推导过程没有任何算错，计算能力 100 分！</strong>
+你求出一阶通解 $y = \sin x + C e^{-x}$，求导算出 $y', y''$，代入左边整理出 $(a-1)\sin x + \cos x + aCe^{-x}$，<strong>整整三步大运算丝毫不乱，全部算对了！</strong></li>
+<li><strong>你唯一的卡点是：在最后一步停下来了，没有完成“恒等式辨识”！</strong>
+你把算出来的式子直接当成 $f(x)$ 抄上了横线。但 $f(x)$ 是二阶微分方程自带的<strong>客观右端项</strong>，它怎么可能随着你求方程解时随手取的任意常数 $C$ 而变动呢？答案绝不能包含解的任意常数 $C$ 和待定常数 $a$！</li>
+</ol>
+<h6>⚡ 核心解惑：为什么 $C$ 取什么都可以，反而能反推出 $a=0$？</h6>
+<ul>
+<li><strong>第一点：$C$ 确实取多少都可以！</strong>
+题干写着：<strong>“该方程的解【均】为二阶方程的解”</strong>。
+“均为”的意思是：<strong>每一个解都必须满足二阶方程！</strong>
+不管是 $C=0$ 对应的特解 $y = \sin x$，还是 $C=1$ 对应的特解 $y = \sin x + e^{-x}$，还是 $C=999$ 对应的特解，代入二阶方程必须<strong>统统成立</strong>！
+换言之，代入后的等式：
+$$(a-1)\sin x + \cos x + a C e^{-x} \equiv f(x)$$
+是一个<strong>关于 $C$ 的恒等式</strong>（对一切实数 $C$ 无条件成立）！</li>
+<li><strong>第二点：为什么 $a$ 一定能算出来？正是因为 $C$ 任意！</strong>
+右端项 $f(x)$ 是一个固定的函数，里面<strong>完全没有 $C$</strong>。
+那么等式左边含有 $C$ 的项必须<strong>凭空消失（系数恒等于 0）</strong>！
+左边唯一含 $C$ 的项是 $a C e^{-x}$。要让它对任意实数 $C$ 永远等于 0，<strong>唯一的生路就是让系数 $a = 0$！</strong>
+$$a C e^{-x} \equiv 0 \implies \mathbf{a = 0}$$！</li>
+<li><strong>第三点：为什么 $a$ 不是参数？</strong>
+考研试卷中“$a$ 为常数”的意思是“$a$ 是一个固定未知的待定常数”，而不是自由取值的参数。填空题只有一个横线，答案必须唯一。正是因为要消除任意常数 $C$，$a$ 的取值被唯一锁死为 0！
+一旦 $a = 0$：
+$$f(x) = (0 - 1)\sin x + \cos x + 0 \cdot C e^{-x} = \mathbf{\cos x - \sin x}$$！</li>
+</ul>
+<blockquote>
+<p>🔑 <strong>一句话避坑金句</strong>：<br />
+<strong>微分方程右端自由项绝不能含任意常数 $C$！凡遇“通解均为另一方程的解”，含 $C$ 的项必须令其系数为 0，反求待定系数！</strong></p>
+</blockquote>
+<hr />
+<h6>❓ 考生真实追问二：</h6>
+<blockquote>
+<p>“考研真题考过这种题吗？这种‘一个方程的解全是另一个方程的解’在考研里有真题原型吗？”</p>
+</blockquote>
+<h6>🔍 导师定论：不仅考过，而且考的是考研数学最核心的“三大真题母题”！</h6>
+<p>这道题在合工大超越卷中看似包装得很新颖，但它的<strong>骨髓完全来源于考研数学真题的三大核心命题方向</strong>：</p>
+<ol>
+<li>🏛️ <strong>真题母题一：利用恒等式反求微分方程参数与右端项（近十年真题高频题）</strong>
+<ul>
+<li><strong>真题典型代表</strong>：<strong>2014年考研数学二填空题</strong> / <strong>2004年数学一</strong>
+<ul>
+<li><strong>2014 数二原题原型</strong>：已知微分方程 $y'' + ay' + by = ce^x$ 有特解 $y = e^{2x} + e^x + 1$（或类似多项式特解），求方程中的常数 $a, b, c$。</li>
+<li><strong>真题考查核心</strong>：把已知解代入方程，利用“等式对所有自变量 $x$ 恒成立”，对应比较等式两边同类函数（$e^{2x}, e^x, 1$ 等）的系数！这跟你在这道题里“比较含有常数 $C$ 的项的系数”本质完全是一模一样的恒等式思想！</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>🏛️ <strong>真题母题二：消去任意常数反求微分方程（考研大题/几何应用母题）</strong>
+<ul>
+<li><strong>真题典型代表</strong>：历年真题中几何应用题（根据切线截距、面积构造曲线族反求方程）
+<ul>
+<li><strong>真题考查核心</strong>：若已知平面曲线族（即通解）含有一个任意常数 $C$：$y = \sin x + C e^{-x}$，如何求该曲线族满足的一阶或二阶微分方程？</li>
+<li><strong>真题解法</strong>：求一次导得到 $y'$，求二次导得到 $y''$，然后在方程组中把任意常数 $C$ 消去！当你把 $a=0$ 定出来、消去 $C$ 得到 $f(x)$ 的过程，数学本质就是在“消去通解里的任意常数”！</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>🏛️ <strong>真题母题三：降阶与升阶的关系（最快考场秒杀法）</strong>
+<ul>
+<li><strong>真题思维原型</strong>：
+为什么合工大超越卷会出这道题？命题人其实是在考查考生对“导数运算对微分方程阶数影响”的敏锐度！
+题目说 $y' + y = \sin x + \cos x$ 的解均满足 $y'' + y' + ay = f(x)$。
+高手的思维根本不去解方程，而是<strong>直接把原方程两边求导</strong>：
+$$(y' + y)' = y'' + y' = (\sin x + \cos x)' = \cos x - \sin x$$
+对比目标方程 $y'' + y' + ay = f(x)$：
+原式导出来的左边压根没有 $y$ 项（即 $a = 0$），右边直接撞脸 $f(x) = \cos x - \sin x$！
+这种“对已知微分方程求导生成高阶关系式”的技巧，在考研真题（特别是利用高阶导数找规律、求特解）中屡见不鲜！</li>
+</ul>
+</li>
+</ol>
+<blockquote>
+<p>🔑 <strong>考场避坑金句</strong>：<br />
+<strong>考研真题反求微分方程参数只有两条路：第一条代入解比恒等式系数；第二条两边求导消去不需要的阶数项！</strong></p>
+</blockquote>
+</div>
+  </details>
+</article>
+<article class="q-card tier-T3_MOCK" data-tier="T3_MOCK" id="q-CY24-M1-08">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">【12】</span>
+      <span class="q-title">2024超越模拟一（选填） Q12（`CY24-M1-08`）</span>
+      <span class="q-badge">📘 模拟卷一刷错题</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="CY24-M1-08"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><p>设 $xy = c_1 e^x + c_2 e^{2x}$ 是某二阶齐次线性微分方程的通解，则该方程为 $\underline{\hspace{2cm}}.$</p>
+<blockquote>
+<p>⚠️ <strong>原答案书避坑</strong>：原纸质答案曾错印为 $+(x-3)y=0$，官方勘误已更正为 $+(2x-3)y=0$。</p>
+</blockquote>
+</div>
+  <details class="fold-panel">
+    <summary>👉 闭卷做完后，点击展开：原错题集完整表述（含错误还原、错因诊断、标准解答与二/三刷原录）</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>原错题集原标题</strong>：📌 错题 08 · Q12（填空）：由通解反求二阶齐次线性微分方程</p>
+</blockquote>
+<h5>2. 卡点定位与错因标签</h5>
+<ul>
+<li><strong>卡点标签</strong>：<code>[(xy)&#x27;&#x27;漏2倍y&#x27;]</code> <code>[合并同类项系数遗漏]</code> <code>[答案忘写=0]</code></li>
+<li><strong>核心病根</strong>：对 $xy$ 求二阶导容易丢掉 $2y'$ 里的系数 $2$；或者不知道打包 $z = xy$ 逆推特征方程能少算一半。</li>
+</ul>
+<h5>3. 标准解答（通法求导消参 ＆ 巧法打包逆推）</h5>
+<ul>
+<li><strong>通法</strong>：连求两次导得 $xy' + y = c_1 e^x + 2c_2 e^{2x}$ 与 $xy'' + 2y' = c_1 e^x + 4c_2 e^{2x}$，消去 $c_1 e^x, c_2 e^{2x}$ 代回原式。</li>
+<li><strong>巧法</strong>：令 $z = xy = c_1 e^x + c_2 e^{2x}$，特征根 $r_1=1, r_2=2 \implies r^2-3r+2=0 \implies z'' - 3z' + 2z = 0$。代入 $z'=xy'+y, z''=xy''+2y'$ 得 $(xy''+2y') - 3(xy'+y) + 2xy = 0$。</li>
+<li><strong>正确答案</strong>：<strong>$xy'' - (3x - 2)y' + (2x - 3)y = 0$</strong>（取特解 $y = \frac{e^x}{x}$ 在 $x=1$ 处一秒验算为 $0$）。</li>
+</ul>
+<blockquote>
+<p>🔑 <strong>避坑口诀</strong>：$(xy)'' = xy'' + 2y'$ 别忘 $2$；写完取个特解代 $x=1$ 验算，千万别忘写 <code>= 0</code>！</p>
+</blockquote>
+</div>
+  </details>
+</article><h2 class="tier-heading" id="sec-T4_EXTRA"><span>💡 第四梯队：考后专项追问、准错题与未做带做大题</span><span class="q-badge">2 项</span></h2>
+<article class="q-card tier-T4_EXTRA" data-tier="T4_EXTRA" id="q-CY25-M5-D02">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">【13】</span>
+      <span class="q-title">2025超越模拟五（未做带做大题） 第 18 题（`CY25-M5-D02`）</span>
+      <span class="q-badge">📝 未做带做大题</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="CY25-M5-D02"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><p>设函数 $f(x)$ 和 $g(x)$ 可微且满足条件 $f'(x) = \frac{1}{2}g(x), g'(x) = \frac{1}{2}f(x), f(0) = 0, g(x) \ne 0$。<br />
+(1) 求 $y = \frac{f(x)}{g(x)}$ 的表达式；<br />
+(2) 求曲线 $y = \frac{f(x)}{g(x)}$，当 $x \ge 0$ 时绕直线 $y = 1$ 旋转一周所生成立体的体积。</p>
+</div>
+  <details class="fold-panel">
+    <summary>👉 闭卷做完后，点击展开：原错题集完整表述（含错误还原、错因诊断、标准解答与二/三刷原录）</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>原错题集原标题</strong>：大题 2：第 18 题（12分）· 对称微分方程组解耦与旋转体体积</p>
+</blockquote>
+<h5>2. 核心数学思想与母题通法</h5>
+<ul>
+<li><strong>母题溯源</strong>：2014 年数二第 16 题。</li>
+<li><strong>核心本质</strong>：对称方程组两式相加减直接解耦出指数函数；绕直线 $y=1$ 旋转半径为 $R = |1 - y| = \frac{2}{e^x+1}$；有理换元裂项求体积。</li>
+<li>⚠️ <strong>原书 Bug 提醒</strong>：原书参考答案第四步漏乘了常数倍数 $4\pi$，真实正解为 $4\pi(\ln 2 - \frac{1}{2})$。</li>
+</ul>
+<h5>3. 考场满分规范步骤</h5>
+<ol>
+<li>相加相减得 $[f \pm g]' = \pm \frac{1}{2}[f \pm g] \implies f \pm g = C_{1,2} e^{\pm \frac{x}{2}}$；代入 $f(0)=0$ 解得：
+$$\boldsymbol{y = \frac{e^x - 1}{e^x + 1} = 1 - \frac{2}{e^x + 1}}$$</li>
+<li>截面半径 $R(x) = 1 - y(x) = \frac{2}{e^x+1}$，体积：
+$$V = \pi \int_0^{+\infty} R^2(x) dx = 4\pi \int_0^{+\infty} \frac{dx}{(e^x+1)^2} \xlongequal{t = e^x} 4\pi \int_1^{+\infty} \frac{dt}{t(t+1)^2}$$
+$$= 4\pi \left[ \ln\frac{t}{t+1} + \frac{1}{t+1} \right]_1^{+\infty} = \boldsymbol{4\pi\left(\ln 2 - \frac{1}{2}\right) = 2\pi(2\ln 2 - 1)}$$</li>
+</ol>
+</div>
+  </details>
+</article>
+<article class="q-card tier-T4_EXTRA" data-tier="T4_EXTRA" id="q-CY24-M2-EXTRA01">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">【14】</span>
+      <span class="q-title">2024超越模拟二（草稿隐伤与追问沉淀）｜三、做对题目的草稿隐伤备忘 ＆ 考后追问极速法沉淀（Q5、Q16）</span>
+      <span class="q-badge">💡 专项追问 / 准错题</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="CY24-M2-EXTRA01"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><p style="color:var(--muted);">📌 专项追问 / 考后防坑备忘笔记（点击下方折叠条展开全文）</p></div>
+  <details class="fold-panel">
+    <summary>👉 点击展开：专项追问 / 备忘完整原录</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>原错题集原标题</strong>：⚠️ 三、做对题目的草稿隐伤备忘 ＆ 考后追问极速法沉淀（Q5、Q16）</p>
+</blockquote>
+<ol>
+<li><strong>Q5（选择 · 已对 · <code>[考后追问提速沉淀]</code>）</strong>：
+<ul>
+<li><strong>10 秒极速法一（共振升阶一眼读特征根）</strong>：自由项 $ae^x+b$ 对应频率 $1$ 和 $0$，特解 $xe^x+x$ 两项各自多乘了一个 $x$（说明 $1$ 和 $0$ 都是特征根），二阶方程直接凑齐 $\lambda_1=1,\lambda_2=0 \implies$ 齐次通解 $C_1e^x+C_2$，秒选 $(x+1)e^x+x$ (B)。</li>
+<li><strong>极速法二（选项减原特解必为齐次解）</strong>：四个选项各自减 $xe^x+x$ 得到 $e^{2x}$、$e^x$、$x$、$xe^x$。若 $x$ 是齐次解则 $\lambda=0$ 为二重根（与 $xe^x$ 是特解矛盾）；若 $xe^x$ 是齐次解则 $\lambda=1$ 为二重根（与 $x$ 是特解矛盾）；若 $e^{2x}$ 是齐次解则二阶方程多出第 3 个根 $\lambda=2$ 矛盾，唯一存活 (B)。</li>
+</ul>
+</li>
+<li><strong>Q16（填空 · 已对）</strong>：草稿末尾写 <code>r(B) &lt; min( ) = 2</code> 不严密（一般两矩阵相乘秩只能推 <code>r(PQ) \le min(r(P), r(Q))</code>，可能刚好等于 2）。本题能压到 $r(B)\le 1$ 靠的是<strong>不同特征值 $-3$ 与 $1$ 对应的 3 个特征向量 $\alpha_1,\alpha_2,\alpha_3$ 线性无关，且齐次方程组 $Bx=0$ 的解空间至少为 3 维</strong>。</li>
+</ol>
+</div>
+  </details>
+</article><h2 class="tier-heading" id="sec-SUPP"><span>🌟 精选高质量补充模拟题（迁移检验）</span><span class="q-badge">5 题</span></h2>
+<article class="q-card tier-SUPP" data-tier="SUPP" id="q-T06-SUPP-01">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">补充 1</span>
+      <span class="q-title">精选模拟题 1（出处：李艳芳三套卷）</span>
+      <span class="q-badge">🌟 精选补充模拟题</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="T06-SUPP-01"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><p>微分方程 $\dfrac{dy}{dx} = \dfrac{x + y + 1}{x - y - 1}$ 满足条件 $y(1) = 0$ 的解为 $\underline{\hspace{3cm}}$。</p>
+</div>
+  <details class="fold-panel">
+    <summary>👉 闭卷试做后，点击展开：标准答案、完整解析与名师避坑提醒</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>完整考点标题</strong>：🌟 补充题 1：平移代换化齐次微分方程与初值隐式化简（出处：李艳芳三套卷）</p>
+</blockquote>
+<blockquote>
+<p><strong>入选理由</strong>：专攻「非标准一阶方程识别与变量代换」痛点。方程右端分子分母含常数项，表面上既不能直接分离变量也不是齐次方程，必须先通过<strong>平移代换</strong>消去常数项化为齐次方程，再令 $u = \dfrac{Y}{x}$ 求解，最后注意 $\ln|x|$ 与分母拆出的 $\ln|x|$ 精准对消，化出最简隐式特解。</p>
+</blockquote>
+<p><strong>【标准答案】</strong>：$\arctan\dfrac{y+1}{x} - \dfrac{1}{2}\ln\left[x^2 + (y+1)^2\right] = \dfrac{\pi}{4} - \dfrac{1}{2}\ln 2$</p>
+<p><strong>【详细解析】</strong>：</p>
+<ol>
+<li>
+<p><strong>平移代换化为齐次方程</strong>：<br />
+方程属于可化为齐次方程的 $\dfrac{dy}{dx} = \dfrac{a_1 x + b_1 y + c_1}{a_2 x + b_2 y + c_2}$ 型。解联立方程组
+$$\begin{cases} x_0 + y_0 + 1 = 0, \\ x_0 - y_0 - 1 = 0, \end{cases} \implies \begin{cases} x_0 = 0, \\ y_0 = -1. \end{cases}$$
+作平移代换 $Y = y + 1$（$x$ 保持不变），则 $dY = dy$，原方程化为标准一阶齐次方程：
+$$\frac{dY}{dx} = \frac{x + Y}{x - Y} = \frac{1 + \dfrac{Y}{x}}{1 - \dfrac{Y}{x}}$$</p>
+</li>
+<li>
+<p><strong>齐次代换 $u = \dfrac{Y}{x}$ 分离变量求解</strong>：<br />
+令 $u = \dfrac{Y}{x}$，即 $Y = xu$，则 $\dfrac{dY}{dx} = u + x\dfrac{du}{dx}$。代入方程得：
+$$u + x\frac{du}{dx} = \frac{1 + u}{1 - u}$$
+移项整理：
+$$x\frac{du}{dx} = \frac{1 + u}{1 - u} - u = \frac{1 + u - u + u^2}{1 - u} = \frac{1 + u^2}{1 - u}$$
+分离变量：
+$$\frac{1 - u}{1 + u^2}\,du = \frac{1}{x}\,dx \iff \left(\frac{1}{1 + u^2} - \frac{u}{1 + u^2}\right)du = \frac{1}{x}\,dx$$
+两端积分得：
+$$\arctan u - \frac{1}{2}\ln(1 + u^2) = \ln|x| + C$$</p>
+</li>
+<li>
+<p><strong>回代变量与化简，代入初值定 $C$</strong>：<br />
+将 $u = \dfrac{Y}{x} = \dfrac{y+1}{x}$ 回代，并把对数项合并化简（消除两端的 $\ln|x|$）：
+$$\arctan\frac{y+1}{x} - \frac{1}{2}\ln\left(\frac{x^2 + (y+1)^2}{x^2}\right) = \ln|x| + C$$
+因为 $-\dfrac{1}{2}\ln\dfrac{x^2+(y+1)^2}{x^2} = -\dfrac{1}{2}\ln\left[x^2 + (y+1)^2\right] + \ln|x|$，两端 $\ln|x|$ 恰好消去，得通解：
+$$\arctan\frac{y+1}{x} - \frac{1}{2}\ln\left[x^2 + (y+1)^2\right] = C$$
+将初值条件 $x = 1, y = 0$ 代入：
+$$C = \arctan 1 - \frac{1}{2}\ln(1^2 + 1^2) = \frac{\pi}{4} - \frac{1}{2}\ln 2$$
+故所求特解为隐式解：
+$$\arctan\frac{y+1}{x} - \frac{1}{2}\ln\left[x^2 + (y+1)^2\right] = \frac{\pi}{4} - \frac{1}{2}\ln 2$$</p>
+</li>
+</ol>
+<p><strong>【名师避坑提醒】</strong>：</p>
+<ol>
+<li>分子分母线性项系数行列式 $\begin{vmatrix} 1 &amp; 1 \\ 1 &amp; -1 \end{vmatrix} = -2 \ne 0$，必用<strong>求交点 $(x_0, y_0)$ 平移化齐次</strong>；若行列式等于 $0$（两直线平行），则直接令 $u = ax + by$ 化为可分离变量方程，切勿混淆两种类型。</li>
+<li>回代后一定要把 $\ln(1 + u^2) = \ln[x^2 + (y+1)^2] - 2\ln|x|$ 与右边的 $\ln|x|$ 合并化简（对标 2017 真题 Q21 隐式最简化丢分点！），注意左右两边的 $\ln|x|$ 符号相同，移项后<strong>完全抵消</strong>，不要多留一个 $\ln|x|$！</li>
+</ol>
+</div>
+  </details>
+</article>
+<article class="q-card tier-SUPP" data-tier="SUPP" id="q-T06-SUPP-02">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">补充 2</span>
+      <span class="q-title">精选模拟题 2（出处：张宇八套卷）</span>
+      <span class="q-badge">🌟 精选补充模拟题</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="T06-SUPP-02"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><p>（本题满分 12 分）设平面光滑曲线 $L$ 位于 $x$ 轴上方并经过点 $M(1, 2)$，并且具有如下性质：从原点到此曲线上任意一点的法线的距离等于该点到 $x$ 轴的距离。求此曲线方程，并求该方程确定的函数 $y = y(x)$ 的极值。</p>
+</div>
+  <details class="fold-panel">
+    <summary>👉 闭卷试做后，点击展开：标准答案、完整解析与名师避坑提醒</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>完整考点标题</strong>：🌟 补充题 2：法线几何距离建模、一阶齐次方程与极值求解（出处：张宇八套卷）</p>
+</blockquote>
+<blockquote>
+<p><strong>入选理由</strong>：精准覆盖考生高频失分板块「微分方程几何应用（切线/法线截距与距离）+ 增根/边界检验 + 极值综合」（对标 2009 Q20、2011 Q18、2017 Q21、2023 Q17）。本题从法线点到直线距离建方程时需注意分 $y' \ne 0$ 与 $y' = 0$ 讨论，平方后 $y^2(y')^2$ 神奇消去化为一阶齐次方程，最后还需根据「曲线位于 $x$ 轴上方」确定唯一显函数并求极值。</p>
+</blockquote>
+<p><strong>【标准答案】</strong>：曲线方程为 $y = \sqrt{5x - x^2}$（$0 &lt; x &lt; 5$）；函数 $y = y(x)$ 在 $x = \dfrac{5}{2}$ 处取得极大值 $y\left(\dfrac{5}{2}\right) = \dfrac{5}{2}$。</p>
+<p><strong>【详细解析】</strong>：</p>
+<ol>
+<li>
+<p><strong>根据法线几何条件建立微分方程</strong>：<br />
+设曲线 $L$ 的方程为 $y = y(x)$，因曲线位于 $x$ 轴上方，故 $y &gt; 0$，点 $P(x, y)$ 到 $x$ 轴的距离为 $|y| = y$。</p>
+<ul>
+<li>当 $y' \ne 0$ 时，曲线 $L$ 在任一点 $P(x, y)$ 处的法线方程为：
+$$Y - y = -\frac{1}{y'}(X - x) \iff \frac{1}{y'}X + Y - \left(\frac{x}{y'} + y\right) = 0$$
+（两端同乘 $y'$ 亦可写作更简洁的 $X + y' Y - (x + y y') = 0$，该式在 $y' = 0$ 时也恰好退化为铅直法线 $X = x$！）<br />
+由点到直线距离公式，原点 $(0, 0)$ 到该法线的距离等于点 $P$ 到 $x$ 轴的距离 $y$：
+$$\frac{|x + y y'|}{\sqrt{1 + (y')^2}} = y$$
+两边平方去绝对值与根号：
+$$(x + y y')^2 = y^2\left[1 + (y')^2\right] \implies x^2 + 2xy y' + y^2(y')^2 = y^2 + y^2(y')^2$$
+两端的 $y^2(y')^2$ 恰好消去，整理得：
+$$2xy y' = y^2 - x^2 \implies \frac{dy}{dx} = \frac{y^2 - x^2}{2xy} = \frac{1}{2}\left(\frac{y}{x} - \frac{x}{y}\right)$$</li>
+<li>当 $y' = 0$ 时，法线为铅直线 $X = x$，原点到此法线的距离为 $|x|$，由题意 $|x| = y \implies y^2 - x^2 = 0$，同样满足 $2xy y' = y^2 - x^2$。</li>
+</ul>
+</li>
+<li>
+<p><strong>求解一阶齐次微分方程并代入初值</strong>：<br />
+令 $u = \dfrac{y}{x}$，即 $y = xu$，则 $\dfrac{dy}{dx} = u + x\dfrac{du}{dx}$，代入方程得：
+$$u + x\frac{du}{dx} = \frac{1}{2}\left(u - \frac{1}{u}\right) \implies x\frac{du}{dx} = -\frac{u^2 + 1}{2u}$$
+分离变量并两端积分：
+$$\frac{2u}{u^2 + 1}\,du = -\frac{1}{x}\,dx \implies \ln(u^2 + 1) = -\ln|x| + \ln C_1 \quad (C_1 &gt; 0)$$
+去对数得 $|x|(u^2 + 1) = C_1$，即 $x\left(\dfrac{y^2}{x^2} + 1\right) = C$（$C$ 为非零常数），整理为：
+$$x^2 + y^2 = Cx$$
+将曲线过点 $M(1, 2)$（即 $y(1) = 2$）代入得 $1^2 + 2^2 = C\cdot 1 \implies C = 5$，故曲线方程为 $x^2 + y^2 = 5x$。<br />
+又因曲线 $L$ 位于 $x$ 轴上方（$y &gt; 0$），取正根得所求函数为：
+$$y = \sqrt{5x - x^2} \qquad (0 &lt; x &lt; 5)$$</p>
+</li>
+<li>
+<p><strong>求函数 $y = y(x)$ 的极值</strong>：<br />
+求一阶导数：
+$$y' = \frac{5 - 2x}{2\sqrt{5x - x^2}} \qquad (0 &lt; x &lt; 5)$$
+令 $y' = 0$，解得唯一驻点 $x = \dfrac{5}{2}$。</p>
+<ul>
+<li>当 $0 &lt; x &lt; \dfrac{5}{2}$ 时，$y' &gt; 0$，$y(x)$ 严格递增；</li>
+<li>当 $\dfrac{5}{2} &lt; x &lt; 5$ 时，$y' &lt; 0$，$y(x)$ 严格递减。<br />
+故函数 $y = y(x)$ 在 $x = \dfrac{5}{2}$ 处取得极大值，且极大值为：
+$$y\left(\frac{5}{2}\right) = \sqrt{5\cdot\frac{5}{2} - \left(\frac{5}{2}\right)^2} = \frac{5}{2}$$</li>
+</ul>
+</li>
+</ol>
+<p><strong>【名师避坑提醒】</strong>：</p>
+<ol>
+<li><strong>写一般式法线方程的小绝招</strong>：用 $(X - x) + y'(Y - y) = 0$ 代替 $Y - y = -\frac{1}{y'}(X - x)$，既避免分母出现 $y'$ 繁琐化简，又能自然兼容 $y' = 0$ 的水平切线/铅直法线点！</li>
+<li><strong>几何直觉验算</strong>：结果 $x^2 + y^2 = 5x$ 即 $\left(x - \frac{5}{2}\right)^2 + y^2 = \left(\frac{5}{2}\right)^2$，是圆心在 $x$ 轴上且过原点的上半圆！圆上任意一点的法线必过圆心 $\left(\frac{5}{2}, 0\right)$，由相似三角形立知原点到法线的距离恒等于 $y$，最大值即圆半径 $\frac{5}{2}$——考场 3 秒完成几何验算，100% 确定无误！</li>
+</ol>
+</div>
+  </details>
+</article>
+<article class="q-card tier-SUPP" data-tier="SUPP" id="q-T06-SUPP-03">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">补充 3</span>
+      <span class="q-title">精选模拟题 3（出处：李擂八套卷）</span>
+      <span class="q-badge">🌟 精选补充模拟题</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="T06-SUPP-03"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><p>微分方程 $y y'' - (y')^2 = y' y$ 满足 $y(0) = y'(0) = 1$ 的解为 $\underline{\hspace{3cm}}$。</p>
+</div>
+  <details class="fold-panel">
+    <summary>👉 闭卷试做后，点击展开：标准答案、完整解析与名师避坑提醒</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>完整考点标题</strong>：🌟 补充题 3：不显含自变量 $x$ 的可降阶二阶微分方程初值问题（出处：李擂八套卷）</p>
+</blockquote>
+<blockquote>
+<p><strong>入选理由</strong>：精准打击数二专属核心考点「可降阶的二阶微分方程」（对标 2016 真题 Q19、2024 真题 Q13）。方程 $y y'' - (y')^2 = y' y$ 不显含 $x$，既可通过标准通法 $y' = p, y'' = p\dfrac{dp}{dy}$ 降为一阶线性方程，也能用<strong>商式求导巧法</strong> $(\ln y)'' = (\ln y)'$ 极速通关，同时检验初值代入去掉绝对值符号的严谨性。</p>
+</blockquote>
+<p><strong>【标准答案】</strong>：$y = e^{e^x - 1}$</p>
+<p><strong>【详细解析】</strong>：</p>
+<p><strong>方法一（保底通法：不显含 $x$ 型可降阶二阶方程代换）</strong>：<br />
+方程不显含自变量 $x$，令 $y' = p$（视 $p$ 为 $y$ 的函数），则由链式法则有：
+$$y'' = \frac{dp}{dx} = \frac{dp}{dy}\cdot\frac{dy}{dx} = p\frac{dp}{dy}$$
+代入原方程得：
+$$y p\frac{dp}{dy} - p^2 = p y$$
+由初值 $y(0) = 1, y'(0) = 1$，在 $x = 0$ 附近有 $y &gt; 0, p &gt; 0$，两端同除以 $py$，化为关于 $p(y)$ 的一阶线性非齐次微分方程：
+$$\frac{dp}{dy} - \frac{1}{y}p = 1$$
+代入一阶线性方程通解公式（注意在 $y &gt; 0$ 上 $\int\frac{1}{y}\,dy = \ln y$）：
+$$p = e^{\int \frac{1}{y}\,dy}\left(\int 1\cdot e^{-\int \frac{1}{y}\,dy}\,dy + C_1\right) = y\left(\int \frac{1}{y}\,dy + C_1\right) = y(\ln y + C_1)$$
+<strong>先用初值定 $C_1$（强烈推荐，大幅简化第二次积分！）</strong>：<br />
+由 $y(0) = 1, y'(0) = 1$，即当 $y = 1$ 时 $p = 1$，代入得 $1 = 1\cdot(\ln 1 + C_1) \implies C_1 = 1$，故：
+$$\frac{dy}{dx} = y(\ln y + 1)$$
+分离变量并在两端积分：
+$$\int \frac{dy}{y(\ln y + 1)} = \int dx \implies \int \frac{d(\ln y + 1)}{\ln y + 1} = x + C_2 \implies \ln|\ln y + 1| = x + C_2$$
+即 $\ln y + 1 = C_3 e^x$（$C_3 = \pm e^{C_2}$ 为常数）。再代入初值 $x = 0, y = 1$：
+$$\ln 1 + 1 = C_3 e^0 \implies C_3 = 1$$
+于是 $\ln y + 1 = e^x \implies \ln y = e^x - 1$，解得特解：
+$$y = e^{e^x - 1}$$</p>
+<hr />
+<p><strong>方法二（考场神级巧法：一眼识别对数导数）</strong>：<br />
+在 $y &gt; 0$ 处，方程两端同除以 $y^2$：
+$$\frac{y y'' - (y')^2}{y^2} = \frac{y'}{y} \iff \left(\frac{y'}{y}\right)' = \frac{y'}{y}$$
+令 $u = \dfrac{y'}{y} = (\ln y)'$，则 $u' = u \implies u = C_1 e^x$。<br />
+由 $y(0) = y'(0) = 1$ 得 $u(0) = \dfrac{y'(0)}{y(0)} = 1 \implies C_1 = 1$，即 $(\ln y)' = e^x$。<br />
+两边积分得 $\ln y = e^x + C_2$，代入 $y(0) = 1$ 得 $C_2 = -1$，立得 $y = e^{e^x - 1}$！</p>
+<p><strong>【名师避坑提醒】</strong>：</p>
+<ol>
+<li><strong>求解二阶初值问题黄金习惯</strong>：解出 $p = y'$ 后，<strong>立刻代入初值 $y(x_0), y'(x_0)$ 把第一个常数 $C_1$ 确定下来</strong>，再做第二次积分！否则带着未知常数 $C_1$ 去做第二次积分，不仅容易算错，有时甚至根本积不出来！</li>
+<li>看到 $y y'' - (y')^2$，立刻联想到分式求导的分子 $\left(\dfrac{y'}{y}\right)' = \dfrac{y y'' - (y')^2}{y^2}$；看到 $y y'' + (y')^2$，立刻联想到乘积求导 $(y y')'$，考场可省 5 分钟！</li>
+</ol>
+</div>
+  </details>
+</article>
+<article class="q-card tier-SUPP" data-tier="SUPP" id="q-T06-SUPP-04">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">补充 4</span>
+      <span class="q-title">精选模拟题 4（出处：张宇八套卷）</span>
+      <span class="q-badge">🌟 精选补充模拟题</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="T06-SUPP-04"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><p>（本题满分 12 分）设函数 $f(x)$ 在 $[0, 2]$ 上连续，在 $(0, 2)$ 内二阶可导，$f''(x) &gt; 0$，且 $f(0) = 1$，$f'(1) = 0$，又曲线 $y = f(x)$ 上任一点 $(x, y)$ 处的曲率半径恒等于 $1$，$D$ 是由 $y = f(x)$ 与 $y = 1$ 所围成的平面有界区域。求：<br />
+(1) $f(x)$ 的表达式；<br />
+(2) $D$ 的形心。</p>
+</div>
+  <details class="fold-panel">
+    <summary>👉 闭卷试做后，点击展开：标准答案、完整解析与名师避坑提醒</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>完整考点标题</strong>：🌟 补充题 4：常曲率半径曲线建模、可降阶二阶方程与平面区域形心综合（出处：张宇八套卷）</p>
+</blockquote>
+<blockquote>
+<p><strong>入选理由</strong>：含金量拉满的 12 分压轴级跨模块综合大题！将「曲率半径公式」「不显含 $y$ 可降阶二阶方程」「三角代换 $\int \frac{dp}{(1+p^2)^{3/2}}$」「由二阶导符号确定唯一分支」与「数二法定物理/几何应用——平面薄板形心」一锅端，精准直击考生曲率建模、方程定枝与形心计算三大薄弱环节！</p>
+</blockquote>
+<p><strong>【标准答案】</strong>：(1) $f(x) = 1 - \sqrt{2x - x^2}$（$0 \le x \le 2$）；(2) $D$ 的形心为 $\left(1,\; 1 - \dfrac{4}{3\pi}\right)$。</p>
+<p><strong>【详细解析】</strong>：</p>
+<p><strong>(1) 建立并求解曲率半径微分方程</strong></p>
+<p>由直角坐标曲率半径公式 $R = \dfrac{\left[1 + (y')^2\right]^{\frac{3}{2}}}{|y''|}$，已知 $R = 1$ 且在 $(0, 2)$ 内 $y'' = f''(x) &gt; 0$，去掉绝对值符号得二阶微分方程：
+$$y'' = \left[1 + (y')^2\right]^{\frac{3}{2}}$$
+该方程既不显含 $x$ 也不显含 $y$，将其视为<strong>不显含 $y$ 型</strong>，令 $y' = p$，则 $y'' = \dfrac{dp}{dx}$，方程化为：
+$$\frac{dp}{dx} = (1 + p^2)^{\frac{3}{2}} \implies \frac{dp}{(1 + p^2)^{\frac{3}{2}}} = dx$$
+对左端作三角换元 $p = \tan\theta$（$\theta \in \left(-\dfrac{\pi}{2}, \dfrac{\pi}{2}\right)$），则 $dp = \sec^2\theta\,d\theta$，$(1 + p^2)^{\frac{3}{2}} = \sec^3\theta$：
+$$\int \frac{dp}{(1 + p^2)^{\frac{3}{2}}} = \int \frac{\sec^2\theta}{\sec^3\theta}\,d\theta = \int \cos\theta\,d\theta = \sin\theta + C = \frac{p}{\sqrt{1 + p^2}} + C$$
+故积分得：
+$$\frac{p}{\sqrt{1 + p^2}} = x + C_1$$
+代入初值条件 $f'(1) = 0$（即 $x = 1$ 时 $p = 0$）：$0 = 1 + C_1 \implies C_1 = -1$，于是：
+$$\frac{p}{\sqrt{1 + p^2}} = x - 1 \qquad (0 &lt; x &lt; 2)$$
+注意 $p$ 与 $x - 1$ 同号（在 $(0, 1)$ 内 $p &lt; 0$，在 $(1, 2)$ 内 $p &gt; 0$，恰与 $f'' &gt; 0$ 吻合），两边平方解出 $p^2 = \dfrac{(x-1)^2}{1 - (x-1)^2}$，按同号开方得：
+$$y' = p = \frac{x - 1}{\sqrt{1 - (x - 1)^2}} \qquad (0 &lt; x &lt; 2)$$
+两边对 $x$ 积分：
+$$y = \int \frac{x - 1}{\sqrt{1 - (x - 1)^2}}\,dx = -\frac{1}{2}\int \frac{d\!\left[1 - (x - 1)^2\right]}{\sqrt{1 - (x - 1)^2}} = -\sqrt{1 - (x - 1)^2} + C_2$$
+由 $f(x)$ 在 $[0, 2]$ 上连续及初值 $f(0) = 1$，代入 $x = 0$ 得：$1 = -0 + C_2 \implies C_2 = 1$。<br />
+整理 $1 - (x - 1)^2 = 2x - x^2$，得：
+$$f(x) = 1 - \sqrt{2x - x^2} \qquad (0 \le x \le 2)$$</p>
+<hr />
+<p><strong>(2) 求平面有界区域 $D$ 的形心 $(\bar{x}, \bar{y})$</strong></p>
+<p>区域 $D$ 由 $y = 1 - \sqrt{2x - x^2}$（即圆 $(x - 1)^2 + (y - 1)^2 = 1$ 的<strong>下半圆弧</strong>）与直径 $y = 1$ 围成，是以 $(1, 1)$ 为圆心、半径 $r = 1$ 的<strong>下半圆盘</strong>：
+$$D = \left\{(x, y) \;\middle|\; 0 \le x \le 2,\; 1 - \sqrt{2x - x^2} \le y \le 1\right\}$$</p>
+<ol>
+<li>
+<p><strong>求面积 $S_D$ 与横坐标 $\bar{x}$</strong>：<br />
+$D$ 为半径 $r = 1$ 的半圆，故面积 $S_D = \dfrac{1}{2}\pi r^2 = \dfrac{\pi}{2}$；<br />
+又区域 $D$ 关于直线 $x = 1$ 严格左右对称，由对称性立得：
+$$\bar{x} = 1$$</p>
+</li>
+<li>
+<p><strong>求纵坐标 $\bar{y}$</strong>：<br />
+由平面图形形心纵坐标公式：
+$$\begin{aligned}
+   \bar{y} &amp;= \frac{1}{S_D}\iint_D y\,dxdy = \frac{1}{S_D}\int_0^2 dx \int_{f(x)}^1 y\,dy = \frac{1}{S_D}\cdot\frac{1}{2}\int_0^2 \left[1 - f^2(x)\right]dx \\
+   &amp;= \frac{1}{\pi}\int_0^2 \left[1 - \left(1 - \sqrt{2x - x^2}\right)^2\right]dx \\
+   &amp;= \frac{1}{\pi}\int_0^2 \left(2\sqrt{2x - x^2} - (2x - x^2)\right)dx
+   \end{aligned}$$
+分两项计算：</p>
+<ul>
+<li>第一项由半圆几何意义：$\displaystyle\int_0^2 \sqrt{2x - x^2}\,dx = \frac{\pi}{2}$，故 $2\displaystyle\int_0^2 \sqrt{2x - x^2}\,dx = \pi$；</li>
+<li>第二项直接积分：$\displaystyle\int_0^2 (2x - x^2)\,dx = \left[x^2 - \frac{1}{3}x^3\right]_0^2 = 4 - \frac{8}{3} = \frac{4}{3}$。</li>
+</ul>
+<p>代入得：
+$$\bar{y} = \frac{1}{\pi}\left(\pi - \frac{4}{3}\right) = 1 - \frac{4}{3\pi}$$</p>
+</li>
+</ol>
+<p>因此，区域 $D$ 的形心坐标为 $\left(1,\; 1 - \dfrac{4}{3\pi}\right)$。</p>
+<p><strong>【名师避坑提醒】</strong>：</p>
+<ol>
+<li><strong>常曲率半径的曲线必为圆弧</strong>！题目给出 $R \equiv 1$ 且 $f''(x) &gt; 0$（下凸），解之前心里就应预判出它是半径为 1 的下半圆弧；开方解 $p = \pm\frac{x-1}{\sqrt{1-(x-1)^2}}$ 时，一定要检查 $p$ 与 $x - 1$ 同号（绝不能漏负号或取反号，否则会算出 $f'' &lt; 0$ 的上半圆弧！）。</li>
+<li><strong>形心秒验武器（巴普斯定理 / 半圆形心结论）</strong>：半径为 $r$ 的半圆，其形心在对称轴上且距圆心（直径）的距离恒为 $\dfrac{4r}{3\pi}$。本题 $D$ 是圆心 $(1, 1)$、半径 $r = 1$ 的下半圆，故形心必在 $(1, 1)$ 正下方 $\dfrac{4}{3\pi}$ 处，即 $\left(1, 1 - \dfrac{4}{3\pi}\right)$！大题仍须老实写出积分过程拿全步骤分，但考场用此结论 1 秒即可验算无误！</li>
+</ol>
+</div>
+  </details>
+</article>
+<article class="q-card tier-SUPP" data-tier="SUPP" id="q-T06-SUPP-05">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">补充 5</span>
+      <span class="q-title">精选模拟题 5（出处：张宇八套卷）</span>
+      <span class="q-badge">🌟 精选补充模拟题</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="T06-SUPP-05"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><p>设连续单增函数 $f(x)$ 满足 $\displaystyle\int_{+\infty}^x \frac{dt}{f(t)} \cdot \int_{-\infty}^x f(t)\,dt = -1$ 且 $f(0) = 1$，则 $f(x) = \underline{\hspace{3cm}}$。</p>
+</div>
+  <details class="fold-panel">
+    <summary>👉 闭卷试做后，点击展开：标准答案、完整解析与名师避坑提醒</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>完整考点标题</strong>：🌟 补充题 5：含反常变限积分的积分方程化微分方程与增根剔除（出处：张宇八套卷）</p>
+</blockquote>
+<blockquote>
+<p><strong>入选理由</strong>：直击「积分方程化微分方程」与「忽略单调性/积分敛散性导致增根未剔除」痛点（对标 2025 超越模拟九 Q14 等积分方程错题）。本题把两个变限反常积分相乘，巧妙<strong>移项除过去再求导</strong>即可直接解出积分与原函数的平方关系，随后在开方出现的 $\pm$ 两个解中，必须结合「单增条件」精确剔除增根 $e^{-x}$！</p>
+</blockquote>
+<p><strong>【标准答案】</strong>：$e^x$</p>
+<p><strong>【详细解析】</strong>：</p>
+<ol>
+<li>
+<p><strong>移项相除后两边求导，消去反常积分乘积结构</strong>：<br />
+由题设两反常积分乘积为 $-1 \ne 0$，可知对任意 $x \in \mathbb{R}$，均有 $\displaystyle\int_{-\infty}^x f(t)\,dt \ne 0$ 且 $f(x) \ne 0$。<br />
+移项改写为：
+$$\int_{+\infty}^x \frac{dt}{f(t)} = -\frac{1}{\displaystyle\int_{-\infty}^x f(t)\,dt}$$
+两边关于 $x$ 求导（注意变上限在上方，反常积分下限为常数 $\pm\infty$，由变上限积分求导公式直接求导）：
+$$\frac{1}{f(x)} = -\left(-\frac{f(x)}{\left[\displaystyle\int_{-\infty}^x f(t)\,dt\right]^2}\right) = \frac{f(x)}{\left[\displaystyle\int_{-\infty}^x f(t)\,dt\right]^2}$$
+交叉相乘即得：
+$$\left[\int_{-\infty}^x f(t)\,dt\right]^2 = f^2(x)$$</p>
+</li>
+<li>
+<p><strong>开方化为可分离变量一阶微分方程</strong>：<br />
+两端开平方得：
+$$\int_{-\infty}^x f(t)\,dt = \pm f(x)$$
+（由于 $f(x)$ 连续，故左端可导，从而右端 $f(x)$ 亦可导。）两边再次对 $x$ 求导得：
+$$f(x) = \pm f'(x) \iff \frac{dy}{dx} = \pm y$$
+分离变量积分：
+$$\frac{dy}{y} = \pm dx \implies \ln|y| = \pm x + C_1 \implies y = Ce^x \quad \text{或} \quad y = Ce^{-x}$$</p>
+</li>
+<li>
+<p><strong>代入初值并用单调性与原方程检验剔除增根</strong>：<br />
+将 $f(0) = 1$ 代入，得 $C = 1$，故候选解为 $f(x) = e^x$ 或 $f(x) = e^{-x}$。</p>
+<ul>
+<li>若 $f(x) = e^{-x}$，它是单调递减函数，与题设「$f(x)$ 单增」矛盾（且 $\displaystyle\int_{-\infty}^x e^{-t}\,dt = +\infty$ 发散，不满足原积分方程），故舍去；</li>
+<li>检验 $f(x) = e^x$：在 $\mathbb{R}$ 上连续单增，$f(0) = 1$，且
+$$\int_{+\infty}^x e^{-t}\,dt \cdot \int_{-\infty}^x e^t\,dt = \left(-e^{-x}\right)\cdot e^x = -1$$
+完全满足题意！</li>
+</ul>
+</li>
+</ol>
+<p>综上，$f(x) = e^x$。</p>
+<p><strong>【名师避坑提醒】</strong>：</p>
+<ol>
+<li><strong>变限积分乘积求导「先除后导」神技</strong>：遇到 $F(x)\cdot G(x) = C$ 型的变限积分方程，如果直接按乘法法则求导会变成 $F'G + FG' = 0$，依然夹杂两个积分；先改写成 $F(x) = \dfrac{C}{G(x)}$ 再求导，立刻消掉其中一个积分，直接变成 $F'(x) = -\dfrac{C G'(x)}{G^2(x)}$，瞬间破局！</li>
+<li><strong>开方产生 $\pm$ 号或二次方程解出双根时，必须回检原题三大隐含约束</strong>：单调性、初值符号、以及反常积分本身的<strong>收敛性</strong>（本题 $e^{-x}$ 在 $-\infty$ 处积分直接发散，双重坐实它是增根！）。</li>
+</ol>
+</div>
+  </details>
+</article>
+  </main>
+</div>
+<script>
+const STORAGE_KEY = "kaoyan_math2_review_done_v1";
+function loadDone() {
+  try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); } catch { return {}; }
+}
+function saveDone(map) {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(map)); } catch {}
+}
+function updateProgress() {
+  const cards = document.querySelectorAll(".q-card");
+  let done = 0;
+  cards.forEach(c => { if (c.classList.contains("done")) done++; });
+  const el = document.getElementById("progress-pill");
+  if (el) el.textContent = `已打卡 ${done} / ${cards.length}`;
+}
+function initCheckboxes() {
+  const map = loadDone();
+  document.querySelectorAll(".q-check").forEach(cb => {
+    const id = cb.dataset.uid;
+    if (map[id]) {
+      cb.checked = true;
+      cb.closest(".q-card").classList.add("done");
+    }
+    cb.addEventListener("change", () => {
+      const m = loadDone();
+      if (cb.checked) {
+        m[id] = true;
+        cb.closest(".q-card").classList.add("done");
+      } else {
+        delete m[id];
+        cb.closest(".q-card").classList.remove("done");
+      }
+      saveDone(m);
+      updateProgress();
+      applyFilter(currentFilter);
+    });
+  });
+  updateProgress();
+}
+function foldAll(open) {
+  document.querySelectorAll("details.fold-panel").forEach(d => { d.open = open; });
+}
+let currentFilter = "ALL";
+function applyFilter(mode) {
+  currentFilter = mode;
+  document.querySelectorAll(".filter-btn").forEach(b => {
+    b.classList.toggle("active", b.dataset.filter === mode);
+  });
+  document.querySelectorAll(".q-card").forEach(card => {
+    const tier = card.dataset.tier;
+    const isDone = card.classList.contains("done");
+    let show = true;
+    if (mode === "UNDONE") show = !isDone;
+    else if (mode !== "ALL") show = (tier === mode);
+    card.classList.toggle("hidden", !show);
+  });
+}
+function toggleTheme() {
+  const cur = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+  document.documentElement.setAttribute("data-theme", cur);
+  try { localStorage.setItem("kaoyan_math2_theme", cur); } catch {}
+}
+document.addEventListener("DOMContentLoaded", () => {
+  try {
+    const saved = localStorage.getItem("kaoyan_math2_theme");
+    if (saved === "dark") document.documentElement.setAttribute("data-theme", "dark");
+  } catch {}
+  initCheckboxes();
+  if (typeof renderMathInElement === "function") {
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left: "$$", right: "$$", display: true},
+        {left: "$", right: "$", display: false},
+        {left: "\\(", right: "\\)", display: false},
+        {left: "\\[", right: "\\]", display: true}
+      ],
+      throwOnError: false,
+      strict: false
+    });
+  }
+});
+</script>
+</body>
+</html>

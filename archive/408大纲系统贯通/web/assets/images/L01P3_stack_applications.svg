@@ -1,0 +1,167 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 620" width="100%" height="100%">
+  <defs>
+    <style>
+      .bg { fill: #fcfcfc; }
+      .box { fill: #f8fafc; stroke: #334155; stroke-width: 1.5; rx: 6px; }
+      .accent-box { fill: #eff6ff; stroke: #2563eb; stroke-width: 2; rx: 6px; }
+      .warn-box { fill: #fef2f2; stroke: #dc2626; stroke-width: 1.5; rx: 6px; }
+      .title { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif; font-weight: 700; fill: #0f172a; }
+      .text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #334155; font-size: 13px; }
+      .code-text { font-family: "Consolas", "Courier New", monospace; font-size: 13px; fill: #0f172a; font-weight: bold; }
+      .label { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 11px; fill: #64748b; }
+      .arrow { stroke: #2563eb; stroke-width: 2; fill: none; marker-end: url(#arrowhead); }
+      .arrow-dashed { stroke: #dc2626; stroke-width: 2; stroke-dasharray: 4,4; fill: none; marker-end: url(#arrowhead-red); }
+      .grid-line { stroke: #e2e8f0; stroke-width: 1; }
+      .diagonal { stroke: #94a3b8; stroke-width: 1.5; stroke-dasharray: 4,4; }
+      .illegal-line { stroke: #ef4444; stroke-width: 1.5; stroke-dasharray: 3,3; }
+    </style>
+    <marker id="arrowhead" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#2563eb" />
+    </marker>
+    <marker id="arrowhead-red" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#dc2626" />
+    </marker>
+  </defs>
+
+  <!-- 背景 -->
+  <rect width="960" height="620" class="bg" />
+
+  <!-- 主标题 -->
+  <text x="480" y="32" class="title" font-size="18" text-anchor="middle">408 栈核心应用双重视角：调度场模型与卡特兰数反射原理</text>
+  <text x="480" y="52" class="label" text-anchor="middle">按 408 考纲口径自绘 · 考查点：中缀转后缀运算符栈调度 ＆ 进出栈序列合法性推导</text>
+
+  <!-- 分割线 -->
+  <line x1="40" y1="65" x2="920" y2="65" stroke="#cbd5e1" stroke-width="1.5" />
+
+  <!-- ==================== 上半区：调度场模型 (Shunting Yard) ==================== -->
+  <text x="48" y="92" class="title" font-size="15" fill="#1e293b">一、中缀转后缀的物理直觉：调度场（Shunting-yard Algorithm）</text>
+  <text x="48" y="112" class="text" font-size="12">操作数直接放行到输出；运算符进入“侧轨（栈）”等待；高/同优先级先出，括号划定独立局部时空。</text>
+
+  <!-- 输送带/轨道绘制 -->
+  <!-- 输入流 -->
+  <rect x="50" y="140" width="220" height="46" class="box" />
+  <text x="60" y="160" class="label">输入中缀流 (从左至右扫描):</text>
+  <text x="60" y="178" class="code-text" fill="#b91c1c">a + b * ( c - d )</text>
+
+  <!-- 分流箭头 -->
+  <path d="M 270 163 L 340 163" class="arrow" />
+  <text x="285" y="155" class="label">识别类别</text>
+
+  <!-- 决策分流枢纽 -->
+  <polygon points="360,140 400,163 360,186 320,163" fill="#f1f5f9" stroke="#475569" stroke-width="1.5" />
+  <text x="360" y="167" class="text" font-size="11" font-weight="bold" text-anchor="middle">分流器</text>
+
+  <!-- 操作数直通线 -->
+  <path d="M 360 140 L 360 105 L 620 105 L 620 140" class="arrow" />
+  <text x="470" y="98" class="label" fill="#16a34a" font-weight="bold">操作数 (a, b, c, d) 零延迟直通输出</text>
+
+  <!-- 运算符下沉到侧轨 -->
+  <path d="M 360 186 L 360 215" class="arrow" />
+  <text x="370" y="205" class="label">运算符入侧轨</text>
+
+  <!-- 侧轨：运算符栈 (垂直栈槽) -->
+  <path d="M 320 220 L 320 305 L 400 305 L 400 220" fill="none" stroke="#2563eb" stroke-width="2" />
+  <rect x="325" y="275" width="70" height="26" class="accent-box" />
+  <text x="360" y="292" class="code-text" text-anchor="middle">+</text>
+  <rect x="325" y="245" width="70" height="26" class="accent-box" />
+  <text x="360" y="262" class="code-text" text-anchor="middle">*</text>
+  <rect x="325" y="222" width="70" height="20" fill="#fef08a" stroke="#ca8a04" stroke-width="1" rx="3" />
+  <text x="360" y="236" class="code-text" font-size="11" text-anchor="middle">( 隔离层</text>
+  <text x="265" y="265" class="text" font-weight="bold" fill="#1d4ed8">运算符栈</text>
+  <text x="260" y="282" class="label">(暂存低优先级)</text>
+
+  <!-- 出栈弹出至输出流 -->
+  <path d="M 405 255 L 460 255 L 460 175 L 590 175" class="arrow" />
+  <text x="468" y="215" class="label" fill="#2563eb">遇到低级或右括号时</text>
+  <text x="468" y="230" class="label" fill="#2563eb">栈顶运算符弹射出栈</text>
+
+  <!-- 输出流 (后缀结果) -->
+  <rect x="600" y="140" width="310" height="46" class="box" fill="#f0fdf4" stroke="#16a34a" />
+  <text x="615" y="160" class="label" fill="#166534">最终后缀队列 (逆波兰 RPN):</text>
+  <text x="615" y="178" class="code-text" fill="#15803d">a b c d - * +</text>
+
+  <!-- 规则总结看板 -->
+  <rect x="570" y="205" width="340" height="95" rx="6" fill="#f8fafc" stroke="#cbd5e1" />
+  <text x="585" y="225" class="code-text" font-size="12" fill="#0f172a">核心调度法则 (无死角背诵口诀):</text>
+  <text x="585" y="245" class="text" font-size="12">1. 遇到数字：直接放入输出表达式末尾。</text>
+  <text x="585" y="265" class="text" font-size="12">2. 遇到左括号 <tspan font-family="monospace">(</tspan>：无条件压入栈顶（开启全新作用域）。</text>
+  <text x="585" y="285" class="text" font-size="12">3. 遇到右括号 <tspan font-family="monospace">)</tspan>：连续弹出运算符至输出，直至弹出左括号。</text>
+
+  <!-- 分割线 -->
+  <line x1="40" y1="325" x2="920" y2="325" stroke="#cbd5e1" stroke-width="1.5" />
+
+  <!-- ==================== 下半区：卡特兰数与反射原理 ==================== -->
+  <text x="48" y="352" class="title" font-size="15" fill="#1e293b">二、出栈序列计数与卡特兰数（Catalan Number）反射原理</text>
+  <text x="48" y="372" class="text" font-size="12">
+    n 个元素进出栈对应走网格：向右步表示进栈 (Push)，向上步表示出栈 (Pop)。合法路径不可穿过对角线 y = x。
+  </text>
+
+  <!-- 网格坐标图 -->
+  <g transform="translate(100, 395)">
+    <!-- 坐标轴与网格 (0~3 步) -->
+    <!-- 背景网格 -->
+    <line x1="0" y1="180" x2="180" y2="180" stroke="#64748b" stroke-width="1.5" />
+    <line x1="0" y1="0" x2="0" y2="180" stroke="#64748b" stroke-width="1.5" />
+    
+    <line x1="60" y1="0" x2="60" y2="180" class="grid-line" />
+    <line x1="120" y1="0" x2="120" y2="180" class="grid-line" />
+    <line x1="180" y1="0" x2="180" y2="180" class="grid-line" />
+
+    <line x1="0" y1="120" x2="180" y2="120" class="grid-line" />
+    <line x1="0" y1="60" x2="180" y2="60" class="grid-line" />
+    <line x1="0" y1="0" x2="180" y2="0" class="grid-line" />
+
+    <!-- 对角线 y = x -->
+    <line x1="0" y1="180" x2="180" y2="0" class="diagonal" />
+    <text x="185" y="10" class="label" fill="#64748b">y = x (出栈数 = 进栈数)</text>
+
+    <!-- 禁越红线 y = x + 1 (向上偏移1格) -->
+    <line x1="0" y1="120" x2="120" y2="0" class="illegal-line" />
+    <text x="75" y="-6" class="label" fill="#dc2626" font-weight="bold">禁越红线: y = x + 1 (出栈超过进栈!)</text>
+
+    <!-- 标记点 -->
+    <circle cx="0" cy="180" r="4" fill="#0f172a" />
+    <text x="-25" y="195" class="code-text" font-size="11">(0,0)</text>
+
+    <circle cx="180" cy="0" r="5" fill="#16a34a" />
+    <text x="170" y="-8" class="code-text" font-size="12" fill="#16a34a">(n, n) 终点</text>
+
+    <circle cx="120" cy="-60" r="4" fill="#dc2626" />
+    <text x="125" y="-60" class="code-text" font-size="11" fill="#dc2626">(n-1, n+1) 对称终点</text>
+
+    <!-- 合法路径示例: 右 -> 上 -> 右 -> 右 -> 上 -> 上 -->
+    <polyline points="0,180 60,180 60,120 120,120 180,120 180,60 180,0" 
+              fill="none" stroke="#2563eb" stroke-width="2.5" />
+
+    <!-- 触碰禁越线的非法路径及其反射演示 -->
+    <!-- 非法前半段: 右 -> 上 -> 上 (碰触红线 60,60) -->
+    <polyline points="0,180 60,180 60,120 60,60" 
+              fill="none" stroke="#dc2626" stroke-width="2" />
+    <circle cx="60" cy="60" r="5" fill="#dc2626" />
+    <text x="10" y="55" class="label" fill="#dc2626">首次碰触点</text>
+
+    <!-- 原非法后半段到 (n,n): 60,60 -> 120,60 -> 180,60 -> 180,0 -->
+    <polyline points="60,60 120,60 180,60 180,0" 
+              fill="none" stroke="#94a3b8" stroke-dasharray="3,3" stroke-width="1.5" />
+
+    <!-- 沿红线反射后的后半段到 (n-1, n+1): 60,60 -> 60,0 -> 60,-60 -> 120,-60 -->
+    <polyline points="60,60 60,0 60,-60 120,-60" 
+              fill="none" stroke="#dc2626" stroke-dasharray="3,3" stroke-width="2" />
+  </g>
+
+  <!-- 右侧数学推导看板 -->
+  <rect x="420" y="380" width="490" height="205" rx="6" class="box" fill="#ffffff" />
+  <text x="435" y="405" class="title" font-size="14" fill="#0f172a">折线反射法与卡特兰数解析闭环</text>
+  
+  <text x="435" y="430" class="text">1. <tspan font-weight="bold">全路径空间</tspan>：从 (0,0) 到 (n,n) 需走 2n 步（n 步向右，n 步向上），总路径数：</text>
+  <text x="460" y="452" class="code-text" fill="#2563eb">全排列 = C(2n, n)</text>
+
+  <text x="435" y="475" class="text">2. <tspan font-weight="bold">非法路径双射</tspan>：凡是非法序列，必然在某处出栈大于进栈，即触碰直线 <tspan font-family="monospace">y = x + 1</tspan>。</text>
+  <text x="450" y="495" class="text">将首次触碰点之后的所有步关于该直线作<tspan fill="#dc2626" font-weight="bold">几何镜像翻转</tspan>，终点严格双射映射到 <tspan font-family="monospace">(n-1, n+1)</tspan>！</text>
+  <text x="460" y="515" class="code-text" fill="#dc2626">非法路径数 = C(2n, n - 1)</text>
+
+  <text x="435" y="540" class="text">3. <tspan font-weight="bold">最终合法出栈序列数 (卡特兰数 Cn)</tspan>：</text>
+  <text x="460" y="565" class="code-text" font-size="14" fill="#16a34a">C_n = C(2n, n) - C(2n, n-1) = 1/(n+1) * C(2n, n)</text>
+  <text x="435" y="578" class="label" fill="#64748b">速记前5项：C1 = 1, C2 = 2, C3 = 5, C4 = 14, C5 = 42</text>
+
+</svg>

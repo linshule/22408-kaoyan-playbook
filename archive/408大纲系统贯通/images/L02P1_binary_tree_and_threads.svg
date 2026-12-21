@@ -1,0 +1,171 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 620" width="100%" height="100%">
+  <defs>
+    <style>
+      .bg { fill: #fcfcfc; }
+      .box { fill: #f8fafc; stroke: #334155; stroke-width: 1.5; rx: 6px; }
+      .node { fill: #eff6ff; stroke: #2563eb; stroke-width: 2; }
+      .leaf { fill: #f0fdf4; stroke: #16a34a; stroke-width: 2; }
+      .root { fill: #fef08a; stroke: #ca8a04; stroke-width: 2; }
+      .title { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif; font-weight: 700; fill: #0f172a; }
+      .text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #334155; font-size: 13px; }
+      .code-text { font-family: "Consolas", "Courier New", monospace; font-size: 13px; fill: #0f172a; font-weight: bold; }
+      .label { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 11px; fill: #64748b; }
+      .arrow { stroke: #2563eb; stroke-width: 1.5; fill: none; marker-end: url(#arrowhead); }
+      .thread-arrow { stroke: #dc2626; stroke-width: 1.5; stroke-dasharray: 4,3; fill: none; marker-end: url(#arrowhead-red); }
+      .slice-line { stroke: #ea580c; stroke-width: 2; stroke-dasharray: 3,3; }
+    </style>
+    <marker id="arrowhead" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#2563eb" />
+    </marker>
+    <marker id="arrowhead-red" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#dc2626" />
+    </marker>
+  </defs>
+
+  <!-- 背景 -->
+  <rect width="960" height="620" class="bg" />
+
+  <!-- 主标题 -->
+  <text x="480" y="32" class="title" font-size="18" text-anchor="middle">408 树与二叉树精髓：中序手术刀定序与线索化指针复用</text>
+  <text x="480" y="52" class="label" text-anchor="middle">按 408 考纲口径自绘 · 考查点：遍历序列唯一确定性、空指针线索化机制与度守恒定理</text>
+
+  <!-- 分割线 -->
+  <line x1="40" y1="65" x2="920" y2="65" stroke="#cbd5e1" stroke-width="1.5" />
+
+  <!-- ==================== 上半区：遍历序列重构与“中序手术刀” ==================== -->
+  <text x="48" y="90" class="title" font-size="15" fill="#1e293b">一、为什么必须有中序遍历？——遍历序列重构的几何解剖</text>
+  <text x="48" y="110" class="text" font-size="12">先序告诉你“谁是当前根”，后序告诉你“谁是最终根”；唯有中序能将根的两侧彻底切分为“纯左子树”与“纯右子树”。</text>
+
+  <!-- 先序与中序对齐切片展示 -->
+  <g transform="translate(60, 125)">
+    <!-- 先序条形框 -->
+    <rect x="0" y="0" width="400" height="32" class="box" fill="#ffffff" />
+    <rect x="0" y="0" width="50" height="32" class="root" />
+    <text x="25" y="21" class="code-text" text-anchor="middle">根 A</text>
+    <rect x="50" y="0" width="160" height="32" fill="#eff6ff" stroke="#93c5fd" />
+    <text x="130" y="21" class="text" font-size="12" text-anchor="middle">左子树先序序列 (L)</text>
+    <rect x="210" y="0" width="190" height="32" fill="#f0fdf4" stroke="#86efac" />
+    <text x="305" y="21" class="text" font-size="12" text-anchor="middle">右子树先序序列 (R)</text>
+    <text x="-10" y="21" class="code-text" text-anchor="end" fill="#2563eb">先序 :</text>
+
+    <!-- 垂直关联虚线 -->
+    <path d="M 25 32 L 25 58 Q 25 70 155 70 L 155 80" class="arrow" stroke="#ea580c" />
+    <text x="90" y="65" class="label" fill="#ea580c">定位根结点在各处位置</text>
+
+    <!-- 中序条形框 -->
+    <g transform="translate(0, 80)">
+      <rect x="0" y="0" width="400" height="32" class="box" fill="#ffffff" />
+      <rect x="0" y="0" width="160" height="32" fill="#eff6ff" stroke="#93c5fd" />
+      <text x="80" y="21" class="text" font-size="12" text-anchor="middle">左子树中序 (L)</text>
+      <!-- 根 A 手术刀 -->
+      <rect x="160" y="0" width="50" height="32" class="root" stroke="#ea580c" stroke-width="2.5" />
+      <text x="185" y="21" class="code-text" text-anchor="middle" fill="#ea580c">根 A</text>
+      <rect x="210" y="0" width="190" height="32" fill="#f0fdf4" stroke="#86efac" />
+      <text x="305" y="21" class="text" font-size="12" text-anchor="middle">右子树中序 (R)</text>
+      <text x="-10" y="21" class="code-text" text-anchor="end" fill="#2563eb">中序 :</text>
+
+      <!-- 手术刀标注 -->
+      <line x1="160" y1="-8" x2="160" y2="40" class="slice-line" />
+      <line x1="210" y1="-8" x2="210" y2="40" class="slice-line" />
+      <text x="185" y="48" class="label" fill="#ea580c" text-anchor="middle">中序“手术刀”彻底斩断左右！</text>
+    </g>
+  </g>
+
+  <!-- 右侧反例：先序 + 后序 无法区分的二义性 -->
+  <g transform="translate(540, 115)">
+    <rect x="0" y="0" width="370" height="135" class="box" fill="#fef2f2" stroke="#f87171" />
+    <text x="185" y="22" class="title" font-size="13" fill="#991b1b" text-anchor="middle">★ 408 经典命题：先序 + 后序 为什么产生二义性？</text>
+    
+    <!-- 形态 1：单左孩子 -->
+    <circle cx="70" cy="50" r="14" class="root" />
+    <text x="70" y="54" class="code-text" text-anchor="middle">A</text>
+    <line x1="60" y1="60" x2="45" y2="85" stroke="#334155" stroke-width="1.5" />
+    <circle cx="45" cy="85" r="14" class="node" />
+    <text x="45" y="89" class="code-text" text-anchor="middle">B</text>
+    <text x="70" y="115" class="label" text-anchor="middle">树形态 1 (B是左孩子)</text>
+
+    <!-- 形态 2：单右孩子 -->
+    <circle cx="190" cy="50" r="14" class="root" />
+    <text x="190" y="54" class="code-text" text-anchor="middle">A</text>
+    <line x1="200" y1="60" x2="215" y2="85" stroke="#334155" stroke-width="1.5" />
+    <circle cx="215" cy="85" r="14" class="node" />
+    <text x="215" y="89" class="code-text" text-anchor="middle">B</text>
+    <text x="190" y="115" class="label" text-anchor="middle">树形态 2 (B是右孩子)</text>
+
+    <!-- 结论文字 -->
+    <rect x="255" y="38" width="105" height="75" rx="4" fill="#ffffff" stroke="#fca5a5" />
+    <text x="307" y="56" class="code-text" font-size="11" text-anchor="middle">两树序列完全相同:</text>
+    <text x="307" y="76" class="code-text" font-size="11" fill="#dc2626" text-anchor="middle">先序: A, B</text>
+    <text x="307" y="96" class="code-text" font-size="11" fill="#dc2626" text-anchor="middle">后序: B, A</text>
+  </g>
+
+  <!-- 分割线 -->
+  <line x1="40" y1="265" x2="920" y2="265" stroke="#cbd5e1" stroke-width="1.5" />
+
+  <!-- ==================== 下半区：线索二叉树与空指针复用 ==================== -->
+  <text x="48" y="292" class="title" font-size="15" fill="#1e293b">二、线索二叉树：压榨 n+1 个 NULL 指针的极致物理重构</text>
+  <text x="48" y="312" class="text" font-size="12">n 个结点的二叉树共有 2n 个指针域，其中仅 n-1 个指向真实子树，剩余 n+1 个 NULL 指针通过 ltag/rtag 改造为中序前驱与后继线索。</text>
+
+  <!-- 线索树示意图 (中序: D B E A C) -->
+  <g transform="translate(80, 330)">
+    <!-- 结点 A -->
+    <circle cx="220" cy="40" r="18" class="root" />
+    <text x="220" y="45" class="code-text" text-anchor="middle">A</text>
+    
+    <!-- 结点 B -->
+    <line x1="205" y1="50" x2="130" y2="90" stroke="#334155" stroke-width="2" />
+    <circle cx="130" cy="100" r="18" class="node" />
+    <text x="130" y="105" class="code-text" text-anchor="middle">B</text>
+
+    <!-- 结点 C -->
+    <line x1="235" y1="50" x2="310" y2="90" stroke="#334155" stroke-width="2" />
+    <circle cx="310" cy="100" r="18" class="leaf" />
+    <text x="310" y="105" class="code-text" text-anchor="middle">C</text>
+
+    <!-- 结点 D -->
+    <line x1="115" y1="110" x2="70" y2="150" stroke="#334155" stroke-width="2" />
+    <circle cx="70" cy="160" r="18" class="leaf" />
+    <text x="70" y="165" class="code-text" text-anchor="middle">D</text>
+
+    <!-- 结点 E -->
+    <line x1="145" y1="110" x2="190" y2="150" stroke="#334155" stroke-width="2" />
+    <circle cx="190" cy="160" r="18" class="leaf" />
+    <text x="190" y="165" class="code-text" text-anchor="middle">E</text>
+
+    <!-- 中序线索红色虚线展示 -->
+    <!-- D 的右线索指向 B -->
+    <path d="M 85 150 Q 100 130 115 110" class="thread-arrow" />
+    <!-- E 的左线索指向 B -->
+    <path d="M 175 150 Q 155 130 145 110" class="thread-arrow" />
+    <!-- E 的右线索指向 A -->
+    <path d="M 205 150 Q 225 100 220 60" class="thread-arrow" />
+    <!-- C 的左线索指向 A -->
+    <path d="M 295 90 Q 260 60 238 45" class="thread-arrow" />
+
+    <!-- 结点存储结构拆解小标 -->
+    <g transform="translate(420, 20)">
+      <rect x="0" y="0" width="400" height="190" class="box" fill="#ffffff" />
+      <text x="200" y="24" class="title" font-size="13" text-anchor="middle">线索结点存储骨架 (5 域模型)</text>
+      
+      <!-- 5 域格子图 -->
+      <g transform="translate(30, 40)">
+        <rect x="0" y="0" width="70" height="30" fill="#f1f5f9" stroke="#64748b" />
+        <text x="35" y="20" class="code-text" font-size="11" text-anchor="middle">lchild</text>
+        <rect x="70" y="0" width="50" height="30" fill="#eff6ff" stroke="#2563eb" />
+        <text x="95" y="20" class="code-text" font-size="11" text-anchor="middle">ltag</text>
+        <rect x="120" y="0" width="100" height="30" fill="#fef08a" stroke="#ca8a04" />
+        <text x="170" y="20" class="code-text" font-size="11" text-anchor="middle">data</text>
+        <rect x="220" y="0" width="50" height="30" fill="#eff6ff" stroke="#2563eb" />
+        <text x="245" y="20" class="code-text" font-size="11" text-anchor="middle">rtag</text>
+        <rect x="270" y="0" width="70" height="30" fill="#f1f5f9" stroke="#64748b" />
+        <text x="305" y="20" class="code-text" font-size="11" text-anchor="middle">rchild</text>
+      </g>
+
+      <text x="20" y="100" class="text" font-size="12">1. <tspan class="code-text">ltag = 0</tspan> 时：lchild 指向真实左孩子；<tspan class="code-text">ltag = 1</tspan> 时：指向中序前驱。</text>
+      <text x="20" y="125" class="text" font-size="12">2. <tspan class="code-text">rtag = 0</tspan> 时：rchild 指向真实右孩子；<tspan class="code-text">rtag = 1</tspan> 时：指向中序后继。</text>
+      <text x="20" y="150" class="text" font-size="12">3. <tspan font-weight="bold">核心效益</tspan>：沿线索可实现 <tspan class="code-text" fill="#16a34a">O(1)</tspan> 空间找前驱/后继，告别栈递归！</text>
+      <text x="20" y="172" class="label" fill="#dc2626">注：中序遍历第一结点的左线索与最后一结点的右线索恒为 NULL。</text>
+    </g>
+  </g>
+
+</svg>

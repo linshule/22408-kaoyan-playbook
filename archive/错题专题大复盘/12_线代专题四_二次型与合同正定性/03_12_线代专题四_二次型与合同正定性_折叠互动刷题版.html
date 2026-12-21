@@ -1,0 +1,1561 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>线代专题四：二次型与合同、正定性 · 折叠互动刷题版</title>
+<link rel="stylesheet" href="../_assets/katex/katex.min.css">
+<style>
+:root {
+  --bg: #f6f8fb;
+  --surface: #ffffff;
+  --surface-2: #f1f5f9;
+  --text: #1e293b;
+  --muted: #64748b;
+  --border: #e2e8f0;
+  --primary: #2563eb;
+  --primary-soft: #eff6ff;
+  --danger: #dc2626;
+  --danger-soft: #fef2f2;
+  --success: #16a34a;
+  --success-soft: #f0fdf4;
+  --warn: #d97706;
+  --warn-soft: #fffbeb;
+  --purple: #7c3aed;
+  --purple-soft: #f5f3ff;
+  --shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+  --radius: 12px;
+}
+[data-theme="dark"] {
+  --bg: #0f172a;
+  --surface: #1e293b;
+  --surface-2: #273449;
+  --text: #e2e8f0;
+  --muted: #94a3b8;
+  --border: #334155;
+  --primary: #60a5fa;
+  --primary-soft: #1e3a5f;
+  --danger: #f87171;
+  --danger-soft: #3b1d24;
+  --success: #4ade80;
+  --success-soft: #153425;
+  --warn: #fbbf24;
+  --warn-soft: #3b2e14;
+  --purple: #c084fc;
+  --purple-soft: #2e1d44;
+  --shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.75;
+  font-size: 15.5px;
+}
+a { color: var(--primary); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* Layout */
+.layout { display: flex; min-height: 100vh; }
+.sidebar {
+  width: 260px;
+  flex-shrink: 0;
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  padding: 20px 16px;
+}
+.sidebar h2 { font-size: 15px; margin: 0 0 12px; color: var(--text); }
+.nav-link {
+  display: block;
+  padding: 7px 10px;
+  border-radius: 8px;
+  color: var(--text);
+  font-size: 13.5px;
+  margin-bottom: 4px;
+  transition: background 0.15s;
+}
+.nav-link:hover { background: var(--surface-2); text-decoration: none; }
+.nav-link.home { background: var(--primary-soft); color: var(--primary); font-weight: 600; margin-bottom: 12px; }
+.nav-sep { height: 1px; background: var(--border); margin: 12px 0; }
+.nav-meta { font-size: 12.5px; color: var(--muted); padding: 0 6px; }
+
+.main { flex: 1; min-width: 0; padding: 0 28px 64px; max-width: 1080px; margin: 0 auto; }
+
+/* Sticky Toolbar */
+.toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+  padding: 10px 16px;
+  margin: 0 -28px 22px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+}
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.btn {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  padding: 5px 11px;
+  border-radius: 8px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.15s;
+  font-weight: 500;
+}
+.btn:hover { border-color: var(--primary); color: var(--primary); }
+.btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+.btn.primary { background: var(--primary-soft); color: var(--primary); border-color: transparent; }
+.progress-pill {
+  font-size: 13px;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--success-soft);
+  color: var(--success);
+}
+
+/* Header & Guide Card */
+.hero {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px 26px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow);
+}
+.hero h1 { margin: 0 0 10px; font-size: 24px; line-height: 1.35; }
+.hero-meta { display: flex; flex-wrap: wrap; gap: 10px; font-size: 13.5px; color: var(--muted); }
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: var(--surface-2);
+  padding: 4px 10px;
+  border-radius: 999px;
+  color: var(--text);
+}
+
+.guide-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--primary);
+  border-radius: var(--radius);
+  padding: 18px 22px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow);
+}
+.guide-card h2 { margin-top: 0; font-size: 18px; }
+.syllabus-warn {
+  background: var(--warn-soft);
+  border-left: 3px solid var(--warn);
+  padding: 10px 14px;
+  border-radius: 6px;
+  margin: 12px 0;
+  font-size: 14px;
+}
+
+/* Tier Heading */
+.tier-heading {
+  margin: 30px 0 14px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--border);
+  font-size: 19px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Question Card */
+.q-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px 22px;
+  margin-bottom: 18px;
+  box-shadow: var(--shadow);
+  transition: border-color 0.2s, opacity 0.2s;
+}
+.q-card.done { border-left: 4px solid var(--success); }
+.q-card.tier-T1_SAN { border-top: 3px solid var(--danger); }
+.q-card.tier-SUPP { border-top: 3px solid var(--purple); }
+.q-card.hidden { display: none; }
+
+.q-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px dashed var(--border);
+}
+.q-title-wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.q-num {
+  font-weight: 700;
+  font-size: 14px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  padding: 2px 9px;
+  border-radius: 6px;
+}
+.q-card.tier-T1_SAN .q-num { background: var(--danger-soft); color: var(--danger); }
+.q-card.tier-SUPP .q-num { background: var(--purple-soft); color: var(--purple); }
+.q-title { font-weight: 700; font-size: 15.5px; }
+.q-badge {
+  font-size: 12px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--muted);
+}
+.check-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  cursor: pointer;
+  user-select: none;
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: var(--surface-2);
+}
+.check-label input { width: 16px; height: 16px; cursor: pointer; accent-color: var(--success); }
+
+.q-statement {
+  font-size: 15.5px;
+  padding: 4px 2px 10px;
+  overflow-x: auto;
+}
+.q-statement > p:first-child { margin-top: 0; }
+.q-statement > p:last-child { margin-bottom: 0; }
+
+/* Real Collapsible Details Panel */
+details.fold-panel {
+  margin-top: 10px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface-2);
+  overflow: hidden;
+}
+details.fold-panel[open] {
+  background: var(--surface);
+  border-color: color-mix(in srgb, var(--primary) 40%, var(--border));
+}
+details.fold-panel > summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 11px 16px;
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  user-select: none;
+  background: var(--surface-2);
+}
+details.fold-panel > summary::-webkit-details-marker { display: none; }
+details.fold-panel > summary::before {
+  content: "▶";
+  font-size: 11px;
+  transition: transform 0.18s ease;
+  display: inline-block;
+}
+details.fold-panel[open] > summary::before { transform: rotate(90deg); }
+details.fold-panel > summary:hover { filter: brightness(0.97); }
+.fold-body {
+  padding: 16px 20px;
+  border-top: 1px solid var(--border);
+  overflow-x: auto;
+}
+.fold-body h4, .fold-body h5, .fold-body h6 { margin: 16px 0 8px; color: var(--text); }
+.fold-body blockquote {
+  margin: 10px 0;
+  padding: 8px 14px;
+  border-left: 3px solid var(--primary);
+  background: var(--surface-2);
+  border-radius: 0 6px 6px 0;
+}
+.fold-body table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 12px 0;
+  font-size: 13.5px;
+}
+.fold-body th, .fold-body td {
+  border: 1px solid var(--border);
+  padding: 7px 10px;
+  text-align: left;
+}
+.fold-body th { background: var(--surface-2); }
+.fold-body pre {
+  background: #0f172a;
+  color: #e2e8f0;
+  padding: 12px 14px;
+  border-radius: 8px;
+  overflow-x: auto;
+  font-size: 13px;
+}
+.fold-body code {
+  background: var(--surface-2);
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-size: 0.92em;
+}
+.fold-body pre code { background: transparent; padding: 0; }
+.katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
+
+/* Overview grid */
+.topic-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  gap: 16px;
+  margin-top: 18px;
+}
+.topic-tile {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+}
+.topic-tile h3 { margin: 0 0 6px; font-size: 16.5px; }
+.tile-pages { font-size: 13px; color: var(--muted); }
+.tile-stats { font-size: 13px; display: flex; flex-wrap: wrap; gap: 6px; }
+.tile-bar { height: 7px; background: var(--surface-2); border-radius: 999px; overflow: hidden; }
+.tile-bar > div { height: 100%; background: var(--success); width: 0%; transition: width 0.25s; }
+.tile-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.tile-actions a {
+  font-size: 12.5px;
+  padding: 5px 10px;
+  border-radius: 7px;
+  font-weight: 600;
+  border: 1px solid var(--border);
+}
+.tile-actions a.primary-btn {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+}
+
+@media (max-width: 900px) {
+  .sidebar { display: none; }
+  .main { padding: 0 14px 48px; }
+  .toolbar { margin: 0 -14px 16px; }
+}
+</style>
+<script defer src="../_assets/katex/katex.min.js"></script>
+<script defer src="../_assets/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar">
+    <h2>📚 T12 专题导航</h2>
+    <a class="nav-link home" href="../00_考研数学二_错题专题大复盘_互动主页.html">🏠 返回 12 专题互动主页</a><a class="nav-link" href="#sec-guide">📖 强化讲义页码与病灶</a><a class="nav-link" href="#sec-T2_REAL">📗 第二梯队 (4)</a><a class="nav-link" href="#sec-T3_MOCK">📘 第三梯队 (3)</a><a class="nav-link" href="#sec-SUPP">🌟 精选补充模拟题 (5)</a><div class="nav-sep"></div><div class="nav-meta">快速切换其他专题</div><a class="nav-link" href="../01_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E4%B8%80_%E5%87%BD%E6%95%B0%E6%9E%81%E9%99%90%E4%B8%8E%E8%BF%9E%E7%BB%AD/03_01_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E4%B8%80_%E5%87%BD%E6%95%B0%E6%9E%81%E9%99%90%E4%B8%8E%E8%BF%9E%E7%BB%AD_%E6%8A%98%E5%8F%A0%E4%BA%92%E5%8A%A8%E5%88%B7%E9%A2%98%E7%89%88.html">T01 函数、极限与连续</a><a class="nav-link" href="../02_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E4%BA%8C_%E4%B8%80%E5%85%83%E5%BE%AE%E5%88%86%E6%A6%82%E5%BF%B5%E8%AE%A1%E7%AE%97%E4%B8%8E%E5%87%A0%E4%BD%95%E6%80%A7%E6%80%81/03_02_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E4%BA%8C_%E4%B8%80%E5%85%83%E5%BE%AE%E5%88%86%E6%A6%82%E5%BF%B5%E8%AE%A1%E7%AE%97%E4%B8%8E%E5%87%A0%E4%BD%95%E6%80%A7%E6%80%81_%E6%8A%98%E5%8F%A0%E4%BA%92%E5%8A%A8%E5%88%B7%E9%A2%98%E7%89%88.html">T02 一元微分概念、计算与几何性态</a><a class="nav-link" href="../03_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E4%B8%89_%E4%B8%AD%E5%80%BC%E5%AE%9A%E7%90%86%E4%B8%8D%E7%AD%89%E5%BC%8F%E4%B8%8E%E5%AF%BC%E6%95%B0%E8%AF%81%E6%98%8E/03_03_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E4%B8%89_%E4%B8%AD%E5%80%BC%E5%AE%9A%E7%90%86%E4%B8%8D%E7%AD%89%E5%BC%8F%E4%B8%8E%E5%AF%BC%E6%95%B0%E8%AF%81%E6%98%8E_%E6%8A%98%E5%8F%A0%E4%BA%92%E5%8A%A8%E5%88%B7%E9%A2%98%E7%89%88.html">T03 中值定理、不等式与导数证明</a><a class="nav-link" href="../04_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E5%9B%9B_%E4%B8%80%E5%85%83%E7%A7%AF%E5%88%86%E8%AE%A1%E7%AE%97%E4%B8%8E%E5%8F%98%E9%99%90%E7%A7%AF%E5%88%86/03_04_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E5%9B%9B_%E4%B8%80%E5%85%83%E7%A7%AF%E5%88%86%E8%AE%A1%E7%AE%97%E4%B8%8E%E5%8F%98%E9%99%90%E7%A7%AF%E5%88%86_%E6%8A%98%E5%8F%A0%E4%BA%92%E5%8A%A8%E5%88%B7%E9%A2%98%E7%89%88.html">T04 一元积分计算与变限积分</a><a class="nav-link" href="../05_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E4%BA%94_%E5%8F%8D%E5%B8%B8%E7%A7%AF%E5%88%86%E4%B8%8E%E5%AE%9A%E7%A7%AF%E5%88%86%E5%87%A0%E4%BD%95%E7%89%A9%E7%90%86%E5%BA%94%E7%94%A8/03_05_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E4%BA%94_%E5%8F%8D%E5%B8%B8%E7%A7%AF%E5%88%86%E4%B8%8E%E5%AE%9A%E7%A7%AF%E5%88%86%E5%87%A0%E4%BD%95%E7%89%A9%E7%90%86%E5%BA%94%E7%94%A8_%E6%8A%98%E5%8F%A0%E4%BA%92%E5%8A%A8%E5%88%B7%E9%A2%98%E7%89%88.html">T05 反常积分与定积分几何物理应用</a><a class="nav-link" href="../06_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E5%85%AD_%E5%B8%B8%E5%BE%AE%E5%88%86%E6%96%B9%E7%A8%8B%E4%B8%8E%E5%87%A0%E4%BD%95%E7%BB%BC%E5%90%88%E5%BA%94%E7%94%A8/03_06_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E5%85%AD_%E5%B8%B8%E5%BE%AE%E5%88%86%E6%96%B9%E7%A8%8B%E4%B8%8E%E5%87%A0%E4%BD%95%E7%BB%BC%E5%90%88%E5%BA%94%E7%94%A8_%E6%8A%98%E5%8F%A0%E4%BA%92%E5%8A%A8%E5%88%B7%E9%A2%98%E7%89%88.html">T06 常微分方程与几何综合应用</a><a class="nav-link" href="../07_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E4%B8%83_%E5%A4%9A%E5%85%83%E5%87%BD%E6%95%B0%E5%BE%AE%E5%88%86%E5%AD%A6%E4%B8%8E%E5%81%8F%E5%BE%AE%E5%88%86%E6%96%B9%E7%A8%8B/03_07_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E4%B8%83_%E5%A4%9A%E5%85%83%E5%87%BD%E6%95%B0%E5%BE%AE%E5%88%86%E5%AD%A6%E4%B8%8E%E5%81%8F%E5%BE%AE%E5%88%86%E6%96%B9%E7%A8%8B_%E6%8A%98%E5%8F%A0%E4%BA%92%E5%8A%A8%E5%88%B7%E9%A2%98%E7%89%88.html">T07 多元函数微分学与偏微分方程</a><a class="nav-link" href="../08_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E5%85%AB_%E4%BA%8C%E9%87%8D%E7%A7%AF%E5%88%86%E8%AE%A1%E7%AE%97%E4%B8%8E%E7%BB%BC%E5%90%88%E5%BA%94%E7%94%A8/03_08_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E5%85%AB_%E4%BA%8C%E9%87%8D%E7%A7%AF%E5%88%86%E8%AE%A1%E7%AE%97%E4%B8%8E%E7%BB%BC%E5%90%88%E5%BA%94%E7%94%A8_%E6%8A%98%E5%8F%A0%E4%BA%92%E5%8A%A8%E5%88%B7%E9%A2%98%E7%89%88.html">T08 二重积分计算与综合应用</a><a class="nav-link" href="../09_%E7%BA%BF%E4%BB%A3%E4%B8%93%E9%A2%98%E4%B8%80_%E8%A1%8C%E5%88%97%E5%BC%8F%E4%B8%8E%E5%88%9D%E7%AD%89%E5%8F%98%E6%8D%A2%E7%9F%A9%E9%98%B5%E7%BB%BC%E5%90%88/03_09_%E7%BA%BF%E4%BB%A3%E4%B8%93%E9%A2%98%E4%B8%80_%E8%A1%8C%E5%88%97%E5%BC%8F%E4%B8%8E%E5%88%9D%E7%AD%89%E5%8F%98%E6%8D%A2%E7%9F%A9%E9%98%B5%E7%BB%BC%E5%90%88_%E6%8A%98%E5%8F%A0%E4%BA%92%E5%8A%A8%E5%88%B7%E9%A2%98%E7%89%88.html">T09 行列式与初等变换、矩阵综合</a><a class="nav-link" href="../10_%E7%BA%BF%E4%BB%A3%E4%B8%93%E9%A2%98%E4%BA%8C_%E5%90%91%E9%87%8F%E7%BB%84%E4%B8%8E%E7%BA%BF%E6%80%A7%E6%96%B9%E7%A8%8B%E7%BB%84/03_10_%E7%BA%BF%E4%BB%A3%E4%B8%93%E9%A2%98%E4%BA%8C_%E5%90%91%E9%87%8F%E7%BB%84%E4%B8%8E%E7%BA%BF%E6%80%A7%E6%96%B9%E7%A8%8B%E7%BB%84_%E6%8A%98%E5%8F%A0%E4%BA%92%E5%8A%A8%E5%88%B7%E9%A2%98%E7%89%88.html">T10 向量组与线性方程组</a><a class="nav-link" href="../11_%E7%BA%BF%E4%BB%A3%E4%B8%93%E9%A2%98%E4%B8%89_%E7%89%B9%E5%BE%81%E5%80%BC%E7%89%B9%E5%BE%81%E5%90%91%E9%87%8F%E4%B8%8E%E7%9B%B8%E4%BC%BC%E5%AF%B9%E8%A7%92%E5%8C%96/03_11_%E7%BA%BF%E4%BB%A3%E4%B8%93%E9%A2%98%E4%B8%89_%E7%89%B9%E5%BE%81%E5%80%BC%E7%89%B9%E5%BE%81%E5%90%91%E9%87%8F%E4%B8%8E%E7%9B%B8%E4%BC%BC%E5%AF%B9%E8%A7%92%E5%8C%96_%E6%8A%98%E5%8F%A0%E4%BA%92%E5%8A%A8%E5%88%B7%E9%A2%98%E7%89%88.html">T11 特征值、特征向量与相似对角化</a><a class="nav-link" href="../12_%E7%BA%BF%E4%BB%A3%E4%B8%93%E9%A2%98%E5%9B%9B_%E4%BA%8C%E6%AC%A1%E5%9E%8B%E4%B8%8E%E5%90%88%E5%90%8C%E6%AD%A3%E5%AE%9A%E6%80%A7/03_12_%E7%BA%BF%E4%BB%A3%E4%B8%93%E9%A2%98%E5%9B%9B_%E4%BA%8C%E6%AC%A1%E5%9E%8B%E4%B8%8E%E5%90%88%E5%90%8C%E6%AD%A3%E5%AE%9A%E6%80%A7_%E6%8A%98%E5%8F%A0%E4%BA%92%E5%8A%A8%E5%88%B7%E9%A2%98%E7%89%88.html">👉 T12 二次型与合同、正定性</a>
+  </aside>
+  <main class="main">
+    <div class="toolbar">
+      <div class="toolbar-group">
+        <button class="btn primary" onclick="foldAll(false)">📂 全部折叠</button>
+        <button class="btn" onclick="foldAll(true)">📖 全部展开</button>
+        <button class="btn filter-btn active" data-filter="ALL" onclick="applyFilter('ALL')">全部</button>
+        <button class="btn filter-btn" data-filter="T1_SAN" onclick="applyFilter('T1_SAN')">🔴 三刷高危</button>
+        <button class="btn filter-btn" data-filter="T2_REAL" onclick="applyFilter('T2_REAL')">📗 真题</button>
+        <button class="btn filter-btn" data-filter="T3_MOCK" onclick="applyFilter('T3_MOCK')">📘 超越</button>
+        <button class="btn filter-btn" data-filter="SUPP" onclick="applyFilter('SUPP')">🌟 补充题</button>
+        <button class="btn filter-btn" data-filter="UNDONE" onclick="applyFilter('UNDONE')">⬜ 仅未打卡</button>
+      </div>
+      <div class="toolbar-group">
+        <span class="progress-pill" id="progress-pill">已打卡 0 / 12</span>
+        <button class="btn" onclick="toggleTheme()">🌓 暗/浅</button>
+      </div>
+    </div>
+
+    <section class="hero">
+      <h1>📘 线代专题四：二次型与合同、正定性</h1>
+      <div class="hero-meta">
+        <span class="hero-badge">📅 建议排期：Day 12（12月9日）</span>
+        <span class="hero-badge">📕 历史错题 7 项（🔴0 / 📗4 / 📘3 / 💡0）</span>
+        <span class="hero-badge">🌟 精选模拟 5 题</span>
+        <a class="hero-badge" href="#" title="商业强化讲义未上传，请自备正版" target="_blank">📖 直达强化讲义 PDF（第 93 页）</a>
+      </div>
+    </section>
+
+    <section class="guide-card" id="sec-guide">
+      <h2>📖 复习前必读：强化讲义精准页码与病灶聚焦</h2>
+      <p><strong>对应讲义</strong>：<a href="#" title="商业强化讲义未上传，请自备正版" target="_blank">线性代数讲义.pdf（夜雨）</a>（点击新标签页直达 PDF 第 93 页）</p>
+      <div><p>二次型的所有考法 · 书页 <strong>P89–P99</strong>（PDF 实际页码 <strong>P93–P103</strong>，偏移 <code>+4</code>）</p>
+</div>
+      <ul>
+<li><strong>第一类：$A$ 不可直接求</strong>（利用相似对角化/正交性理论反求 $A$）：书页 <code>P89–P93</code>（PDF <code>P93–P97</code>）</li>
+<li><strong>第二类：$A$ 可直接求</strong>（直接求 $A$ 及正交变换化标准形）：书页 <code>P94–P95</code>（PDF <code>P98–P99</code>）</li>
+<li><strong>配方法求二次型的标准形与规范形</strong>（含交叉项拉格朗日配方与正负惯性指数）：书页 <code>P96–P98</code>（PDF <code>P100–P102</code>）</li>
+<li><strong>合同变换法求规范形与正定性判定</strong>：书页 <code>P99</code>（PDF <code>P103</code>）</li>
+</ul>
+
+      <div class="syllabus-warn"><strong>数二考纲与跳读提示：</strong><p>【四大失分病灶 #4-B】严守数二考纲：绝不引入《线代模拟卷大复盘》末尾 P118+ 的「二次型与空间二次曲面方程」（数一专属）。</p>
+</div>
+      <h3>🎯 本考生本专题历史高频失分病灶 TOP 3</h3>
+      <ol>
+<li><strong>配方法漏交叉项与秩下限自检</strong>（如 <code>MATH-59</code> 配方残式丢交叉项、<code>25超越模五 Q10</code> 两线性因式相乘秒杀定规范形）</li>
+<li><strong>实对称重根施密特正交化与平方和正定充要条件</strong>（如 <code>MATH-30</code> 重根正交单位化、<code>MATH-48</code> 平方和为零齐次解系、<code>24超越模一 Q10</code> 平方和正定）</li>
+<li><strong>正定矩阵方根与特征多项式因式分解审题</strong>（如 <code>MATH-07</code> 特征多项式分解、<code>25超越模一 Q22</code> 正定矩阵方根遗漏）</li>
+</ol>
+
+    </section>
+
+    <h2 class="tier-heading" id="sec-T2_REAL"><span>📗 第二梯队：历年真题历史错题（2009～2026）</span><span class="q-badge">4 项</span></h2>
+<article class="q-card tier-T2_REAL" data-tier="T2_REAL" id="q-MATH-07">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">【01】</span>
+      <span class="q-title">MATH-07｜2009年 第 23 题</span>
+      <span class="q-badge">🟢 一刷错 / 二刷：11分 🟢</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="MATH-07"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><blockquote>
+<p>设二次型 $f(x_1, x_2, x_3) = ax_1^2 + ax_2^2 + (a - 1)x_3^2 + 2x_1x_3 - 2x_2x_3$。<br />
+(I) 求二次型 $f$ 的矩阵的所有特征值；<br />
+(II) 若二次型 $f$ 的规范形为 $y_1^2 + y_2^2$，求 $a$ 的值。</p>
+</blockquote>
+</div>
+  <details class="fold-panel">
+    <summary>👉 闭卷做完后，点击展开：原错题集完整表述（含错误还原、错因诊断、标准解答与二/三刷原录）</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>原错题集原标题</strong>：📌 【MATH-07】2009 年数二 第 23 题：二次型特征多项式因式分解与规范形</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th style="text-align:center">题目唯一编号</th>
+<th style="text-align:center">考查科目板块</th>
+<th style="text-align:center">题型与满分</th>
+<th style="text-align:center">历史实得分</th>
+<th style="text-align:center">考场失分</th>
+<th style="text-align:center">核心病灶标签</th>
+<th style="text-align:center">专题分类归属</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center"><strong><code>MATH-07</code></strong></td>
+<td style="text-align:center">线性代数 · 二次型</td>
+<td style="text-align:center">第 23 题 (11分 / 实得 0分)</td>
+<td style="text-align:center">实得 0分</td>
+<td style="text-align:center"><strong>失 11 分</strong></td>
+<td style="text-align:center"><code>[考场时间分配不均/压轴大题未动笔]</code></td>
+<td style="text-align:center">专题八：线性代数大题</td>
+</tr>
+</tbody>
+</table>
+<h5>2. ❌ 考场手写作答与思维还原</h5>
+<ul>
+<li><strong>手本作答记录</strong>：
+<blockquote>
+<p>(23) 没时间了 后面补 （全题空白未写）</p>
+</blockquote>
+</li>
+<li><strong>当时思维盲区</strong>：
+时间分配严重失衡，在前面卡壳题目（16、17、20题）消耗过久，导致试卷最后一道压轴送分题根本没有读题动笔。实则本题特征多项式提取公因式极为顺畅，规范形直接对应正惯性指数 $p=2, q=0$。</li>
+</ul>
+<h5>3. 🎯 错因病理解剖与失分诊断</h5>
+<ul>
+<li><strong>错因标签</strong>：<code>[考场时间分配不均/压轴大题未动笔]</code></li>
+<li><strong>失分环节</strong>：全题未答，丢失 11 分。</li>
+</ul>
+<h5>4. ✅ 官方标准规范解答（分步采分）</h5>
+<p><strong>【解】</strong></p>
+<p><strong>(I) 求矩阵的所有特征值：</strong></p>
+<p>二次型对应对称矩阵为：
+$$A = \begin{pmatrix}
+a &amp; 0 &amp; 1 \\
+0 &amp; a &amp; -1 \\
+1 &amp; -1 &amp; a - 1
+\end{pmatrix}$$</p>
+<p>计算其特征多项式 $|\lambda E - A|$：
+$$
+|\lambda E - A| = \begin{vmatrix}
+\lambda - a &amp; 0 &amp; -1 \\
+0 &amp; \lambda - a &amp; 1 \\
+-1 &amp; 1 &amp; \lambda - a + 1
+\end{vmatrix}
+$$
+将第 1 列加到第 2 列：
+$$
+= \begin{vmatrix}
+\lambda - a &amp; \lambda - a &amp; -1 \\
+0 &amp; \lambda - a &amp; 1 \\
+-1 &amp; 0 &amp; \lambda - a + 1
+\end{vmatrix}
+= (\lambda - a) \begin{vmatrix}
+1 &amp; 1 &amp; -1 \\
+0 &amp; 1 &amp; 1 \\
+-1 &amp; 0 &amp; \lambda - a + 1
+\end{vmatrix}
+$$
+将第 1 行加到第 3 行：
+$$
+= (\lambda - a) \begin{vmatrix}
+1 &amp; 1 &amp; -1 \\
+0 &amp; 1 &amp; 1 \\
+0 &amp; 1 &amp; \lambda - a
+\end{vmatrix}
+= (\lambda - a) [1 \cdot (\lambda - a) - 1 \cdot 1]
+= (\lambda - a)(\lambda - a - 1)(\lambda - a + 2)
+$$
+（亦可按第 1 行展开验证：
+$$
+\begin{aligned}
+|\lambda E - A| &amp;= (\lambda - a)[(\lambda - a)(\lambda - a + 1) - 1] - 1[0 - (-1)(\lambda - a)] \\
+&amp;= (\lambda - a)[(\lambda - a)^2 + (\lambda - a) - 2] \\
+&amp;= (\lambda - a)(\lambda - a + 2)(\lambda - a - 1)
+\end{aligned}
+$$）</p>
+<p>令 $|\lambda E - A| = 0$，解得矩阵 $A$ 的三个特征值为：
+$$\lambda_1 = a, \quad \lambda_2 = a - 2, \quad \lambda_3 = a + 1$$</p>
+<p><strong>(II) 求 $a$ 的值：</strong></p>
+<p>二次型 $f$ 的规范形为 $y_1^2 + y_2^2$，表明：</p>
+<ul>
+<li>正惯性指数 $p = 2$；</li>
+<li>负惯性指数 $q = 0$；</li>
+<li>矩阵的秩 $r = p + q = 2$，即存在一个零特征值。</li>
+</ul>
+<p>即矩阵 $A$ 的 3 个特征值中，必须<strong>恰好有两个正数，一个为 0</strong>。</p>
+<p>观察特征值的大小严格顺序：
+$$\lambda_2 = a - 2 &lt; \lambda_1 = a &lt; \lambda_3 = a + 1$$</p>
+<p>要使其中有两个为正数，一个为 0，必须是最小的特征值等于 0：
+$$\lambda_2 = a - 2 = 0 \implies a = 2$$</p>
+<p>代入检验：
+当 $a = 2$ 时，三个特征值为 $\lambda_1 = 2 &gt; 0,\ \lambda_2 = 0,\ \lambda_3 = 3 &gt; 0$，正特征值 2 个、负特征值 0 个、零特征值 1 个，完全符合规范形要求。</p>
+<p>故 $a$ 的值为 $2$。</p>
+<h5>5. 🔑 提分避坑口诀与核心心法</h5>
+<blockquote>
+<p>🔑 <strong>核心记忆法</strong>：<br />
+<strong>“行加列消提公因，特征多项式因式成；规范形看正负惯，大小排序列方程！”</strong></p>
+</blockquote>
+<hr />
+<h5>📈 复习行动指南</h5>
+<ol>
+<li><strong>二刷打卡安排</strong>：
+<ul>
+<li><strong>第 3 天（2026-09-17）</strong>：遮挡答案，重点重做 <strong>错题 01（第16题）、错题 02（第17题）、错题 04（第20题）</strong>。</li>
+<li><strong>第 7 天（2026-09-21）</strong>：闭卷重做 <strong>错题 05（第21题）、错题 06（第22题）、错题 07（第23题）</strong>。</li>
+</ul>
+</li>
+<li><strong>考场时间分配铁律</strong>：
+<ul>
+<li>选择+填空：严格控制在 45 分钟以内（本次已达标，客观题满分）。</li>
+<li>解答题卡壳超过 8 分钟（如 16 题积分）：<strong>必须立即果断战略跳过</strong>，先确保线代 22 题、23 题这种步骤套路题拿到满分，再回过头攻关！</li>
+</ul>
+</li>
+</ol>
+<hr />
+<h5>🖼️ 用户手写试卷原件快速查阅</h5>
+<p>复盘错题时，可直接打开原始答题卡核对笔迹与草稿推导过程：</p>
+<ul>
+<li>📂 【打开手写试卷存档文件夹】手写试卷/*（手写/截图原图（本地留档未上传））*
+<ul>
+<li>📄 01_答题卡_客观题与解答题15-17.png*（手写/截图原图（本地留档未上传））*</li>
+<li>📄 02_答题卡_解答题18-20.png*（手写/截图原图（本地留档未上传））*</li>
+<li>📄 03_答题卡_解答题21-23.png*（手写/截图原图（本地留档未上传））*</li>
+<li>📑 `2009年考研数学二真题试卷.pdf`*（手写/截图原图（本地留档未上传））*</li>
+</ul>
+</li>
+</ul>
+<h5>🎯 二刷实战打卡与闭环自测</h5>
+<ul>
+<li>[x] <strong>二刷记录（MATH-07）</strong>：完成日期 <code>2026年11月01日</code> ｜ 订正得分 <code>11分</code> ｜ 判定：<code>🟢</code> ｜ [01批改报告](../../批改与错题库/考研数学二_错题二刷_第1批/01_批改报告_考研数学二_错题二刷_第1批.md)</li>
+<li><strong>复做卡点与反思记录</strong>：________________________________________________</li>
+</ul>
+<hr />
+<hr />
+<hr />
+<h5>🔁 二刷批改原录（第 1～7 批追踪实况）</h5>
+<ul>
+<li><strong>二刷第 1 批成绩总表原行</strong>：
+<blockquote>
+<p>| <strong><code>MATH-07</code></strong> | 2009 第23题 | 线代 · 二次型大题 | 11分 | 0分 | <strong>11分</strong> | 满分！特征多项式提取公因式因式分解顺畅，规范形对应正惯性指数判定精准 | 🟢 <strong>质的飞跃·满分闭环</strong> |</p>
+</blockquote>
+</li>
+</ul>
+<p><strong>【二刷第 1 批逐题批改原录】</strong></p>
+<h6>🏷️ 【MATH-07】2009 年第 23 题：二次型特征多项式因式分解与规范形（满分 11分 ｜ 实得 11分 🟢）</h6>
+<ul>
+<li><strong>考查考点</strong>：二次型矩阵写出、三阶行列式因式分解求特征值、惯性指数与规范形的关系。</li>
+<li><strong>考生答卷表现</strong>：
+<ul>
+<li><strong>答题亮点</strong>：
+<ol>
+<li>特征多项式求值中，通过第一行加第二行提取公因式 $(\lambda - a)$，降阶因式分解为 $(\lambda - a)(\lambda - (a-2))(\lambda - (a+1)) = 0$；</li>
+<li>得出特征值 $\lambda_1 = a, \lambda_2 = a-2, \lambda_3 = a+1$；</li>
+<li>准确指出规范形 $y_1^2 + y_2^2$ 意味着正惯性指数 $p=2, q=0$，特征值必须两正一零；</li>
+<li>比较特征值严格偏序 $\lambda_3 &gt; \lambda_1 &gt; \lambda_2$，锁定最小的 $\lambda_2 = a - 2 = 0 \implies a = 2$，并代入检验。</li>
+</ol>
+</li>
+</ul>
+</li>
+<li><strong>采分点评定</strong>：
+<ul>
+<li>第(I)问特征多项式计算与因式分解：6 分</li>
+<li>第(II)问规范形、惯性指数与 $a=2$ 求解验证：5 分</li>
+<li><strong>实得分</strong>：<strong>11 / 11 分（质的飞跃·满分闭环）</strong>。</li>
+</ul>
+</li>
+</ul>
+<hr />
+</div>
+  </details>
+</article>
+<article class="q-card tier-T2_REAL" data-tier="T2_REAL" id="q-MATH-30">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">【02】</span>
+      <span class="q-title">MATH-30｜2013年 第 23 题 (II)</span>
+      <span class="q-badge">🟢 一刷错 / 二刷：6分 🟢</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="MATH-30"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><blockquote>
+<p>设二次型 $f(x_1, x_2, x_3) = 2(a_1 x_1 + a_2 x_2 + a_3 x_3)^2 + (b_1 x_1 + b_2 x_2 + b_3 x_3)^2$，记 $\boldsymbol{\alpha} = \begin{pmatrix} a_1 \\ a_2 \\ a_3 \end{pmatrix}, \boldsymbol{\beta} = \begin{pmatrix} b_1 \\ b_2 \\ b_3 \end{pmatrix}$。
+(I) 证明二次型 $f$ 对应的矩阵为 $2\boldsymbol{\alpha}\boldsymbol{\alpha}^T + \boldsymbol{\beta}\boldsymbol{\beta}^T$；
+(II) 若 $\boldsymbol{\alpha}, \boldsymbol{\beta}$ 正交且均为单位向量，证明 $f$ 在正交变换下的标准形为 $2y_1^2 + y_2^2$。</p>
+</blockquote>
+</div>
+  <details class="fold-panel">
+    <summary>👉 闭卷做完后，点击展开：原错题集完整表述（含错误还原、错因诊断、标准解答与二/三刷原录）</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>原错题集原标题</strong>：📌 【MATH-30】2013 年数二 第 23 题 (II)：实对称矩阵正交变换与标准形化简</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th style="text-align:center">题目唯一编号</th>
+<th style="text-align:center">考查科目板块</th>
+<th style="text-align:center">题型与满分</th>
+<th style="text-align:center">历史实得分</th>
+<th style="text-align:center">考场失分</th>
+<th style="text-align:center">核心病灶标签</th>
+<th style="text-align:center">专题分类归属</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center"><strong><code>MATH-30</code></strong></td>
+<td style="text-align:center">线性代数 · 二次型</td>
+<td style="text-align:center">第 23 题 (II) (6分 / 实得 1分)</td>
+<td style="text-align:center">实得 1分</td>
+<td style="text-align:center"><strong>失 5 分</strong></td>
+<td style="text-align:center"><code>[正交化重根特征向量单位化计算出错]</code></td>
+<td style="text-align:center">专题八：线性代数大题</td>
+</tr>
+</tbody>
+</table>
+<h5>2. ❌ 考场手写作答与思维还原</h5>
+<ul>
+<li><strong>手写/提交作答</strong>：
+<blockquote>
+<p>(I) 证明完全正确，得 5 分；
+(II) 仅写下：$\boldsymbol{\alpha}^T\boldsymbol{\beta} = 0, \text{tr}(\boldsymbol{\alpha}^T\boldsymbol{\beta}) = 0, a_1 b_1 + a_2 b_2 + a_3 b_3 = 0$，后续特征值计算全题留白。</p>
+</blockquote>
+</li>
+<li><strong>当时思维盲区</strong>：
+面对矩阵 $A = 2\boldsymbol{\alpha}\boldsymbol{\alpha}^T + \boldsymbol{\beta}\boldsymbol{\beta}^T$，考生习惯于从具体数字的方阵求解 $|\lambda E - A| = 0$。看到抽象的列向量外积形式时，缺乏“<strong>特征值定义法：直接用矩阵乘向量 $A\boldsymbol{\alpha}$ 与 $A\boldsymbol{\beta}$</strong>”的敏锐意识，导致卡壳留白。</li>
+</ul>
+<h5>3. 🎯 错因病理解剖与失分诊断</h5>
+<ul>
+<li><strong>错因分类</strong>：<code>[解法模型受限]</code> / <code>[特征值定义法缺失]</code></li>
+<li><strong>扣分环节</strong>：未求出特征值 2, 1, 0，未说明正交变换标准形等于特征值平方和，扣 5 分。</li>
+</ul>
+<h5>4. ✅ 官方标准规范解答（分步采分）</h5>
+<p><strong>证明步骤</strong>：
+记二次型对应的实对称矩阵为：
+$$A = 2\boldsymbol{\alpha}\boldsymbol{\alpha}^T + \boldsymbol{\beta}\boldsymbol{\beta}^T$$</p>
+<p>已知 $\boldsymbol{\alpha}, \boldsymbol{\beta}$ 为正交单位向量，即满足：
+$$\boldsymbol{\alpha}^T\boldsymbol{\alpha} = 1, \quad \boldsymbol{\beta}^T\boldsymbol{\beta} = 1, \quad \boldsymbol{\alpha}^T\boldsymbol{\beta} = 0, \quad \boldsymbol{\beta}^T\boldsymbol{\alpha} = 0$$</p>
+<p><strong>1. 利用特征值定义法验证 $\boldsymbol{\alpha}$ 与 $\boldsymbol{\beta}$</strong>：
+用矩阵 $A$ 右乘向量 $\boldsymbol{\alpha}$：
+$$A\boldsymbol{\alpha} = (2\boldsymbol{\alpha}\boldsymbol{\alpha}^T + \boldsymbol{\beta}\boldsymbol{\beta}^T)\boldsymbol{\alpha} = 2\boldsymbol{\alpha}(\boldsymbol{\alpha}^T\boldsymbol{\alpha}) + \boldsymbol{\beta}(\boldsymbol{\beta}^T\boldsymbol{\alpha}) = 2\boldsymbol{\alpha}(1) + \boldsymbol{\beta}(0) = 2\boldsymbol{\alpha}$$
+根据特征值定义，$\lambda_1 = 2$ 是矩阵 $A$ 的一个特征值，$\boldsymbol{\alpha}$ 为其对应的特征向量。</p>
+<p>用矩阵 $A$ 右乘向量 $\boldsymbol{\beta}$：
+$$A\boldsymbol{\beta} = (2\boldsymbol{\alpha}\boldsymbol{\alpha}^T + \boldsymbol{\beta}\boldsymbol{\beta}^T)\boldsymbol{\beta} = 2\boldsymbol{\alpha}(\boldsymbol{\alpha}^T\boldsymbol{\beta}) + \boldsymbol{\beta}(\boldsymbol{\beta}^T\boldsymbol{\beta}) = 2\boldsymbol{\alpha}(0) + \boldsymbol{\beta}(1) = 1\boldsymbol{\beta}$$
+根据特征值定义，$\lambda_2 = 1$ 是矩阵 $A$ 的一个特征值，$\boldsymbol{\beta}$ 为其对应的特征向量。</p>
+<p><strong>2. 确定第三个特征值 $\lambda_3$</strong>：
+方法一（矩阵的秩法）：
+因为 $\boldsymbol{\alpha}\boldsymbol{\alpha}^T$ 与 $\boldsymbol{\beta}\boldsymbol{\beta}^T$ 均为非零列向量乘行向量，其秩均为 1：
+$$\text{rank}(A) = \text{rank}(2\boldsymbol{\alpha}\boldsymbol{\alpha}^T + \boldsymbol{\beta}\boldsymbol{\beta}^T) \le \text{rank}(\boldsymbol{\alpha}\boldsymbol{\alpha}^T) + \text{rank}(\boldsymbol{\beta}\boldsymbol{\beta}^T) \le 1 + 1 = 2$$
+因为 3 阶方阵 $A$ 的秩最多为 2，故 $|A| = 0$。
+由于 $|A| = \lambda_1 \lambda_2 \lambda_3 = 2 \times 1 \times \lambda_3 = 0$，必有：
+$$\lambda_3 = 0$$</p>
+<p>方法二（正交补向量法）：
+在三维空间 $\mathbb{R}^3$ 中，取与 $\boldsymbol{\alpha}, \boldsymbol{\beta}$ 同时正交的非零单位向量 $\boldsymbol{\gamma}$（即 $\boldsymbol{\alpha}^T\boldsymbol{\gamma} = 0, \boldsymbol{\beta}^T\boldsymbol{\gamma} = 0$）。
+则：
+$$A\boldsymbol{\gamma} = 2\boldsymbol{\alpha}(\boldsymbol{\alpha}^T\boldsymbol{\gamma}) + \boldsymbol{\beta}(\boldsymbol{\beta}^T\boldsymbol{\gamma}) = \mathbf{0} = 0\boldsymbol{\gamma}$$
+故 $\lambda_3 = 0$。</p>
+<p><strong>3. 得出正交变换标准形</strong>：
+由于实对称矩阵必可正交相似对角化，存在正交变换 $\mathbf{x} = Q\mathbf{y}$，使得二次型化为标准形：
+$$f = \lambda_1 y_1^2 + \lambda_2 y_2^2 + \lambda_3 y_3^2 = 2y_1^2 + 1y_2^2 + 0y_3^2 = 2y_1^2 + y_2^2$$
+得证。</p>
+<h5>5. 🔑 提分避坑口诀与核心心法</h5>
+<blockquote>
+<p>🔑 <strong>核心记忆法</strong>：
+“抽象外积实对称，乘上自己现原形；$\boldsymbol{\alpha}\boldsymbol{\alpha}^T$ 乘 $\boldsymbol{\alpha}$ 等于模长方，两相正交乘积光；矩阵之秩不超过二，零特征值必定藏！”</p>
+</blockquote>
+<hr />
+<h5>📈 复习行动指南</h5>
+<ol>
+<li><strong>第 3 天闭卷重做</strong>：
+<ul>
+<li>重点重做：<strong>第 17 题（画图切分分块积分）</strong>、<strong>第 18 题(II)（积分因子罗尔定理）</strong>、<strong>第 23 题(II)（外积特征值定义法）</strong>。</li>
+</ul>
+</li>
+<li><strong>公式默写抽查</strong>：
+<ul>
+<li>平面曲线形心横坐标与纵坐标积分公式；</li>
+<li>伴随矩阵 $A^* = -A^T$ 与行列式关系。</li>
+</ul>
+</li>
+<li><strong>二刷打卡</strong>：
+<ul>
+<li>独立完成重做后，在上方《错题快速索引与二刷复习表》中勾选打卡！</li>
+</ul>
+</li>
+</ol>
+<h5>🎯 二刷实战打卡与闭环自测</h5>
+<ul>
+<li>[x] <strong>二刷记录（MATH-30）</strong>：完成日期 <code>2026年11月03日</code> ｜ 订正得分 <code>6 / 6分</code> ｜ 判定：<code>🟢满分闭环</code> ｜ [01批改报告](../../批改与错题库/考研数学二_错题二刷_第3批/01_批改报告_考研数学二_错题二刷_第3批.md)</li>
+<li><strong>复做卡点与反思记录</strong>：________________________________________________</li>
+</ul>
+<hr />
+<hr />
+<hr />
+<h5>🔁 二刷批改原录（第 1～7 批追踪实况）</h5>
+<ul>
+<li><strong>二刷第 3 批成绩总表原行</strong>：
+<blockquote>
+<p>| <strong><code>MATH-30</code></strong> | 2013 第 23 题(II) | 线性代数 · 二次型 | 解答题 (6分) | 1分 | <strong>6分</strong> 🟢 | <strong>+5</strong> | <strong>满分闭环</strong>（特征值定义法与秩不等式综合，证明极为震撼） |</p>
+</blockquote>
+</li>
+</ul>
+</div>
+  </details>
+</article>
+<article class="q-card tier-T2_REAL" data-tier="T2_REAL" id="q-MATH-48">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">【03】</span>
+      <span class="q-title">MATH-48｜2018年 第 22 题</span>
+      <span class="q-badge">🟢 一刷错 / 二刷：11分 🟢</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="MATH-48"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><p>设实二次型 $f(x_1, x_2, x_3) = (x_1 - x_2 + x_3)^2 + (x_2 + x_3)^2 + (x_1 + ax_3)^2$，其中 $a$ 是参数.<br />
+(I) 求 $f(x_1, x_2, x_3) = 0$ 的解；<br />
+(II) 求 $f(x_1, x_2, x_3)$ 的规范形.</p>
+</div>
+  <details class="fold-panel">
+    <summary>👉 闭卷做完后，点击展开：原错题集完整表述（含错误还原、错因诊断、标准解答与二/三刷原录）</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>原错题集原标题</strong>：📌 【MATH-48】2018 年数二 第 22 题：实二次型齐次方程组解与配方法规范形</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th style="text-align:center">题目唯一编号</th>
+<th style="text-align:center">考查科目板块</th>
+<th style="text-align:center">题型与满分</th>
+<th style="text-align:center">历史实得分</th>
+<th style="text-align:center">考场失分</th>
+<th style="text-align:center">核心病灶标签</th>
+<th style="text-align:center">专题分类归属</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center"><strong><code>MATH-48</code></strong></td>
+<td style="text-align:center">线性代数 · 二次型</td>
+<td style="text-align:center">第 22 题 (11分 / 实得 5分)</td>
+<td style="text-align:center">实得 5分</td>
+<td style="text-align:center"><strong>失 6 分</strong></td>
+<td style="text-align:center"><code>[二次型平方和为零齐次方程基础解系遗漏]</code></td>
+<td style="text-align:center">专题八：线性代数大题</td>
+</tr>
+</tbody>
+</table>
+<h5>2. ❌ 考场手写作答与思维还原</h5>
+<ul>
+<li>(I) 问考生列出三个线性方程构成的齐次方程组，正确讨论了 $a=2$（无穷多解）与 $a\ne 2$（仅有零解），拿到 5 分。</li>
+<li>(II) 问考生将二次型展开为 $2x_1^2 + 2x_2^2 + (2+a^2)x_3^2 - 2x_1 x_2 + (2+2a)x_1 x_3$，然后强行拉格朗日配方。在配方常数项合并时代数符号出错，算出末尾项为 $(1-2a)x_3^2$；随后荒谬得出“当 $a&gt;1/2$ 时规范形为 $x_1^2 + x_2^2 - x_3^2$（有负惯性指数）”，直接得 0 分。</li>
+</ul>
+<h5>3. 🎯 错因病理解剖与失分诊断</h5>
+<ol>
+<li><strong>违背实数平方和基本定理</strong>：原式是三个实数平方式之和，任何实数带入其值必 $\ge 0$（半正定或正定），负惯性指数必为 0，绝对不可能出现减号 $-x_3^2$！</li>
+<li><strong>忽视题目结构带来的“降维打击”解法</strong>：题目给的已经是平方式之和，天然就是线性代换的形式！根本无需展开配方！</li>
+</ol>
+<h5>4. ✅ 官方标准规范解答（分步采分）</h5>
+<p>原二次型已写为平方和形式：
+$$f(x_1, x_2, x_3) = y_1^2 + y_2^2 + y_3^2$$
+其中线性变换为：
+$$\begin{pmatrix} y_1 \\ y_2 \\ y_3 \end{pmatrix} = \begin{pmatrix} 1 &amp; -1 &amp; 1 \\ 0 &amp; 1 &amp; 1 \\ 1 &amp; 0 &amp; a \end{pmatrix} \begin{pmatrix} x_1 \\ x_2 \\ x_3 \end{pmatrix} = AX$$</p>
+<p><strong>情况 1：当 $a \ne 2$ 时</strong><br />
+由第 (I) 问知 $|A| = a - 2 \ne 0$，矩阵 $A$ 可逆！<br />
+因此变换 $Y = AX$ 是<strong>可逆线性变换</strong>！<br />
+由惯性定理，可逆线性变换不改变正负惯性指数。<br />
+此时正惯性指数 $p = 3$，负惯性指数 $q = 0$。<br />
+故二次型 $f$ 的<strong>规范形为</strong>：
+$$y_1^2 + y_2^2 + y_3^2$$</p>
+<p><strong>情况 2：当 $a = 2$ 时</strong><br />
+由第 (I) 问知 $r(A) = 2$。二次型对应的矩阵为 $M = A^T A$。<br />
+由矩阵秩的性质：$r(M) = r(A^T A) = r(A) = 2$。<br />
+又因为 $f \ge 0$，二次型半正定，所以负惯性指数 $q = 0$。<br />
+由于秩等于正惯性指数加负惯性指数：$r = p + q \implies p = 2$。<br />
+故正惯性指数 $p = 2$，负惯性指数 $q = 0$。<br />
+故二次型 $f$ 的<strong>规范形为</strong>：
+$$y_1^2 + y_2^2$$</p>
+<h5>5. 🔑 提分避坑口诀与核心心法</h5>
+<blockquote>
+<p>[!IMPORTANT]</p>
+<ol>
+<li><strong>二次型规范形判定准则</strong>：规范形完全且仅由<strong>正惯性指数 $p$ 与负惯性指数 $q$ 决定</strong>！求规范形本质是求 $p$ 和 $q$。</li>
+<li><strong>平方和天然半正定</strong>：$f = \sum (L_i(X))^2 \ge 0 \implies q = 0$！其正惯性指数 $p$ 永远等于独立线性方程组构成的矩阵的秩 $r(A)$！无需配方，一秒看穿！</li>
+</ol>
+</blockquote>
+<hr />
+<h5>🎯 二刷实战打卡与闭环自测</h5>
+<ul>
+<li>[x] <strong>二刷记录（MATH-48）</strong>：完成日期 <code>2026年11月05日</code> ｜ 订正得分 <code>11 / 11分</code> ｜ 判定：<code>🟢满分闭环</code> ｜ [01批改报告](../../批改与错题库/考研数学二_错题二刷_第5批/01_批改报告_考研数学二_错题二刷_第5批.md)</li>
+<li><strong>复做卡点与反思记录</strong>：________________________________________________</li>
+</ul>
+<hr />
+<hr />
+<h5>🔁 二刷批改原录（第 1～7 批追踪实况）</h5>
+<ul>
+<li><strong>二刷第 5 批成绩总表原行</strong>：
+<blockquote>
+<p>| <strong><code>MATH-48</code></strong> | 2018 第 22 题 | 线性代数 · 二次型 | 解答题 (11分) | 5分 | <strong>11分</strong> 🟢 | +6 | <strong>满分闭环</strong>（初刷已解第(I)问，二刷攻克第(II)问：利用线性代换与 $A^TA$ 秩性质精准定正惯性指数与规范形） |</p>
+</blockquote>
+</li>
+</ul>
+<p><strong>【二刷第 5 批逐题批改原录】</strong></p>
+<h6>🏷️ 【MATH-48】2018 年第 22 题：实二次型规范形与齐次方程组解（满分 11分 ｜ 实得 11分 🟢）</h6>
+<ul>
+<li><strong>考查考点</strong>：平方和二次型矩阵表达、可逆线性变换与惯性定理、二次型秩与半正定性。</li>
+<li><strong>考生答卷表现</strong>：
+<ul>
+<li>初刷时考生第 (I) 问已完全做对（得 5 分）；</li>
+<li>本次二刷直击第 (II) 问核心软肋：
+<ul>
+<li>将二次型直接视为 $Y = AX$，其中 $A = \begin{pmatrix} 1 &amp; -1 &amp; 1 \\ 0 &amp; 1 &amp; 1 \\ 1 &amp; 0 &amp; a \end{pmatrix}$；</li>
+<li>当 $a \ne 2$ 时，$|A| = a - 2 \ne 0$，$A$ 可逆，$Y = AX$ 是可逆线性变换，此时规范形直接为 $y_1^2 + y_2^2 + y_3^2$；</li>
+<li>当 $a = 2$ 时，$r(A^T A) = r(A) = 2$；且 $f \ge 0$（半正定）$\implies$ 负惯性指数 $q = 0$；正惯性指数 $p = r = 2$；</li>
+<li>规范形直接为 $y_1^2 + y_2^2$！</li>
+</ul>
+</li>
+<li>彻底规避了初刷无脑展开导致的大量代数翻车，用最高阶的代数视角轻松拿满！</li>
+</ul>
+</li>
+<li><strong>采分点评定</strong>：
+<ul>
+<li>第 (I) 问解方程组（初刷继承）：5 分</li>
+<li>第 (II) 问 $a \ne 2$ 可逆变换规范形：3 分</li>
+<li>第 (II) 问 $a = 2$ 秩与半正定正惯性指数规范形：3 分</li>
+<li><strong>实得分</strong>：<strong>11 / 11 分（满分闭环）</strong>。</li>
+</ul>
+</li>
+</ul>
+<hr />
+</div>
+  </details>
+</article>
+<article class="q-card tier-T2_REAL" data-tier="T2_REAL" id="q-MATH-59">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">【04】</span>
+      <span class="q-title">MATH-59｜2021年 Q8</span>
+      <span class="q-badge">🟢 一刷错 / 二刷：5分 🟢</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="MATH-59"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><p>二次型 $f(x_1,x_2,x_3)=(x_1+x_2)^2+(x_2+x_3)^2-(x_3-x_1)^2$ 的正惯性指数与负惯性指数依次为</p>
+<p>(A) $2,0$　　(B) $1,1$　　(C) $2,1$　　(D) $1,2$</p>
+</div>
+  <details class="fold-panel">
+    <summary>👉 闭卷做完后，点击展开：原错题集完整表述（含错误还原、错因诊断、标准解答与二/三刷原录）</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>原错题集原标题</strong>：📌 【MATH-59】2021 年数二 Q8：二次型配方法正负惯性指数判定 (选择)</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th style="text-align:center">题目唯一编号</th>
+<th style="text-align:center">考查科目板块</th>
+<th style="text-align:center">题型与满分</th>
+<th style="text-align:center">历史实得分</th>
+<th style="text-align:center">考场失分</th>
+<th style="text-align:center">核心病灶标签</th>
+<th style="text-align:center">专题分类归属</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center"><strong><code>MATH-59</code></strong></td>
+<td style="text-align:center">线性代数 · 二次型</td>
+<td style="text-align:center">Q8 (5分 / 实得 0分)</td>
+<td style="text-align:center">实得 0分</td>
+<td style="text-align:center"><strong>失 5 分</strong></td>
+<td style="text-align:center"><code>[配方残式丢掉交叉项/未完全化为平方和]</code></td>
+<td style="text-align:center">专题七：概念选择辨析</td>
+</tr>
+</tbody>
+</table>
+<p><strong>官方答案：B</strong></p>
+<h5>2. ❌ 考场手写作答与思维还原</h5>
+<ol>
+<li>先把三个平方展开：$(x_1^2+2x_1x_2+x_2^2)+(x_2^2+2x_2x_3+x_3^2)-(x_3^2-2x_1x_3+x_1^2)=2x_2^2+2x_1x_2+2x_2x_3+2x_1x_3$ —— <strong>到这一步完全正确</strong>。</li>
+<li>以 $x_2$ 为主元配方：$2\left(x_2+\frac{x_1+x_3}{2}\right)^2$，写出残式 $-\frac12x_1^2-\frac12x_3^2$ —— <strong>交叉项 $+x_1x_3$ 在这里被丢掉了</strong>。</li>
+<li>于是看到&quot;一个正平方 + 两个负平方&quot; ⇒ 选 (D) $1,2$。</li>
+</ol>
+<h5>3. 🎯 错因病理解剖与失分诊断</h5>
+<p><strong>技术错因</strong>：配方时未把 $(x_1+x_3)^2$ 展开代入残式。
+$$2\left(x_2+\frac{x_1+x_3}{2}\right)^2=2x_2^2+2x_1x_2+2x_2x_3+\tfrac12(x_1+x_3)^2$$
+所以残式应为
+$$2x_1x_3-\tfrac12(x_1+x_3)^2=2x_1x_3-\tfrac12x_1^2-x_1x_3-\tfrac12x_3^2=-\tfrac12x_1^2+x_1x_3-\tfrac12x_3^2=-\tfrac12(x_1-x_3)^2$$</p>
+<p><strong>思维根因</strong>：你把残式当成&quot;两个独立平方项&quot;直接数正负号，<strong>默认了配方后的剩余部分一定是标准形（无交叉项）</strong>。实际上残式里还有交叉项，必须继续配到底。</p>
+<p><strong>只要一个动作就能拦住它（秩下限校验）</strong>：
+$$(x_3-x_1)=-(x_1+x_2)+(x_2+x_3)$$
+三个平方项<strong>线性相关</strong>，所以二次型的秩 $\le 2$，也就必然 $p+q\le2$。你答的 $p+q=3$ 与秩矛盾，落笔前 3 秒就能自查出来。</p>
+<h5>4. ✅ 官方标准规范解答（分步采分）</h5>
+<p><strong>路径一：配方法配到底</strong>
+$$f=2\left(x_2+\tfrac{x_1+x_3}{2}\right)^2-\tfrac12(x_1-x_3)^2$$
+令 $y_1=x_2+\frac{x_1+x_3}{2},\ y_2=x_1-x_3$（第三个变量任取，如 $y_3=x_1$），则 $f=2y_1^2-\frac12y_2^2+0\cdot y_3^2$，故 $p=1,\ q=1$，另有一个零特征值。<strong>答案 B</strong>。</p>
+<p><strong>路径二：特征值法（考场最快最稳）</strong>
+$$A=\begin{pmatrix}0&amp;1&amp;1\\1&amp;2&amp;1\\1&amp;1&amp;0\end{pmatrix},\quad |\lambda E-A|=\lambda(\lambda-3)(\lambda+1)$$
+特征值 $3,-1,0$ ⇒ 正 1 个、负 1 个、零 1 个 ⇒ <strong>B</strong>。</p>
+<blockquote>
+<p>🔑 <strong>口诀</strong>：<em>平方项相关先看秩，配方之后还剩叉，叉项不配完不准数正负。</em></p>
+</blockquote>
+<h5>5. 🔑 提分避坑口诀与核心心法</h5>
+<ul>
+<li><strong>变式 1</strong>：$f=(x_1-x_2)^2+(x_2-x_3)^2+(x_3-x_1)^2$，求 $p,q$ 与秩。
+（提示：三项两两相关、和为零，秩为 2；答案 $p=2,q=0$。）</li>
+<li><strong>变式 2</strong>：$f=(x_1+x_2)^2+(x_2+x_3)^2+(x_3+x_1)^2$，求 $p,q$。
+（提示：这次三项<strong>线性无关</strong>，秩 3，$p=3,q=0$。与变式 1 对比，差别只在符号——这就是&quot;相关不相关&quot;的分水岭。）</li>
+</ul>
+<h5>6. 🚀 变式拓展与举一反三</h5>
+<ul>
+<li>[ ] D+1（10-25）重做原题，限时 3 分钟</li>
+<li>[ ] D+3（10-27）只看题干默写两条路径</li>
+<li>[ ] D+7（10-31）做变式 1、2 并说明秩如何判断</li>
+</ul>
+<hr />
+<h5>🎯 二刷实战打卡与闭环自测</h5>
+<ul>
+<li>[x] <strong>二刷记录（MATH-59）</strong>：完成日期 <code>2026年11月06日</code> ｜ 订正得分 <code>5 / 5分</code> ｜ 判定：<code>🟢满分闭环</code> ｜ [01批改报告](../../批改与错题库/考研数学二_错题二刷_第6批/01_批改报告_考研数学二_错题二刷_第6批.md)</li>
+<li><strong>复做卡点与反思记录</strong>：________________________________________________</li>
+</ul>
+<hr />
+<hr />
+<h5>🔁 二刷批改原录（第 1～7 批追踪实况）</h5>
+<ul>
+<li><strong>二刷第 6 批成绩总表原行</strong>：
+<blockquote>
+<p>| <strong><code>MATH-59</code></strong> | 2021 第 8 题 | 线性代数 · 二次型 | 选择题 (5分) | 0分 | <strong>5分</strong> 🟢 | +5 | <strong>满分闭环</strong>（准确命中选项 B，拉格朗日配方法求得正负惯性指数均为 1） |</p>
+</blockquote>
+</li>
+</ul>
+<p><strong>【二刷第 6 批逐题批改原录】</strong></p>
+<h6>🏷️ 【MATH-59】2021 年第 8 题：二次型正负惯性指数判定（满分 5分 ｜ 实得 5分 🟢）</h6>
+<ul>
+<li><strong>考查考点</strong>：二次型展开、配方法化标准形、正负惯性指数定义。</li>
+<li><strong>考生答卷表现</strong>：
+<ul>
+<li>正确选出 <strong>(B)</strong>；</li>
+<li>草稿演算过程清晰完整：展开得 $2x_2^2 + 2x_1 x_2 + 2x_2 x_3 + 2x_1 x_3$；</li>
+<li>优先对 $x_2$ 配方：$2(x_2 + \frac{1}{2}x_1 + \frac{1}{2}x_3)^2 - \frac{1}{2}(x_1 + x_3)^2$；</li>
+<li>清楚看到 1 个正平方项、1 个负平方项，判定正惯性指数 $p = 1$，负惯性指数 $q = 1$；</li>
+<li>结论完全正确，毫无悬念！</li>
+</ul>
+</li>
+<li><strong>采分点评定</strong>：
+<ul>
+<li>选择题选项正确：5 分</li>
+<li><strong>实得分</strong>：<strong>5 / 5 分（满分闭环）</strong>。</li>
+</ul>
+</li>
+</ul>
+<hr />
+</div>
+  </details>
+</article><h2 class="tier-heading" id="sec-T3_MOCK"><span>📘 第三梯队：合工大超越模拟卷错题（2025 模 1～10 &amp; 2024 模 1～3）</span><span class="q-badge">3 项</span></h2>
+<article class="q-card tier-T3_MOCK" data-tier="T3_MOCK" id="q-CY25-M1-04">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">【05】</span>
+      <span class="q-title">2025超越模拟一 第 22 题（`CY25-M1-04`）</span>
+      <span class="q-badge">📘 模拟卷一刷错题</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="CY25-M1-04"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><p>设 $\boldsymbol{A}$ 为 3 阶实对称矩阵，$|\boldsymbol{A}| = 0$，$\text{tr}(\boldsymbol{A}) = 4$，且 $\boldsymbol{A}$ 有一个二重特征值，$\boldsymbol{\alpha} = (1, -1, 1)^T$ 是单特征值对应的特征向量。<br />
+(I) 当单特征值不等于 0 时，求 $\boldsymbol{A}$ 以及 $\boldsymbol{A}\boldsymbol{x} = \boldsymbol{0}$ 的通解；<br />
+(II) 当单特征值等于 0 时，求正定矩阵 $\boldsymbol{B}$，使得 $\boldsymbol{A} = \boldsymbol{B}^2 - 2\boldsymbol{E}$。</p>
+</div>
+  <details class="fold-panel">
+    <summary>👉 闭卷做完后，点击展开：原错题集完整表述（含错误还原、错因诊断、标准解答与二/三刷原录）</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>原错题集原标题</strong>：🔴 错题 4：第 22 题（线代审题漏答矩阵与正定矩阵方根未算）</p>
+</blockquote>
+<h5>2. 【考生考场手写作答痕迹诊断】</h5>
+<ul>
+<li><strong>手写切片存证</strong>：<code>手写试卷/25超越1_12.jpg</code>*（手写/截图原图（本地留档未上传））* 与 <code>手写试卷/25超越1_13.jpg</code>*（手写/截图原图（本地留档未上传））*</li>
+<li><strong>考场真实笔迹复现</strong>：
+<ul>
+<li><strong>第 (I) 问审题重大遗漏</strong>：考生在解出通解 $k_1(1, 1, 0)^T + k_2(-1, 0, 1)^T$ 后，<strong>卷面上完全没有计算矩阵 $\boldsymbol{A}$ 的任何过程与最终结果</strong>，直接跳到了第 (II) 问！原题明确问了“求 $\boldsymbol{A}$ 以及通解”，漏求 $\boldsymbol{A}$ 直接扣掉 2 分。</li>
+<li><strong>第 (II) 问正交化缺失与半途而废</strong>：
+考生选取 $\beta_1=(1,1,0)^T, \beta_2=(-1,0,1)^T$，但两者内积为 $-1 \ne 0$。考生未作 Gram-Schmidt 正交化，强行求逆矩阵计算 $\boldsymbol{A}$，导致矩阵乘法中发生多处符号算错；最后写出 $\boldsymbol{B}^2$ 之后就停笔了，<strong>完全没有求出正定矩阵 $\boldsymbol{B}$ 本身</strong>！扣 3 分。</li>
+</ul>
+</li>
+<li><strong>考场病理根因剖析</strong>：
+<ol>
+<li>考场审题必须用笔圈出每一个问号。第 (I) 问包含两个采分目标：矩阵 $\boldsymbol{A}$ 与方程通解，漏答一个即丢 2 分。</li>
+<li>实对称矩阵在重特征值下的特征向量<strong>必须正交化后单位化</strong>，或者直接利用谱分解公式避开繁琐矩阵求逆：
+$$\boldsymbol{A} = \lambda_1 \boldsymbol{\xi}_1 \boldsymbol{\xi}_1^T + \lambda_2 (\boldsymbol{E} - \boldsymbol{\xi}_1 \boldsymbol{\xi}_1^T)$$
+若掌握此二级结论，无论是求 $\boldsymbol{A}$ 还是求正定方根 $\boldsymbol{B} = \sqrt{\lambda_1+2} \boldsymbol{\xi}_1 \boldsymbol{\xi}_1^T + \sqrt{\lambda_2+2} (\boldsymbol{E} - \boldsymbol{\xi}_1 \boldsymbol{\xi}_1^T)$，均可在 2 分钟内极速秒出，根本无需算 $3\times 3$ 矩阵求逆！</li>
+</ol>
+</li>
+</ul>
+<h5>3. 【官方标准分步解答与采分点】</h5>
+<p>由 $|\boldsymbol{A}|=0$ 知 0 是特征值；$\text{tr}(\boldsymbol{A}) = \lambda_1 + 2\lambda_2 = 4$。</p>
+<ul>
+<li>若单特征值 $\lambda_1 \ne 0 \implies \lambda_1 = 4, \lambda_2 = \lambda_3 = 0$；</li>
+<li>若单特征值 $\lambda_1 = 0 \implies \lambda_2 = \lambda_3 = 2$。 $\text{[2分]}$</li>
+</ul>
+<p><strong>(I) 单特征值不为 0 时</strong>：<br />
+$\lambda_1 = 4, \lambda_2 = \lambda_3 = 0$。属于 $\lambda = 0$ 的特征向量与 $\boldsymbol{\alpha}$ 正交：
+$$x_1 - x_2 + x_3 = 0 \implies \text{通解为 } \boldsymbol{x} = k_1 \begin{pmatrix} 1 \\ 1 \\ 0 \end{pmatrix} + k_2 \begin{pmatrix} -1 \\ 0 \\ 1 \end{pmatrix}. \quad \text{[6分]}$$
+单位特征向量 $\boldsymbol{\xi}_1 = \frac{1}{\sqrt{3}}(1, -1, 1)^T$。由谱分解定理：
+$$\boldsymbol{A} = 4 \boldsymbol{\xi}_1 \boldsymbol{\xi}_1^T = \frac{4}{3} \begin{pmatrix} 1 &amp; -1 &amp; 1 \\ -1 &amp; 1 &amp; -1 \\ 1 &amp; -1 &amp; 1 \end{pmatrix}. \quad \text{[8分]}$$</p>
+<p><strong>(II) 单特征值等于 0 时</strong>：<br />
+$\lambda_1 = 0, \lambda_2 = \lambda_3 = 2$。已知 $\boldsymbol{B}^2 = \boldsymbol{A} + 2\boldsymbol{E}$。<br />
+$\boldsymbol{B}^2$ 的特征值为 $0+2=2, 2+2=4, 2+2=4$。<br />
+因为 $\boldsymbol{B}$ 正定，其特征值取正平方根，为 $\sqrt{2}, 2, 2$。 $\text{[10分]}$<br />
+由正交相似对角化或谱分解：
+$$\boldsymbol{B} = \sqrt{2} \boldsymbol{\xi}_1 \boldsymbol{\xi}_1^T + 2(\boldsymbol{E} - \boldsymbol{\xi}_1 \boldsymbol{\xi}_1^T) = 2\boldsymbol{E} + (\sqrt{2}-2)\boldsymbol{\xi}_1 \boldsymbol{\xi}_1^T$$
+$$= 2\begin{pmatrix} 1 &amp; 0 &amp; 0 \\ 0 &amp; 1 &amp; 0 \\ 0 &amp; 0 &amp; 1 \end{pmatrix} + \frac{\sqrt{2}-2}{3} \begin{pmatrix} 1 &amp; -1 &amp; 1 \\ -1 &amp; 1 &amp; -1 \\ 1 &amp; -1 &amp; 1 \end{pmatrix} = \frac{1}{3} \begin{pmatrix} 4+\sqrt{2} &amp; 2-\sqrt{2} &amp; \sqrt{2}-2 \\ 2-\sqrt{2} &amp; 4+\sqrt{2} &amp; 2-\sqrt{2} \\ \sqrt{2}-2 &amp; 2-\sqrt{2} &amp; 4+\sqrt{2} \end{pmatrix}. \quad \text{[12分]}$$</p>
+<h5>4. 🔑 【核心避坑口诀】</h5>
+<blockquote>
+<p><strong>圈画问号防漏答，重根正交莫忘记；谱分解法算矩阵，秒杀求逆无差池！</strong></p>
+</blockquote>
+</div>
+  </details>
+</article>
+<article class="q-card tier-T3_MOCK" data-tier="T3_MOCK" id="q-CY25-M5-X04">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">【06】</span>
+      <span class="q-title">2025超越模拟五（选填） 第 10 题（`CY25-M5-X04`）</span>
+      <span class="q-badge">📘 模拟卷一刷错题</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="CY25-M5-X04"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><p>二次型 $f(x_1, x_2, x_3) = (x_1+x_2-x_3)(x_1+2x_2+3x_3)$ 的规范型为（　　）<br />
+(A) $y_1^2 + y_2^2$<br />
+(B) $y_1^2 - y_2^2$<br />
+(C) $y_1^2 - y_2^2 + y_3^2$<br />
+(D) $y_1^2 + y_2^2 + y_3^2$</p>
+</div>
+  <details class="fold-panel">
+    <summary>👉 闭卷做完后，点击展开：原错题集完整表述（含错误还原、错因诊断、标准解答与二/三刷原录）</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>原错题集原标题</strong>：📌 错题四：第 10 题（选择题 · 5分）· 线性因式相乘型二次型的规范型</p>
+</blockquote>
+<h5>2. 考生原卷痕迹与病灶诊断</h5>
+<ul>
+<li><strong>考生作答</strong>：选 <code>C</code>（得分：0 / 5 分）</li>
+<li><strong>草稿纸痕迹分析</strong>：
+考生展开式子并进行逐项配方：
+$$x_1^2 + 3x_1 x_2 + 2x_1 x_3 + 2x_2^2 + x_2 x_3 - 3x_3^2$$
+配 $x_1$ 形成 $(x_1 + \frac{3}{2}x_2 + x_3)^2$，然后计算剩余的 $x_2^2$ 系数：
+本应算 $2 - (\frac{3}{2})^2 = 2 - \frac{9}{4} = -\frac{1}{4}$，考生草稿纸笔误写成了 $+\frac{5}{4}x_2^2$！
+这一步符号算错后，考生把 $x_2$ 也配成了一个正平方，再加上末尾的负项，数出了两个正号、一个负号，错选了三项全满的 (C)！</li>
+</ul>
+<hr />
+<h5>3. 官方权威通法与 15 秒秒杀神技</h5>
+<h6>⚡ 秒杀巧法：两线性无关因式相乘模型（极速定秩与正负惯性指数）</h6>
+<p>注意到原二次型是两个一次线性多项式的乘积：
+$$f = L_1 \cdot L_2$$
+其中：
+$$L_1 = x_1 + x_2 - x_3, \quad L_2 = x_1 + 2x_2 + 3x_3$$
+这两个线性多项式的系数向量 $(1, 1, -1)$ 与 $(1, 2, 3)$ <strong>显然线性无关</strong>！<br />
+利用最基础的中学代数公式：
+$$u v = \frac{1}{4}(u + v)^2 - \frac{1}{4}(u - v)^2$$
+令：
+$$\begin{cases} z_1 = \frac{1}{2}(L_1 + L_2) = x_1 + \frac{3}{2}x_2 + x_3 \\ z_2 = \frac{1}{2}(L_1 - L_2) = -\frac{1}{2}x_2 - 2x_3 \end{cases}$$
+因为 $L_1, L_2$ 线性无关，所以变换矩阵可逆。直接代入即得：
+$$f = z_1^2 - z_2^2$$
+这里<strong>只有 2 个平方项</strong>（根本没有 $z_3$）！</p>
+<ul>
+<li>正惯性指数 $p = 1$</li>
+<li>负惯性指数 $q = 1$</li>
+<li>秩 $r = p + q = 2$</li>
+</ul>
+<p>根据实二次型规范型定义，唯一对应的规范型就是：
+$$y_1^2 - y_2^2$$
+连草稿都不用打，15 秒直出正选！<strong>正确答案为 (B)</strong>。</p>
+</div>
+  </details>
+</article>
+<article class="q-card tier-T3_MOCK" data-tier="T3_MOCK" id="q-CY24-M1-07">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">【07】</span>
+      <span class="q-title">2024超越模拟一（选填） Q10（`CY24-M1-07`）</span>
+      <span class="q-badge">📘 模拟卷一刷错题</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="CY24-M1-07"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><p>设二次型 $f(x_1, x_2, \cdots, x_n) = \displaystyle\sum_{i=1}^m (a_{i1}x_1 + a_{i2}x_2 + \cdots + a_{in}x_n)^2$ 的矩阵为 $\boldsymbol{B}$，记 $\boldsymbol{A} = (a_{ij})_{m\times n}$，则当 ( ) 时，二次型 $f = \boldsymbol{x}^T \boldsymbol{B} \boldsymbol{x}$ 为正定二次型.<br />
+(A) $r(f) = m$<br />
+(B) $r(f) = n$<br />
+(C) $r(f) = r(\boldsymbol{A})$<br />
+(D) $m = n$</p>
+</div>
+  <details class="fold-panel">
+    <summary>👉 闭卷做完后，点击展开：原错题集完整表述（含错误还原、错因诊断、标准解答与二/三刷原录）</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>原错题集原标题</strong>：📌 错题 07 · Q10（选择）：平方和二次型的正定充要条件</p>
+</blockquote>
+<h5>2. 卡点定位与错因标签</h5>
+<ul>
+<li><strong>卡点标签</strong>：<code>[被恒等废话 r(f)=r(A) 迷惑]</code> <code>[混淆方程个数 m 与变量个数 n]</code></li>
+<li><strong>核心病根</strong>：没有把 $f(\boldsymbol{x})$ 改写成 $\|\boldsymbol{Ax}\|^2$，误把永远成立的 $r(f) = r(\boldsymbol{A}^T\boldsymbol{A}) = r(\boldsymbol{A})$ 当成了正定条件。</li>
+</ul>
+<h5>3. 标准解答</h5>
+<ol>
+<li>记 $\boldsymbol{y} = \boldsymbol{A}_{m\times n}\boldsymbol{x}$，则 $f(\boldsymbol{x}) = \|\boldsymbol{Ax}\|^2 = \boldsymbol{x}^T(\boldsymbol{A}^T\boldsymbol{A})\boldsymbol{x} \ge 0$，即 $\boldsymbol{B} = \boldsymbol{A}^T\boldsymbol{A}$。</li>
+<li>正定充要条件：对一切 $\boldsymbol{x}\ne\boldsymbol{0}$ 恒有 $\|\boldsymbol{Ax}\|^2 &gt; 0 \iff \boldsymbol{Ax}=\boldsymbol{0}$ 只有零解 $\iff r(\boldsymbol{A}) = n$。</li>
+<li>又 $r(f) = r(\boldsymbol{B}) = r(\boldsymbol{A}^T\boldsymbol{A}) = r(\boldsymbol{A})$，故充要条件为 <strong>$r(f) = n$</strong>。</li>
+<li><strong>正确答案</strong>：<strong>(B)</strong>。</li>
+</ol>
+<blockquote>
+<p>🔑 <strong>避坑口诀</strong>：平方和负惯性指数 $q$ 天生为 $0$，正定只盯未知数个数 <strong>$n$</strong>：$r(f) = n$ 才是真条件，$r(f) = r(\boldsymbol{A})$ 是废话！</p>
+</blockquote>
+</div>
+  </details>
+</article><h2 class="tier-heading" id="sec-SUPP"><span>🌟 精选高质量补充模拟题（迁移检验）</span><span class="q-badge">5 题</span></h2>
+<article class="q-card tier-SUPP" data-tier="SUPP" id="q-T12-SUPP-01">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">补充 1</span>
+      <span class="q-title">精选模拟题 1（出处：李艳芳三套卷）</span>
+      <span class="q-badge">🌟 精选补充模拟题</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="T12-SUPP-01"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><p>设 $A$ 为 $3$ 阶实对称矩阵，满足对任意非零列向量 $x$，都有 $x^T A x &lt; 0$，$A^*$ 是 $A$ 的伴随矩阵，则（　）。</p>
+<p>(A) $A$ 的各阶顺序主子式之和小于 $0$<br />
+(B) $-A$ 的各阶顺序主子式之和小于 $0$<br />
+(C) 不存在矩阵 $P$，使得 $A = PP^T$<br />
+(D) 不存在可逆矩阵 $P$，使得 $A^* = PP^T$</p>
+</div>
+  <details class="fold-panel">
+    <summary>👉 闭卷试做后，点击展开：标准答案、完整解析与名师避坑提醒</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>完整考点标题</strong>：🌟 补充题 1：负定矩阵顺序主子式陷阱与伴随矩阵正定分解（出处：李艳芳三套卷）</p>
+</blockquote>
+<blockquote>
+<p><strong>入选理由</strong>：针对考生在“正定/负定矩阵判定”与“$A = PP^T$ 矩阵分解”上的盲区（如 2024 超越模拟一第 10 题、2025 超越模拟一第 22 题正定方根），本题一题扫清“负定顺序主子式奇负偶正”“$PP^T$ 必半正定”与“3 阶负定阵的伴随阵必正定”三大高频易错点。</p>
+</blockquote>
+<p><strong>【标准答案】</strong>：(C)</p>
+<p><strong>【详细解析】</strong>：
+由题意，对任意非零列向量 $x$ 均有 $x^T A x &lt; 0$，故 $A$ 是 <strong>$3$ 阶负定矩阵</strong>，从而 $-A$ 是 $3$ 阶正定矩阵，且 $A$ 的三个特征值满足 $\lambda_1 &lt; 0, \, \lambda_2 &lt; 0, \, \lambda_3 &lt; 0$。</p>
+<p>逐项剖析：</p>
+<ul>
+<li><strong>判断 (C)（直接用定义一秒证真）</strong>：
+若存在实矩阵 $P$ 使得 $A = PP^T$，则对任意非零向量 $x$ 均有：
+$$x^T A x = x^T P P^T x = (P^T x)^T (P^T x) = \|P^T x\|^2 \ge 0,$$
+这与题设 $x^T A x &lt; 0$ 矛盾！故不存在实矩阵 $P$ 使得 $A = PP^T$，<strong>(C) 正确</strong>。</li>
+<li><strong>排除 (B)</strong>：
+因为 $-A$ 为正定矩阵，其各阶顺序主子式全部大于 $0$，故各阶顺序主子式之和必然<strong>大于 $0$</strong>，(B) 错误。</li>
+<li><strong>排除 (A)</strong>：
+负定矩阵的顺序主子式符号规律是**“奇负偶正”**（$\Delta_1 &lt; 0, \, \Delta_2 &gt; 0, \, \Delta_3 &lt; 0$），因为 $\Delta_2 &gt; 0$，所以总和 $\Delta_1 + \Delta_2 + \Delta_3$ 未必小于 $0$！举对角阵反例：取 $A = \begin{pmatrix} -2 &amp; 0 &amp; 0 \\ 0 &amp; -3 &amp; 0 \\ 0 &amp; 0 &amp; -\frac{1}{3} \end{pmatrix}$，则 $\Delta_1 = -2, \, \Delta_2 = 6, \, \Delta_3 = -2$，三者之和为 $-2 + 6 - 2 = 2 &gt; 0$！故 (A) 错误。</li>
+<li><strong>排除 (D)</strong>：
+由 $A$ 为 $3$ 阶实对称矩阵且 $\lambda_1, \lambda_2, \lambda_3 &lt; 0$，可知 $A^*$ 也是实对称矩阵，且 $A^*$ 的特征值为：
+$$\mu_1 = \frac{|A|}{\lambda_1} = \lambda_2 \lambda_3 &gt; 0, \quad \mu_2 = \lambda_1 \lambda_3 &gt; 0, \quad \mu_3 = \lambda_1 \lambda_2 &gt; 0.$$
+因为 $A^*$ 实对称且全部特征值大于 $0$，故 <strong>$A^*$ 是正定矩阵</strong>！
+于是存在正交矩阵 $Q$ 使 $Q^T A^* Q = \operatorname{diag}(\mu_1, \mu_2, \mu_3)$，令 $\Lambda_1 = \operatorname{diag}(\sqrt{\mu_1}, \sqrt{\mu_2}, \sqrt{\mu_3})$，取可逆矩阵 $P = Q\Lambda_1$，即有：
+$$PP^T = Q \Lambda_1 \Lambda_1^T Q^T = Q \operatorname{diag}(\mu_1, \mu_2, \mu_3) Q^T = A^*.$$
+故存在可逆矩阵 $P$ 使得 $A^* = PP^T$，(D) 错误。</li>
+</ul>
+<p>综上，应选 <strong>(C)</strong>。</p>
+<p><strong>【名师避坑提醒】</strong>：</p>
+<ol>
+<li><strong>奇偶阶陷阱</strong>：$3$ 阶（奇数阶）负定阵的伴随阵 $A^*$ 特征值为两负相乘（全正），故 <strong>$A^*$ 正定</strong>；但若把本题改为 <strong>$4$ 阶（偶数阶）</strong> 负定阵，$A^*$ 的特征值是三个负特征值相乘（全负），此时 $A^*$ 反而<strong>负定</strong>！切不可把“负定阵的伴随阵正定”背成全阶通用结论！</li>
+<li>见到“$A$ 负定”，优先转化成“<strong>$-A$ 正定</strong>”来套用正定全部充要条件，能避开 90% 的符号翻车。</li>
+</ol>
+</div>
+  </details>
+</article>
+<article class="q-card tier-SUPP" data-tier="SUPP" id="q-T12-SUPP-02">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">补充 2</span>
+      <span class="q-title">精选模拟题 2（出处：2026 李林六套卷）</span>
+      <span class="q-badge">🌟 精选补充模拟题</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="T12-SUPP-02"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><p>设 $2$ 阶矩阵 $A = \begin{pmatrix} -1 &amp; 1 \\ 1 &amp; 1 \end{pmatrix}$，$2$ 维非零实列向量 $\alpha = (a, b)^T$，则二次型 $f(x_1, x_2, x_3) = X^T \begin{pmatrix} A + \alpha\alpha^T &amp; \alpha \\ \alpha^T &amp; 1 \end{pmatrix} X$ 的规范形为（　）。</p>
+<p>(A) $y_1^2 + y_2^2 + y_3^2$<br />
+(B) $-y_1^2 - y_2^2 - y_3^2$<br />
+(C) $y_1^2 + y_2^2 - y_3^2$<br />
+(D) $y_1^2 - y_2^2 - y_3^2$</p>
+</div>
+  <details class="fold-panel">
+    <summary>👉 闭卷试做后，点击展开：标准答案、完整解析与名师避坑提醒</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>完整考点标题</strong>：🌟 补充题 2：分块矩阵广义合同变换速求二次型规范形（出处：2026 李林六套卷）</p>
+</blockquote>
+<blockquote>
+<p><strong>入选理由</strong>：针对考生在二次型规范形与正负惯性指数判定上的易错点（如 2021 真题第 8 题、2025 超越模拟五第 10 题），本题展示“分块广义合同变换”降阶大招——完全不用展开 $a, b$，两步行列对称消元直出规范形！</p>
+</blockquote>
+<p><strong>【标准答案】</strong>：(C)</p>
+<p><strong>【详细解析】</strong>：
+<strong>法一（分块广义合同变换，两步秒杀！）</strong>：
+记二次型矩阵为 $M = \begin{pmatrix} A + \alpha\alpha^T &amp; \alpha \\ \alpha^T &amp; 1 \end{pmatrix}$。构造可逆分块下三角矩阵 $P = \begin{pmatrix} E_2 &amp; 0 \\ -\alpha^T &amp; 1 \end{pmatrix}$，对 $M$ 施以对称的广义合同变换 $P^T M P$（直观操作即“第 1 行块减去 $\alpha$ 乘第 2 行块，同时第 1 列块减去第 2 列块乘 $\alpha^T$”）：
+$$P^T M P = \begin{pmatrix} E_2 &amp; -\alpha \\ 0 &amp; 1 \end{pmatrix} \begin{pmatrix} A + \alpha\alpha^T &amp; \alpha \\ \alpha^T &amp; 1 \end{pmatrix} \begin{pmatrix} E_2 &amp; 0 \\ -\alpha^T &amp; 1 \end{pmatrix} = \begin{pmatrix} A &amp; 0 \\ \alpha^T &amp; 1 \end{pmatrix} \begin{pmatrix} E_2 &amp; 0 \\ -\alpha^T &amp; 1 \end{pmatrix} = \begin{pmatrix} A &amp; 0 \\ 0 &amp; 1 \end{pmatrix}.$$
+因此，$M$ 与分块对角矩阵 $\begin{pmatrix} A &amp; 0 \\ 0 &amp; 1 \end{pmatrix}$ <strong>合同</strong>，二者具有完全相同的正、负惯性指数！</p>
+<p>接下来求 $2$ 阶实对称矩阵 $A = \begin{pmatrix} -1 &amp; 1 \\ 1 &amp; 1 \end{pmatrix}$ 的特征值符号：
+$$|A| = \begin{vmatrix} -1 &amp; 1 \\ 1 &amp; 1 \end{vmatrix} = -1 - 1 = -2 &lt; 0.$$
+因为 $2$ 阶实对称矩阵两特征值之积 $\lambda_1 \lambda_2 = |A| = -2 &lt; 0$，故 $A$ 必有<strong>一正一负</strong>两个特征值（显式解得 $\lambda_{1,2} = \pm\sqrt{2}$）。</p>
+<p>再算上分块对角阵右下角的特征值 $1 &gt; 0$，矩阵 $\begin{pmatrix} A &amp; 0 \\ 0 &amp; 1 \end{pmatrix}$ 共有 <strong>$2$ 个正特征值、$1$ 个负特征值</strong>（正惯性指数 $p = 2$，负惯性指数 $q = 1$）。
+故二次型的规范形为 $y_1^2 + y_2^2 - y_3^2$，应选 <strong>(C)</strong>。</p>
+<p><strong>法二（配方法直写，同样清晰！）</strong>：
+记 $X = \begin{pmatrix} u \\ x_3 \end{pmatrix}$，其中 $u = \begin{pmatrix} x_1 \\ x_2 \end{pmatrix}$，将二次型直接按分块展开并配方：
+$$f = u^T (A + \alpha\alpha^T) u + 2(\alpha^T u) x_3 + x_3^2 = u^T A u + (\alpha^T u)^2 + 2(\alpha^T u) x_3 + x_3^2 = u^T A u + (ax_1 + bx_2 + x_3)^2.$$
+作可逆线性变换 $\begin{cases} z_1 = x_1, \\ z_2 = x_2, \\ z_3 = ax_1 + bx_2 + x_3 \end{cases}$（系数矩阵为下三角矩阵，行列式为 $1 \ne 0$），化为：
+$$f = -z_1^2 + 2z_1 z_2 + z_2^2 + z_3^2 = -(z_1 - z_2)^2 + 2z_2^2 + z_3^2,$$
+直接读出 $p = 2, \, q = 1$，规范形为 $y_1^2 + y_2^2 - y_3^2$！</p>
+<p><strong>【名师避坑提醒】</strong>：</p>
+<ol>
+<li><strong>选择题大杀器（特值法验证）</strong>：本题 $\alpha = (a, b)^T$ 为任意非零实向量，且答案与 $a, b$ 无关，考场实在想不到广义合同，直接取 $\alpha = (1, 0)^T$ 代入得 $M = \begin{pmatrix} 0 &amp; 1 &amp; 1 \\ 1 &amp; 1 &amp; 0 \\ 1 &amp; 0 &amp; 1 \end{pmatrix}$，配方法 15 秒同样稳出 (C)！</li>
+<li>广义合同变换必须满足**“行左乘 $P^T$、列右乘 $P$”完全对称**，绝不能只做行消元不做对应列消元！</li>
+</ol>
+</div>
+  </details>
+</article>
+<article class="q-card tier-SUPP" data-tier="SUPP" id="q-T12-SUPP-03">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">补充 3</span>
+      <span class="q-title">精选模拟题 3（出处：张宇八套卷）</span>
+      <span class="q-badge">🌟 精选补充模拟题</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="T12-SUPP-03"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><p>设 $A = \begin{pmatrix} -3 &amp; 0 &amp; 0 \\ 0 &amp; -1 &amp; 2 \\ 0 &amp; 2 &amp; 2 \end{pmatrix}$，$B = \begin{pmatrix} 0 &amp; 3 &amp; 0 \\ 3 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; k \end{pmatrix}$。若 $A$ 与 $B$ 合同但不相似，则常数 $k$ 的取值范围为 $\underline{\hspace{2cm}}$。</p>
+</div>
+  <details class="fold-panel">
+    <summary>👉 闭卷试做后，点击展开：标准答案、完整解析与名师避坑提醒</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>完整考点标题</strong>：🌟 补充题 3：合同但不相似的含参实对称矩阵判定（出处：张宇八套卷）</p>
+</blockquote>
+<blockquote>
+<p><strong>入选理由</strong>：<strong>精准修复考生在 2024 超越模拟三第 9 题主动补录的“假掌握/漏判相似”薄弱点</strong>！实对称矩阵“合同”只看特征值正负个数，“相似”必须看全部特征值完全一致，一字之差极易漏扣“剔除相似点 $k \ne -2$”。</p>
+</blockquote>
+<p><strong>【标准答案】</strong>：$k &lt; 0$ 且 $k \ne -2$（或写成 $(-\infty, -2) \cup (-2, 0)$）</p>
+<p><strong>【详细解析】</strong>：
+注意到 $A$ 与 $B$ 均为<strong>实对称矩阵</strong>，因此可直接运用两条最干净的充要判据：</p>
+<ul>
+<li>$A$ 与 $B$ 合同 $\iff$ $A$ 与 $B$ 的正特征值个数、负特征值个数分别相等；</li>
+<li>$A$ 与 $B$ 相似 $\iff$ $A$ 与 $B$ 的全部特征值完全相同。</li>
+</ul>
+<p><strong>第一步：求 $A$ 的特征值。</strong>
+$$|\lambda E - A| = \begin{vmatrix} \lambda + 3 &amp; 0 &amp; 0 \\ 0 &amp; \lambda + 1 &amp; -2 \\ 0 &amp; -2 &amp; \lambda - 2 \end{vmatrix} = (\lambda + 3)\big[(\lambda + 1)(\lambda - 2) - 4\big] = (\lambda + 3)(\lambda^2 - \lambda - 6) = (\lambda + 3)(\lambda + 2)(\lambda - 3).$$
+故 $A$ 的特征值为 $-3, \, -2, \, 3$（$1$ 正 $2$ 负）。</p>
+<p><strong>第二步：求 $B$ 的特征值。</strong>
+$$|\lambda E - B| = \begin{vmatrix} \lambda &amp; -3 &amp; 0 \\ -3 &amp; \lambda &amp; 0 \\ 0 &amp; 0 &amp; \lambda - k \end{vmatrix} = (\lambda^2 - 9)(\lambda - k) = (\lambda + 3)(\lambda - 3)(\lambda - k).$$
+故 $B$ 的特征值为 $-3, \, 3, \, k$。</p>
+<p><strong>第三步：联立“合同”与“不相似”条件定出 $k$。</strong></p>
+<ul>
+<li>要使 $A$ 与 $B$ <strong>合同</strong>：$B$ 也必须有 $1$ 个正特征值、$2$ 个负特征值。已有 $-3 &lt; 0$ 与 $3 &gt; 0$，故必有 <strong>$k &lt; 0$</strong>；</li>
+<li>要使 $A$ 与 $B$ <strong>不相似</strong>：$B$ 的特征值集合 $\{-3, 3, k\}$ 不能与 $A$ 的特征值集合 $\{-3, -2, 3\}$ 相同，故必须剔除 <strong>$k = -2$</strong>。</li>
+</ul>
+<p>综上，常数 $k$ 的取值范围为 $k &lt; 0$ 且 $k \ne -2$。</p>
+<p><strong>【名师避坑提醒】</strong>：</p>
+<ol>
+<li><strong>前提核查</strong>：两条“看特征值判合同/相似”的捷径<strong>只对实对称矩阵成立</strong>！若是两个一般非对称矩阵，特征值相同也未必相似（还得看重特征值是否可对角化），也谈不上二次型合同惯性定理！</li>
+<li><strong>警惕漏挖洞</strong>：题目问“合同但<strong>不相似</strong>”时，先由合同求出大区间 $k &lt; 0$，<strong>一定要回头挖掉令特征值完全重合的那个点 $k = -2$</strong>，这是填空题最高频的失分陷阱。</li>
+</ol>
+</div>
+  </details>
+</article>
+<article class="q-card tier-SUPP" data-tier="SUPP" id="q-T12-SUPP-04">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">补充 4</span>
+      <span class="q-title">精选模拟题 4（出处：张宇八套卷）</span>
+      <span class="q-badge">🌟 精选补充模拟题</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="T12-SUPP-04"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><p>设二次型 $f(x_1, x_2)$ 与 $g(x_1, x_2)$ 的矩阵分别为 $A = \begin{pmatrix} 1 &amp; -2 \\ -2 &amp; 4 \end{pmatrix}$，$B = \begin{pmatrix} 1 &amp; -1 \\ -1 &amp; 2 \end{pmatrix}$。</p>
+<p>(1) 是否存在可逆矩阵 $D$，使得 $B = D^T D$？若存在，求出矩阵 $D$，若不存在，说明理由。<br />
+(2) 求 $\max\limits_{x \ne 0} \dfrac{f(x)}{g(x)}$，其中 $x = \begin{pmatrix} x_1 \\ x_2 \end{pmatrix}$。</p>
+</div>
+  <details class="fold-panel">
+    <summary>👉 闭卷试做后，点击展开：标准答案、完整解析与名师避坑提醒</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>完整考点标题</strong>：🌟 补充题 4：正定分解 $B = D^T D$ 与两个二次型比值的最大值（出处：张宇八套卷）</p>
+</blockquote>
+<blockquote>
+<p><strong>入选理由</strong>：针对考生在 2025 超越模拟一第 22 题中暴露的“正定矩阵分解”薄弱点，并补齐数二高频压轴题型——<strong>广义瑞利商 $\max_{x \ne 0} \frac{x^T A x}{x^T B x}$</strong> 的完整解题规范（先配出 $B = D^T D$ 化分母为单位球，再用正交变换求分子最大特征值 + 给出取等点 $x_0$）！</p>
+</blockquote>
+<p><strong>【标准答案】</strong>：<br />
+(1) 存在，可取 $D = \begin{pmatrix} 1 &amp; -1 \\ 0 &amp; 1 \end{pmatrix}$（答案不唯一）；<br />
+(2) $\max\limits_{x \ne 0} \dfrac{f(x)}{g(x)} = 2$。</p>
+<p><strong>【详细解析】</strong>：
+<strong>(1) 判定正定性并用配方法速求 $D$：</strong>
+因为 $B^T = B$，且各阶顺序主子式满足：
+$$\Delta_1 = 1 &gt; 0, \qquad \Delta_2 = \begin{vmatrix} 1 &amp; -1 \\ -1 &amp; 2 \end{vmatrix} = 2 - 1 = 1 &gt; 0,$$
+故 $B$ 为<strong>正定矩阵</strong>，因此存在可逆矩阵 $D$，使得 $B = D^T D$。</p>
+<p>用配方法将 $g(x_1, x_2) = x^T B x$ 化为规范形（直接读出 $y = Dx$，无需额外求逆！）：
+$$g(x_1, x_2) = x_1^2 - 2x_1 x_2 + 2x_2^2 = (x_1 - x_2)^2 + x_2^2.$$
+令 $\begin{cases} y_1 = x_1 - x_2, \\ y_2 = x_2, \end{cases}$ 即 $y = \begin{pmatrix} 1 &amp; -1 \\ 0 &amp; 1 \end{pmatrix} x = Dx$。于是：
+$$x^T B x = y_1^2 + y_2^2 = y^T y = (Dx)^T (Dx) = x^T (D^T D) x.$$
+因 $B$ 与 $D^T D$ 均为对称矩阵，且 $|D| = 1 \ne 0$，故所求可逆矩阵可取为：
+$$D = \begin{pmatrix} 1 &amp; -1 \\ 0 &amp; 1 \end{pmatrix}.$$</p>
+<p><strong>(2) 换元 $z = Dx$ 化分母为 $z^T z$，转化为标准瑞利商求最大值：</strong>
+由 (1) 知 $B = D^T D$，且 $D^{-1} = \begin{pmatrix} 1 &amp; 1 \\ 0 &amp; 1 \end{pmatrix}$。作可逆变量替换 $z = Dx$（即 $x = D^{-1} z$，显然 $x \ne 0 \iff z \ne 0$），代入比值式：
+$$\frac{f(x)}{g(x)} = \frac{x^T A x}{x^T B x} = \frac{x^T A x}{(Dx)^T (Dx)} = \frac{(D^{-1} z)^T A (D^{-1} z)}{z^T z} = \frac{z^T \big[(D^{-1})^T A D^{-1}\big] z}{z^T z}.$$
+记新实对称矩阵 $M = (D^{-1})^T A D^{-1}$，直接计算：
+$$M = \begin{pmatrix} 1 &amp; 0 \\ 1 &amp; 1 \end{pmatrix} \begin{pmatrix} 1 &amp; -2 \\ -2 &amp; 4 \end{pmatrix} \begin{pmatrix} 1 &amp; 1 \\ 0 &amp; 1 \end{pmatrix} = \begin{pmatrix} 1 &amp; -2 \\ -1 &amp; 2 \end{pmatrix} \begin{pmatrix} 1 &amp; 1 \\ 0 &amp; 1 \end{pmatrix} = \begin{pmatrix} 1 &amp; -1 \\ -1 &amp; 1 \end{pmatrix}.$$
+求 $M$ 的特征值与特征向量：
+$$|\lambda E - M| = \begin{vmatrix} \lambda - 1 &amp; 1 \\ 1 &amp; \lambda - 1 \end{vmatrix} = (\lambda - 1)^2 - 1 = \lambda(\lambda - 2) = 0,$$
+得特征值 $\lambda_1 = 2, \, \lambda_2 = 0$，对应的单位正交特征向量为：
+$$\xi_1 = \frac{1}{\sqrt{2}} \begin{pmatrix} -1 \\ 1 \end{pmatrix}, \qquad \xi_2 = \frac{1}{\sqrt{2}} \begin{pmatrix} 1 \\ 1 \end{pmatrix}.$$
+令正交矩阵 $Q = (\xi_1, \xi_2)$，作正交变换 $z = Q r$（其中 $r = (r_1, r_2)^T \ne 0$），则 $z^T z = r^T r = r_1^2 + r_2^2$，且：
+$$\frac{z^T M z}{z^T z} = \frac{2r_1^2 + 0 \cdot r_2^2}{r_1^2 + r_2^2} \le \frac{2(r_1^2 + r_2^2)}{r_1^2 + r_2^2} = 2.$$
+<strong>验证等号可取到（严判口径区必写采分点！）</strong>：
+当 $r = (1, 0)^T$ 时，$z_0 = Q \begin{pmatrix} 1 \\ 0 \end{pmatrix} = \frac{1}{\sqrt{2}} \begin{pmatrix} -1 \\ 1 \end{pmatrix}$，对应 $x_0 = D^{-1} z_0 = \begin{pmatrix} 1 &amp; 1 \\ 0 &amp; 1 \end{pmatrix} \frac{1}{\sqrt{2}} \begin{pmatrix} -1 \\ 1 \end{pmatrix} = \begin{pmatrix} 0 \\ \frac{1}{\sqrt{2}} \end{pmatrix} \ne 0$，此时 $\dfrac{f(x_0)}{g(x_0)} = \dfrac{4 \cdot \frac{1}{2}}{2 \cdot \frac{1}{2}} = 2$。</p>
+<p>因此，$\max\limits_{x \ne 0} \dfrac{f(x)}{g(x)} = 2$。</p>
+<p><strong>【名师避坑提醒】</strong>：</p>
+<ol>
+<li><strong>配方法求 $B = D^T D$ 的方向切勿写反</strong>：记住 $x^T B x = (Dx)^T (Dx) = y^T y$，所以<strong>直接把配出的平方项写成 $y = Dx$，系数矩阵本身就是 $D$</strong>，千万别搞成 $C = D^{-1}$！如果要求的是 $B = C^2$（对称正定方根，如 2025 超越模拟一第 22 题），才必须用正交相似 $Q \Lambda^{1/2} Q^T$；若只求 $B = D^T D$（不要求 $D$ 对称），配方法只需 10 秒！</li>
+<li><strong>求最值大题严判底线</strong>：只证出“$\le 2$”仅说明 $2$ 是上界，<strong>必须显式给出一个非零取等点 $x_0$（如 $x_0 = (0, 1)^T$）并代入验算等于 $2$</strong>，才能证明 $2$ 是真正的最大值！</li>
+</ol>
+</div>
+  </details>
+</article>
+<article class="q-card tier-SUPP" data-tier="SUPP" id="q-T12-SUPP-05">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">补充 5</span>
+      <span class="q-title">精选模拟题 5（出处：李林六套卷）</span>
+      <span class="q-badge">🌟 精选补充模拟题</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="T12-SUPP-05"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><p>设矩阵 $A = \begin{pmatrix} 1 &amp; a &amp; a \\ a &amp; 1 &amp; a \\ a &amp; a &amp; 1 \end{pmatrix}$ 与 $B = \begin{pmatrix} 1 &amp; 1 &amp; 0 \\ 1 &amp; 1 &amp; 0 \\ 0 &amp; 0 &amp; 3 \end{pmatrix}$ 合同。</p>
+<p>(I) 求 $a$ 的值；<br />
+(II) 求一个可逆矩阵 $C$，使得 $C^T A C = B$；<br />
+(III) 在第 (II) 问的基础上，若 $X = (x_1, x_2, x_3)^T$ 满足 $\operatorname{tr}\!\left[A(CX)\cdot(CX)^T\right] = 0$，求 $X$。</p>
+</div>
+  <details class="fold-panel">
+    <summary>👉 闭卷试做后，点击展开：标准答案、完整解析与名师避坑提醒</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>完整考点标题</strong>：🌟 补充题 5：二次型合同求参、配方法桥接互化与迹化二次型为零（出处：李林六套卷）</p>
+</blockquote>
+<blockquote>
+<p><strong>入选理由</strong>：压轴级 12 分全能大题！精准覆盖考生在 2018 真题第 22 题（配方法与二次型方程解）及 2013 真题第 23 题暴露的薄弱点，把“合同求参 + 规范形搭桥求合同变换阵 $C$ + 矩阵迹 $\operatorname{tr}[A(CX)(CX)^T] = 0$ 化二次型求零解”三大高频压轴招式一次打通！</p>
+</blockquote>
+<p><strong>【标准答案】</strong>：<br />
+(I) $a = -\dfrac{1}{2}$；<br />
+(II) 可取 $C = \begin{pmatrix} 1 &amp; 2 &amp; 1 \\ 0 &amp; 1 &amp; 2 \\ 0 &amp; 1 &amp; 0 \end{pmatrix}$（答案不唯一）；<br />
+(III) $X = k\begin{pmatrix} -1 \\ 1 \\ 0 \end{pmatrix} \ (k \text{ 为任意常数})$。</p>
+<p><strong>【详细解析】</strong>：
+<strong>(I) 利用合同矩阵等秩求参数 $a$：</strong>
+观察 $B = \begin{pmatrix} 1 &amp; 1 &amp; 0 \\ 1 &amp; 1 &amp; 0 \\ 0 &amp; 0 &amp; 3 \end{pmatrix}$，第 $1, 2$ 行相同且第 $3$ 行非零，故 $r(B) = 2$（且特征值为 $2, 3, 0$，正惯性指数 $p_B = 2, \, q_B = 0$）。
+由 $A$ 与 $B$ 合同，必有 $r(A) = r(B) = 2$，从而 $|A| = 0$。
+计算行和相等型行列式 $|A|$（将后两列加到第 $1$ 列，提取 $1 + 2a$）：
+$$|A| = \begin{vmatrix} 1 &amp; a &amp; a \\ a &amp; 1 &amp; a \\ a &amp; a &amp; 1 \end{vmatrix} = (1 + 2a)(1 - a)^2 = 0,$$
+解得 $a = 1$ 或 $a = -\dfrac{1}{2}$。</p>
+<ul>
+<li>当 $a = 1$ 时，$A$ 全为 $1$，$r(A) = 1 \ne 2$，舍去；</li>
+<li>当 $a = -\dfrac{1}{2}$ 时，$r(A) = 2$，且 $A$ 的特征值为 $0, \dfrac{3}{2}, \dfrac{3}{2}$（正惯性指数 $p_A = 2, \, q_A = 0$，与 $B$ 完全一致，确合同！）。</li>
+</ul>
+<p>故 $a = -\dfrac{1}{2}$。</p>
+<p><strong>(II) 以共同规范形 $z_1^2 + z_2^2$ 为桥梁，配方法速求 $C$：</strong></p>
+<ol>
+<li>
+<p><strong>将 $f = X^T A X$ 化为规范形</strong>：当 $a = -\dfrac{1}{2}$ 时，
+$$f(x_1, x_2, x_3) = x_1^2 + x_2^2 + x_3^2 - x_1 x_2 - x_1 x_3 - x_2 x_3$$
+$$= \left(x_1 - \frac{1}{2}x_2 - \frac{1}{2}x_3\right)^2 - \frac{1}{4}(x_2 + x_3)^2 + x_2^2 + x_3^2 - x_2 x_3$$
+$$= \left(x_1 - \frac{1}{2}x_2 - \frac{1}{2}x_3\right)^2 + \frac{3}{4}(x_2 - x_3)^2.$$
+令 $\begin{cases} z_1 = x_1 - \dfrac{1}{2}x_2 - \dfrac{1}{2}x_3, \\ z_2 = \dfrac{\sqrt{3}}{2}x_2 - \dfrac{\sqrt{3}}{2}x_3, \\ z_3 = x_3, \end{cases}$ 即 $Z = U X$，其中上三角可逆矩阵 $U = \begin{pmatrix} 1 &amp; -\frac{1}{2} &amp; -\frac{1}{2} \\ 0 &amp; \frac{\sqrt{3}}{2} &amp; -\frac{\sqrt{3}}{2} \\ 0 &amp; 0 &amp; 1 \end{pmatrix}$，此时 $f = z_1^2 + z_2^2$。</p>
+</li>
+<li>
+<p><strong>将 $g = Y^T B Y$ 化为同一个规范形</strong>：
+$$g(y_1, y_2, y_3) = y_1^2 + y_2^2 + 3y_3^2 + 2y_1 y_2 = (y_1 + y_2)^2 + (\sqrt{3}y_3)^2.$$
+令 $\begin{cases} z_1 = y_1 + y_2, \\ z_2 = \sqrt{3}y_3, \\ z_3 = y_2, \end{cases}$ 即 $Z = V Y$，其中可逆矩阵 $V = \begin{pmatrix} 1 &amp; 1 &amp; 0 \\ 0 &amp; 0 &amp; \sqrt{3} \\ 0 &amp; 1 &amp; 0 \end{pmatrix}$（注意：必须补全 $z_3$ 且保证 $|V| = -\sqrt{3} \ne 0$！），此时 $g = z_1^2 + z_2^2$。</p>
+</li>
+<li>
+<p><strong>搭桥合并 $U X = Z = V Y \implies X = U^{-1} V Y$</strong>：
+先求上三角矩阵 $U$ 的逆（由 $x_3 = z_3$，$x_2 = \dfrac{2}{\sqrt{3}}z_2 + z_3$，$x_1 = z_1 + \dfrac{1}{\sqrt{3}}z_2 + z_3$ 直接倒推，比伴随法快三倍！）：
+$$U^{-1} = \begin{pmatrix} 1 &amp; \frac{1}{\sqrt{3}} &amp; 1 \\ 0 &amp; \frac{2}{\sqrt{3}} &amp; 1 \\ 0 &amp; 0 &amp; 1 \end{pmatrix}.$$
+于是：
+$$C = U^{-1} V = \begin{pmatrix} 1 &amp; \frac{1}{\sqrt{3}} &amp; 1 \\ 0 &amp; \frac{2}{\sqrt{3}} &amp; 1 \\ 0 &amp; 0 &amp; 1 \end{pmatrix} \begin{pmatrix} 1 &amp; 1 &amp; 0 \\ 0 &amp; 0 &amp; \sqrt{3} \\ 0 &amp; 1 &amp; 0 \end{pmatrix} = \begin{pmatrix} 1 &amp; 2 &amp; 1 \\ 0 &amp; 1 &amp; 2 \\ 0 &amp; 1 &amp; 0 \end{pmatrix}.$$
+检验可逆性：$|C| = 1 \cdot (0 - 2) = -2 \ne 0$，且 $X = CY$ 将 $X^T A X$ 化为 $Y^T B Y$，即 $C^T A C = B$！</p>
+</li>
+</ol>
+<p><strong>(III) 迹的循环性质转化为二次型方程求解：</strong>
+利用核心恒等式 <strong>$\operatorname{tr}(uv^T) = v^T u$</strong>（或迹的循环性 $\operatorname{tr}(MN) = \operatorname{tr}(NM)$），将矩阵迹瞬间还原为标量二次型：
+$$\operatorname{tr}\!\left[A(CX)(CX)^T\right] = \operatorname{tr}\!\left[(CX)^T A (CX)\right] = X^T (C^T A C) X = X^T B X.$$
+由已知条件得：
+$$X^T B X = x_1^2 + x_2^2 + 3x_3^2 + 2x_1 x_2 = (x_1 + x_2)^2 + 3x_3^2 = 0.$$
+因为平方和非负，和为零当且仅当每个平方项同时为零：
+$$\begin{cases} x_1 + x_2 = 0, \\ x_3 = 0, \end{cases}$$
+解得：
+$$X = k \begin{pmatrix} -1 \\ 1 \\ 0 \end{pmatrix} \quad (k \text{ 为任意常数}).$$</p>
+<p><strong>【名师避坑提醒】</strong>：</p>
+<ol>
+<li><strong>配方法搭桥防错核心</strong>：
+<ul>
+<li>把 $X^T A X$ 与 $Y^T B Y$ 化到<strong>完全相同的规范形</strong>（顺序也要对齐：$z_1^2 + z_2^2$），写成 $Z = UX$ 与 $Z = VY$ 后，千万别把 $C = U^{-1}V$ 误算成 $V^{-1}U$！（核验口诀：<strong>谁代入 $A$ 谁放前面</strong>——我们要算 $C^T A C = B$，故要写出 $X = CY$，从而 $UX = VY \implies X = U^{-1} V Y$！）</li>
+<li>遇到秩为 $2$ 的退化二次型，$z_3$ 一定要补写一个与前两行线性无关的方程，确保 $|U| \ne 0, \, |V| \ne 0$！</li>
+</ul>
+</li>
+<li><strong>第 (III) 问高频变形</strong>：记住 $\operatorname{tr}(\alpha \beta^T) = \beta^T \alpha$ 以及 $\operatorname{tr}(A u u^T) = u^T A u$，这是考研近年极爱出的“给二次型披上矩阵迹马甲”的考法！</li>
+</ol>
+</div>
+  </details>
+</article>
+  </main>
+</div>
+<script>
+const STORAGE_KEY = "kaoyan_math2_review_done_v1";
+function loadDone() {
+  try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); } catch { return {}; }
+}
+function saveDone(map) {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(map)); } catch {}
+}
+function updateProgress() {
+  const cards = document.querySelectorAll(".q-card");
+  let done = 0;
+  cards.forEach(c => { if (c.classList.contains("done")) done++; });
+  const el = document.getElementById("progress-pill");
+  if (el) el.textContent = `已打卡 ${done} / ${cards.length}`;
+}
+function initCheckboxes() {
+  const map = loadDone();
+  document.querySelectorAll(".q-check").forEach(cb => {
+    const id = cb.dataset.uid;
+    if (map[id]) {
+      cb.checked = true;
+      cb.closest(".q-card").classList.add("done");
+    }
+    cb.addEventListener("change", () => {
+      const m = loadDone();
+      if (cb.checked) {
+        m[id] = true;
+        cb.closest(".q-card").classList.add("done");
+      } else {
+        delete m[id];
+        cb.closest(".q-card").classList.remove("done");
+      }
+      saveDone(m);
+      updateProgress();
+      applyFilter(currentFilter);
+    });
+  });
+  updateProgress();
+}
+function foldAll(open) {
+  document.querySelectorAll("details.fold-panel").forEach(d => { d.open = open; });
+}
+let currentFilter = "ALL";
+function applyFilter(mode) {
+  currentFilter = mode;
+  document.querySelectorAll(".filter-btn").forEach(b => {
+    b.classList.toggle("active", b.dataset.filter === mode);
+  });
+  document.querySelectorAll(".q-card").forEach(card => {
+    const tier = card.dataset.tier;
+    const isDone = card.classList.contains("done");
+    let show = true;
+    if (mode === "UNDONE") show = !isDone;
+    else if (mode !== "ALL") show = (tier === mode);
+    card.classList.toggle("hidden", !show);
+  });
+}
+function toggleTheme() {
+  const cur = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+  document.documentElement.setAttribute("data-theme", cur);
+  try { localStorage.setItem("kaoyan_math2_theme", cur); } catch {}
+}
+document.addEventListener("DOMContentLoaded", () => {
+  try {
+    const saved = localStorage.getItem("kaoyan_math2_theme");
+    if (saved === "dark") document.documentElement.setAttribute("data-theme", "dark");
+  } catch {}
+  initCheckboxes();
+  if (typeof renderMathInElement === "function") {
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left: "$$", right: "$$", display: true},
+        {left: "$", right: "$", display: false},
+        {left: "\\(", right: "\\)", display: false},
+        {left: "\\[", right: "\\]", display: true}
+      ],
+      throwOnError: false,
+      strict: false
+    });
+  }
+});
+</script>
+</body>
+</html>

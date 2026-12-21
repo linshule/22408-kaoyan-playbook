@@ -1,0 +1,3133 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>高数专题一：函数、极限与连续 · 折叠互动刷题版</title>
+<link rel="stylesheet" href="../_assets/katex/katex.min.css">
+<style>
+:root {
+  --bg: #f6f8fb;
+  --surface: #ffffff;
+  --surface-2: #f1f5f9;
+  --text: #1e293b;
+  --muted: #64748b;
+  --border: #e2e8f0;
+  --primary: #2563eb;
+  --primary-soft: #eff6ff;
+  --danger: #dc2626;
+  --danger-soft: #fef2f2;
+  --success: #16a34a;
+  --success-soft: #f0fdf4;
+  --warn: #d97706;
+  --warn-soft: #fffbeb;
+  --purple: #7c3aed;
+  --purple-soft: #f5f3ff;
+  --shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+  --radius: 12px;
+}
+[data-theme="dark"] {
+  --bg: #0f172a;
+  --surface: #1e293b;
+  --surface-2: #273449;
+  --text: #e2e8f0;
+  --muted: #94a3b8;
+  --border: #334155;
+  --primary: #60a5fa;
+  --primary-soft: #1e3a5f;
+  --danger: #f87171;
+  --danger-soft: #3b1d24;
+  --success: #4ade80;
+  --success-soft: #153425;
+  --warn: #fbbf24;
+  --warn-soft: #3b2e14;
+  --purple: #c084fc;
+  --purple-soft: #2e1d44;
+  --shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.75;
+  font-size: 15.5px;
+}
+a { color: var(--primary); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* Layout */
+.layout { display: flex; min-height: 100vh; }
+.sidebar {
+  width: 260px;
+  flex-shrink: 0;
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  padding: 20px 16px;
+}
+.sidebar h2 { font-size: 15px; margin: 0 0 12px; color: var(--text); }
+.nav-link {
+  display: block;
+  padding: 7px 10px;
+  border-radius: 8px;
+  color: var(--text);
+  font-size: 13.5px;
+  margin-bottom: 4px;
+  transition: background 0.15s;
+}
+.nav-link:hover { background: var(--surface-2); text-decoration: none; }
+.nav-link.home { background: var(--primary-soft); color: var(--primary); font-weight: 600; margin-bottom: 12px; }
+.nav-sep { height: 1px; background: var(--border); margin: 12px 0; }
+.nav-meta { font-size: 12.5px; color: var(--muted); padding: 0 6px; }
+
+.main { flex: 1; min-width: 0; padding: 0 28px 64px; max-width: 1080px; margin: 0 auto; }
+
+/* Sticky Toolbar */
+.toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+  padding: 10px 16px;
+  margin: 0 -28px 22px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+}
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.btn {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  padding: 5px 11px;
+  border-radius: 8px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.15s;
+  font-weight: 500;
+}
+.btn:hover { border-color: var(--primary); color: var(--primary); }
+.btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+.btn.primary { background: var(--primary-soft); color: var(--primary); border-color: transparent; }
+.progress-pill {
+  font-size: 13px;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--success-soft);
+  color: var(--success);
+}
+
+/* Header & Guide Card */
+.hero {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px 26px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow);
+}
+.hero h1 { margin: 0 0 10px; font-size: 24px; line-height: 1.35; }
+.hero-meta { display: flex; flex-wrap: wrap; gap: 10px; font-size: 13.5px; color: var(--muted); }
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: var(--surface-2);
+  padding: 4px 10px;
+  border-radius: 999px;
+  color: var(--text);
+}
+
+.guide-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--primary);
+  border-radius: var(--radius);
+  padding: 18px 22px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow);
+}
+.guide-card h2 { margin-top: 0; font-size: 18px; }
+.syllabus-warn {
+  background: var(--warn-soft);
+  border-left: 3px solid var(--warn);
+  padding: 10px 14px;
+  border-radius: 6px;
+  margin: 12px 0;
+  font-size: 14px;
+}
+
+/* Tier Heading */
+.tier-heading {
+  margin: 30px 0 14px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--border);
+  font-size: 19px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Question Card */
+.q-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px 22px;
+  margin-bottom: 18px;
+  box-shadow: var(--shadow);
+  transition: border-color 0.2s, opacity 0.2s;
+}
+.q-card.done { border-left: 4px solid var(--success); }
+.q-card.tier-T1_SAN { border-top: 3px solid var(--danger); }
+.q-card.tier-SUPP { border-top: 3px solid var(--purple); }
+.q-card.hidden { display: none; }
+
+.q-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px dashed var(--border);
+}
+.q-title-wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.q-num {
+  font-weight: 700;
+  font-size: 14px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  padding: 2px 9px;
+  border-radius: 6px;
+}
+.q-card.tier-T1_SAN .q-num { background: var(--danger-soft); color: var(--danger); }
+.q-card.tier-SUPP .q-num { background: var(--purple-soft); color: var(--purple); }
+.q-title { font-weight: 700; font-size: 15.5px; }
+.q-badge {
+  font-size: 12px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--muted);
+}
+.check-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  cursor: pointer;
+  user-select: none;
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: var(--surface-2);
+}
+.check-label input { width: 16px; height: 16px; cursor: pointer; accent-color: var(--success); }
+
+.q-statement {
+  font-size: 15.5px;
+  padding: 4px 2px 10px;
+  overflow-x: auto;
+}
+.q-statement > p:first-child { margin-top: 0; }
+.q-statement > p:last-child { margin-bottom: 0; }
+
+/* Real Collapsible Details Panel */
+details.fold-panel {
+  margin-top: 10px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface-2);
+  overflow: hidden;
+}
+details.fold-panel[open] {
+  background: var(--surface);
+  border-color: color-mix(in srgb, var(--primary) 40%, var(--border));
+}
+details.fold-panel > summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 11px 16px;
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  user-select: none;
+  background: var(--surface-2);
+}
+details.fold-panel > summary::-webkit-details-marker { display: none; }
+details.fold-panel > summary::before {
+  content: "▶";
+  font-size: 11px;
+  transition: transform 0.18s ease;
+  display: inline-block;
+}
+details.fold-panel[open] > summary::before { transform: rotate(90deg); }
+details.fold-panel > summary:hover { filter: brightness(0.97); }
+.fold-body {
+  padding: 16px 20px;
+  border-top: 1px solid var(--border);
+  overflow-x: auto;
+}
+.fold-body h4, .fold-body h5, .fold-body h6 { margin: 16px 0 8px; color: var(--text); }
+.fold-body blockquote {
+  margin: 10px 0;
+  padding: 8px 14px;
+  border-left: 3px solid var(--primary);
+  background: var(--surface-2);
+  border-radius: 0 6px 6px 0;
+}
+.fold-body table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 12px 0;
+  font-size: 13.5px;
+}
+.fold-body th, .fold-body td {
+  border: 1px solid var(--border);
+  padding: 7px 10px;
+  text-align: left;
+}
+.fold-body th { background: var(--surface-2); }
+.fold-body pre {
+  background: #0f172a;
+  color: #e2e8f0;
+  padding: 12px 14px;
+  border-radius: 8px;
+  overflow-x: auto;
+  font-size: 13px;
+}
+.fold-body code {
+  background: var(--surface-2);
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-size: 0.92em;
+}
+.fold-body pre code { background: transparent; padding: 0; }
+.katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
+
+/* Overview grid */
+.topic-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  gap: 16px;
+  margin-top: 18px;
+}
+.topic-tile {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+}
+.topic-tile h3 { margin: 0 0 6px; font-size: 16.5px; }
+.tile-pages { font-size: 13px; color: var(--muted); }
+.tile-stats { font-size: 13px; display: flex; flex-wrap: wrap; gap: 6px; }
+.tile-bar { height: 7px; background: var(--surface-2); border-radius: 999px; overflow: hidden; }
+.tile-bar > div { height: 100%; background: var(--success); width: 0%; transition: width 0.25s; }
+.tile-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.tile-actions a {
+  font-size: 12.5px;
+  padding: 5px 10px;
+  border-radius: 7px;
+  font-weight: 600;
+  border: 1px solid var(--border);
+}
+.tile-actions a.primary-btn {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+}
+
+@media (max-width: 900px) {
+  .sidebar { display: none; }
+  .main { padding: 0 14px 48px; }
+  .toolbar { margin: 0 -14px 16px; }
+}
+</style>
+<script defer src="../_assets/katex/katex.min.js"></script>
+<script defer src="../_assets/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar">
+    <h2>📚 T01 专题导航</h2>
+    <a class="nav-link home" href="../00_考研数学二_错题专题大复盘_互动主页.html">🏠 返回 12 专题互动主页</a><a class="nav-link" href="#sec-guide">📖 强化讲义页码与病灶</a><a class="nav-link" href="#sec-T1_SAN">🔴 第一梯队 (2)</a><a class="nav-link" href="#sec-T2_REAL">📗 第二梯队 (5)</a><a class="nav-link" href="#sec-T3_MOCK">📘 第三梯队 (11)</a><a class="nav-link" href="#sec-T4_EXTRA">💡 第四梯队 (3)</a><a class="nav-link" href="#sec-SUPP">🌟 精选补充模拟题 (5)</a><div class="nav-sep"></div><div class="nav-meta">快速切换其他专题</div><a class="nav-link" href="../01_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E4%B8%80_%E5%87%BD%E6%95%B0%E6%9E%81%E9%99%90%E4%B8%8E%E8%BF%9E%E7%BB%AD/03_01_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E4%B8%80_%E5%87%BD%E6%95%B0%E6%9E%81%E9%99%90%E4%B8%8E%E8%BF%9E%E7%BB%AD_%E6%8A%98%E5%8F%A0%E4%BA%92%E5%8A%A8%E5%88%B7%E9%A2%98%E7%89%88.html">👉 T01 函数、极限与连续</a><a class="nav-link" href="../02_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E4%BA%8C_%E4%B8%80%E5%85%83%E5%BE%AE%E5%88%86%E6%A6%82%E5%BF%B5%E8%AE%A1%E7%AE%97%E4%B8%8E%E5%87%A0%E4%BD%95%E6%80%A7%E6%80%81/03_02_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E4%BA%8C_%E4%B8%80%E5%85%83%E5%BE%AE%E5%88%86%E6%A6%82%E5%BF%B5%E8%AE%A1%E7%AE%97%E4%B8%8E%E5%87%A0%E4%BD%95%E6%80%A7%E6%80%81_%E6%8A%98%E5%8F%A0%E4%BA%92%E5%8A%A8%E5%88%B7%E9%A2%98%E7%89%88.html">T02 一元微分概念、计算与几何性态</a><a class="nav-link" href="../03_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E4%B8%89_%E4%B8%AD%E5%80%BC%E5%AE%9A%E7%90%86%E4%B8%8D%E7%AD%89%E5%BC%8F%E4%B8%8E%E5%AF%BC%E6%95%B0%E8%AF%81%E6%98%8E/03_03_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E4%B8%89_%E4%B8%AD%E5%80%BC%E5%AE%9A%E7%90%86%E4%B8%8D%E7%AD%89%E5%BC%8F%E4%B8%8E%E5%AF%BC%E6%95%B0%E8%AF%81%E6%98%8E_%E6%8A%98%E5%8F%A0%E4%BA%92%E5%8A%A8%E5%88%B7%E9%A2%98%E7%89%88.html">T03 中值定理、不等式与导数证明</a><a class="nav-link" href="../04_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E5%9B%9B_%E4%B8%80%E5%85%83%E7%A7%AF%E5%88%86%E8%AE%A1%E7%AE%97%E4%B8%8E%E5%8F%98%E9%99%90%E7%A7%AF%E5%88%86/03_04_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E5%9B%9B_%E4%B8%80%E5%85%83%E7%A7%AF%E5%88%86%E8%AE%A1%E7%AE%97%E4%B8%8E%E5%8F%98%E9%99%90%E7%A7%AF%E5%88%86_%E6%8A%98%E5%8F%A0%E4%BA%92%E5%8A%A8%E5%88%B7%E9%A2%98%E7%89%88.html">T04 一元积分计算与变限积分</a><a class="nav-link" href="../05_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E4%BA%94_%E5%8F%8D%E5%B8%B8%E7%A7%AF%E5%88%86%E4%B8%8E%E5%AE%9A%E7%A7%AF%E5%88%86%E5%87%A0%E4%BD%95%E7%89%A9%E7%90%86%E5%BA%94%E7%94%A8/03_05_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E4%BA%94_%E5%8F%8D%E5%B8%B8%E7%A7%AF%E5%88%86%E4%B8%8E%E5%AE%9A%E7%A7%AF%E5%88%86%E5%87%A0%E4%BD%95%E7%89%A9%E7%90%86%E5%BA%94%E7%94%A8_%E6%8A%98%E5%8F%A0%E4%BA%92%E5%8A%A8%E5%88%B7%E9%A2%98%E7%89%88.html">T05 反常积分与定积分几何物理应用</a><a class="nav-link" href="../06_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E5%85%AD_%E5%B8%B8%E5%BE%AE%E5%88%86%E6%96%B9%E7%A8%8B%E4%B8%8E%E5%87%A0%E4%BD%95%E7%BB%BC%E5%90%88%E5%BA%94%E7%94%A8/03_06_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E5%85%AD_%E5%B8%B8%E5%BE%AE%E5%88%86%E6%96%B9%E7%A8%8B%E4%B8%8E%E5%87%A0%E4%BD%95%E7%BB%BC%E5%90%88%E5%BA%94%E7%94%A8_%E6%8A%98%E5%8F%A0%E4%BA%92%E5%8A%A8%E5%88%B7%E9%A2%98%E7%89%88.html">T06 常微分方程与几何综合应用</a><a class="nav-link" href="../07_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E4%B8%83_%E5%A4%9A%E5%85%83%E5%87%BD%E6%95%B0%E5%BE%AE%E5%88%86%E5%AD%A6%E4%B8%8E%E5%81%8F%E5%BE%AE%E5%88%86%E6%96%B9%E7%A8%8B/03_07_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E4%B8%83_%E5%A4%9A%E5%85%83%E5%87%BD%E6%95%B0%E5%BE%AE%E5%88%86%E5%AD%A6%E4%B8%8E%E5%81%8F%E5%BE%AE%E5%88%86%E6%96%B9%E7%A8%8B_%E6%8A%98%E5%8F%A0%E4%BA%92%E5%8A%A8%E5%88%B7%E9%A2%98%E7%89%88.html">T07 多元函数微分学与偏微分方程</a><a class="nav-link" href="../08_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E5%85%AB_%E4%BA%8C%E9%87%8D%E7%A7%AF%E5%88%86%E8%AE%A1%E7%AE%97%E4%B8%8E%E7%BB%BC%E5%90%88%E5%BA%94%E7%94%A8/03_08_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E5%85%AB_%E4%BA%8C%E9%87%8D%E7%A7%AF%E5%88%86%E8%AE%A1%E7%AE%97%E4%B8%8E%E7%BB%BC%E5%90%88%E5%BA%94%E7%94%A8_%E6%8A%98%E5%8F%A0%E4%BA%92%E5%8A%A8%E5%88%B7%E9%A2%98%E7%89%88.html">T08 二重积分计算与综合应用</a><a class="nav-link" href="../09_%E7%BA%BF%E4%BB%A3%E4%B8%93%E9%A2%98%E4%B8%80_%E8%A1%8C%E5%88%97%E5%BC%8F%E4%B8%8E%E5%88%9D%E7%AD%89%E5%8F%98%E6%8D%A2%E7%9F%A9%E9%98%B5%E7%BB%BC%E5%90%88/03_09_%E7%BA%BF%E4%BB%A3%E4%B8%93%E9%A2%98%E4%B8%80_%E8%A1%8C%E5%88%97%E5%BC%8F%E4%B8%8E%E5%88%9D%E7%AD%89%E5%8F%98%E6%8D%A2%E7%9F%A9%E9%98%B5%E7%BB%BC%E5%90%88_%E6%8A%98%E5%8F%A0%E4%BA%92%E5%8A%A8%E5%88%B7%E9%A2%98%E7%89%88.html">T09 行列式与初等变换、矩阵综合</a><a class="nav-link" href="../10_%E7%BA%BF%E4%BB%A3%E4%B8%93%E9%A2%98%E4%BA%8C_%E5%90%91%E9%87%8F%E7%BB%84%E4%B8%8E%E7%BA%BF%E6%80%A7%E6%96%B9%E7%A8%8B%E7%BB%84/03_10_%E7%BA%BF%E4%BB%A3%E4%B8%93%E9%A2%98%E4%BA%8C_%E5%90%91%E9%87%8F%E7%BB%84%E4%B8%8E%E7%BA%BF%E6%80%A7%E6%96%B9%E7%A8%8B%E7%BB%84_%E6%8A%98%E5%8F%A0%E4%BA%92%E5%8A%A8%E5%88%B7%E9%A2%98%E7%89%88.html">T10 向量组与线性方程组</a><a class="nav-link" href="../11_%E7%BA%BF%E4%BB%A3%E4%B8%93%E9%A2%98%E4%B8%89_%E7%89%B9%E5%BE%81%E5%80%BC%E7%89%B9%E5%BE%81%E5%90%91%E9%87%8F%E4%B8%8E%E7%9B%B8%E4%BC%BC%E5%AF%B9%E8%A7%92%E5%8C%96/03_11_%E7%BA%BF%E4%BB%A3%E4%B8%93%E9%A2%98%E4%B8%89_%E7%89%B9%E5%BE%81%E5%80%BC%E7%89%B9%E5%BE%81%E5%90%91%E9%87%8F%E4%B8%8E%E7%9B%B8%E4%BC%BC%E5%AF%B9%E8%A7%92%E5%8C%96_%E6%8A%98%E5%8F%A0%E4%BA%92%E5%8A%A8%E5%88%B7%E9%A2%98%E7%89%88.html">T11 特征值、特征向量与相似对角化</a><a class="nav-link" href="../12_%E7%BA%BF%E4%BB%A3%E4%B8%93%E9%A2%98%E5%9B%9B_%E4%BA%8C%E6%AC%A1%E5%9E%8B%E4%B8%8E%E5%90%88%E5%90%8C%E6%AD%A3%E5%AE%9A%E6%80%A7/03_12_%E7%BA%BF%E4%BB%A3%E4%B8%93%E9%A2%98%E5%9B%9B_%E4%BA%8C%E6%AC%A1%E5%9E%8B%E4%B8%8E%E5%90%88%E5%90%8C%E6%AD%A3%E5%AE%9A%E6%80%A7_%E6%8A%98%E5%8F%A0%E4%BA%92%E5%8A%A8%E5%88%B7%E9%A2%98%E7%89%88.html">T12 二次型与合同、正定性</a>
+  </aside>
+  <main class="main">
+    <div class="toolbar">
+      <div class="toolbar-group">
+        <button class="btn primary" onclick="foldAll(false)">📂 全部折叠</button>
+        <button class="btn" onclick="foldAll(true)">📖 全部展开</button>
+        <button class="btn filter-btn active" data-filter="ALL" onclick="applyFilter('ALL')">全部</button>
+        <button class="btn filter-btn" data-filter="T1_SAN" onclick="applyFilter('T1_SAN')">🔴 三刷高危</button>
+        <button class="btn filter-btn" data-filter="T2_REAL" onclick="applyFilter('T2_REAL')">📗 真题</button>
+        <button class="btn filter-btn" data-filter="T3_MOCK" onclick="applyFilter('T3_MOCK')">📘 超越</button>
+        <button class="btn filter-btn" data-filter="SUPP" onclick="applyFilter('SUPP')">🌟 补充题</button>
+        <button class="btn filter-btn" data-filter="UNDONE" onclick="applyFilter('UNDONE')">⬜ 仅未打卡</button>
+      </div>
+      <div class="toolbar-group">
+        <span class="progress-pill" id="progress-pill">已打卡 0 / 26</span>
+        <button class="btn" onclick="toggleTheme()">🌓 暗/浅</button>
+      </div>
+    </div>
+
+    <section class="hero">
+      <h1>📘 高数专题一：函数、极限与连续</h1>
+      <div class="hero-meta">
+        <span class="hero-badge">📅 建议排期：Day 1（11月28日）</span>
+        <span class="hero-badge">📕 历史错题 21 项（🔴2 / 📗5 / 📘11 / 💡3）</span>
+        <span class="hero-badge">🌟 精选模拟 5 题</span>
+        <a class="hero-badge" href="#" title="商业强化讲义未上传，请自备正版" target="_blank">📖 直达强化讲义 PDF（第 12 页）</a>
+      </div>
+    </section>
+
+    <section class="guide-card" id="sec-guide">
+      <h2>📖 复习前必读：强化讲义精准页码与病灶聚焦</h2>
+      <p><strong>对应讲义</strong>：<a href="#" title="商业强化讲义未上传，请自备正版" target="_blank">26武忠祥《高等数学辅导讲义》.pdf</a>（点击新标签页直达 PDF 第 12 页）</p>
+      <div><p>第一章 全章 · 书页 <strong>P1–P52</strong>（PDF 实际页码 <strong>P12–P63</strong>，偏移 <code>+11</code>）</p>
+</div>
+      <ul>
+<li><strong>第一章考纲总览</strong>：书页 <code>P1</code>（PDF <code>P12</code>）</li>
+<li><strong>第一节 函数</strong>（复合函数、函数性态）：书页 <code>P2–P9</code>（PDF <code>P13–P20</code>）</li>
+<li><strong>第二节 极限</strong>：书页 <code>P10–P45</code>（PDF <code>P21–P56</code>）
+<ul>
+<li>极限的概念、性质与存在准则（单调有界/夹逼/保号性）：书页 <code>P10–P14</code>（PDF <code>P21–P25</code>）</li>
+<li>求极限（函数极限、数列极限、定积分定义、泰勒/洛必达）：书页 <code>P15–P39</code>（PDF <code>P26–P50</code>）</li>
+<li>确定极限式中的参数：书页 <code>P40–P41</code>（PDF <code>P51–P52</code>）</li>
+<li>无穷小量阶的比较：书页 <code>P42–P45</code>（PDF <code>P53–P56</code>）</li>
+</ul>
+</li>
+<li><strong>第三节 连续</strong>（间断点类型、介值/最值/零点定理）：书页 <code>P46–P52</code>（PDF <code>P57–P63</code>）</li>
+</ul>
+
+      <div class="syllabus-warn"><strong>数二考纲与跳读提示：</strong><p>第一章全部内容均为数学二核心必考，无超纲节；重点关注数列极限单调有界与压缩映射证明。</p>
+</div>
+      <h3>🎯 本考生本专题历史高频失分病灶 TOP 3</h3>
+      <ol>
+<li><strong>递推数列单调有界证明与夹逼放缩</strong>（如 <code>MATH-28</code> 单调性反向、<code>25超越模三 Q18(2)</code> 上界偏松、<code>MATH-70</code> 慢增长和式 Stolz 定理秒杀）</li>
+<li><strong>极限运算前提与符号陷阱</strong>（如 <code>2020 Q16</code> 洛必达前提未验、<code>2024 Q1</code> 幂指函数对数负号、<code>25超越模十 Q1</code> 变限积分只看上限漏下限）</li>
+<li><strong>概念反例与间断点细抠</strong>（如 <code>24超越模三 Q2</code> $1^\infty$ 反例构造、<code>25超越模十 Q7</code> 可去间断点 vs 连续点）</li>
+</ol>
+
+    </section>
+
+    <h2 class="tier-heading" id="sec-T1_SAN"><span>🔴 第一梯队：三刷攻坚 &amp; 二刷失分核心顽疾题（最高优先级）</span><span class="q-badge">2 项</span></h2>
+<article class="q-card tier-T1_SAN" data-tier="T1_SAN" id="q-MATH-28">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">【01】</span>
+      <span class="q-title">MATH-28｜2013年 第 20 题 (II)</span>
+      <span class="q-badge">🔴 三刷高危攻坚</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="MATH-28"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><blockquote>
+<p>设函数 $f(x) = \ln x + \frac{1}{x}$，
+(I) 求 $f(x)$ 的最小值；
+(II) 设数列 $\{x_n\}$ 满足 $\ln x_n + \frac{1}{x_{n+1}} &lt; 1$，证明 $\lim_{n \to \infty} x_n$ 存在，并求此极限。</p>
+</blockquote>
+</div>
+  <details class="fold-panel">
+    <summary>👉 闭卷做完后，点击展开：原错题集完整表述（含错误还原、错因诊断、标准解答与二/三刷原录）</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>原错题集原标题</strong>：📌 【MATH-28】2013 年数二 第 20 题 (II)：单调有界收敛准则与不动点递推极限证明</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th style="text-align:center">题目唯一编号</th>
+<th style="text-align:center">考查科目板块</th>
+<th style="text-align:center">题型与满分</th>
+<th style="text-align:center">历史实得分</th>
+<th style="text-align:center">考场失分</th>
+<th style="text-align:center">核心病灶标签</th>
+<th style="text-align:center">专题分类归属</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center"><strong><code>MATH-28</code></strong></td>
+<td style="text-align:center">高等数学 · 数列极限</td>
+<td style="text-align:center">第 20 题 (II) (6分 / 实得 1分)</td>
+<td style="text-align:center">实得 1分</td>
+<td style="text-align:center"><strong>失 5 分</strong></td>
+<td style="text-align:center"><code>[数学归纳法证有界/单调性分析受阻]</code></td>
+<td style="text-align:center">专题六：极限与导数极值</td>
+</tr>
+</tbody>
+</table>
+<h5>2. ❌ 考场手写作答与思维还原</h5>
+<ul>
+<li><strong>手写/提交作答</strong>：
+<blockquote>
+<p>证明：$f(x_n) = \ln x_n + \frac{1}{x_n} \le 1$
+又 $\ln x_n + \frac{1}{x_{n+1}} &lt; 1$
+则 $\frac{1}{x_n} &lt; \frac{1}{x_{n+1}} \implies x_n &gt; x_{n+1} \implies \{x_n\}$ 单调递减
+若 $x_n$ 无界，则 $\lim (\ln x_n + \frac{1}{x_{n+1}}) = \infty$ 与 $&lt;1$ 不符，故 $x_n$ 有界。
+$\ln \lim x_n + \frac{1}{\lim x_{n+1}} &lt; 1 \implies \lim x_{n+1} = 1$。</p>
+</blockquote>
+</li>
+<li><strong>当时思维盲区</strong>：
+<ol>
+<li>(I) 中刚刚求得 $f(x)$ 的<strong>最小值</strong>是 $f(1) = 1$，即对于任意正数恒有 $f(x) \ge 1$！考生却随手误写成 $f(x_n) \le 1$；</li>
+<li>不等式比较时直接弄反，导致把单调递增数列判定成了单调递减；</li>
+<li>有界性论证没有写出任何确切的上下界数值（如 $x_n &lt; e$），属于空口定性论证；</li>
+<li>取极限后直接把严格小于号保留并武断写出极限为 1，缺乏函数最值夹逼的说服力。</li>
+</ol>
+</li>
+</ul>
+<h5>3. 🎯 错因病理解剖与失分诊断</h5>
+<ul>
+<li><strong>错因分类</strong>：<code>[不等式逻辑倒错]</code> / <code>[有界性证明缺乏定量放缩]</code></li>
+<li><strong>扣分环节</strong>：单调性方向错误(-2分)、有界性论证不严(-2分)、极限夹逼说明缺失(-1分)，共扣 5 分。</li>
+</ul>
+<h5>4. ✅ 官方标准规范解答（分步采分）</h5>
+<p><strong>证明步骤</strong>：
+<strong>(1) 证明数列 $\{x_n\}$ 单调递增</strong>：
+由 (I) 知，$f(x) = \ln x + \frac{1}{x}$ 在 $(0, +\infty)$ 上的最小值为 $f(1) = 1$。
+因此对数列的任意项 $x_n &gt; 0$，恒有：
+$$\ln x_n + \frac{1}{x_n} \ge 1$$</p>
+<p>又已知题设条件：
+$$\ln x_n + \frac{1}{x_{n+1}} &lt; 1$$</p>
+<p>将上述两式联立比较：
+$$\ln x_n + \frac{1}{x_{n+1}} &lt; 1 \le \ln x_n + \frac{1}{x_n}$$
+两边同时减去 $\ln x_n$，得：
+$$\frac{1}{x_{n+1}} &lt; \frac{1}{x_n}$$
+因为 $x_n &gt; 0, x_{n+1} &gt; 0$，所以倒数不等式取倒数变号：
+$$x_{n+1} &gt; x_n$$
+因此，数列 $\{x_n\}$ <strong>严格单调递增</strong>。</p>
+<p><strong>(2) 证明数列 $\{x_n\}$ 有界</strong>：
+由于 $x_{n+1} &gt; 0$，故 $\frac{1}{x_{n+1}} &gt; 0$。
+代入题设条件：
+$$\ln x_n &lt; 1 - \frac{1}{x_{n+1}} &lt; 1$$
+由于指数函数单调递增，两边取指数得：
+$$x_n &lt; e^1 = e$$
+同时数列单调递增，故 $x_1 \le x_n &lt; e$。
+因此数列 $\{x_n\}$ 有上界。</p>
+<p><strong>(3) 极限存在性与求值</strong>：
+由<strong>单调有界收敛准则</strong>，数列 $\{x_n\}$ 的极限必存在。
+记：
+$$\lim_{n \to \infty} x_n = A$$
+由 $x_1 \le x_n &lt; e$ 可知 $A \in [x_1, e]$，且 $A &gt; 0$。</p>
+<p>在条件不等式 $\ln x_n + \frac{1}{x_{n+1}} &lt; 1$ 两边令 $n \to \infty$ 取极限，根据极限的保序性得：
+$$\ln A + \frac{1}{A} \le 1$$</p>
+<p>另一方面，由 (I) 的函数性质，对定义域内的一切正数恒有：
+$$\ln A + \frac{1}{A} \ge 1$$</p>
+<p>综合以上两式，必有：
+$$\ln A + \frac{1}{A} = 1$$
+又由 (I) 知 $f(x) = 1$ 的唯一驻点与最小值点为 $x = 1$，
+因此必有：
+$$A = 1$$
+即：
+$$\lim_{n \to \infty} x_n = 1$$</p>
+<h5>5. 🔑 提分避坑口诀与核心心法</h5>
+<blockquote>
+<p>🔑 <strong>核心记忆法</strong>：
+“第一问求最值，第二问作铺垫；不等式中间插个 1，单调有界自然现；取完极限两头夹，唯有驻点是答案！”</p>
+</blockquote>
+<h5>6. 🚀 变式拓展与举一反三</h5>
+<ul>
+<li><strong>思考题</strong>：若条件改为 $\ln x_{n+1} + \frac{1}{x_n} &lt; 1$，数列 $\{x_n\}$ 的单调性会发生什么变化？</li>
+</ul>
+<hr />
+<h5>🎯 二刷实战打卡与闭环自测</h5>
+<ul>
+<li>[ ] <strong>二刷记录（MATH-28）</strong>：完成日期 <code>2026年11月03日</code> ｜ 订正得分 <code>3 / 6分</code> ｜ 判定：<code>🔴递推不等式单调性移项反向·缺乏定量上界·已转入三刷攻坚本</code> ｜ [01批改报告](../../批改与错题库/考研数学二_错题二刷_第3批/01_批改报告_考研数学二_错题二刷_第3批.md) ｜ [三刷攻坚本](../../批改与错题库/考研数学二_历年真题核心错题三刷攻坚本_终极封箱版.md)</li>
+<li><strong>复做卡点与反思记录</strong>：________________________________________________</li>
+</ul>
+<hr />
+<hr />
+<h5>🔁 二刷批改原录（第 1～7 批追踪实况）</h5>
+<ul>
+<li><strong>二刷第 3 批成绩总表原行</strong>：
+<blockquote>
+<p>| <strong><code>MATH-28</code></strong> | 2013 第 20 题(II) | 高等数学 · 数列极限 | 解答题 (6分) | 1分 | <strong>3分</strong> 🔴 | <strong>+2</strong> | <strong>失 3 分 · 非笔误逻辑漏洞 ➔ 录入三刷攻坚本</strong> |</p>
+</blockquote>
+</li>
+</ul>
+<p><strong>【二刷第 3 批逐题批改原录】</strong></p>
+<h6>📌 【MATH-28】2013 年数二 第 20 题 (II)：递推不等式与数列单调有界收敛（满分 6分 ｜ 实得 3分 🔴 扣 3分）</h6>
+<h6>1. 考查考点</h6>
+<ul>
+<li>一阶导数最值判定、递推数列单调有界准则证明、不等式放缩与保序极限。</li>
+</ul>
+<h6>2. 考生答卷表现与扣分明细</h6>
+<ul>
+<li><strong>第 (I) 问（2分 · 全拿满 🟢）</strong>：
+求导 $f'(x) = \frac{1}{x} - \frac{1}{x^2} = 0 \implies x = 1$；论证在 $(0, 1)$ 单调递减，在 $(1, +\infty)$ 单调递增，求得最小值为 $f(1) = 1$。步骤完备，实得 <strong>2 / 2 分</strong>。</li>
+<li><strong>第 (II) 问（4分 · 实得 1分 🔴 扣 3分）</strong>：
+<ul>
+<li><strong>翻车点 1：不等号方向移项错误，导致单调性方向完全搞反（-2分）</strong>：
+考生由题设 $\ln x_n + \frac{1}{x_{n+1}} &lt; 1$ 与第(I)问 $\ln x_n + \frac{1}{x_n} \ge 1$，在试卷上写出：
+<blockquote>
+<p><code>则 ln x_n + 1/x_{n+1} &gt;= 1 - 1/x_n + 1/x_{n+1}</code><br />
+<code>又 ln x_n + 1/x_{n+1} &lt; 1</code><br />
+<code>故 -1/x_n + 1/x_{n+1} &gt; 0 =&gt; x_{n+1} &lt; x_n =&gt; 故 x_n 单调递减</code></p>
+</blockquote>
+<ul>
+<li><strong>病理解剖</strong>：
+由 $1 - \frac{1}{x_n} + \frac{1}{x_{n+1}} \le \ln x_n + \frac{1}{x_{n+1}} &lt; 1$，两边同时减去 1，得到的必然是：
+$$-\frac{1}{x_n} + \frac{1}{x_{n+1}} &lt; 0 \implies \frac{1}{x_{n+1}} &lt; \frac{1}{x_n} \implies x_{n+1} &gt; x_n！$$
+数列实际是<strong>严格单调递增</strong>！考生由于在移项去 1 时负号颠倒，误写为 $&gt;0$，进而将单调递增断定成了“单调递减”！此步扣 2 分。</li>
+</ul>
+</li>
+<li><strong>翻车点 2：有界性证明缺乏定量上界，反证定性论证不成立（-1分）</strong>：
+考生写道：<code>若 x_n 无界，则 lim (ln x_n + 1/x_{n+1}) = +\infty 与 &lt;1 矛盾，则 x_n 有界</code>。
+<ul>
+<li><strong>病理解剖</strong>：
+由于前面把数列误判成了递减，考生根本没有证明下界 $x_n &gt; 0$；而递增数列需要证明的是上界。正确证明应定量给出：
+$$\ln x_n &lt; 1 - \frac{1}{x_{n+1}} &lt; 1 \implies x_n &lt; e$$
+空口无凭定性反证缺乏数学严谨性，扣 1 分。</li>
+</ul>
+</li>
+<li><strong>极限求值分（给 1分）</strong>：
+利用 $\ln A + \frac{1}{A} \le 1$ 与第(I)问结论 $\ln A + \frac{1}{A} \ge 1$ 夹逼求出 $A = 1$，给 1 分。</li>
+</ul>
+</li>
+<li><strong>采点评定</strong>：
+<ul>
+<li>第(I)问求最值：2 / 2 分</li>
+<li>第(II)问单调性（方向搞反扣 2 分）：0 / 2 分</li>
+<li>第(II)问有界性（定性反证扣 1 分）：0 / 1 分</li>
+<li>第(II)问极限存在求值：1 / 1 分</li>
+<li><strong>实得分</strong>：<strong>3 / 6 分（非笔误机理漏洞 · 必须转入三刷攻坚本）</strong>。</li>
+</ul>
+</li>
+</ul>
+<hr />
+<hr />
+<h5>🎯 三刷攻坚本原录（考前终极封箱病理解剖与破局心法）</h5>
+<table>
+<thead>
+<tr>
+<th style="text-align:center">题目唯一编号</th>
+<th style="text-align:center">考查科目板块</th>
+<th style="text-align:center">题型与满分</th>
+<th style="text-align:center">二刷实得分</th>
+<th style="text-align:center">二刷失分项</th>
+<th style="text-align:center">入选三刷标签</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center"><strong><code>MATH-28</code></strong></td>
+<td style="text-align:center">高等数学 · 数列极限</td>
+<td style="text-align:center">解答题 (6分)</td>
+<td style="text-align:center">实得 3分</td>
+<td style="text-align:center"><strong>失 3 分</strong></td>
+<td style="text-align:center"><code>[非笔误·不等式移项符号颠倒/单调性反向/缺乏定量上界]</code></td>
+</tr>
+</tbody>
+</table>
+<h6>1. 🩸 二刷翻车病理解剖（为什么必须三刷？）</h6>
+<ul>
+<li><strong>翻车实录</strong>：
+<ol>
+<li>第(I)问求函数最小值 $f(1)=1$ 完全正确拿满 2 分；</li>
+<li>但在第(II)问推导单调性时，由 $1 - \frac{1}{x_n} + \frac{1}{x_{n+1}} \le \ln x_n + \frac{1}{x_{n+1}} &lt; 1$，考生移项去 1 时负号颠倒，误写出 $-\frac{1}{x_n} + \frac{1}{x_{n+1}} &gt; 0 \implies x_{n+1} &lt; x_n$，将本应<strong>严格单调递增</strong>的数列完全反向断定为“单调递减”（扣 2 分！）；</li>
+<li>后续有界性证明没有写出定量上界 $x_n &lt; e$，仅凭“若无界则极限为无穷大与小于1矛盾”进行定性反证，缺乏严格数学效力（扣 1 分！）。</li>
+</ol>
+</li>
+<li><strong>致命本质</strong>：
+不等式变形基本功不扎实，出现“移项变号失控”；且未掌握递增数列寻找定量上界的标准路径（由 $\ln x_n &lt; 1 - \frac{1}{x_{n+1}} &lt; 1$ 直击 $x_n &lt; e$）。</li>
+</ul>
+<h6>2. 📖 纯净原题（考前一个月遮挡盲做）</h6>
+<blockquote>
+<p>设函数 $f(x) = \ln x + \frac{1}{x}$，<br />
+(I) 求 $f(x)$ 的最小值；（2分）<br />
+(II) 设数列 $\{x_n\}$ 满足 $\ln x_n + \frac{1}{x_{n+1}} &lt; 1$，证明 $\lim_{n \to \infty} x_n$ 存在，并求此极限。（4分）</p>
+</blockquote>
+<h6>3. 🔑 考场首见应急破局心法与自检口诀</h6>
+<blockquote>
+<p><strong>递推不等式比大小，插人第(I)问最值当跳板！</strong></p>
+<ol>
+<li><strong>单调性</strong>：<br />
+已知 $1 \le \ln x_n + \frac{1}{x_n}$，题设 $\ln x_n + \frac{1}{x_{n+1}} &lt; 1$。<br />
+串起来：$\ln x_n + \frac{1}{x_{n+1}} &lt; 1 \le \ln x_n + \frac{1}{x_n}$。<br />
+两边直接消去 $\ln x_n$，秒得 $\frac{1}{x_{n+1}} &lt; \frac{1}{x_n} \implies x_{n+1} &gt; x_n$（严禁移项写反，直接两头消）！严格单调递增！</li>
+<li><strong>定量上界</strong>：<br />
+因为 $x_{n+1} &gt; 0 \implies \frac{1}{x_{n+1}} &gt; 0$，所以：<br />
+$\ln x_n &lt; 1 - \frac{1}{x_{n+1}} &lt; 1 \implies x_n &lt; e$！定量上界一秒得出！</li>
+<li><strong>极限夹逼</strong>：<br />
+令 $n \to \infty$ 取极限，$\ln A + \frac{1}{A} \le 1$；又由最值 $\ln A + \frac{1}{A} \ge 1 \implies \ln A + \frac{1}{A} = 1 \implies A = 1$！</li>
+</ol>
+</blockquote>
+<h6>4. ✅ 官方标准规范解答</h6>
+<p><strong>👉 盲写完成后，点击展开官方采点与标准答案对账</strong></p>
+<p><strong>【解 / 证】</strong><br />
+<strong>(I) 求 $f(x)$ 的最小值：</strong><br />
+$f(x) = \ln x + \frac{1}{x}$ 的定义域为 $(0, +\infty)$。<br />
+求导得：
+$$f'(x) = \frac{1}{x} - \frac{1}{x^2} = \frac{x - 1}{x^2}$$
+令 $f'(x) = 0$，得唯一驻点 $x = 1$。<br />
+当 $0 &lt; x &lt; 1$ 时，$f'(x) &lt; 0$，$f(x)$ 严格单调递减；<br />
+当 $x &gt; 1$ 时，$f'(x) &gt; 0$，$f(x)$ 严格单调递增。<br />
+因此，$x = 1$ 是 $f(x)$ 在 $(0, +\infty)$ 上的唯一极小值点，也是最小值点。<br />
+最小值为：
+$$f(1) = \ln 1 + \frac{1}{1} = 1\quad (\text{2分})$$</p>
+<p><strong>(II) 证明极限存在并求极限：</strong></p>
+<ol>
+<li>
+<p><strong>证明单调性</strong>：<br />
+由 (I) 可知，对定义域内的任意正数均有 $f(x) \ge 1$，故对任意正整数 $n$，恒有：
+$$\ln x_n + \frac{1}{x_n} \ge 1$$
+又已知题设条件 $\ln x_n + \frac{1}{x_{n+1}} &lt; 1$，综合两式得：
+$$\ln x_n + \frac{1}{x_{n+1}} &lt; 1 \le \ln x_n + \frac{1}{x_n}$$
+两边同时减去 $\ln x_n$，得：
+$$\frac{1}{x_{n+1}} &lt; \frac{1}{x_n}$$
+因为 $x_n &gt; 0, x_{n+1} &gt; 0$，取倒数反号得：
+$$x_{n+1} &gt; x_n$$
+所以数列 $\{x_n\}$ <strong>严格单调递增</strong>。（1分）</p>
+</li>
+<li>
+<p><strong>证明有界性</strong>：<br />
+由于 $x_{n+1} &gt; 0 \implies \frac{1}{x_{n+1}} &gt; 0$，代入题设条件：
+$$\ln x_n &lt; 1 - \frac{1}{x_{n+1}} &lt; 1$$
+由于底数 $e &gt; 1$，两边取指数得：
+$$x_n &lt; e^1 = e$$
+又因为数列 $\{x_n\}$ 严格单调递增，故：
+$$x_1 \le x_n &lt; e$$
+所以数列 $\{x_n\}$ 有上界。（1分）</p>
+</li>
+<li>
+<p><strong>极限存在性与求值</strong>：<br />
+由<strong>单调有界准则</strong>，数列 $\{x_n\}$ 单调递增且有上界，故极限 $\lim_{n \to \infty} x_n$ 必存在。<br />
+记：
+$$\lim_{n \to \infty} x_n = A$$
+由 $x_1 \le x_n &lt; e$ 可知 $A \in [x_1, e]$ 且 $A &gt; 0$。<br />
+在条件 $\ln x_n + \frac{1}{x_{n+1}} &lt; 1$ 两边令 $n \to \infty$ 取极限，由保序性得：
+$$\ln A + \frac{1}{A} \le 1$$
+另一方面，由 (I) 的函数性质，恒有：
+$$\ln A + \frac{1}{A} \ge 1$$
+因此必有：
+$$\ln A + \frac{1}{A} = 1$$
+由 (I) 可知方程 $\ln x + \frac{1}{x} = 1$ 的唯一解为 $x = 1$，故：
+$$A = 1$$
+即：
+$$\lim_{n \to \infty} x_n = 1\quad (\text{2分})$$</p>
+</li>
+</ol>
+<h6>🎯 三刷实战打卡与闭环自测</h6>
+<ul>
+<li>[ ] <strong>三刷记录（MATH-28）</strong>：完成日期 <code>2026年12月__日</code> ｜ 独立手写耗时 <code>____</code> 分钟 ｜ 订正得分 <code>____ / 6分</code> ｜ 判定：<code>🟢彻底歼灭封箱 / 🔴仍有疑点需单独盯防</code></li>
+</ul>
+</div>
+  </details>
+</article>
+<article class="q-card tier-T1_SAN" data-tier="T1_SAN" id="q-MATH-70">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">【02】</span>
+      <span class="q-title">MATH-70｜2025超越模拟七（选填） ｜ 入选三刷本 MATH-70 第 (7) 题</span>
+      <span class="q-badge">🔴 三刷高危攻坚</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="MATH-70"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><p>(7) 极限 $\lim_{n\to\infty} \frac{1}{\ln^2 n} \left( \frac{\ln 3}{3} + \frac{\ln 4}{4} + \cdots + \frac{\ln n}{n} \right) = (\quad)$.
+A. $0$
+B. $1$
+C. $+\infty$
+D. $\frac{1}{2}$</p>
+</div>
+  <details class="fold-panel">
+    <summary>👉 闭卷做完后，点击展开：原错题集完整表述（含错误还原、错因诊断、标准解答与二/三刷原录）</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>原错题集原标题</strong>：📌 错题 1：第 (7) 题（选择题 · 5 分）</p>
+</blockquote>
+<h5>🎯 结论 ＆ 题型定位</h5>
+<ul>
+<li><strong>官方标准答案</strong>：<strong>选 (D)</strong></li>
+<li><strong>题型定位</strong>：数列极限 · “单调递减正项级数部分和”与函数增长阶的极限求解（积分审敛法 / 欧拉求和夹逼模型 / 施笃兹定理 Stolz 离散型极限）。</li>
+</ul>
+<hr />
+<h5>🔍 这类题长什么样（识别信号与特征指纹）</h5>
+<ul>
+<li><strong>特征指纹</strong>：
+<ol>
+<li>分母是一个趋于无穷的典型慢增长函数（如 $\ln^2 n$、$\ln n$、$n^p$）；</li>
+<li>分子是某一个具有单调性且可以积分的离散求和 $\sum_{k=n_0}^n f(k)$（例如 $\sum \frac{1}{k}$、$\sum \frac{\ln k}{k}$、$\sum \frac{1}{k\ln k}$、$\sum \frac{1}{\sqrt{k}}$ 等）；</li>
+<li>不能写成标准的定积分定义 $\frac{1}{n}\sum f(\frac{k}{n})$（因为自变量不是 $\frac{k}{n}$ 结构，而是 $n\to\infty$ 累加和）。</li>
+</ol>
+</li>
+</ul>
+<hr />
+<h5>💡 核心数学思想（本质逻辑与解题原理）</h5>
+<ol>
+<li><strong>本质思想：面积夹逼原理（积分审敛法的几何直观）</strong>
+当函数 $f(x)$ 在 $[a, +\infty)$ 上非负单调递减时，离散点上的求和 $\sum_{k=a}^n f(k)$，其实就是一系列底为 1、高为 $f(k)$ 的矩形面积。
+这个面积介于外接阶梯矩形与内切阶梯矩形之间，被连续曲线下方的定积分严格夹住：
+$$\int_a^{n+1} f(x)dx \le \sum_{k=a}^n f(k) \le f(a) + \int_a^n f(x)dx$$
+因此，离散和 $\sum_{k=a}^n f(k)$ 的最高阶主部，<strong>与连续积分 $\int_a^n f(x)dx$ 在无穷远处的增长阶完全等价</strong>！</li>
+<li><strong>抓主要矛盾</strong>：
+计算 $\int_3^n \frac{\ln x}{x}dx = \frac{1}{2}\ln^2 x\big|_3^n = \frac{1}{2}\ln^2 n - \frac{1}{2}\ln^2 3$。
+其最高阶主部就是 $\frac{1}{2}\ln^2 n$，除以分母 $\ln^2 n$ 后，常数阶极限必然是 $\frac{1}{2}$！</li>
+</ol>
+<hr />
+<h5>📐 标准做法（考场保底通法 · 积分夹逼）</h5>
+<ol>
+<li>
+<p><strong>第一步：检验函数的单调性</strong>
+设连续函数 $f(x) = \frac{\ln x}{x}$（$x \ge 3$）。
+求导：$f'(x) = \frac{1 - \ln x}{x^2}$。
+因为当 $x \ge 3 &gt; e$ 时，$\ln x &gt; 1$，所以 $f'(x) &lt; 0$。函数 $f(x)$ 在 $[3, +\infty)$ 上非负单调递减。</p>
+</li>
+<li>
+<p><strong>第二步：利用定积分建立双边不等式</strong>
+对任意整数 $k \ge 3$：</p>
+<ul>
+<li>在区间 $[k-1, k]$ 上，由于 $f(x)$ 单调递减，有 $f(x) \ge f(k)$，故：
+$$\int_{k-1}^k \frac{\ln x}{x}dx \ge f(k)$$</li>
+<li>在区间 $[k, k+1]$ 上，由于 $f(x)$ 单调递减，有 $f(x) \le f(k)$，故：
+$$\int_k^{k+1} \frac{\ln x}{x}dx \le f(k)$$
+两边对 $k=3, 4, \dots, n$ 求和，累加得到：
+$$\int_3^{n+1} \frac{\ln x}{x}dx \le \sum_{k=3}^n \frac{\ln k}{k} \le \frac{\ln 3}{3} + \int_3^n \frac{\ln x}{x}dx$$</li>
+</ul>
+</li>
+<li>
+<p><strong>第三步：计算两端定积分并同除以 $\ln^2 n$ 取极限</strong>
+由于 $\int \frac{\ln x}{x}dx = \frac{1}{2}\ln^2 x$，代入上下限：
+$$\frac{\ln^2(n+1) - \ln^2 3}{2\ln^2 n} \le \frac{1}{\ln^2 n} \sum_{k=3}^n \frac{\ln k}{k} \le \frac{\frac{\ln 3}{3} + \frac{1}{2}(\ln^2 n - \ln^2 3)}{\ln^2 n}$$
+当 $n \to \infty$ 时：</p>
+<ul>
+<li>左端极限：$\lim_{n\to\infty} \frac{\ln^2(n+1) - \ln^2 3}{2\ln^2 n} = \frac{1}{2}$；</li>
+<li>右端极限：$\lim_{n\to\infty} \frac{\frac{\ln 3}{3} + \frac{1}{2}\ln^2 n - \frac{1}{2}\ln^2 3}{\ln^2 n} = \frac{1}{2}$。
+由夹逼定理，原式极限为 $\frac{1}{2}$，选 (D)。</li>
+</ul>
+</li>
+</ol>
+<hr />
+<h5>✍️ 这题走一遍（草稿真迹诊断 ＆ SymPy 严密核验）</h5>
+<h6>🩺 考生草稿深度诊断</h6>
+<ul>
+<li><strong>真迹还原</strong>：
+考生敏锐发现了 $f(x)=\frac{\ln x}{x}$ 单调减，并尝试放缩：
+$$\frac{1}{\ln^2 n} \cdot n \frac{\ln n}{n} &lt; g(x) &lt; \frac{1}{\ln^2 n} \cdot \frac{n\ln 3}{3}$$
+左边化为 $\frac{1}{\ln n} \to 0$，右边化为 $\frac{\ln 3}{3} \cdot \frac{n}{\ln^2 n} \to +\infty$。</li>
+<li><strong>卡点病因剖析</strong>：
+这里使用了“项数 $\times$ 最小项”与“项数 $\times$ 最大项”的<strong>常数阶粗糙放缩</strong>。
+但本题各项之间的差异是由递减函数连续累加形成的，项数 $n$ 与对数分母 $\ln^2 n$ 根本不在同一个增长尺度（$n$ 是多项式阶，$\ln^2 n$ 是对数阶，$\frac{n}{\ln^2 n} \to \infty$ 必然爆散）。
+粗放缩失败后，考生在草稿纸上试图用中值定理拆项，最后遗憾猜了 0 错选 A。</li>
+</ul>
+<h6>💻 SymPy 符号核验验证</h6>
+<pre><code class="language-python">import sympy as sp
+n = sp.Symbol('n', positive=True, integer=True)
+x = sp.Symbol('x', positive=True)
+int_val = sp.integrate(sp.ln(x)/x, (x, 3, n))
+
+---
+
+##### 🎯 三刷攻坚本原录（考前终极封箱病理解剖与破局心法）
+
+| 题目唯一编号 | 考查科目板块 | 题型与满分 | 模考实得分 | 模考失分项 | 入选三刷标签 |
+| :---: | :---: | :---: | :---: | :---: | :---: |
+| **<code>MATH-70</code>** | 高等数学 · 数列极限求和 | 选择题 (5分) | 实得 0分 | **失 5 分** | <code>[考生主动加练·Stolz施笃兹离散洛必达秒杀神器]</code> |
+
+###### 1. 🩸 实战翻车病理解剖（为什么必须三刷？）
+- **翻车实录**：实战模考时面对分子一长串未定求和 $\sum_{k=3}^n \frac{\ln k}{k}$，尝试使用“项数 $\times$ 最大/最小项”粗放缩，由于分母是增长极慢的 $\ln^2 n$，导致放缩两端范围爆散失效，无奈猜选 A（正解为 D）。
+- **致命本质**：未掌握**“离散数列求极限的洛必达法则（Stolz定理）”**，忽视了做差可以瞬间消除长串求和号 $\sum$ 的极速破局能力。必须在考前重点强化该秒杀利刃。
+
+###### 2. 📖 纯净原题（考前一个月遮挡盲做）
+&gt; 极限 $\lim_{n\to\infty} \frac{1}{\ln^2 n} \left( \frac{\ln 3}{3} + \frac{\ln 4}{4} + \cdots + \frac{\ln n}{n} \right) = (\quad)$.  
+&gt; A. $0$  
+&gt; B. $1$  
+&gt; C. $+\infty$  
+&gt; D. $\frac{1}{2}$
+
+###### 3. 🔑 考场首见应急破局心法与自检口诀
+&gt; **和式除以无穷大，离散洛必达（Stolz）是王道！**  
+&gt; **核心定理**：$\lim_{n\to\infty} \frac{x_n}{y_n} = \lim_{n\to\infty} \frac{x_n - x_{n-1}}{y_n - y_{n-1}}$  
+&gt; - **分子后减前**：一做差，前 $n-1$ 项全消掉，只剩最后一项 $a_n = \frac{\ln n}{n}$；  
+&gt; - **分母后减前**：$\ln^2 n - \ln^2(n-1) = [\ln n - \ln(n-1)][\ln n + \ln(n-1)] \sim \frac{1}{n} \times 2\ln n = \frac{2\ln n}{n}$；  
+&gt; - **上下直接比**：$\lim_{n\to\infty} \frac{\frac{\ln n}{n}}{\frac{2\ln n}{n}} = \frac{1}{2}$，心算 20 秒秒选 (D)！
+
+###### 4. ✅ 官方标准规范解答
+**&lt;b&gt;点击展开【官方标准采分点详解与双重通法】&lt;/b&gt;**
+
+
+**【通法一：Stolz 施笃兹定理（20秒考场极速法）】**  
+设 $x_n = \sum_{k=3}^n \frac{\ln k}{k}$，$y_n = \ln^2 n$。  
+易知数列 $\{y_n\}$ 严格单调递增且趋于 $+\infty$。  
+由 Stolz 定理：  
+$$\lim_{n\to\infty} \frac{x_n}{y_n} = \lim_{n\to\infty} \frac{x_n - x_{n-1}}{y_n - y_{n-1}}$$  
+计算分子差分：  
+$$x_n - x_{n-1} = \frac{\ln n}{n}$$  
+计算分母差分（利用初中平方差公式与等价无穷小）：  
+$$y_n - y_{n-1} = \ln^2 n - \ln^2(n-1) = (\ln n - \ln(n-1))(\ln n + \ln(n-1))$$  
+其中：  
+$$\ln n - \ln(n-1) = -\ln\left(1 - \frac{1}{n}\right) \sim \frac{1}{n}$$  
+$$\ln n + \ln(n-1) \sim 2\ln n$$  
+故：  
+$$y_n - y_{n-1} \sim \frac{1}{n} \cdot 2\ln n = \frac{2\ln n}{n}$$  
+两式作比：  
+$$\lim_{n\to\infty} \frac{x_n - x_{n-1}}{y_n - y_{n-1}} = \lim_{n\to\infty} \frac{\frac{\ln n}{n}}{\frac{2\ln n}{n}} = \frac{1}{2}$$  
+故原式极限为 $\frac{1}{2}$，选 (D)。
+
+**【通法二：定积分面积夹逼法（官方严谨解答）】**  
+函数 $f(x) = \frac{\ln x}{x}$ 在 $[3, +\infty)$ 上单调递减。  
+在区间 $[k, k+1]$ 上：$f(k+1) \le \int_k^{k+1} f(x)dx \le f(k)$。  
+累加得：  
+$$\int_3^{n+1} \frac{\ln x}{x}dx \le \sum_{k=3}^n \frac{\ln k}{k} \le \frac{\ln 3}{3} + \int_3^n \frac{\ln x}{x}dx$$  
+计算定积分：$\int_3^n \frac{\ln x}{x}dx = \frac{1}{2}\ln^2 n - \frac{1}{2}\ln^2 3$。  
+同除以 $\ln^2 n$ 取极限，两端极限均为 $\frac{1}{2}$，由夹逼定理知原极限为 $\frac{1}{2}$，选 (D)。
+
+###### 🎯 三刷实战打卡与闭环自测
+- [ ] **三刷记录（MATH-70）**：完成日期 <code>2026年12月__日</code> ｜ 独立手写耗时 <code>____</code> 分钟 ｜ 订正得分 <code>____ / 5分</code> ｜ 判定：<code>🟢彻底歼灭封箱 / 🔴仍有疑点需单独盯防</code>
+
+---</code></pre>
+</div>
+  </details>
+</article><h2 class="tier-heading" id="sec-T2_REAL"><span>📗 第二梯队：历年真题历史错题（2009～2026）</span><span class="q-badge">5 项</span></h2>
+<article class="q-card tier-T2_REAL" data-tier="T2_REAL" id="q-MATH-11">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">【03】</span>
+      <span class="q-title">MATH-11｜2010年 第 16 题 (II)</span>
+      <span class="q-badge">🟢 一刷错 / 二刷：6分 🟢</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="MATH-11"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><p>(II) 记 $u_n = \int_0^1 |\ln t| [\ln(1+t)]^n dt$ ($n = 1, 2, \dots$)，求极限 $\lim_{n\to\infty} u_n$。</p>
+</div>
+  <details class="fold-panel">
+    <summary>👉 闭卷做完后，点击展开：原错题集完整表述（含错误还原、错因诊断、标准解答与二/三刷原录）</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>原错题集原标题</strong>：📌 【MATH-11】2010 年数二 第 16 题 (II)：夹逼准则求极限中次序交换漏洞</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th style="text-align:center">题目唯一编号</th>
+<th style="text-align:center">考查科目板块</th>
+<th style="text-align:center">题型与满分</th>
+<th style="text-align:center">历史实得分</th>
+<th style="text-align:center">考场失分</th>
+<th style="text-align:center">核心病灶标签</th>
+<th style="text-align:center">专题分类归属</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center"><strong><code>MATH-11</code></strong></td>
+<td style="text-align:center">高等数学 · 极限</td>
+<td style="text-align:center">第 16 题 (II) (6分 / 实得 4分)</td>
+<td style="text-align:center">实得 4分</td>
+<td style="text-align:center"><strong>失 2 分</strong></td>
+<td style="text-align:center"><code>[极限与积分次序交换未论证]</code></td>
+<td style="text-align:center">专题六：极限与导数极值</td>
+</tr>
+</tbody>
+</table>
+<h5>2. ❌ 考场手写作答与思维还原</h5>
+<ul>
+<li><strong>手写作答</strong>：
+由 (I) 知 $u_n &lt; \int_0^1 t^n |\ln t| dt$。
+接着写：“$0 &lt; t &lt; 1$ 时 $\lim_{n\to\infty} t^n |\ln t| = 0$，故 $\lim_{n\to\infty} \int_0^1 t^n |\ln t| dt = 0$。由夹逼准则 $\lim_{n\to\infty} u_n = 0$”。</li>
+<li><strong>当时思维盲区</strong>：
+考生默认了 $\lim_{n\to\infty} \int_0^1 f_n(t) dt = \int_0^1 \lim_{n\to\infty} f_n(t) dt$。在考研数学二官方评分体系中，无理由直接将极限号移入反常积分号内属于严重理论漏洞，此步定积分分部积分计算分（2分）被扣除。</li>
+</ul>
+<h5>3. 🎯 错因病理解剖与失分诊断</h5>
+<ul>
+<li><strong>错因分类</strong>：<code>[理论漏洞·次序交换]</code></li>
+<li><strong>扣分环节</strong>：未计算反常积分，扣除积分计算分 2 分。</li>
+</ul>
+<h5>4. ✅ 官方标准规范解答（分步采分）</h5>
+<p>由于在 $t \in (0, 1)$ 上 $|\ln t| &gt; 0, \ln(1+t) &gt; 0$，故：
+$$u_n = \int_0^1 |\ln t| [\ln(1+t)]^n dt &gt; 0$$
+由第 (I) 问的结论：
+$$u_n &lt; \int_0^1 t^n |\ln t| dt = - \int_0^1 t^n \ln t dt$$
+利用分部积分法计算该反常积分：
+$$- \int_0^1 t^n \ln t dt = - \frac{1}{n+1} \int_0^1 \ln t d(t^{n+1})$$
+$$= - \frac{1}{n+1} \left[ t^{n+1} \ln t \right]_0^1 + \frac{1}{n+1} \int_0^1 t^{n+1} \cdot \frac{1}{t} dt$$
+由洛必达法则，$\lim_{t\to 0^+} t^{n+1} \ln t = \lim_{t\to 0^+} \frac{\ln t}{t^{-(n+1)}} = \lim_{t\to 0^+} \frac{1/t}{-(n+1)t^{-(n+2)}} = 0$。
+故：
+$$- \int_0^1 t^n \ln t dt = 0 + \frac{1}{n+1} \int_0^1 t^n dt = \frac{1}{(n+1)^2}$$
+于是建立完整夹逼链条：
+$$0 &lt; u_n &lt; \frac{1}{(n+1)^2}$$
+因为 $\lim_{n\to\infty} 0 = 0$，且 $\lim_{n\to\infty} \frac{1}{(n+1)^2} = 0$，
+由夹逼准则得：
+$$\lim_{n\to\infty} u_n = 0$$</p>
+<h5>5. 🔑 提分避坑口诀与核心心法</h5>
+<blockquote>
+<p>🔑 <strong>核心记忆法</strong>：
+“积分极限不可移，分部积分算出式；得出含 $n$ 具体项，夹逼准则方生效”。</p>
+</blockquote>
+<hr />
+<h5>🎯 二刷实战打卡与闭环自测</h5>
+<ul>
+<li>[x] <strong>二刷记录（MATH-11）</strong>：完成日期 <code>2026年11月02日</code> ｜ 订正得分 <code>6分</code> ｜ 判定：<code>🟢满分闭环</code> ｜ [01批改报告](../../批改与错题库/考研数学二_错题二刷_第2批/01_批改报告_考研数学二_错题二刷_第2批.md)</li>
+<li><strong>复做卡点与反思记录</strong>：________________________________________________</li>
+</ul>
+<hr />
+<hr />
+<h5>🔁 二刷批改原录（第 1～7 批追踪实况）</h5>
+<ul>
+<li><strong>二刷第 2 批成绩总表原行</strong>：
+<blockquote>
+<p>| <strong><code>MATH-11</code></strong> | 2010 第16题(II) | 高数 · 极限与积分 | 6分 | 4分 | <strong>6分</strong> | 满分！利用第(I)问放缩+分部积分+夹逼准则严格获证，彻底根除交换次序漏洞 | 🟢 <strong>满分闭环</strong> |</p>
+</blockquote>
+</li>
+</ul>
+<p><strong>【二刷第 2 批逐题批改原录】</strong></p>
+<h6>🏷️ 【MATH-11】2010 年第 16 题 (II)：夹逼准则求极限中次序交换漏洞（满分 6分 ｜ 实得 6分 🟢）</h6>
+<ul>
+<li><strong>考查考点</strong>：反常积分审敛、参数不等式放缩、夹逼准则求含参积分极限。</li>
+<li><strong>考生答卷表现</strong>：
+<ol>
+<li>初试时考生直接将 $\lim_{n\to\infty}$ 与 $\int_0^1$ 交换次序，因缺乏一致收敛论证被扣 2 分；</li>
+<li>本次二刷严格从第(I)问结论 $\ln(1+t) &lt; t$ 出发，建立不等式：
+$$0 &lt; u_n &lt; \int_0^1 t^n |\ln t| dt = -\frac{1}{n+1} [t^{n+1}\ln t]_0^1 + \frac{1}{n+1} \int_0^1 t^n dt = \frac{1}{(n+1)^2}$$</li>
+<li>极限 $\lim_{n\to\infty} \frac{1}{(n+1)^2} = 0$，应用夹逼准则得出 $\lim_{n\to\infty} u_n = 0$，论证严丝合缝！</li>
+</ol>
+</li>
+<li><strong>采分点评定</strong>：
+<ul>
+<li>构造下界与第(I)问放缩上界：2 分</li>
+<li>分部积分计算反常积分 $\frac{1}{(n+1)^2}$：2 分</li>
+<li>夹逼准则说明与最终极限结果：2 分</li>
+<li><strong>实得分</strong>：<strong>6 / 6 分（满分闭环）</strong>。</li>
+</ul>
+</li>
+</ul>
+<hr />
+</div>
+  </details>
+</article>
+<article class="q-card tier-T2_REAL" data-tier="T2_REAL" id="q-MATH-17">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">【04】</span>
+      <span class="q-title">MATH-17｜2011年 第 15 题</span>
+      <span class="q-badge">🟢 一刷错 / 二刷：9分 ⚪</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="MATH-17"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><blockquote>
+<p>已知函数 $F(x) = \frac{\int_0^x \ln(1+t^2)dt}{x^\alpha}$。设 $\lim_{x\to +\infty} F(x) = \lim_{x\to 0^+} F(x) = 0$，试求 $\alpha$ 的取值范围。</p>
+</blockquote>
+</div>
+  <details class="fold-panel">
+    <summary>👉 闭卷做完后，点击展开：原错题集完整表述（含错误还原、错因诊断、标准解答与二/三刷原录）</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>原错题集原标题</strong>：📌 【MATH-17】2011 年数二 第 15 题：变限积分参数范围与极限</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th style="text-align:center">题目唯一编号</th>
+<th style="text-align:center">考查科目板块</th>
+<th style="text-align:center">题型与满分</th>
+<th style="text-align:center">历史实得分</th>
+<th style="text-align:center">考场失分</th>
+<th style="text-align:center">核心病灶标签</th>
+<th style="text-align:center">专题分类归属</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center"><strong><code>MATH-17</code></strong></td>
+<td style="text-align:center">高等数学 · 变限积分</td>
+<td style="text-align:center">第 15 题 (10分 / 实得 9分)</td>
+<td style="text-align:center">实得 9分</td>
+<td style="text-align:center"><strong>失 1 分</strong></td>
+<td style="text-align:center"><code>[答题规范格式轻微跳步]</code></td>
+<td style="text-align:center">专题六：极限与导数极值</td>
+</tr>
+</tbody>
+</table>
+<h5>2. ❌ 考场手写作答与思维还原</h5>
+<ul>
+<li><strong>手写作答</strong>：正确求出了 $1 &lt; \alpha &lt; 3$。</li>
+<li><strong>失分原因</strong>：两次使用洛必达法则前，均未注明“属于 $\frac{0}{0}$ 型”或“属于 $\frac{\infty}{\infty}$ 型”，按照考研解答题采分点扣 1 分规范分。</li>
+</ul>
+<h5>3. 🎯 错因病理解剖与失分诊断</h5>
+<ul>
+<li><strong>错因分类</strong>：<code>[考研答题规范疏漏]</code></li>
+<li><strong>扣分环节</strong>：解答题未标注未定型类型扣 1 分。</li>
+</ul>
+<h5>4. ✅ 官方标准规范解答（分步采分）</h5>
+<ol>
+<li>当 $\alpha \le 0$ 时，$\lim_{x\to +\infty} F(x) = +\infty \ne 0$，与题设矛盾，故必有 $\alpha &gt; 0$。</li>
+<li>当 $x \to 0^+$ 时，$\lim_{x\to 0^+} \int_0^x \ln(1+t^2)dt = 0, \lim_{x\to 0^+} x^\alpha = 0$。
+<strong>因为属于 $\frac{0}{0}$ 未定型</strong>，应用洛必达法则：
+$$\lim_{x\to 0^+} F(x) = \lim_{x\to 0^+} \frac{\ln(1+x^2)}{\alpha x^{\alpha-1}} = \lim_{x\to 0^+} \frac{x^2}{\alpha x^{\alpha-1}} = \lim_{x\to 0^+} \frac{1}{\alpha} x^{3-\alpha} = 0$$
+要使此极限为 $0$，必有指数 $3 - \alpha &gt; 0$，即 $\alpha &lt; 3$。</li>
+<li>当 $x \to +\infty$ 时，分子分母均趋于 $+\infty$。
+<strong>因为属于 $\frac{\infty}{\infty}$ 未定型</strong>，应用洛必达法则：
+$$\lim_{x\to +\infty} F(x) = \lim_{x\to +\infty} \frac{\ln(1+x^2)}{\alpha x^{\alpha-1}}$$
+若 $\alpha \le 1$，则极限必为 $\infty$，不合题意；故必有 $\alpha &gt; 1$。
+此时仍为 $\frac{\infty}{\infty}$ 型，再次应用洛必达法则：
+$$\lim_{x\to +\infty} \frac{\frac{2x}{1+x^2}}{\alpha(\alpha-1)x^{\alpha-2}} = \lim_{x\to +\infty} \frac{2}{\alpha(\alpha-1)} \frac{x^{3-\alpha}}{1+x^2} = \lim_{x\to +\infty} \frac{2}{\alpha(\alpha-1)} x^{1-\alpha} = 0$$
+因为 $\alpha &gt; 1$ 时 $1 - \alpha &lt; 0$，极限确为 $0$。</li>
+<li>综合以上分析，$\alpha$ 的取值范围为：$1 &lt; \alpha &lt; 3$。</li>
+</ol>
+<h5>5. 🔑 提分避坑口诀与核心心法</h5>
+<blockquote>
+<p>🔑 <strong>考研阅卷警钟</strong>：<strong>用洛必达，先写型</strong>！每次下笔写 $\lim \frac{f'}{g'}$ 之前，务必在前面加上“属于 $\frac{0}{0}$ 型”或“属于 $\frac{\infty}{\infty}$ 型”，1 秒钟保住 1 分！</p>
+</blockquote>
+<hr />
+<h5>🎯 二刷实战打卡与闭环自测</h5>
+<ul>
+<li>[x] <strong>二刷记录（MATH-17）</strong>：完成日期 <code>2026年11月02日</code> ｜ 订正得分 <code>9分(考生自认掌握免测)</code> ｜ 判定：<code>⚪免测留白·保留初刷9分</code> ｜ [01批改报告](../../批改与错题库/考研数学二_错题二刷_第2批/01_批改报告_考研数学二_错题二刷_第2批.md)</li>
+<li><strong>复做卡点与反思记录</strong>：________________________________________________</li>
+</ul>
+<hr />
+<hr />
+<h5>🔁 二刷批改原录（第 1～7 批追踪实况）</h5>
+<ul>
+<li><strong>二刷第 2 批成绩总表原行</strong>：
+<blockquote>
+<p>| <strong><code>MATH-17</code></strong> | 2011 第15题 | 高数 · 变限积分极限 | 10分 | 9分 | <strong>免测(9分)</strong> | 考生手写注“原是规范问题，不写了”。初刷得 9 分（仅微小区间规范瑕疵），自认掌握 | ⚪ <strong>自认闭环·不入三刷</strong> |</p>
+</blockquote>
+</li>
+</ul>
+<p><strong>【二刷第 2 批逐题批改原录】</strong></p>
+<h6>🏷️ 【MATH-17 &amp; 18】2011 年第 15 题、第 18 题（自认掌握·免测留白 ⚪）</h6>
+<ul>
+<li><strong>考生答卷批注</strong>：
+<ul>
+<li><code>(17) 原是规范问题，不写了</code></li>
+<li><code>(18) 同上</code></li>
+</ul>
+</li>
+<li><strong>判定与处理</strong>：
+<ul>
+<li>两题初刷得分均为 <strong>9 / 10 分</strong>，失分原因仅为区间开闭与正负号说明的微小规范瑕疵，考生已完全掌握核心数学推导。</li>
+<li>遵照考生指令，<strong>不作为新错题处理，坚决不收录进三刷攻坚本</strong>。</li>
+</ul>
+</li>
+</ul>
+<hr />
+</div>
+  </details>
+</article>
+<article class="q-card tier-T2_REAL" data-tier="T2_REAL" id="q-MATH-24">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">【05】</span>
+      <span class="q-title">MATH-24｜2012年 第 21 题</span>
+      <span class="q-badge">🟢 一刷错 / 二刷：10分 🟢</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="MATH-24"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><p>(I) 证明方程 $x^n + x^{n-1} + \cdots + x = 1 \; (n \text{为大于1的整数})$ 在区间 $(\frac{1}{2}, 1)$ 内有且仅有一个实根；
+(II) 记 (I) 中的实根为 $x_n$，证明 $\lim_{n\to\infty} x_n$ 存在，并求此极限。（本题满分 10 分）</p>
+</div>
+  <details class="fold-panel">
+    <summary>👉 闭卷做完后，点击展开：原错题集完整表述（含错误还原、错因诊断、标准解答与二/三刷原录）</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>原错题集原标题</strong>：📌 【MATH-24】2012 年数二 第 21 题：方程高次实根唯一性与数列极限求解</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th style="text-align:center">题目唯一编号</th>
+<th style="text-align:center">考查科目板块</th>
+<th style="text-align:center">题型与满分</th>
+<th style="text-align:center">历史实得分</th>
+<th style="text-align:center">考场失分</th>
+<th style="text-align:center">核心病灶标签</th>
+<th style="text-align:center">专题分类归属</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center"><strong><code>MATH-24</code></strong></td>
+<td style="text-align:center">高等数学 · 极限证明</td>
+<td style="text-align:center">第 21 题 (10分 / 实得 6分)</td>
+<td style="text-align:center">实得 6分</td>
+<td style="text-align:center"><strong>失 4 分</strong></td>
+<td style="text-align:center"><code>[介值定理端点乘积异号未说明充分]</code></td>
+<td style="text-align:center">专题六：极限与导数极值</td>
+</tr>
+</tbody>
+</table>
+<h5>2. ❌ 考场手写作答与思维还原</h5>
+<ul>
+<li><strong>考生手写记录</strong>：
+考生在第 (II) 问证明极限存在时写道：
+“$\frac{1}{2} &lt; x_n &lt; 1$，故 $x_n$ 有界。且 $x_n$ 在 $n&gt;1$ 时必存在，则 $\lim_{n\to\infty} x_n$ 存在”。</li>
+<li><strong>病因精准定位</strong>：
+<strong>考研核心定理重大混淆</strong>！“有界数列”绝不能推出“极限存在”！极限存在的两大基本准则是：
+<ol>
+<li><strong>单调有界准则</strong>（单调递增有上界 / 单调递减有下界）；</li>
+<li><strong>夹逼准则</strong>。
+本题为隐零点数列极限，必须证明数列 $\{x_n\}$ 的单调性！缺少单调性证明，极限存在性论证直接 0 分。</li>
+</ol>
+</li>
+</ul>
+<h5>3. 🎯 错因病理解剖与失分诊断</h5>
+<h5>(1) 证明实根存在唯一性（回顾）</h5>
+<p>设 $f_n(x) = x^n + x^{n-1} + \cdots + x - 1$。
+在 $(\frac{1}{2}, 1)$ 内，$f'_n(x) = n x^{n-1} + \dots + 1 &gt; 0$，故 $f_n(x)$ 严格单调递增。
+又 $f_n(\frac{1}{2}) = \frac{\frac{1}{2}(1-(\frac{1}{2})^n)}{1-\frac{1}{2}} - 1 = -( \frac{1}{2})^n &lt; 0$；
+$f_n(1) = n - 1 &gt; 0$（因为 $n &gt; 1$）。
+由零点定理与严格单调性，方程在 $(\frac{1}{2}, 1)$ 内有且仅有一个实根 $x_n$。</p>
+<h5>(2) 证明 $\lim_{n\to\infty} x_n$ 存在（核心采分点）</h5>
+<p>由实根定义，$f_n(x_n) = x_n^n + x_n^{n-1} + \dots + x_n - 1 = 0$。
+考虑第 $n+1$ 个函数在点 $x_n$ 处的取值：
+$$f_{n+1}(x_n) = x_n^{n+1} + x_n^n + \dots + x_n - 1 = x_n^{n+1} + f_n(x_n) = x_n^{n+1} + 0 = x_n^{n+1}$$
+因为 $x_n \in (\frac{1}{2}, 1)$，所以 $x_n^{n+1} &gt; 0$。
+从而：
+$$f_{n+1}(x_n) &gt; 0$$
+又已知 $x_{n+1}$ 是方程 $f_{n+1}(x) = 0$ 的根，即 $f_{n+1}(x_{n+1}) = 0$。
+所以：
+$$f_{n+1}(x_n) &gt; f_{n+1}(x_{n+1})$$
+因函数 $f_{n+1}(x)$ 在 $(0, 1)$ 上严格单调递增，故必有：
+$$x_n &gt; x_{n+1}$$
+这证明了数列 $\{x_n\}$ <strong>严格单调递减</strong>！
+又已知对所有 $n &gt; 1$，都有 $x_n &gt; \frac{1}{2}$，即数列 $\{x_n\}$ <strong>有下界</strong>。
+由<strong>单调有界收敛准则</strong>，数列极限 $\lim_{n\to\infty} x_n$ 必定存在！</p>
+<h5>(3) 求极限值</h5>
+<p>记 $\lim_{n\to\infty} x_n = A$。
+因为 $\frac{1}{2} &lt; x_n &lt; 1$ 且数列单调递减，故 $\frac{1}{2} \le A &lt; 1$。
+由等比数列求和公式：
+$$1 = x_n + x_n^2 + \dots + x_n^n = \frac{x_n(1 - x_n^n)}{1 - x_n}$$
+因为 $0 &lt; x_n \le x_2 &lt; 1$，所以：
+$$\lim_{n\to\infty} x_n^n = 0$$
+在恒等式两边取 $n \to \infty$ 的极限：
+$$1 = \frac{A(1 - 0)}{1 - A} \implies 1 - A = A \implies 2A = 1 \implies A = \frac{1}{2}$$
+故：
+$$\lim_{n\to\infty} x_n = \frac{1}{2}$$</p>
+<h5>4. ✅ 官方标准规范解答（分步采分）</h5>
+<blockquote>
+<p><strong>隐零点数列判单调，代入 $f_{n+1}$ 见分晓！有界绝非收敛由，单调有界方无忧！</strong></p>
+</blockquote>
+<hr />
+<h5>🎯 二刷实战打卡与闭环自测</h5>
+<ul>
+<li>[x] <strong>二刷记录（MATH-24）</strong>：完成日期 <code>2026年11月03日</code> ｜ 订正得分 <code>10 / 10分</code> ｜ 判定：<code>🟢满分闭环</code> ｜ [01批改报告](../../批改与错题库/考研数学二_错题二刷_第3批/01_批改报告_考研数学二_错题二刷_第3批.md)</li>
+<li><strong>复做卡点与反思记录</strong>：________________________________________________</li>
+</ul>
+<hr />
+<hr />
+<hr />
+<h5>🔁 二刷批改原录（第 1～7 批追踪实况）</h5>
+<ul>
+<li><strong>二刷第 3 批成绩总表原行</strong>：
+<blockquote>
+<p>| <strong><code>MATH-24</code></strong> | 2012 第 21 题 | 高等数学 · 极限证明 | 解答题 (10分) | 6分 | <strong>10分</strong> 🟢 | <strong>+4</strong> | <strong>满分闭环</strong>（单调性 x_{n+1}&lt;x_n 严密推导，单调有界证 A=1/2） |</p>
+</blockquote>
+</li>
+</ul>
+</div>
+  </details>
+</article>
+<article class="q-card tier-T2_REAL" data-tier="T2_REAL" id="q-MATH-61">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">【06】</span>
+      <span class="q-title">MATH-61｜2021年 Q17</span>
+      <span class="q-badge">🟢 一刷错 / 二刷：10分 🟢</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="MATH-61"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><blockquote>
+<p>求极限：$$\lim_{x\to 0} \left( \frac{1+\int_0^x e^{t^2}dt}{e^x-1} - \frac{1}{\sin x} \right)$$</p>
+</blockquote>
+</div>
+  <details class="fold-panel">
+    <summary>👉 闭卷做完后，点击展开：原错题集完整表述（含错误还原、错因诊断、标准解答与二/三刷原录）</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>原错题集原标题</strong>：📌 【MATH-61】2021 年数二 Q17：变限积分与指数相减不定型极限 (泰勒路径优化)</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th style="text-align:center">题目唯一编号</th>
+<th style="text-align:center">考查科目板块</th>
+<th style="text-align:center">题型与满分</th>
+<th style="text-align:center">历史实得分</th>
+<th style="text-align:center">考场失分</th>
+<th style="text-align:center">核心病灶标签</th>
+<th style="text-align:center">专题分类归属</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center"><strong><code>MATH-61</code></strong></td>
+<td style="text-align:center">高等数学 · 极限大题</td>
+<td style="text-align:center">Q17 (10分 / 满分优化)</td>
+<td style="text-align:center">满分优化</td>
+<td style="text-align:center"><strong>路径优化</strong></td>
+<td style="text-align:center"><code>[两次洛必达计算链过长/泰勒展开一步秒杀]</code></td>
+<td style="text-align:center">专题六：极限与导数极值</td>
+</tr>
+</tbody>
+</table>
+<p>你用了<strong>两次洛必达</strong>（通分后），结果 $1/2$ 完全正确，过程也标了未定型。但这条路要算 4 项分子的二阶导，任何一项漏掉（尤其 $2x e^{x^2}\sin x$）就翻车。</p>
+<p><strong>更稳的路（泰勒）</strong>：
+$$\int_0^xe^{t^2}dt=x+\frac{x^3}{3}+o(x^3)$$
+分子 $=\sin x\left(1+x+\frac{x^3}{3}\right)-e^x+1$，把 $\sin x=x-\frac{x^3}{6}$、$e^x=1+x+\frac{x^2}{2}+\frac{x^3}{6}$ 代入，一次合并到 $x^3$：
+$$\left(x-\frac{x^3}{6}\right)\left(1+x+\frac{x^3}{3}\right)-\left(1+x+\frac{x^2}{2}+\frac{x^3}{6}\right)+1=\frac{x^2}{2}+o(x^2)$$
+除以 $x^2$ 直接得 $\frac12$。<strong>&quot;积分上限函数 + 分式&quot;型极限，优先泰勒，洛必达是备选。</strong></p>
+<h6>Q14 题面风险（本次侥幸过关）</h6>
+<p>你这次用的是校正后的题面（外层 $t^2$），答对了。但要知道：<strong>本地 <code>1. 真题/2021年数学二真题.pdf</code> 这份文件在 Q14 处印错了上下限</strong>，用它会算出 $-\frac12\ln\frac{\pi}{2}$。以后每套真题开考前，先花 30 秒核对：</p>
+<ul>
+<li>积分上下限是否有上下标被吃掉；</li>
+<li>指数、分母、系数是否完整；</li>
+<li>与官方校正版（<code>手写试卷/原题试卷_官方校正版.pdf</code>）对一眼。</li>
+</ul>
+<hr />
+<h5>🎯 二刷实战打卡与闭环自测</h5>
+<ul>
+<li>[x] <strong>二刷记录（MATH-61）</strong>：完成日期 <code>2026年11月07日</code> ｜ 独立手写耗时 <code>掐表实战</code> 分钟 ｜ 订正得分 <code>10 / 10分</code> ｜ 判定：<code>🟢满分闭环</code></li>
+<li><strong>复做卡点与反思记录</strong>：________________________________________________</li>
+</ul>
+<hr />
+<hr />
+<hr />
+<h5>🔁 二刷批改原录（第 1～7 批追踪实况）</h5>
+<ul>
+<li><strong>二刷第 7 批成绩总表原行</strong>：
+<blockquote>
+<p>| <strong><code>MATH-61</code></strong> | 2021 第 17 题 | 高等数学 · 极限大题 | 解答题 (10分) | 10分 | <strong>10分</strong> 🟢 | 0 | <strong>满分闭环</strong>（分母等价无穷小代换 $\sim x^2$ 准确，连续两次洛必达求导展开无一笔误，准确求得极限值 $\frac{1}{2}$） |</p>
+</blockquote>
+</li>
+</ul>
+<p><strong>【二刷第 7 批逐题批改原录】</strong></p>
+<h6>🏷️ 【MATH-61】2021 年第 17 题：变限积分与指数相减不定型极限（满分 10分 ｜ 实得 10分 🟢）</h6>
+<ul>
+<li><strong>考查考点</strong>：变限积分求导、等价无穷小代换、洛必达法则求 $\frac{0}{0}$ 型极限。</li>
+<li><strong>考生答卷表现</strong>：
+<ul>
+<li>通分后分母运用等价无穷小 $(e^x-1)\sin x \sim x^2$；</li>
+<li>第一次洛必达对分子求导：$\sin x \cdot e^{x^2} + \cos x (1+\int_0^x e^{t^2}dt) - e^x$；</li>
+<li>第二次洛必达求导展开无一遗漏：
+$$\lim_{x\to 0} \frac{2x\sin x e^{x^2} + \cos x e^{x^2} - \sin x(1+\int_0^x e^{t^2}dt) + \cos x e^{x^2} - e^x}{2}$$</li>
+<li>代入 $x=0$ 得 $\frac{0 + 1 - 0 + 1 - 1}{2} = \frac{1}{2}$。全过程书写完整，标明未定型，斩获满分 10 分！</li>
+</ul>
+</li>
+<li><strong>采分点评定</strong>：
+<ul>
+<li>分母等价代换与通分：2 分</li>
+<li>第一次洛必达法则与分子求导：3 分</li>
+<li>第二次洛必达法则与分子求导展开：3 分</li>
+<li>代入极限并得出正确结果 $\frac{1}{2}$：2 分</li>
+<li><strong>实得分</strong>：<strong>10 / 10 分（满分闭环）</strong>。</li>
+</ul>
+</li>
+</ul>
+<hr />
+</div>
+  </details>
+</article>
+<article class="q-card tier-T2_REAL" data-tier="T2_REAL" id="q-REAL-2024-06">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">【07】</span>
+      <span class="q-title">2024年真题 第 1 题（`REAL-2024-06`）</span>
+      <span class="q-badge">📗 真题一刷错题</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="REAL-2024-06"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><p>(1) 函数 $f(x) = |x|^{\frac{1}{(1-x)(x-2)}}$ 的第一类间断点的个数（ ）.<br />
+(A) 3<br />
+(B) 2<br />
+(C) 1<br />
+(D) 0</p>
+</div>
+  <details class="fold-panel">
+    <summary>👉 闭卷做完后，点击展开：原错题集完整表述（含错误还原、错因诊断、标准解答与二/三刷原录）</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>原错题集原标题</strong>：📌 错题六：第 1 题（复合幂指函数在零点的对数极限负号陷阱 · ⚠️卷面对但机理存漏洞 / 考生主动申报升级）</p>
+</blockquote>
+<h5>2. 考生考场思维误区与“巧合猜对”还原</h5>
+<ul>
+<li><strong>考场作答</strong>：选 <strong>C</strong>（卷面实得 5 分，但考生复盘主动申报存在重大逻辑漏洞）。</li>
+<li><strong>思维误区还原与深度把脉</strong>：
+<ul>
+<li>❓ <strong>考生自述与复盘卡点</strong>：“我刚刚复盘的时候发现选择题第一题我没注意到 $\ln x$ 趋于负无穷，我以为是正无穷，不够严谨，属于猜对，加入错题本吧。”</li>
+<li>🔍 <strong>数学机理深度剖析（为什么会“巧合做对”？）</strong>：
+在考察 $x \to 0$ 处的极限定性时，将函数改写为指数形式：
+$$f(x) = \exp\left( \frac{\ln|x|}{(1-x)(x-2)} \right)$$
+<strong>正确的官方公理推导</strong>：
+<ol>
+<li>当 $x \to 0$ 时，对数项 $\ln|x| \to -\infty$（<strong>负无穷！</strong> 对数函数在 $(0, 1)$ 区间恒为负数，当自变量趋向于 0 时曲线垂直俯冲向 $-\infty$）；</li>
+<li>分母项：$\lim_{x\to 0} (1-x)(x-2) = (1 - 0)(0 - 2) = -2$（<strong>负数！</strong>）；</li>
+<li>指数部分：两负相除，<strong>“负负得正”</strong>：
+$$\lim_{x\to 0} \frac{\ln|x|}{(1-x)(x-2)} = \frac{-\infty}{-2} = +\infty$$</li>
+<li>整体函数极限：
+$$\lim_{x\to 0} f(x) = e^{+\infty} = +\infty$$
+因为极限为无穷大，故 $x=0$ 为<strong>第二类（无穷）间断点</strong>！</li>
+</ol>
+</li>
+<li>⚠️ <strong>如果考场思维误以为 $\ln|x| \to +\infty$，潜在致命翻车推演</strong>：
+<ul>
+<li>若考生以为分子是 $+\infty$，而分母算对是 $-2$，那么指数部分将算出 $\frac{+\infty}{-2} = -\infty$！</li>
+<li>从而误得出 $\lim_{x\to 0} f(x) = e^{-\infty} = 0$！</li>
+<li>一旦极限算成有限值 $0$，就会将 $x=0$ 判定为“左右极限均存在且相等的<strong>第一类可去间断点</strong>”！</li>
+<li>这样一来，第一类间断点就会变成 $x=1$ 和 $x=0$ <strong>共 2 个</strong>，直接误选 (B) 2 题！</li>
+<li>考生考场之所以碰巧选了 C，极有可能是因为当时不仅把分子当成了 $+\infty$，而且分母在心算时也误把符号算成了正数（例如误看成 $(x-1)(x-2) \to 2$），即“<strong>分子符号错 + 分母符号错 $\implies$ 双重错误歪打正着得到 $+\infty$</strong>”！</li>
+</ul>
+</li>
+<li>🎯 <strong>定性</strong>：典型的**「考场双重错误对冲型伪正确」**！一旦命题人微调分母（如改为 $(1+x)(x-2)$），此漏洞将直接导致 5 分白白流失。考生能够主动揪出此思维盲区，体现了极高维度的复盘严谨度，坚决给予升级收录！</li>
+</ul>
+</li>
+</ul>
+<h5>3. 教育部官方标准解答</h5>
+<p>将函数改写为标准指数形式：
+$$f(x) = |x|^{\frac{1}{(1-x)(x-2)}} = \exp\left( \frac{\ln|x|}{(1-x)(x-2)} \right)$$
+函数的无定义点（间断点候选点）为分母为零点 $x = 1, x = 2$ 及底数取零点 $x = 0$：</p>
+<ol>
+<li><strong>考察 $x = 1$ 处</strong>：
+$$\lim_{x\to 1} \frac{\ln|x|}{(1-x)(x-2)} = \lim_{x\to 1} \frac{x-1}{-(x-1)(x-2)} = \lim_{x\to 1} \frac{-1}{x-2} = 1 \implies \lim_{x\to 1} f(x) = e^1 = e$$
+极限存在且有限，为<strong>第一类（可去）间断点</strong>；</li>
+<li><strong>考察 $x = 2$ 处</strong>：
+分子 $\ln|x| \to \ln 2 &gt; 0$；分母在 $x \to 2^-$ 时趋于 $0^+$，指数 $\to +\infty \implies f(x) \to +\infty$，为<strong>第二类（无穷）间断点</strong>；</li>
+<li><strong>考察 $x = 0$ 处</strong>：
+分子 $\lim_{x\to 0} \ln|x| = -\infty$；分母 $\lim_{x\to 0} (1-x)(x-2) = -2$。
+指数为 $\frac{-\infty}{-2} = +\infty \implies \lim_{x\to 0} f(x) = e^{+\infty} = +\infty$。
+极限为无穷大，为<strong>第二类（无穷）间断点</strong>。
+综上，第一类间断点仅有 $x=1$ 一个，选 <strong>C</strong>。</li>
+</ol>
+<h5>4. 核心避坑口诀与长效防御</h5>
+<blockquote>
+<p>🔑 <strong>避坑口诀</strong>：<br />
+“对数零点负无穷，垂直俯冲入渊中；分母正负逐个验，负负得正方见真；若见分母为正值，极限归零成第一！”</p>
+</blockquote>
+</div>
+  </details>
+</article><h2 class="tier-heading" id="sec-T3_MOCK"><span>📘 第三梯队：合工大超越模拟卷错题（2025 模 1～10 &amp; 2024 模 1～3）</span><span class="q-badge">11 项</span></h2>
+<article class="q-card tier-T3_MOCK" data-tier="T3_MOCK" id="q-CY25-M3-Q18">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">【08】</span>
+      <span class="q-title">2025超越模拟三 第 18 题第 (2) 问（`CY25-M3-Q18`）</span>
+      <span class="q-badge">📘 模拟卷一刷错题</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="CY25-M3-Q18"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><p>(1) 设 $0 \le x \le \frac{\pi}{2}$，证明：$\sin x \ge \frac{2}{\pi} x$。<br />
+(2) 求极限 $\lim\limits_{n \to \infty} \left[ \int_0^1 \left(1 + \sin\frac{\pi t}{2}\right)^n dt \right]^{\frac{1}{n}}$。</p>
+</div>
+  <details class="fold-panel">
+    <summary>👉 闭卷做完后，点击展开：原错题集完整表述（含错误还原、错因诊断、标准解答与二/三刷原录）</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>原错题集原标题</strong>：🔴 错题 2：第 18 题第 (2) 问（解答题 · 丢失 3 分）</p>
+</blockquote>
+<h5>2. 【考生作答痕迹与思维盲区】</h5>
+<ul>
+<li><strong>考生原卷痕迹</strong>：
+<ul>
+<li>利用第 (1) 问给出下界：$\sin\frac{\pi t}{2} \ge t$，计算 $\int_0^1 (1+t)^n dt = \frac{2^{n+1}-1}{n+1}$，并正确求得其 $n$ 次方根极限为 2（得分点全拿到）；</li>
+<li>但在寻找上界时，考生写道：“由 $\sin x \le x$，得 $1 + \sin\frac{\pi t}{2} \le 1 + \frac{\pi t}{2}$”，计算 $\int_0^1 (1+\frac{\pi t}{2})^n dt$ 得到极限为 $1 + \frac{\pi}{2} \approx 2.57 \ne 2$。导致两端极限不等，无法应用夹逼定理得出最终结论。</li>
+</ul>
+</li>
+<li><strong>致命思维盲区</strong>：
+求 $\lim [ \int_a^b f(x)^n dx ]^{1/n}$ 类型的连续模极限时，<strong>上界应紧紧贴住函数在闭区间上的最大值（峰顶）</strong>！在区间 $[0, 1]$ 上，$1 + \sin\frac{\pi t}{2}$ 的最大值就是 $1 + 1 = 2$。无需做任何多余的泰勒放缩，直接取常数上界即可！</li>
+</ul>
+<h5>3. 【标准解法】</h5>
+<ul>
+<li><strong>上界建立</strong>：
+因为当 $t \in [0, 1]$ 时，$\sin\frac{\pi t}{2} \le 1$，所以：
+$$\left[ \int_0^1 \left(1 + \sin\frac{\pi t}{2}\right)^n dt \right]^{\frac{1}{n}} \le \left[ \int_0^1 2^n dt \right]^{\frac{1}{n}} = (2^n)^{\frac{1}{n}} = 2$$</li>
+<li><strong>下界建立（利用第 (1) 问）</strong>：
+$$\left[ \int_0^1 \left(1 + \sin\frac{\pi t}{2}\right)^n dt \right]^{\frac{1}{n}} \ge \left[ \int_0^1 (1+t)^n dt \right]^{\frac{1}{n}} = \left( \frac{2^{n+1}-1}{n+1} \right)^{\frac{1}{n}} \to 2 \quad (n \to \infty)$$</li>
+<li>由夹逼准则，原极限为 <strong>2</strong>。</li>
+</ul>
+<hr />
+<h6>📎 附：WorkBuddy 复盘互补原录（🔴 R2｜第 18 题(2) · 夹逼的上界挑了松绳子（−4 分））</h6>
+<p><strong>题目</strong></p>
+<p>求极限 $\lim\limits_{n\to\infty}\left[\displaystyle\int_0^1\left(1+\sin\frac{\pi t}{2}\right)^n dt\right]^{\frac1n}$</p>
+<p><strong>标答</strong>：$2$。</p>
+<p><strong>我错在哪（卷面第 8-9 页）</strong></p>
+<p>我的夹逼是这样搭的：</p>
+<p>$$\frac{2}{\pi}t\le\sin\frac{\pi t}{2}\le\frac{\pi}{2}t\ \Longrightarrow\ \int_0^1(1+t)^n dt\le\int_0^1\left(1+\sin\frac{\pi t}{2}\right)^n dt\le\int_0^1\left(1+\frac{\pi}{2}t\right)^ndt$$</p>
+<p>下界算完是 $\left(\frac{2^{n+1}-1}{n+1}\right)^{1/n}\to2$ ——<strong>对的</strong>。</p>
+<p>上界算完是 $\left[\frac{2}{\pi}\cdot\frac{(\frac{\pi}{2}+1)^{n+1}-1}{n+1}\right]^{1/n}$ ——<strong>这一步本身也没算错</strong>（积分是对的）。错在下一行：</p>
+<p>我把 $\frac{2}{\pi}$ 直接提到了极限外面：</p>
+<p>$$\left(\frac{2}{\pi}A_n\right)^{1/n}\ \ne\ \frac{2}{\pi}\cdot A_n^{1/n}$$</p>
+<p>正确应该是 $\left(\frac{2}{\pi}\right)^{1/n}\cdot A_n^{1/n}$，而 $\left(\frac{2}{\pi}\right)^{1/n}\to e^0=1$，这个因子<strong>在开 $n$ 次方后会消失</strong>。我把它当成常数提出去，等于给它保留了一个 $\frac{2}{\pi}\approx0.637$ 的折扣，于是算出 $1+\frac{2}{\pi}\approx1.637$。</p>
+<p>结果就是：<strong>上界 $1.637$ 比下界 $2$ 还小</strong>。夹逼出现了 $2\le\cdots\le1.637$ 这种不可能的关系，我却没有回头检查——这是最该警惕的信号。</p>
+<p><strong>就算因子提对了，这题的夹逼也是死的</strong></p>
+<p>把 $\frac{2}{\pi}$ 的错修正后，上界的真实极限是：</p>
+<p>$$\lim\left[\frac{2}{\pi}\cdot\frac{(\frac{\pi}{2}+1)^{n+1}-1}{n+1}\right]^{1/n}=\frac{\pi}{2}+1\approx2.5708\ne2$$</p>
+<p>两端不相等，夹逼不成立。<strong>根子在于我挑的上界太松</strong>：$\sin\frac{\pi t}{2}\le\frac{\pi}{2}t$ 虽然成立，但把 $\frac{\pi}{2}$ 这个 1.57 倍的放大一路带进了指数里。</p>
+<p><strong>正确做法（两条界必须&quot;同宽&quot;）</strong></p>
+<p>$$\underbrace{t\le\sin\frac{\pi t}{2}\le1}_{\text{都是常数级放大，开根后不爆炸}}$$</p>
+<ul>
+<li>下界：$\int_0^1(1+t)^n dt=\frac{2^{n+1}-1}{n+1}$，开 $n$ 次方 $\to2$；</li>
+<li>上界：$\int_0^1 2^n dt=2^n$，开 $n$ 次方 $=2$；</li>
+<li>两端都是 $2$，夹出 $2$。</li>
+</ul>
+<p><strong>取上界的原则（记牢）</strong>：夹逼做指数型题目时，<strong>上界必须挑&quot;不随 $t$ 变化&quot;的那一条</strong>，把 $\int$ 里的变量彻底冻住，只剩 $2^n$。凡是带上 $\frac{\pi}{2}t$ 这种线性放大的，指数一开根就跑飞。</p>
+<p><strong>踩坑标记清单</strong></p>
+<ul>
+<li>[ ] 开 $n$ 次方时，前面乘的常数必须变成 $(\cdot)^{1/n}$，不能原样提出</li>
+<li>[ ] 夹逼写完先检查&quot;下界 ≤ 上界&quot;是否成立，出现倒挂立刻回头</li>
+<li>[ ] 指数型积分的上界，优先用函数的最大值（常数），不用线性放大</li>
+</ul>
+</div>
+  </details>
+</article>
+<article class="q-card tier-T3_MOCK" data-tier="T3_MOCK" id="q-CY25-M4-03">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">【09】</span>
+      <span class="q-title">2025超越模拟四 第 12 题（`CY25-M4-03`）</span>
+      <span class="q-badge">📘 模拟卷一刷错题</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="CY25-M4-03"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><p>极限 $\lim\limits_{n \to \infty} \left(1 + \frac{1}{n^2}\right)\left(1 + \frac{2}{n^2}\right)\cdots\left(1 + \frac{n}{n^2}\right) = \underline{\qquad\qquad}$。</p>
+</div>
+  <details class="fold-panel">
+    <summary>👉 闭卷做完后，点击展开：原错题集完整表述（含错误还原、错因诊断、标准解答与二/三刷原录）</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>原错题集原标题</strong>：🔴 错题 3：第 12 题（填空题 · 丢失 5 分）</p>
+</blockquote>
+<h5>2. 【考生作答痕迹与思维盲区】</h5>
+<ul>
+<li><strong>考生原卷痕迹</strong>：
+<ul>
+<li>试图直接用连乘积的最值项进行外层粗放缩：
+$$I &lt; \left(1 + \frac{n}{n^2}\right)^n = \left(1 + \frac{1}{n}\right)^n \to e$$
+$$I &gt; \left(1 + \frac{1}{n^2}\right)^n \to e^{n \cdot \frac{1}{n^2}} = 1$$</li>
+<li>发现两端极限一个为 $e$，一个为 $1$，二者不等无法夹逼，推导停滞，横线上留白未填。</li>
+</ul>
+</li>
+<li><strong>致命思维盲区</strong>：
+<ul>
+<li><strong>通项变异连乘积的标准武器：必须“先取对数化乘积为求和”</strong>！</li>
+<li>当看到 $\prod_{k=1}^n (1 + a_k)$ 时，直接对每个因式放缩会导致误差以 $n$ 次方急剧放大；</li>
+<li>取对数后变成 $\sum_{k=1}^n \ln(1 + \frac{k}{n^2})$，此时使用极度精密的对数初等不等式：
+$$\frac{u}{1+u} &lt; \ln(1+u) &lt; u \quad (u &gt; 0)$$
+求和后两端极限将完美收敛至同一个确定常数！</li>
+</ul>
+</li>
+</ul>
+<h5>3. 【标准解法】</h5>
+<ul>
+<li>设 $P_n = \prod_{k=1}^n \left(1 + \frac{k}{n^2}\right)$。两边取自然对数：
+$$\ln P_n = \sum_{k=1}^n \ln\left(1 + \frac{k}{n^2}\right)$$</li>
+<li>利用经典不等式：对任意 $u &gt; 0$，有 $\frac{u}{1+u} &lt; \ln(1+u) &lt; u$。令 $u = \frac{k}{n^2}$：
+$$\frac{\frac{k}{n^2}}{1 + \frac{k}{n^2}} = \frac{k}{n^2+k} &lt; \ln\left(1 + \frac{k}{n^2}\right) &lt; \frac{k}{n^2}$$</li>
+<li>两端从 $k=1$ 到 $n$ 求和：
+<ul>
+<li><strong>右端求和</strong>：
+$$\sum_{k=1}^n \frac{k}{n^2} = \frac{1}{n^2} \cdot \frac{n(n+1)}{2} = \frac{n+1}{2n} \to \frac{1}{2} \quad (n \to \infty)$$</li>
+<li><strong>左端放大分母放缩求和</strong>（因 $1 \le k \le n$，有 $n^2+k \le n^2+n$）：
+$$\sum_{k=1}^n \frac{k}{n^2+k} \ge \frac{1}{n^2+n} \sum_{k=1}^n k = \frac{n(n+1)}{2(n^2+n)} = \frac{1}{2}$$</li>
+</ul>
+</li>
+<li>由夹逼准则：
+$$\lim_{n\to\infty} \ln P_n = \frac{1}{2} \implies \lim_{n\to\infty} P_n = e^{1/2} = \mathbf{\sqrt{e}}$$</li>
+</ul>
+</div>
+  </details>
+</article>
+<article class="q-card tier-T3_MOCK" data-tier="T3_MOCK" id="q-CY25-M4-04">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">【10】</span>
+      <span class="q-title">2025超越模拟四 第 21 题（`CY25-M4-04`）</span>
+      <span class="q-badge">📘 模拟卷一刷错题</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="CY25-M4-04"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><p>设函数 $f(x)$ 在 $[0,2]$ 上有连续导数，且满足 $0 &lt; f(x) &lt; 2, \; |f'(x)| &lt; 1$。<br />
+(1) 证明存在唯一的 $x_0 \in (0,2)$，使得 $f(x_0) = x_0$；（满分 6 分）<br />
+(2) 设 $0 &lt; x_1 &lt; 2, \; 2x_{n+1} = x_n + f(x_n)$，证明 $\lim\limits_{n \to \infty} x_n = x_0$。（满分 6 分）</p>
+</div>
+  <details class="fold-panel">
+    <summary>👉 闭卷做完后，点击展开：原错题集完整表述（含错误还原、错因诊断、标准解答与二/三刷原录）</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>原错题集原标题</strong>：🔴 错题 4：第 21 题（解答题 · 丢失 8 分）</p>
+</blockquote>
+<h5>2. 【考生作答痕迹与思维盲区】</h5>
+<ul>
+<li><strong>考生原卷痕迹</strong>：
+<ul>
+<li>(1) 考生令 $F(x) = f(x)-x$，求导得 $F'(x) = f'(x)-1$。由 $|f'(x)| &lt; 1$ 推出 $-2 &lt; F'(x) &lt; 0$，证明了 $F(x)$ 在 $(0,2)$ 上严格单调递减；</li>
+<li>但随后在证明“存在性”时，考生草稿写出 $F(0) \ge F(x) = f(x)-x &gt; -2$ 与 $F(2) \le F(x) &lt; 2$，未能明确写出 $F(0) = f(0) &gt; 0$ 与 $F(2) = f(2)-2 &lt; 0$，缺少零点定理结论，扣 2 分（第 1 问得 4/6 分）；</li>
+<li>(2) 第 (2) 问考生在草稿纸上留白，未动笔，丢失 6 分。</li>
+</ul>
+</li>
+<li><strong>致命思维盲区</strong>：
+<ul>
+<li><strong>题型指纹未激活</strong>：题干出现 $x_{n+1}$ 与 $x_n, f(x_n)$ 的显式递推关系，且已知 $|f'(x)| &lt; 1$。</li>
+<li>这是典型的<strong>压缩映射原理（Contractive Mapping）与单调有界准则</strong>的母题！</li>
+<li>遇到 $x_{n+1} = \frac{x_n + f(x_n)}{2}$，第一反应是定义映射函数 $g(x) = \frac{x+f(x)}{2}$。</li>
+<li>关键导数性质：$g'(x) = \frac{1+f'(x)}{2}$。因为 $|f'(x)| &lt; 1$，所以 <strong>$0 &lt; g'(x) &lt; 1$</strong>！</li>
+<li>导数严格大于 0 $\implies$ $g(x)$ 严格单增，保序性保证数列必单调；</li>
+<li>导数严格小于 1 $\implies$ 是压缩映射，单调有界必定收敛于不动点 $x_0$！</li>
+</ul>
+</li>
+</ul>
+<h5>3. 【标准解法】</h5>
+<ul>
+<li><strong>第 (1) 问标准作答（补全端点保号）</strong>：
+令 $F(x) = f(x) - x, \; x \in [0, 2]$。因 $f(x)$ 连续，故 $F(x)$ 连续。<br />
+由题设 $0 &lt; f(x) &lt; 2$：
+$$F(0) = f(0) - 0 = f(0) &gt; 0;$$
+$$F(2) = f(2) - 2 &lt; 0.$$
+由零点存在定理，必存在 $x_0 \in (0, 2)$ 使得 $F(x_0) = 0$，即 $f(x_0) = x_0$（存在性得证）。<br />
+又 $F'(x) = f'(x) - 1$。因 $|f'(x)| &lt; 1$，故对任意 $x \in [0, 2]$ 恒有 $f'(x) &lt; 1$，从而 $F'(x) &lt; 0$。<br />
+所以 $F(x)$ 在 $[0, 2]$ 上严格单调递减，零点 $x_0$ 唯一。</li>
+<li><strong>第 (2) 问标准作答（构造映射与单调有界）</strong>：
+递推式改写为 $x_{n+1} = g(x_n)$，其中 $g(x) = \frac{1}{2}(x + f(x))$。<br />
+求导：$g'(x) = \frac{1}{2}(1 + f'(x))$。<br />
+由 $|f'(x)| &lt; 1 \implies -1 &lt; f'(x) &lt; 1$，得：
+$$0 &lt; g'(x) &lt; 1$$
+因此 $g(x)$ 在 $[0, 2]$ 上严格单调递增。<br />
+又由 (1) 知 $g(x_0) = \frac{1}{2}(x_0 + f(x_0)) = \frac{1}{2}(x_0 + x_0) = x_0$。
+<ul>
+<li><strong>情形 1</strong>：若 $x_1 = x_0$，则对任意 $n$ 恒有 $x_n = x_0$，极限显然为 $x_0$；</li>
+<li><strong>情形 2</strong>：若 $0 &lt; x_1 &lt; x_0$：
+由 $g(x)$ 严格单增，得 $x_2 = g(x_1) &lt; g(x_0) = x_0$；<br />
+又由 (1) 知当 $x &lt; x_0$ 时 $F(x) &gt; 0 \implies f(x) &gt; x$，<br />
+故 $x_2 = \frac{1}{2}(x_1 + f(x_1)) &gt; \frac{1}{2}(x_1 + x_1) = x_1$。<br />
+由数学归纳法易得：$x_1 &lt; x_2 &lt; \dots &lt; x_n &lt; x_{n+1} &lt; x_0$。<br />
+即数列 $\{x_n\}$ 单调递增且有上界 $x_0$；</li>
+<li><strong>情形 3</strong>：若 $x_0 &lt; x_1 &lt; 2$，同理可证数列 $\{x_n\}$ 单调递减且有下界 $x_0$。<br />
+由单调有界收敛准则，数列 $\{x_n\}$ 极限必存在。设 $\lim\limits_{n\to\infty} x_n = A$。<br />
+在递推式两边取极限：$2A = A + f(A) \implies f(A) = A \implies F(A) = 0$。<br />
+由 (1) 根的唯一性，必有 $A = x_0$。<br />
+综上，$\lim\limits_{n\to\infty} x_n = x_0$。</li>
+</ul>
+</li>
+</ul>
+</div>
+  </details>
+</article>
+<article class="q-card tier-T3_MOCK" data-tier="T3_MOCK" id="q-CY25-M5-X05">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">【11】</span>
+      <span class="q-title">2025超越模拟五（选填） 第 11 题（`CY25-M5-X05`）</span>
+      <span class="q-badge">📘 模拟卷一刷错题</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="CY25-M5-X05"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><p>极限 $\lim_{n \to \infty} \left( \frac{1}{\sqrt{n^2+1^2+1}} + \frac{1}{\sqrt{n^2+2^2+2}} + \dots + \frac{1}{\sqrt{n^2+n^2+n}} \right) = $ ________.</p>
+</div>
+  <details class="fold-panel">
+    <summary>👉 闭卷做完后，点击展开：原错题集完整表述（含错误还原、错因诊断、标准解答与二/三刷原录）</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>原错题集原标题</strong>：📌 错题五：第 11 题（填空题 · 5分）· 和式极限夹逼与定积分定义</p>
+</blockquote>
+<h5>2. 考生原卷痕迹与病灶诊断</h5>
+<ul>
+<li><strong>考生作答</strong>：<code>ln 2</code>（得分：0 / 5 分）</li>
+<li><strong>草稿纸痕迹分析</strong>：
+考生在草稿纸上写道：
+$$\frac{1}{\sqrt{n^2+i^2+i}} \approx \frac{1}{n+i}$$
+然后直接算 $\lim_{n \to \infty} \frac{1}{n}\sum \frac{1}{1+\frac{i}{n}} = \int_0^1 \frac{1}{1+x}dx = \ln 2$。</li>
+<li><strong>致命雷区</strong>：
+<strong>根号下的平方和绝不等于两数之和！</strong>
+$$\sqrt{n^2 + i^2} \ne n + i$$
+因为 $(n+i)^2 = n^2 + 2ni + i^2$，中间差了一个量级达到 $O(n^2)$ 的交叉项 $2ni$！把根号下的平方和当成一次式开出来是高数大忌。</li>
+</ul>
+<hr />
+<h5>3. 官方权威通法详解</h5>
+<p>观察通项：分母不仅有 $n^2 + k^2$，末尾还拖着一个微小的尾巴 $+ k$（$1 \le k \le n$）。</p>
+<h6>步骤 1：利用夹逼准则消去尾巴 $+k$</h6>
+<p>对于 $1 \le k \le n$，有不等式：
+$$n^2 + k^2 &lt; n^2 + k^2 + k \le n^2 + k^2 + n$$
+取倒数得：
+$$\frac{1}{\sqrt{n^2+k^2+n}} \le \frac{1}{\sqrt{n^2+k^2+k}} &lt; \frac{1}{\sqrt{n^2+k^2}}$$
+对两端求和并提公因子 $n$：
+$$\frac{1}{n}\sum_{k=1}^n \frac{1}{\sqrt{1 + \left(\frac{k}{n}\right)^2 + \frac{1}{n}}} \le \sum_{k=1}^n \frac{1}{\sqrt{n^2+k^2+k}} &lt; \frac{1}{n}\sum_{k=1}^n \frac{1}{\sqrt{1 + \left(\frac{k}{n}\right)^2}}$$</p>
+<h6>步骤 2：转化为定积分</h6>
+<p>右端是标准黎曼和：
+$$\lim_{n \to \infty} \frac{1}{n}\sum_{k=1}^n \frac{1}{\sqrt{1 + \left(\frac{k}{n}\right)^2}} = \int_0^1 \frac{1}{\sqrt{1+x^2}} dx$$
+左端由于 $\frac{1}{n} \to 0$，极限值与右端完全相同。
+由常用基本积分公式：
+$$\int \frac{1}{\sqrt{1+x^2}} dx = \ln\left(x + \sqrt{1+x^2}\right) + C$$
+代入上下限：
+$$\int_0^1 \frac{1}{\sqrt{1+x^2}} dx = \ln\left(1 + \sqrt{1+1^2}\right) - \ln(0 + 1) = \ln(1+\sqrt{2})$$
+由夹逼准则，原极限即为：
+$$\boldsymbol{\ln(1+\sqrt{2})}$$</p>
+</div>
+  </details>
+</article>
+<article class="q-card tier-T3_MOCK" data-tier="T3_MOCK" id="q-CY25-M6-07">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">【12】</span>
+      <span class="q-title">2025超越模拟六（选填） 第 12 题（`CY25-M6-07`）</span>
+      <span class="q-badge">📘 模拟卷一刷错题</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="CY25-M6-07"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><p>设曲线 $y = f(x)$ 与曲线 $y = e^x - \cos x$ 在原点相切且有相同的曲率圆，则 $\lim_{n\to\infty} \left[n f\left(\frac{1}{n}\right)\right]^n = \underline{\quad\quad}$</p>
+</div>
+  <details class="fold-panel">
+    <summary>👉 闭卷做完后，点击展开：原错题集完整表述（含错误还原、错因诊断、标准解答与二/三刷原录）</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>原错题集原标题</strong>：📌 错题 7：第 12 题 · 曲率圆相同与 $1^\infty$ 未定式极限</p>
+</blockquote>
+<h5>2. 【考生原卷痕迹与草稿深度诊断】</h5>
+<ul>
+<li><strong>考生考场记录</strong>：未作答（空白）。草稿纸写出了：
+$$y'(0) = 1, \quad y''(0) = 2 \implies f(0)=0, f'(0)=1, f''(0)=2$$
+并在旁边写了转对数或 $1^\infty$ 指数框架，但未完成计算。</li>
+<li><strong>失分病灶</strong>：做题节奏被卡住。泰勒展开一秒搞定的式子，考生试图用未定式求导法绕远路，导致半途而废。</li>
+</ul>
+<h5>3. 【官方标准答案与规范推演】</h5>
+<ul>
+<li><strong>正确答案</strong>：<strong>$e$</strong></li>
+<li><strong>严谨推导</strong>：
+<ol>
+<li>对 $g(x) = e^x - \cos x$：
+$$g(0) = 0, \quad g'(0) = 1, \quad g''(0) = 2$$
+在原点相切且曲率圆相同，意味着函数值、一阶导、二阶导在原点全部相等：
+$$f(0) = 0, \quad f'(0) = 1, \quad f''(0) = 2$$</li>
+<li>将 $f(x)$ 在 $x=0$ 处作二阶带佩亚诺余项的泰勒展开：
+$$f(x) = f(0) + f'(0)x + \frac{f''(0)}{2!}x^2 + o(x^2) = x + x^2 + o(x^2)$$</li>
+<li>令 $x = \frac{1}{n} \to 0$：
+$$n f\left(\frac{1}{n}\right) = n \left[\frac{1}{n} + \frac{1}{n^2} + o\left(\frac{1}{n^2}\right)\right] = 1 + \frac{1}{n} + o\left(\frac{1}{n}\right)$$</li>
+<li>套用经典重要极限 $(1+\frac{1}{n})^n \to e$：
+$$\lim_{n\to\infty} \left[n f\left(\frac{1}{n}\right)\right]^n = \lim_{n\to\infty} \left[1 + \frac{1}{n} + o\left(\frac{1}{n}\right)\right]^n = e^1 = e$$</li>
+</ol>
+</li>
+</ul>
+</div>
+  </details>
+</article>
+<article class="q-card tier-T3_MOCK" data-tier="T3_MOCK" id="q-CY25-M9-01">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">【13】</span>
+      <span class="q-title">2025超越模拟九（选填） 第 3 题（`CY25-M9-01`）</span>
+      <span class="q-badge">📘 模拟卷一刷错题</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="CY25-M9-01"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><p>下列说法正确的是 $(\quad)$<br />
+(A) 若 $\lim_{x\to x_0} f(x) = A$，则一定存在点 $x_0$ 的某 $\delta$ 邻域，在该邻域内恒有 $|f(x)| &lt; |A|+1$<br />
+(B) 若数列 $\{x_n\}$ 无界，则对任意的常数 $M &gt; 0$，一定只有有限项 $x_n$ 满足 $|x_n| \le M$<br />
+(C) 若 $\lim_{x\to x_0} f(x) = A$，且 $A \ge 0$，则一定存在点 $x_0$ 的某去心邻域，使得在该邻域内恒有 $f(x) \ge 0$<br />
+(D) 设 $f(x)$ 在 $[0, +\infty)$ 内连续，且 $\lim_{x\to+\infty} f(x) = A$，则 $f(x)$ 在 $[0, +\infty)$ 内一定有界</p>
+</div>
+  <details class="fold-panel">
+    <summary>👉 闭卷做完后，点击展开：原错题集完整表述（含错误还原、错因诊断、标准解答与二/三刷原录）</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>原错题集原标题</strong>：📌 错题一：MATH-M9-01（第 3 题 · 极限保号性与区间有界性）</p>
+</blockquote>
+<h5>🎯 官方标准答案：(D)</h5>
+<ul>
+<li><strong>考生现场作答</strong>：选 (C) ❌</li>
+</ul>
+<h5>🔍 考生原卷痕迹与草稿深度把脉</h5>
+<p>考生在做第 3 题时，看到 C 选项说“$A \ge 0$ 时存在去心邻域使得 $f(x) \ge 0$”，脑海中直接联想到了极限的“保号性”，顺理成章地以为“极限非负则局部函数值非负”。这是考研中极为经典的“把严格不等号的结论直接套到非严格不等号”的直觉误区！</p>
+<h5>💡 核心数学思想（底层逻辑）</h5>
+<ol>
+<li><strong>保号性之所以能保号，是因为“空隙”</strong>：
+<ul>
+<li>极限保号性的本质是：当 $A &gt; 0$ 时，可以在 0 与 $A$ 之间插入一个正数（比如 $\frac{A}{2}$），通过极限定义让函数值落在以 $A$ 为中心、半径小于 $A$ 的邻域内，从而函数值被卡在正半轴；</li>
+<li>但是当 $A = 0$ 时，0 已经贴到了坐标原点，<strong>没有任何正数缝隙可以容纳正的邻域</strong>！函数值完全可以从负半轴无限趋近于 0。</li>
+</ul>
+</li>
+<li><strong>闭区间有界性与无穷远局部有界性的无缝对接</strong>：
+<ul>
+<li>函数在半开无穷区间 $[0, +\infty)$ 上有界性的判定，是考研常考的“分段拼接模型”：无穷远处靠极限提供界，有限区间靠连续性提供界。</li>
+</ul>
+</li>
+</ol>
+<h5>📐 标准做法（考场保底通法）</h5>
+<ul>
+<li><strong>逐项排查与经典反例击穿</strong>：
+<ul>
+<li><strong>(A) 错误</strong>：极限只能控制<strong>去心邻域</strong> $\mathring{U}(x_0, \delta)$ 内的值，管不到点 $x_0$ 本身！
+<ul>
+<li><em>反例</em>：设 $f(x) = \begin{cases} 0, &amp; x \ne 0 \\ 100, &amp; x = 0 \end{cases}$。当 $x\to 0$ 时 $\lim f(x) = 0 = A$。但在 $x=0$ 的任意邻域内，总包含点 $x=0$，此时 $|f(0)| = 100 &gt; |A|+1 = 1$。</li>
+</ul>
+</li>
+<li><strong>(B) 错误</strong>：数列无界只保证有无界子列，但不妨碍有无穷多项落在小范围内！
+<ul>
+<li><em>反例</em>：取数列 $x_n = \begin{cases} 0, &amp; n \text{ 为奇数} \\ n, &amp; n \text{ 为偶数} \end{cases}$。该数列无界，但对 $M=1$，所有奇数项都满足 $|x_n| = 0 \le 1$，满足条件的项有无穷多个！</li>
+</ul>
+</li>
+<li><strong>(C) 错误（考生错因）</strong>：
+<ul>
+<li><em>反例</em>：取 $f(x) = -x^2$，在 $x \to 0$ 时极限为 $A = 0 \ge 0$。但在点 0 的任意去心邻域内，$x \ne 0$ 恒有 $f(x) = -x^2 &lt; 0$，绝对不存在恒 $\ge 0$ 的邻域！</li>
+</ul>
+</li>
+<li><strong>(D) 正确</strong>：
+<ul>
+<li>第一步（无穷远放缩）：由 $\lim_{x\to+\infty} f(x) = A$，取 $\varepsilon = 1$，由极限定义，存在常数 $M &gt; 0$，当 $x &gt; M$ 时，恒有 $|f(x) - A| &lt; 1 \implies |f(x)| &lt; |A| + 1$；</li>
+<li>第二步（有限闭区间有界）：在闭区间 $[0, M]$ 上，$f(x)$ 连续，由闭区间上连续函数的有界性定理，存在常数 $M_1 &gt; 0$，使得当 $x \in [0, M]$ 时恒有 $|f(x)| \le M_1$；</li>
+<li>第三步（整体取上确界）：令 $K = \max\{M_1, |A|+1\}$，则对任意 $x \in [0, +\infty)$，恒有 $|f(x)| \le K$。故 $f(x)$ 在 $[0, +\infty)$ 上一定有界！结论正确，选 (D)。</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+<h5>🔄 深度追问与命题变形（A 改去心邻域？C 改 $A&gt;0$？）</h5>
+<h6>❓ 变式一：A 选项改成“去心 $\delta$ 邻域”，成立吗？【100% 正确 ✅】</h6>
+<ul>
+<li><strong>变形后题干</strong>：“若 $\lim_{x\to x_0} f(x) = A$，则一定存在点 $x_0$ 的某<strong>去心</strong> $\delta$ 邻域，在该去心邻域内恒有 $|f(x)| &lt; |A|+1$”。</li>
+<li><strong>严格推导证明</strong>：
+<ol>
+<li>这正是高等数学教材中证明**「极限的局部有界性定理」**的标准规范步骤！</li>
+<li>由极限定义：对任意 $\varepsilon &gt; 0$，存在 $\delta &gt; 0$，当 $0 &lt; |x - x_0| &lt; \delta$（即去心邻域 $\mathring{U}(x_0, \delta)$）时，恒有 $|f(x) - A| &lt; \varepsilon$；</li>
+<li>特别地，<strong>取 $\varepsilon = 1 &gt; 0$</strong>，必然存在某个去心邻域 $\mathring{U}(x_0, \delta)$，使得在该去心邻域内：
+$$|f(x) - A| &lt; 1$$</li>
+<li>利用绝对值三角不等式：
+$$|f(x)| = |(f(x) - A) + A| \le |f(x) - A| + |A| &lt; 1 + |A| = |A| + 1$$
+<strong>严格小于成立！命题完全为真！</strong></li>
+</ol>
+</li>
+<li><strong>原题致命陷阱</strong>：原题写“某 $\delta$ 邻域”（包含了中心点 $x_0$ 本身）。极限 $\lim_{x\to x_0} f(x) = A$ <strong>根本不管 $x = x_0$ 这一点发生什么事</strong>！点 $x_0$ 处可以完全没有定义，也可以是孤立间断点定义为 10000。加上“去心”二字后彻底扫除了中心点爆散的隐患！</li>
+</ul>
+<h6>❓ 变式二：C 选项改成“$A &gt; 0$”，成立吗？【100% 正确 ✅】</h6>
+<ul>
+<li><strong>变形后题干</strong>：“若 $\lim_{x\to x_0} f(x) = A$，且 $A &gt; 0$，则一定存在点 $x_0$ 的某去心邻域，使得在该邻域内恒有 $f(x) \ge 0$（甚至 $f(x) &gt; 0$）”。</li>
+<li><strong>严格推导证明</strong>：
+<ol>
+<li>这正是教育部大纲解析中**「极限的保号性定理」<strong>的原定理！结论不仅 $\ge 0$，甚至</strong>严格大于 0（$f(x) &gt; 0$）**！</li>
+<li>既然 $A &gt; 0$，我们取正数 $\varepsilon = \frac{A}{2} &gt; 0$（在 0 与 $A$ 正中间切一刀）；</li>
+<li>由极限定义，存在去心邻域 $\mathring{U}(x_0, \delta)$，满足：
+$$|f(x) - A| &lt; \frac{A}{2} \iff A - \frac{A}{2} &lt; f(x) &lt; A + \frac{A}{2}$$</li>
+<li>即恒有：
+$$f(x) &gt; \frac{A}{2} &gt; 0$$
+既然恒严格大于 0，自然必然满足 $f(x) \ge 0$！</li>
+</ol>
+</li>
+<li><strong>原题致命陷阱</strong>：原题包含 $A = 0$。$A=0$ 贴到了坐标轴边缘，失去了“正数缓冲带”，反例 $f(x) = -x^2 \to 0$，但在去心邻域内恒为负数。一旦剥离等号、改为严格正 $A &gt; 0$，反例彻底失效，保号性坚不可摧！</li>
+</ul>
+<h5>⚠️ 考场避坑口诀</h5>
+<blockquote>
+<p><strong>🔑 考场保号与有界两大秒杀神律</strong>：</p>
+<ol>
+<li><strong>“极限管去心，函数管中心”</strong>：没有连续性做地基，极限推出来的有界和保号结论一律只能止步于去心邻域！</li>
+<li><strong>“严格正（$A&gt;0$）保严格正（$f(x)&gt;0$）”</strong>；若 $A=0$ 则正负皆有可能，保号性直接失效！</li>
+</ol>
+</blockquote>
+</div>
+  </details>
+</article>
+<article class="q-card tier-T3_MOCK" data-tier="T3_MOCK" id="q-CY25-M9-08">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">【14】</span>
+      <span class="q-title">2025超越模拟九（选填） 第 1 题（`CY25-M9-08`）</span>
+      <span class="q-badge">📘 模拟卷一刷错题</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="CY25-M9-08"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><p>设函数 $f(x) = \int_0^x e^{t^2}dt$，对任意的 $x \ne 0$，存在介于 $0$ 和 $x$ 之间的 $\xi$，有 $f(\xi) = \frac{f(x)+f(0)}{2}$，则 $\lim_{x\to 0} \frac{\xi}{x} = (\quad)$<br />
+(A) $0$ $\quad$ (B) $\frac{1}{3}$ $\quad$ (C) $\frac{1}{2}$ $\quad$ (D) $1$</p>
+</div>
+  <details class="fold-panel">
+    <summary>👉 闭卷做完后，点击展开：原错题集完整表述（含错误还原、错因诊断、标准解答与二/三刷原录）</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>原错题集原标题</strong>：📌 好题深潜特辑：MATH-M9-08（第 1 题 · 变限积分微分中值定理求极限之抽象变体与通法体系）</p>
+</blockquote>
+<h5>🎯 官方标准答案：(C)</h5>
+<ul>
+<li><strong>题目性质</strong>：考生卷面做对，但技巧性强；针对考生深度追问“<strong>如果没给表达式怎么办</strong>”与“<strong>抽象中值极限通法</strong>”进行拔高收录。</li>
+</ul>
+<h5>💡 核心数学思想（出题人迷彩服解密）</h5>
+<p>原题给的具体积分表达式 $f(x) = \int_0^x e^{t^2}dt$，纯粹是出题人故意穿上的“迷彩服”：</p>
+<ul>
+<li>它的全部作用仅仅是告诉你：$f(0) = 0$ 且 $f'(0) = e^0 = 1 \ne 0$；</li>
+<li><strong>这道题本质上本来就是一道纯抽象函数题！</strong></li>
+</ul>
+<hr />
+<h5>📐 灵魂拷问：如果题目完全没给函数表达式怎么办？</h5>
+<h6>模式一：标准抽象函数（题干只给 $f'(0) \ne 0$）</h6>
+<blockquote>
+<p><strong>【题干设问】</strong>：设 $f(x)$ 在 $x=0$ 处可导，且 $f'(0) \ne 0$。存在介于 $0$ 和 $x$ 之间的 $\xi$，满足 $f(\xi) = \frac{f(x)+f(0)}{2}$，求 $\lim_{x\to 0} \frac{\xi}{x}$。</p>
+</blockquote>
+<p><strong>考场保底通法：导数定义差商法（零依赖表达式）</strong>：</p>
+<ol>
+<li><strong>改写为增量形式</strong>：
+$$f(\xi) - f(0) = \frac{1}{2}[f(x) - f(0)]$$</li>
+<li><strong>两端同时除以 $x$，并在左端强行凑出 $\xi$ 的差商</strong>：
+$$\frac{\xi}{x} \cdot \frac{f(\xi) - f(0)}{\xi} = \frac{1}{2} \cdot \frac{f(x) - f(0)}{x}$$</li>
+<li><strong>两端同时取 $x \to 0$ 极限</strong>：
+<ul>
+<li>因为 $\xi$ 介于 $0$ 与 $x$ 之间，由夹逼定理当 $x \to 0$ 时必有 $\xi \to 0$；</li>
+<li>由导数定义：$\lim_{\xi \to 0}\frac{f(\xi)-f(0)}{\xi} = f'(0)$，$\lim_{x\to 0}\frac{f(x)-f(0)}{x} = f'(0)$；</li>
+<li>代入等式：
+$$\lim_{x\to 0}\frac{\xi}{x} \cdot f'(0) = \frac{1}{2} f'(0)$$</li>
+</ul>
+</li>
+<li><strong>两边同除以非零常数 $f'(0)$</strong>：
+$$\lim_{x\to 0}\frac{\xi}{x} = \frac{1}{2}$$
+从头到尾无需任何函数具体形式！</li>
+</ol>
+<hr />
+<h6>模式二：高阶退化陷阱题（万一 $f'(0) = 0$ 怎么办？）</h6>
+<blockquote>
+<p><strong>【高阶设问】</strong>：若 $f'(0) = 0$，但二阶导数 $f''(0) \ne 0$，求 $\lim_{x\to 0} \frac{\xi}{x}$。此时导数定义法会变成 $0 = 0$ 失效！</p>
+</blockquote>
+<p><strong>终极降维武器：抽象佩亚诺泰勒展开法</strong>：</p>
+<ol>
+<li><strong>在 $x=0$ 处对抽象函数展开到二阶</strong>：
+$$f(x) = f(0) + f'(0)x + \frac{1}{2}f''(0)x^2 + o(x^2) = f(0) + \frac{1}{2}f''(0)x^2 + o(x^2)$$
+同理，在中值点 $\xi$ 处展开：
+$$f(\xi) = f(0) + \frac{1}{2}f''(0)\xi^2 + o(\xi^2)$$</li>
+<li><strong>代入原式 $f(\xi) - f(0) = \frac{1}{2}[f(x) - f(0)]$</strong>：
+$$\frac{1}{2}f''(0)\xi^2 + o(\xi^2) = \frac{1}{2} \left[ \frac{1}{2}f''(0)x^2 + o(x^2) \right] = \frac{1}{4}f''(0)x^2 + o(x^2)$$</li>
+<li><strong>两端同除以 $\frac{1}{2}f''(0)x^2$（因为 $f''(0) \ne 0$）</strong>：
+$$\left(\frac{\xi}{x}\right)^2 \to \frac{1}{2}$$
+因为 $\xi$ 介于 $0$ 与 $x$ 之间，同正同负即 $\frac{\xi}{x} &gt; 0$，立即得出：
+$$\lim_{x\to 0}\frac{\xi}{x} = \frac{1}{\sqrt{2}} = \frac{\sqrt{2}}{2}$$</li>
+</ol>
+<hr />
+<h6>模式三：选择题 3 秒极速秒杀（赋形特值法）</h6>
+<ul>
+<li><strong>考场哲学</strong>：既然是选择题且四个选项全为固定常数，说明答案与函数的具体形式完全无关，对全天下一切满足条件的可导函数都成立！</li>
+<li><strong>直接赋形</strong>：令最简单的函数 $f(x) = x$（满足 $f(0)=0, f'(0)=1 \ne 0$）；</li>
+<li>代入等式：
+$$\xi = \frac{x + 0}{2} = \frac{x}{2} \implies \frac{\xi}{x} = \frac{1}{2}$$
+<strong>耗时 3 秒，直接秒选 (C)！</strong></li>
+</ul>
+<hr />
+<h6>模式四：考研真题最爱考的同类母题（拉格朗日中值点极限）</h6>
+<blockquote>
+<p><strong>【经典真题变体】</strong>：设 $f(x)$ 具有二阶连续导数，$f''(0) \ne 0$。由拉格朗日中值定理有 $f(x) - f(0) = x f'(\xi)$（$0 &lt; \xi &lt; x$），求 $\lim_{x\to 0}\frac{\xi}{x}$。</p>
+</blockquote>
+<p><strong>解法（泰勒展开对齐）</strong>：</p>
+<ul>
+<li>左端展开到二阶：$f(x) - f(0) = f'(0)x + \frac{1}{2}f''(0)x^2 + o(x^2)$；</li>
+<li>右端对导函数展开到一阶：$x f'(\xi) = x [f'(0) + f''(0)\xi + o(\xi)] = f'(0)x + f''(0)x\xi + o(x^2)$；</li>
+<li>左右对齐消去 $f'(0)x$：
+$$\frac{1}{2}f''(0)x^2 \sim f''(0)x\xi \implies \frac{\xi}{x} \to \frac{1}{2}$$</li>
+</ul>
+<h5>⚠️ 考场避坑口诀</h5>
+<blockquote>
+<p><strong>🔑 中值极限秒杀双绝</strong>：</p>
+<ol>
+<li><strong>“中值极限抽象题，泰勒展开消主部；一阶不退得二分，二阶退化根号二！”</strong></li>
+<li><strong>“客观选项定常数，特值令 $x$ 破万卷！”</strong></li>
+</ol>
+</blockquote>
+</div>
+  </details>
+</article>
+<article class="q-card tier-T3_MOCK" data-tier="T3_MOCK" id="q-CY25-M10-01">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">【15】</span>
+      <span class="q-title">2025超越模拟十（选填） Q1（`CY25-M10-01`）</span>
+      <span class="q-badge">📘 模拟卷一刷错题</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="CY25-M10-01"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><p>当 $x \to 0$ 时，下列无穷小量中阶数最高的是（　　）<br />
+(A) $\displaystyle\int_{x^2}^{x^3} \sqrt{1 - \sqrt{\cos t}}\, dt$<br />
+(B) $\displaystyle\int_{\sin x}^{2x} \sin t^2\, dt$<br />
+(C) $\displaystyle\int_x^{\sin x} (e^{t^2} - 1)\, dt$<br />
+(D) $\displaystyle\int_0^{1 - \cos x} \ln(1 + \sqrt{t})\, dt$</p>
+</div>
+  <details class="fold-panel">
+    <summary>👉 闭卷做完后，点击展开：原错题集完整表述（含错误还原、错因诊断、标准解答与二/三刷原录）</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>原错题集原标题</strong>：📌 错题一：Q1 · 变限积分求导与无穷小阶数比较（草稿致命“只看上限漏下限”）</p>
+</blockquote>
+<h5>2. 考场真实草稿痕迹诊断</h5>
+<ul>
+<li><strong>考生草稿</strong>：
+$$\sqrt{1-\sqrt{\cos t}} \sim \sqrt{-\frac{1}{2}(\cos t - 1)} \sim \frac{1}{2}t$$
+草稿纸写下：$\int_0^{x^3} t \to 3x^2 \cdot x^3 \to x^6$！
+直接误判 A 为 6 阶，进而选了 A。</li>
+<li><strong>致命病根</strong>：
+积分下限是 $x^2$，上限是 $x^3$！
+原函数为 $F(t) \sim \frac{1}{4}t^2$。代入上下限后：
+$$F(x^3) - F(x^2) = \frac{1}{4}x^6 - \frac{1}{4}x^4 \sim -\frac{1}{4}x^4$$
+在 $x \to 0$ 时，<strong>低次幂才是主导项</strong>！$x^4$ 远比 $x^6$ 大，因此 A 只有 <strong>4 阶</strong>，根本不是 6 阶！</li>
+</ul>
+<hr />
+<h5>3. 通俗彻底讲透四选项阶数</h5>
+<ol>
+<li><strong>选项 (A)（4阶）</strong>：
+$\cos t = 1 - \frac{1}{2}t^2 + o(t^2) \implies \sqrt{\cos t} = 1 - \frac{1}{4}t^2 + o(t^2)$。
+$\sqrt{1 - \sqrt{\cos t}} \sim \frac{1}{2}|t|$。
+$$\int_{x^2}^{x^3} \frac{1}{2}t\, dt = \frac{1}{4}(x^6 - x^4) \sim -\frac{1}{4}x^4 \quad (\text{4 阶})$$</li>
+<li><strong>选项 (B)（3阶）</strong>：
+$\sin t^2 \sim t^2$，原函数 $\frac{1}{3}t^3$。
+$$\int_{\sin x}^{2x} t^2\, dt = \frac{1}{3}[(2x)^3 - (\sin x)^3] \sim \frac{1}{3}(8x^3 - x^3) = \frac{7}{3}x^3 \quad (\text{3 阶})$$</li>
+<li><strong>选项 (C)（5阶 · 阶数最高！）</strong>：
+$e^{t^2} - 1 \sim t^2$，原函数 $\frac{1}{3}t^3$。
+$$\int_x^{\sin x} t^2\, dt = \frac{1}{3}(\sin^3 x - x^3)$$
+由 $\sin x = x - \frac{1}{6}x^3 + o(x^3)$：
+$$\sin^3 x = x^3\left(1 - \frac{1}{6}x^2\right)^3 = x^3\left(1 - \frac{1}{2}x^2\right) = x^3 - \frac{1}{2}x^5 + o(x^5)$$
+故 $\sin^3 x - x^3 \sim -\frac{1}{2}x^5$！
+$$\int_x^{\sin x} (e^{t^2} - 1)\, dt \sim -\frac{1}{6}x^5 \quad (\text{5 阶})$$</li>
+<li><strong>选项 (D)（3阶）</strong>：
+$\ln(1+\sqrt{t}) \sim t^{1/2}$，原函数 $\frac{2}{3}t^{3/2}$。
+代入上限 $1-\cos x \sim \frac{1}{2}x^2$：
+$$\frac{2}{3}\left(\frac{1}{2}x^2\right)^{3/2} = \frac{\sqrt{2}}{3}x^3 \quad (\text{3 阶})$$</li>
+</ol>
+<ul>
+<li><strong>官方正确答案</strong>：<strong>(C)</strong>。</li>
+</ul>
+<blockquote>
+<p>🔑 <strong>考场避坑军规</strong>：<br />
+当 $x \to 0$ 时，$\int_{g(x)}^{h(x)} t^k dt \sim \frac{1}{k+1}[h(x)^{k+1} - g(x)^{k+1}]$。<br />
+<strong>决定阶数的是 $h(x)$ 和 $g(x)$ 中次数较低的那一个（因为低次项在趋于 0 时更大）</strong>！绝不能只盯着高次方的上限看！</p>
+</blockquote>
+<hr />
+<h5>4. 💡 考生复盘高频追问与导师精髓小结（2026-11-20 实时沉淀）</h5>
+<h6>❓ 追问一：变上限积分可以先等价里面的被积函数，再积出来代入上下限吗？</h6>
+<ul>
+<li><strong>【数学定论】</strong>：<strong>完全可以！在绝大多数定阶与极限题中不仅合法，而且是最不易算崩的通法。</strong></li>
+<li><strong>【底层机理（为什么对？）】</strong>：
+若 $f(t) \sim c t^k$（$t \to 0$），则 $f(t) = c t^k [1 + \alpha(t)]$（$\alpha(t) \to 0$）。由积分第一中值定理：
+$$\int_{\alpha(x)}^{\beta(x)} f(t)\, dt = \int_{\alpha(x)}^{\beta(x)} c t^k\, dt + \alpha(\xi)\int_{\alpha(x)}^{\beta(x)} c t^k\, dt = [1 + \alpha(\xi)]\int_{\alpha(x)}^{\beta(x)} c t^k\, dt \sim \int_{\alpha(x)}^{\beta(x)} c t^k\, dt$$
+因为上下限当 $x \to 0$ 时均趋于 0，中值点 $\xi \to 0 \implies \alpha(\xi) \to 0$，误差项自然是高阶无穷小。</li>
+<li><strong>【两大安全前提 ＆ 一大翻车暗礁】</strong>：
+<ol>
+<li><strong>前提 1</strong>：上下限在 $x \to 0$ 时必须都趋向于 0（保证 $t \to 0$ 等价有效；若下限是常数 1 则绝不可用）；</li>
+<li><strong>前提 2</strong>：被积函数中不能混入外部变量 $x$（如 $\int_0^x f(x, t) dt$ 不能直接等价）；</li>
+<li><strong>翻车暗礁</strong>：代入上下限后<strong>不能完全抵消为 0</strong>（若主项相减对消，说明等价精度不够，必须用高阶泰勒展开！）。</li>
+</ol>
+</li>
+</ul>
+<hr />
+<h6>❓ 追问二：可以先等价里面的被积函数，再用洛必达求导吗？</h6>
+<ul>
+<li><strong>【数学定论】</strong>：<strong>完全可以！在数学逻辑上 100% 成立。</strong></li>
+<li><strong>【两条推导路线对比】</strong>：
+<ul>
+<li><strong>路线 A（先等价再洛必达）</strong>：以选项 A 为例，把被积函数先等价为 $\frac{1}{2}t$，分子变为 $\int_{x^2}^{x^3} \frac{1}{2}t\, dt$。洛必达求导得：
+$$\left(\int_{x^2}^{x^3} \frac{1}{2}t\, dt\right)' = \frac{1}{2}x^3 \cdot 3x^2 - \frac{1}{2}x^2 \cdot 2x = \frac{3}{2}x^5 - x^3 \sim -x^3 \quad (\text{3 阶})$$
+导数是 3 阶，反推原积分降了 1 阶，原积分必为 <strong>4 阶</strong>！</li>
+<li><strong>路线 B（先洛必达再等价）</strong>：直接求导得 $f(x^3) \cdot 3x^2 - f(x^2) \cdot 2x$，再代入 $f(u) \sim \frac{1}{2}u$，同样得到 $\frac{3}{2}x^5 - x^3 \sim -x^3$（3 阶 $\implies$ 原式 4 阶）。</li>
+<li><strong>两路线结果完全同一！</strong></li>
+</ul>
+</li>
+<li><strong>【考场实战性价比建议】</strong>：
+既然都把里面等价成单项式 $\frac{1}{2}t$ 了，口算原函数 $\frac{1}{4}t^2$ 直接代限 $\frac{1}{4}(x^6 - x^4) \sim -\frac{1}{4}x^4$ 只有两行，<strong>比洛必达求导更不容易抄错系数或漏乘复合导数</strong>！</li>
+</ul>
+<hr />
+<h6>❓ 追问三：C 选项用洛必达法则如何严格推导？</h6>
+<ul>
+<li><strong>【洛必达实操全流程】</strong>：
+$I(x) = \int_x^{\sin x} (e^{t^2} - 1)\, dt$。
+<ol>
+<li><strong>先等价再洛必达</strong>：
+把被积函数等价为 $t^2$，对 $\int_x^{\sin x} t^2\, dt$ 洛必达求导：
+$$\frac{d}{dx}\left(\int_x^{\sin x} t^2\, dt\right) = (\sin x)^2 \cdot (\sin x)' - x^2 \cdot (x)' = \sin^2 x \cos x - x^2$$</li>
+<li><strong>泰勒展开解决主项对消</strong>：
+若粗暴看：$x^2 \cdot 1 - x^2 = 0$ 抵消了，必须展到 4 次项：
+<ul>
+<li>$\sin^2 x = \left(x - \frac{1}{6}x^3\right)^2 = x^2 - \frac{1}{3}x^4 + o(x^4)$</li>
+<li>$\cos x = 1 - \frac{1}{2}x^2 + o(x^2)$</li>
+<li>相乘：$\sin^2 x \cos x = \left(x^2 - \frac{1}{3}x^4\right)\left(1 - \frac{1}{2}x^2\right) = x^2 - \frac{5}{6}x^4 + o(x^4)$</li>
+<li>减去 $x^2$ 得：$\sin^2 x \cos x - x^2 = -\frac{5}{6}x^4$！</li>
+</ul>
+</li>
+<li><strong>结论</strong>：
+分子导数是 <strong>4 阶</strong>（$-\frac{5}{6}x^4$），故原积分本身必然是 <strong>5 阶</strong>（$-\frac{1}{6}x^5$）！
+这也印证了直接积出立方差 $\frac{1}{3}(\sin^3 x - x^3) \sim -\frac{1}{6}x^5$ 的极速优越性。</li>
+</ol>
+</li>
+</ul>
+</div>
+  </details>
+</article>
+<article class="q-card tier-T3_MOCK" data-tier="T3_MOCK" id="q-CY25-M10-03">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">【16】</span>
+      <span class="q-title">2025超越模拟十（选填） Q7（`CY25-M10-03`）</span>
+      <span class="q-badge">📘 模拟卷一刷错题</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="CY25-M10-03"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><p>已知 $x=0$ 是函数 $f(x) = \begin{cases} \dfrac{(a+x)^x - 1}{b - \cos x}, &amp; x \neq 0 \\ 0, &amp; x = 0 \end{cases}$ ($a &gt; 0$) 的可去间断点，则常数 $a, b$ 的取值为（　　）<br />
+(A) $a = 1,\, b$ 为任意实数<br />
+(B) $b = 1,\, a$ 为任意实数<br />
+(C) $a \neq 1,\, b \neq 1$<br />
+(D) $a = 1,\, b = 1$</p>
+</div>
+  <details class="fold-panel">
+    <summary>👉 闭卷做完后，点击展开：原错题集完整表述（含错误还原、错因诊断、标准解答与二/三刷原录）</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>原错题集原标题</strong>：📌 错题三：Q7 · 可去间断点 vs 连续点（严重概念“失手”）</p>
+</blockquote>
+<h5>2. 考场真实草稿痕迹诊断</h5>
+<ul>
+<li><strong>考生草稿</strong>：
+考生代入 $a=1, b \neq 1$，算得分母为 $b-1 \neq 0$，分子为 $x^2 \to 0$。
+极限等于 0。草稿打了个勾选了 A！</li>
+<li><strong>致命病根</strong>：
+<strong>极限等于 0，正好等于题干定义的 $f(0) = 0$！</strong>
+$\lim_{x \to 0} f(x) = f(0) \implies$ 函数在 $x=0$ 处<strong>连续</strong>！
+连续点怎么能叫间断点？！</li>
+</ul>
+<hr />
+<h5>3. 通俗彻底讲透</h5>
+<ul>
+<li>
+<p><strong>可去间断点的严格数学定义</strong>：</p>
+<ol>
+<li>极限 $\lim_{x \to x_0} f(x) = A$ 必须存在且有限；</li>
+<li>函数在 $x_0$ 处要么没有定义，要么<strong>定义了但 $A \neq f(x_0)$</strong>！</li>
+</ol>
+</li>
+<li>
+<p><strong>本题 $f(0) = 0$</strong>：
+因此要让 $x=0$ 成为可去间断点，<strong>必须且只能 $\lim_{x \to 0} f(x) = A \neq 0$</strong>！</p>
+<ul>
+<li>若 $b \neq 1$，分母极限为 $b-1 \neq 0$。分子极限为 $a^0 - 1 = 0$。
+此时 $\lim_{x \to 0} f(x) = \frac{0}{b-1} = 0 = f(0)$，函数连续，非间断点！排除所有 $b \neq 1$ 的情况，<strong>必有 $b = 1$</strong>！</li>
+<li>当 $b = 1$ 时，分母为 $1 - \cos x \sim \frac{1}{2}x^2$（2 阶无穷小）。
+分子 $(a+x)^x - 1 = e^{x\ln(a+x)} - 1 \sim x\ln(a+x)$。
+<ul>
+<li>若 $a \neq 1$，$\ln(a+x) \to \ln a \neq 0$，分子为 $x\ln a$（1 阶）。
+此时 $\frac{x\ln a}{\frac{1}{2}x^2} \sim \frac{2\ln a}{x} \to \infty$，为无穷间断点，排除！</li>
+<li>若 $a = 1$，$\ln(1+x) \sim x$，分子为 $x \cdot x = x^2$（2 阶）。
+此时：
+$$\lim_{x \to 0} f(x) = \lim_{x \to 0} \frac{x^2}{\frac{1}{2}x^2} = 2 \neq 0 = f(0)$$
+极限存在（为 2）且不等于函数值（为 0），完美符合可去间断点定义！</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>
+<p><strong>官方正确答案</strong>：<strong>(D)</strong>。</p>
+</li>
+</ul>
+<blockquote>
+<p>🔑 <strong>考场避坑军规</strong>：<br />
+做间断点分类题，第一件事先看<strong>原函数在断点处的函数值 $f(x_0)$ 是多少</strong>！<br />
+极限存在且等于函数值 $\implies$ <strong>连续</strong>！<br />
+极限存在且<strong>不等于</strong>函数值 $\implies$ <strong>可去间断点</strong>！</p>
+</blockquote>
+</div>
+  </details>
+</article>
+<article class="q-card tier-T3_MOCK" data-tier="T3_MOCK" id="q-CY25-M10-06">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">【17】</span>
+      <span class="q-title">2025超越模拟十（选填） Q13（`CY25-M10-06`）</span>
+      <span class="q-badge">📘 模拟卷一刷错题</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="CY25-M10-06"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><p>极限 $\displaystyle\lim_{x \to 0} \int_0^x \frac{e^{-(tx)^2} - 1}{e^{\sin^5 x} - 1}\, dt = \underline{\hspace{2.5cm}}$。</p>
+</div>
+  <details class="fold-panel">
+    <summary>👉 闭卷做完后，点击展开：原错题集完整表述（含错误还原、错因诊断、标准解答与二/三刷原录）</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>原错题集原标题</strong>：📌 错题六：Q13 · 变上限积分复合换元求极限（空题）</p>
+</blockquote>
+<h5>2. 题目识别与核心思想</h5>
+<ul>
+<li><strong>识别信号</strong>：分母是 $e^{\sin^5 x} - 1$，它只含 $x$，<strong>与积分变量 $t$ 毫无关系</strong>！</li>
+<li><strong>保底通法</strong>：第一步必须把与 $t$ 无关的量提出来；第二步将被积函数中的复合项 $tx$ 换元。</li>
+</ul>
+<hr />
+<h5>3. 通俗彻底讲透</h5>
+<ol>
+<li><strong>分母提至积分号外并等价代换</strong>：
+$$e^{\sin^5 x} - 1 \sim \sin^5 x \sim x^5$$
+原式变为：
+$$\lim_{x \to 0} \frac{1}{x^5} \int_0^x (e^{-t^2 x^2} - 1)\, dt$$</li>
+<li><strong>分子换元</strong>：
+令 $u = tx$，则 $dt = \frac{du}{x}$。当 $t = 0$ 时 $u = 0$；当 $t = x$ 时 $u = x^2$。
+$$\int_0^x (e^{-t^2 x^2} - 1)\, dt = \frac{1}{x} \int_0^{x^2} (e^{-u^2} - 1)\, du$$</li>
+<li><strong>代回原式并换元求极限</strong>：
+$$\lim_{x \to 0} \frac{\int_0^{x^2} (e^{-u^2} - 1)\, du}{x^6}$$
+令 $y = x^2 \to 0^+$：
+$$\lim_{y \to 0^+} \frac{\int_0^y (e^{-u^2} - 1)\, du}{y^3} \overset{\text{L'H}}{=} \lim_{y \to 0^+} \frac{e^{-y^2} - 1}{3y^2} = \lim_{y \to 0^+} \frac{-y^2}{3y^2} = -\frac{1}{3}$$</li>
+</ol>
+<ul>
+<li><strong>官方正确答案</strong>：<strong>$-\dfrac{1}{3}$</strong>。</li>
+</ul>
+</div>
+  </details>
+</article>
+<article class="q-card tier-T3_MOCK" data-tier="T3_MOCK" id="q-CY24-M3-01">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">【18】</span>
+      <span class="q-title">2024超越模拟三（选填） Q2（`CY24-M3-01`）</span>
+      <span class="q-badge">📘 模拟卷一刷错题</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="CY24-M3-01"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><p>对于 $\{a_n\},\;n=1,2,\cdots$，以下命题不正确的序号为 ( )<br />
+① 若 $0&lt;a_n&lt;1$，则 $\lim_{n\to\infty} a_n^n = 0$<br />
+② 若 $\lim_{n\to\infty} \sqrt[n]{a_n}=1$，则 $\lim_{n\to\infty} a_n$ 必存在且大于 $0$<br />
+③ 若 $\lim_{n\to\infty} a_n = +\infty$，则 $\lim_{n\to\infty} \sqrt[n]{a_n} = +\infty$<br />
+④ 若 $a_n&gt;0,\;\lim_{n\to\infty} a_n$ 存在且大于 $0$，则 $\lim_{n\to\infty} \sqrt[n]{a_n}=1$<br />
+(A) ①②　(B) ②③　(C) ①③④　(D) ①②③</p>
+</div>
+  <details class="fold-panel">
+    <summary>👉 闭卷做完后，点击展开：原错题集完整表述（含错误还原、错因诊断、标准解答与二/三刷原录）</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>原错题集原标题</strong>：📌 错题 01 · Q2（选择）：数列极限性质与 $1^\infty$ 型反例构造</p>
+</blockquote>
+<h5>2. 考场草稿还原与错因剖析</h5>
+<ul>
+<li><strong>手写草稿</strong>：在 <code>24超越3_0.jpg</code> 精准写下 <code>② ×  ③ ×</code>，并选了 <strong>(B)</strong>。</li>
+<li><strong>哪里想岔了</strong>：
+<ul>
+<li>看到 ① 的条件 $0 &lt; a_n &lt; 1$，脑海里自动把它等同于高中的固定公比 $0 &lt; q &lt; 1$（固定数乘 $n$ 次当然趋于 0）。</li>
+<li><strong>致命盲区</strong>：数列 $a_n$ 的每一项都在跟着 $n$ 变！它可以一边死死卡在 $(0, 1)$ 里面，一边无限贴近 $1$，这就撞上了微积分最经典的 <strong>$1^\infty$ 型未定式</strong>！</li>
+</ul>
+</li>
+</ul>
+<pre><code class="language-mermaid">flowchart LR
+    A[&quot;看到 0 &lt; a_n &lt; 1 求 a_n^n 极限&quot;] --&gt; B[&quot;错觉：像常数 q^n 一样必趋于 0&quot;]
+    A --&gt; C[&quot;正解警觉：底数在随 n 动！可能产生 1^∞&quot;]
+    C --&gt; D[&quot;构造贴边数列 a_n = 1 - 1/(n+1)&quot;]
+    D --&gt; E[&quot;a_n^n -&gt; e^{-1} != 0，秒杀 ① 错误！&quot;]
+</code></pre>
+
+<h5>3. 逐条拆解与考场保底做法</h5>
+<ul>
+<li><strong>① 错（反例必背）</strong>：取 $a_n = 1 - \dfrac{1}{n+1} \in (0, 1)$，则 $\lim_{n\to\infty} a_n^n = e^{-1} \ne 0$。（再给一个极端反例：$a_n = 1 - \frac{1}{n^2} \in (0,1)$，甚至极限等于 <strong>$1$</strong>！）</li>
+<li><strong>② 错</strong>：取交替震荡数列 $a_n = 2 + (-1)^n$（在 $1$ 与 $3$ 间跳动，$\lim a_n$ 不存在），但 $1 \le \sqrt[n]{a_n} \le \sqrt[n]{3} \to 1$，夹逼得 $\lim\sqrt[n]{a_n}=1$。</li>
+<li><strong>③ 错</strong>：取 $a_n = n \to +\infty$，熟知结论 $\lim_{n\to\infty}\sqrt[n]{n} = 1 \ne +\infty$。</li>
+<li><strong>④ 对</strong>：设 $\lim_{n\to\infty}a_n = a &gt; 0$，由对数与指数连续性，$\lim_{n\to\infty} a_n^{\frac{1}{n}} = \lim_{n\to\infty} e^{\frac{\ln a_n}{n}} = e^{\frac{\ln a}{\infty}} = e^0 = 1$。<br />
+综上，不正确的序号是 ①②③，<strong>选 (D)</strong>。</li>
+</ul>
+<blockquote>
+<p>🔑 <strong>避坑口诀</strong>：<strong>底数不等式 $0&lt;a_n&lt;1$ 不是固定数，立刻拿 $1-\frac{1}{n+1}$ 试一把 $1^\infty$！</strong></p>
+</blockquote>
+</div>
+  </details>
+</article><h2 class="tier-heading" id="sec-T4_EXTRA"><span>💡 第四梯队：考后专项追问、准错题与未做带做大题</span><span class="q-badge">3 项</span></h2>
+<article class="q-card tier-T4_EXTRA" data-tier="T4_EXTRA" id="q-REAL-2020-Q16">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">【19】</span>
+      <span class="q-title">2020年真题 第16题（1分严谨性扣分）｜Q16（10 → 9）：洛必达的前提没查</span>
+      <span class="q-badge">💡 专项追问 / 准错题</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="REAL-2020-Q16"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><p style="color:var(--muted);">📌 专项追问 / 考后防坑备忘笔记（点击下方折叠条展开全文）</p></div>
+  <details class="fold-panel">
+    <summary>👉 点击展开：专项追问 / 备忘完整原录</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>原错题集原标题</strong>：Q16（10 → 9）：洛必达的前提没查</p>
+</blockquote>
+<ul>
+<li><strong>失分点</strong>：证 $\lim\limits_{x\to0}g'(x)$ 时，对分子 $-\int_0^xf(u)du+xf(x)$ 直接用洛必达得 $xf'(x)$，<strong>用到了题设没有的 $f$ 可导性</strong>（$f$ 仅连续）。</li>
+<li><strong>一步修好</strong>：把 $g'(x)$ 拆成 $\dfrac{f(x)}{x}-\dfrac{\int_0^xf(u)du}{x^2}$ 两项，第二项用洛必达只需 $f$ 连续：$\lim\dfrac{\int_0^xf}{x^2}=\lim\dfrac{f(x)}{2x}=\dfrac12$，立即得 $\lim g'=1-\frac12=\frac12=g'(0)$。</li>
+<li><strong>口诀</strong>：<strong>「洛必达三问：$0/0$？分母可导且非零？分子可导？」缺一不可</strong>（本题你其实已证出 $f'(0)=1$，但那只能管一点，管不了邻域）。</li>
+</ul>
+</div>
+  </details>
+</article>
+<article class="q-card tier-T4_EXTRA" data-tier="T4_EXTRA" id="q-REAL-2024-QA02">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">【20】</span>
+      <span class="q-title">2024年真题专项追问｜专项追问：选择题第 4 题（连续函数反函数定理与数列保发散原理）</span>
+      <span class="q-badge">💡 专项追问 / 准错题</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="REAL-2024-QA02"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><p style="color:var(--muted);">📌 专项追问 / 考后防坑备忘笔记（点击下方折叠条展开全文）</p></div>
+  <details class="fold-panel">
+    <summary>👉 点击展开：专项追问 / 备忘完整原录</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>原错题集原标题</strong>：📌 专项追问：选择题第 4 题（连续函数反函数定理与数列保发散原理）</p>
+</blockquote>
+<ul>
+<li>
+<p>❓ <strong>考生真实提问记录</strong>：“连续函数反函数定理 这是什么？”</p>
+</li>
+<li>
+<p>🔍 <strong>数学/机理定论</strong>：</p>
+<ul>
+<li><strong>定理内容（三大核心保证）</strong>：若函数 $y = f(x)$ 在区间 $I$ 上<strong>严格单调</strong>且<strong>连续</strong>，则：
+<ol>
+<li>反函数 $x = f^{-1}(y)$ 在对应值域区间上必存在；</li>
+<li>反函数 $f^{-1}(y)$ 保持<strong>相同的严格单调性</strong>（原函数增，反函数亦增；原函数减，反函数亦减）；</li>
+<li>反函数 $f^{-1}(y)$ 在对应值域区间上<strong>处处连续</strong>！</li>
+</ol>
+</li>
+<li><strong>为什么它是数列收敛/发散的核心大杀器？（极限符号直接穿透）</strong>：
+由于反函数 $f^{-1}$ 具有连续性，连续函数允许极限符号与函数符号自由交换顺序：
+若因变量数列 $\{f(a_n)\}$ 收敛到有限数 $L$（即 $\lim_{n\to\infty} f(a_n) = L$），
+则对两边作用反函数，可直接将极限穿透进内层：
+$$\lim_{n\to\infty} a_n = \lim_{n\to\infty} f^{-1}(f(a_n)) = f^{-1}\left(\lim_{n\to\infty} f(a_n)\right) = f^{-1}(L)$$
+这直接推导出：<strong>因变量收敛 $\implies$ 自变量必收敛</strong>！
+其逆否命题即为：<strong>“若自变量 $\{a_n\}$ 发散，则因变量 $\{f(a_n)\}$ 绝不可能收敛，必发散！”</strong></li>
+<li><strong>2024 真题 Q4 的秒杀闭环</strong>：
+选项 D 的函数 $h(x) = e^x - e^{-x}$，其导数 $h'(x) = e^x + e^{-x} &gt; 0$ 恒成立，在 $\mathbb{R}$ 上严格单调递增且连续，完美满足连续函数反函数定理，因此 $\{a_n\}$ 发散直接推出 $\{e^{a_n} - e^{-a_n}\}$ 必发散；而 A、B、C 对应的函数均非单调（存在不同 $x$ 映射到相同 $y$ 的情况），可构造振荡数列（$1, -1$ 或 $2, 1/2$）使得自变量发散而因变量恒为常数。</li>
+</ul>
+</li>
+<li>
+<p>🔑 <strong>一句话避坑金句</strong>：</p>
+<blockquote>
+<p><strong>“严格单调保一一，连续反函亦连续；函数收敛逆必敛，自变发散果必散！”</strong></p>
+</blockquote>
+</li>
+<li>
+<p>❓ <strong>追问 2（反函数存在的条件到底是什么？）</strong>：“反函数存在的条件是什么？”</p>
+</li>
+<li>
+<p>🔍 <strong>数学机理定论（三层认知与考场判别体系）</strong>：</p>
+<ol>
+<li><strong>【公理底线 · 充要条件】单射（一一对应 / 不撞车）</strong>：
+<ul>
+<li>数学定义：$\forall x_1 \ne x_2 \implies f(x_1) \ne f(x_2)$。</li>
+<li>几何直观（水平线检验法）：任何一条平行于 $x$ 轴的水平直线 $y = c$，与函数图像<strong>最多只能有 1 个交点</strong>！一旦交出 2 个或更多点，说明多个 $x$ 对应同一个 $y$，逆向对应就不再是函数，反函数必不存在。</li>
+</ul>
+</li>
+<li><strong>【区间连续函数 · 充要条件】严格单调性（严格增或严格减）</strong>：
+<ul>
+<li>若函数 $f(x)$ 在<strong>区间</strong> $I$ 上<strong>处处连续</strong>，则 $f(x)$ 存在反函数的<strong>充要条件是：$f(x)$ 在区间 $I$ 上严格单调</strong>！</li>
+<li>原理：连续函数在区间上若不严格单调，必然产生波峰波谷（局部极值）或水平线段，由介值定理必定能切出多个交点而撞车。</li>
+</ul>
+</li>
+<li><strong>【考研微积分 · 最强充分判据】导数保号性</strong>：
+<ul>
+<li>若 $f(x)$ 在区间 $I$ 上可导，且导数满足 $f'(x) &gt; 0$（或 $f'(x) &lt; 0$）恒成立（允许个别孤立零点，如 $y=x^3$ 在 $x=0$），则反函数<strong>必定存在且连续可导</strong>！</li>
+</ul>
+</li>
+</ol>
+<ul>
+<li>⚠️ <strong>高频误区避坑</strong>：
+<ul>
+<li>误区①：“必须单调才能有反函数？”——<strong>错！</strong> 仅对“区间连续函数”成立；不连续函数即使不单调也可以有一一对应的反函数（例如把偶函数两边沿高度交错错开）；</li>
+<li>误区②：“导数大于 0 是反函数存在的充要条件？”——<strong>错！</strong> 导数大于 0 只是充分条件（如 $y=x^3$ 导数在原点为 0 依然存在反函数；又如 $y=x^{1/3}$ 在原点不可导依然存在反函数）。</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>
+<p>🔑 <strong>一句话避坑金句</strong>：</p>
+<blockquote>
+<p><strong>“底线充要是单射，水平切线无双交；若在区间且连续，严格单调即充要！”</strong></p>
+</blockquote>
+</li>
+<li>
+<p>❓ <strong>追问 3（第四题的几何化秒杀总结）</strong>：“第四题是不是可以这样总结：$a_n$ 发散，就举 $a_n$ 在某两个数震荡的例子，然后把 $a_n$ 看成自变量设选项的函数，画选项的函数图像，看是否有一个 $y=k$ 的直线在函数图像上有两个交点，如果有，那就收敛（即可构造反例排除）？”</p>
+</li>
+<li>
+<p>🔍 <strong>导师精髓点睛（满分几何直觉 · 考场三步秒杀法）</strong>：</p>
+<ul>
+<li><strong>定论</strong>：<strong>对！总结得极度精辟、极度高级！这就是顶级考生的几何直觉！</strong></li>
+<li><strong>考场三步秒杀法 SOP</strong>：
+<ol>
+<li><strong>函数化</strong>：把选项代数式设为函数 $y = f(x)$；</li>
+<li><strong>水平尺扫描（求交点）</strong>：看是否存在一条水平线 $y=k$，与函数图像交出至少两个不同的横坐标 $x_1 \ne x_2$（且 $x_1, x_2$ 在题目定义域内，如 $a_n \ne 0$）；</li>
+<li><strong>闪电破题排除</strong>：
+<ul>
+<li>若能找到两个不同交点 $x_1 \ne x_2$，立即令 $a_n$ 在 $x_1, x_2, x_1, x_2, \dots$ 之间交替振荡发散，但因变量 $f(a_n) = k, k, k, \dots$ 恒等于常数 $k$（收敛！），直接推翻了“必然发散”，<strong>该选项瞬间被秒杀排除！</strong></li>
+<li>选项 A：$y = x + 1/x$，水平线 $y = 5/2$ 撞出 $x_1=2, x_2=1/2$ $\implies$ 秒排 A！</li>
+<li>选项 B：$y = x - 1/x$，水平线 $y = 0$ 撞出 $x_1=1, x_2=-1$ $\implies$ 秒排 B！</li>
+<li>选项 C：$y = e^x + e^{-x}$，偶函数对称，$y = e + 1/e$ 撞出 $x_1=1, x_2=-1$ $\implies$ 秒排 C！</li>
+<li>选项 D：$y = e^x - e^{-x}$，严格单调递增，水平线<strong>无论画在哪里，最多只有 1 个交点</strong>，根本不可能找到两个不同的点去反复横跳，结合连续反函数定理，$\{a_n\}$ 发散则输出必发散，<strong>稳准狠秒选 D！</strong></li>
+</ul>
+</li>
+</ol>
+</li>
+<li>⚠️ <strong>严谨微调</strong>：语言表述上把“如果有，那就收敛”规范为“<strong>如果有，就能构造出让它收敛的反例，从而秒杀排除该选项</strong>”（因为题干问的是“哪一个必然发散”）。</li>
+</ul>
+</li>
+<li>
+<p>🔑 <strong>一句话避坑金句</strong>：</p>
+<blockquote>
+<p><strong>“水平线划两交点，振荡反例立现形；若有一一单调性，自变发散果必崩！”</strong></p>
+</blockquote>
+</li>
+<li>
+<p>❓ <strong>追问 4（存在反函数的充分必要条件到底是什么？）</strong>：“存在反函数的充分必要条件是什么？”</p>
+</li>
+<li>
+<p>🔍 <strong>数学机理定论（两套标准口径 · 必须看前提条件）</strong>：</p>
+<ol>
+<li><strong>【口径 1：任意函数（无任何前提）的充要条件】$\iff$ 单射（Injective）</strong>：
+<ul>
+<li>若只把值域限定为图像值域 $f(D)$，则充要条件为 <strong>双射（一一对应）</strong>；若仅就映射定义而言，充要条件是 <strong>单射</strong>：
+$$\forall x_1, x_2 \in D, \quad x_1 \ne x_2 \implies f(x_1) \ne f(x_2)$$</li>
+<li><strong>几何充要判据</strong>：任意水平直线 $y=c$ 与函数图像<strong>至多有 1 个交点</strong>。</li>
+</ul>
+</li>
+<li><strong>【口径 2：定义在区间上的连续函数（考研高频前提）的充要条件】$\iff$ 严格单调</strong>：
+<ul>
+<li><strong>命题</strong>：若 $f(x)$ 在<strong>区间</strong> $I$ 上<strong>处处连续</strong>，则 $f(x)$ 在区间 $I$ 上存在反函数的<strong>充分必要条件是：$f(x)$ 在该区间上严格单调（严格单增或严格单减）</strong>！</li>
+<li><strong>推导证法</strong>：
+<ul>
+<li>充分性：严格单调 $\implies$ 显然无重复值（单射） $\implies$ 存在反函数；</li>
+<li>必要性（反证法）：若不严格单调，在区间连续的前提下必存在局部极值点（峰或谷），由介值定理必存在水平线交出至少 2 个点，破坏单射，导致反函数不存在。</li>
+</ul>
+</li>
+</ul>
+</li>
+</ol>
+<ul>
+<li>📊 <strong>考场判定对照总表</strong>：
+<table>
+<thead>
+<tr>
+<th style="text-align:left">前提范围</th>
+<th style="text-align:left">存在反函数的【充分必要条件】</th>
+<th style="text-align:left">常见【充分非必要条件】</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>任意一般函数</strong></td>
+<td style="text-align:left"><strong>单射（一一对应 / 绝不撞车）</strong></td>
+<td style="text-align:left">严格单调</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>定义在区间上的连续函数</strong></td>
+<td style="text-align:left"><strong>严格单调（严格递增或严格递减）</strong></td>
+<td style="text-align:left">导数保号且零点孤立（$f' \ge 0$ 且不恒为0）</td>
+</tr>
+</tbody>
+</table>
+</li>
+</ul>
+</li>
+<li>
+<p>🔑 <strong>一句话避坑金句</strong>：</p>
+<blockquote>
+<p><strong>“任意函数充要是单射，区间连续充要是单调；题目若带连续字，严格单调把关牢！”</strong></p>
+</blockquote>
+</li>
+<li>
+<p>❓ <strong>追问 5（考研数列定义与概念题四大经典反例武器库）</strong>：“给我讲讲数列定义题常见的反例技巧”</p>
+</li>
+<li>
+<p>🔍 <strong>导师精髓点睛（考研命题陷阱解构 ＆ 四大金刚反例模型）</strong>：
+考研命题人在考数列极限概念选择题时，<strong>90% 的杀招都建立在考生“以为发散就是趋向无穷大”的思维盲区上</strong>！只要掌握以下「四大金刚反例模型」，考场上 90% 的抽象数列选择题可在 30 秒内秒杀：</p>
+<ol>
+<li><strong>【金刚一号：交替振荡列 · 专破绝对值与偶次方陷阱】</strong>：
+<ul>
+<li><strong>原型</strong>：$a_n = (-1)^n$（序列：$-1, 1, -1, 1, \dots$）或 $a_n = (-1)^n + \frac{1}{n}$。</li>
+<li><strong>杀招功能</strong>：
+<ul>
+<li>破“$|a_n|$ 收敛则 $a_n$ 收敛”（$|a_n|=1 \to 1$，但 $a_n$ 发散）；</li>
+<li>破“$a_n^2$ 收敛则 $a_n$ 收敛”（$a_n^2=1 \to 1$，但 $a_n$ 发散）；</li>
+<li>破“发散数列之差必发散”（$a_n - a_n = 0$ 收敛；$a_n + a_{n+1} = 0$ 收敛）。</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong>【金刚二号：交错互补零列 · 专破乘积为零陷阱】</strong>：
+<ul>
+<li><strong>原型</strong>：
+$$a_n: 1, 0, 1, 0, 1, 0, \dots \quad \left(a_n = \frac{1+(-1)^{n-1}}{2}\right)$$
+$$b_n: 0, 1, 0, 1, 0, 1, \dots \quad \left(b_n = \frac{1+(-1)^n}{2}\right)$$</li>
+<li><strong>杀招功能</strong>：
+<ul>
+<li>破“若 $\lim a_n b_n = 0$，则 $\lim a_n = 0$ 或 $\lim b_n = 0$”：$a_n b_n \equiv 0 \to 0$，但 $\{a_n\}$ 和 $\{b_n\}$ 都振荡发散，谁都不趋于 0！</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong>【金刚三号：脉冲无界列 · 专破“无界等价于无穷大”陷阱】</strong>：
+<ul>
+<li><strong>原型</strong>：$a_n = \begin{cases} n, &amp; n \text{ 为奇数} \\ 0, &amp; n \text{ 为偶数} \end{cases}$（序列：$1, 0, 3, 0, 5, 0, \dots$）或 $a_n = (-1)^n n$（序列：$-1, 2, -3, 4, \dots$）。</li>
+<li><strong>杀招功能</strong>：
+<ul>
+<li>破“无界数列必趋于无穷大（$\lim a_n = \infty$）”：该数列上无界，但极限不是 $\infty$，因为有恒为 0 的子序列拉扯，属于无界发散振荡！</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong>【金刚四号：蜗牛漫步列（缓增列）· 专破“步长为 0 必收敛”陷阱】</strong>：
+<ul>
+<li><strong>原型</strong>：调和级数部分和 $a_n = \sum_{k=1}^n \frac{1}{k} \approx \ln n$ 或 $a_n = \sqrt{n}$。</li>
+<li><strong>杀招功能</strong>：
+<ul>
+<li>破“若相邻两项之差 $\lim (a_{n+1} - a_n) = 0$，则 $\{a_n\}$ 必收敛”：
+对 $a_n = \sqrt{n}$，两项差 $a_{n+1}-a_n = \frac{1}{\sqrt{n+1}+\sqrt{n}} \to 0$（步子越来越小），但总体累积 $a_n \to +\infty$ 发散！</li>
+</ul>
+</li>
+</ul>
+</li>
+</ol>
+<ul>
+<li>📊 <strong>考场反例调用决策树</strong>：
+<ul>
+<li>看到“必发散” $\to$ 第一反应找 $\{(-1)^n\}$ 或对称值（如 2024 真题 Q4 的 $1, -1$ 或 $2, 1/2$）凑常数列；</li>
+<li>看到“乘积为 0” $\to$ 第一反应找互补零列；</li>
+<li>看到“无界” $\to$ 第一反应找交替零脉冲；</li>
+<li>看到“相差趋于 0” $\to$ 第一反应找 $\sqrt{n}$ 或调和部分和 $\ln n$。</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>
+<p>🔑 <strong>一句话避坑金句</strong>：</p>
+<blockquote>
+<p><strong>“数列发散想负一，乘积为零错位立；无界并非无穷大，步长归零未必齐！”</strong></p>
+</blockquote>
+</li>
+<li>
+<p>❓ <strong>追问 6（数列收敛常见伪命题与反例神器有哪些？）</strong>：“数列收敛的反例呢？”</p>
+</li>
+<li>
+<p>🔍 <strong>导师精髓点睛（收敛数列五大命题雷区 ＆ 专属反例神器）</strong>：
+考研命题人针对“收敛数列”的挖坑套路，主要集中在<strong>单调性、严格不等式退化、零因子掩盖与平均值伪收敛</strong>五大场景：</p>
+<ol>
+<li><strong>【雷区一：收敛必单调？错！· 振荡衰减模型】</strong>：
+<ul>
+<li><strong>伪命题</strong>：“若数列 $\{a_n\}$ 收敛，则 $\{a_n\}$ 必然单调（或从某项起单调）”；</li>
+<li><strong>反例神器</strong>：$a_n = \frac{(-1)^n}{n}$（序列：$-1, \frac{1}{2}, -\frac{1}{3}, \frac{1}{4}, \dots$）；</li>
+<li><strong>破局逻辑</strong>：由夹逼定理 $\lim_{n\to\infty} \frac{(-1)^n}{n} = 0$ 极其收敛，但在 0 的上下交替正负穿梭，<strong>从头到尾绝不单调</strong>！</li>
+</ul>
+</li>
+<li><strong>【雷区二：严格不等式取极限必严格？错！· 等号退化陷阱】</strong>：
+<ul>
+<li><strong>伪命题</strong>：“若 $a_n &gt; b_n$ 恒成立且均收敛，则极限必有 $\lim a_n &gt; \lim b_n$”；</li>
+<li><strong>反例神器</strong>：$a_n = \frac{1}{n} &gt; b_n = 0$，但取极限 $\lim \frac{1}{n} = 0 = \lim 0$；</li>
+<li><strong>破局逻辑</strong>：<strong>严格不等式在极限运算中只能保住非严格不等式（脱落出等号）</strong>！即 $a_n &gt; b_n \implies A \ge B$，绝推不出 $A &gt; B$！</li>
+</ul>
+</li>
+<li><strong>【雷区三：乘积收敛推因子收敛？错！· 零因子黑洞吞噬模型】</strong>：
+<ul>
+<li><strong>伪命题</strong>：“若数列 $a_n b_n$ 收敛，且 $a_n$ 收敛，则 $b_n$ 必收敛”；</li>
+<li><strong>反例神器</strong>：令 $a_n = \frac{1}{n} \to 0$（或常数列 0），$b_n = (-1)^n$（发散）；</li>
+<li><strong>破局逻辑</strong>：乘积 $a_n b_n = \frac{(-1)^n}{n} \to 0$ 稳健收敛，$a_n \to 0$ 也收敛，但 $b_n$ 依然振荡发散！只有附加条件 $\lim a_n = A \ne 0$ 时才能作除法推 $b_n$ 收敛！</li>
+</ul>
+</li>
+<li><strong>【雷区四：平均值收敛推原数列收敛？错！· 切萨罗和反向陷阱】</strong>：
+<ul>
+<li><strong>伪命题</strong>：“若前 $n$ 项算术平均值 $\frac{a_1 + a_2 + \dots + a_n}{n}$ 收敛，则数列 $\{a_n\}$ 必收敛”；</li>
+<li><strong>反例神器</strong>：$a_n = (-1)^n$；</li>
+<li><strong>破局逻辑</strong>：分子前 $n$ 项和在 $-1$ 和 $0$ 之间波动，分母为 $n$，平均值 $\lim_{n\to\infty} \frac{\sum a_i}{n} = 0$ 收敛，但原数列 $a_n$ 疯狂振荡发散！</li>
+</ul>
+</li>
+<li><strong>【雷区五：无穷子列收敛推全数列收敛？错！· 拼图残缺陷阱】</strong>：
+<ul>
+<li><strong>伪命题</strong>：“若存在无穷多个子数列收敛，则原数列必收敛”（或“$a_{2n}$ 与 $a_{3n}$ 收敛推 $a_n$ 收敛”）；</li>
+<li><strong>反例神器</strong>：$a_n = \begin{cases} 1, &amp; n \text{ 为奇数} \\ 0, &amp; n \text{ 为偶数} \end{cases}$，所有偶数子列都收敛于 0，所有奇数子列都收敛于 1，但原数列发散！</li>
+<li><strong>铁律</strong>：只有当子数列**“完全覆盖全集（如奇偶子列 $a_{2n-1}$ 与 $a_{2n}$）且收敛于同一个极限 $A$”**时，全数列才收敛！</li>
+</ul>
+</li>
+</ol>
+</li>
+<li>
+<p>🔑 <strong>一句话避坑金句</strong>：</p>
+<blockquote>
+<p><strong>“收敛不必单调走，严格不等等号留；零因吞噬莫轻信，平均收敛原未休！”</strong></p>
+</blockquote>
+</li>
+<li>
+<p>❓ <strong>追问 7（格兰迪级数 · $-1, 1, -1, 1 \dots$ 的数列和收敛吗？）</strong>：“-1 1 -1 1这样的数列和收敛吗？”</p>
+</li>
+<li>
+<p>🔍 <strong>数学机理定论（两重铁证 · 考研与标准微积分中 100% 判定为【发散】）</strong>：</p>
+<ol>
+<li><strong>【铁证 1：公理化定义检验（部分和数列极限不存在）】</strong>：
+<ul>
+<li>一个无穷数列之和（即无穷级数 $\sum_{n=1}^\infty a_n$）是否收敛，在数学上<strong>唯一且绝对的判断标准是：其前 $n$ 项和数列 $\{S_n\}$ 是否存在有限极限 $\lim_{n\to\infty} S_n$</strong>！</li>
+<li>我们把前 $n$ 项和一项一项亲手算出来：
+<ul>
+<li>$S_1 = -1$</li>
+<li>$S_2 = -1 + 1 = 0$</li>
+<li>$S_3 = -1 + 1 - 1 = -1$</li>
+<li>$S_4 = -1 + 1 - 1 + 1 = 0$</li>
+<li>$\dots$</li>
+<li>$S_n = \begin{cases} -1, &amp; n \text{ 为奇数} \\ 0, &amp; n \text{ 为偶数} \end{cases}$</li>
+</ul>
+</li>
+<li>当 $n \to \infty$ 时，部分和数列 $\{S_n\}$ 在 $-1$ 和 $0$ 之间永无休止地来回振荡，<strong>极限不存在（发散）！因此该数列之和必定发散！</strong></li>
+</ul>
+</li>
+<li><strong>【铁证 2：级数收敛的必要条件之逆否命题（一击毙命）】</strong>：
+<ul>
+<li><strong>高数公理</strong>：若级数 $\sum a_n$ 收敛，则其通项必须趋于零（$\lim_{n\to\infty} a_n = 0$）；</li>
+<li><strong>逆否命题</strong>：若通项不趋于零（$\lim_{n\to\infty} a_n \ne 0$ 或极限不存在），则<strong>级数必定发散！</strong></li>
+<li>本题中通项 $a_n = (-1)^n$，极限根本就不存在，更谈不上趋于 0，所以<strong>该数列求和必定发散，绝无收敛可能</strong>！</li>
+</ul>
+</li>
+</ol>
+<ul>
+<li>⚠️ <strong>破除网络科普误区（为什么有人说它等于 $-1/2$？）</strong>：
+<ul>
+<li>网上科普提到的所谓 $-1/2$（或 $1/2$），属于数学家欧拉当年的直觉猜想，或者是现代数学中的<strong>切萨罗求和（Cesàro Sum）/ 阿贝尔广义求和</strong>，那是一种人为定义的广义赋值；</li>
+<li><strong>在考研数学与标准柯西极限体系中，该级数属于标准的【振荡发散】，考场若写收敛直接判 0 分！</strong></li>
+</ul>
+</li>
+</ul>
+</li>
+<li>
+<p>🔑 <strong>一句话避坑金句</strong>：</p>
+<blockquote>
+<p><strong>“部分和列若横跳，数列之和必发散；通项不归零蛋去，考研判定斩立决！”</strong></p>
+</blockquote>
+</li>
+<li>
+<p>❓ <strong>追问 8（为什么前 $n$ 项和发散，而前 $n$ 项平均值却能收敛？）</strong>：“‘若数列前 $n$ 项算术平均值 $\bar{a}_n = \frac{a_1+a_2+\dots+a_n}{n}$ 收敛，则原数列 $\{a_n\}$ 必收敛’，那这是什么意思？”</p>
+</li>
+<li>
+<p>🔍 <strong>数学机理定论（正反命题深度辨析 · 分母 $n$ 的无穷大熨平效应）</strong>：</p>
+<ol>
+<li><strong>这句话本身是一个【伪命题】（假命题）</strong>：
+<ul>
+<li>很多人容易误以为：“如果一个学生所有考试的平均分最终稳定在某个数，那他单次的考试成绩肯定也稳定了”——<strong>错！</strong></li>
+<li>他完全可以在及格和满分之间大幅交替横跳（例如考 0 分、100 分、0 分、100 分），成绩单次表现疯狂发散，但几十次累加下来的平均分却能无限稳定收敛到 50 分！</li>
+</ul>
+</li>
+<li><strong>为什么上一个问题说“-1, 1, -1, 1 数列和发散”，但平均值却收敛？</strong>：
+<ul>
+<li><strong>分子（前 $n$ 项和 $S_n$）</strong>：$S_n = a_1 + \dots + a_n = -1, 0, -1, 0, \dots$。它一直在两个数之间跳动，极限不存在，<strong>所以数列和（级数）是发散的！</strong></li>
+<li><strong>平均值（分母除以了 $n$）</strong>：$\bar{a}_n = \frac{S_n}{n}$。
+<ul>
+<li>$\bar{a}_1 = \frac{-1}{1} = -1$</li>
+<li>$\bar{a}_2 = \frac{0}{2} = 0$</li>
+<li>$\bar{a}_3 = \frac{-1}{3} \approx -0.333$</li>
+<li>$\bar{a}_4 = \frac{0}{4} = 0$</li>
+<li>$\dots$</li>
+<li>$\bar{a}_{1000} = \frac{0}{1000} = 0$</li>
+<li>$\bar{a}_{1001} = \frac{-1}{1001} \approx -0.000999$</li>
+</ul>
+</li>
+<li><strong>分母 $n \to \infty$ 像一台巨大的熨斗</strong>：分子 $S_n$ 被牢牢锁在 $[-1, 0]$ 这个微小的有界范围内，而分母 $n$ 却奔向了无穷大！根据“有界量除以无穷大是无穷小”公理：
+$$\lim_{n\to\infty} \bar{a}_n = \lim_{n\to\infty} \frac{S_n}{n} = 0$$
+<strong>平均值确实极其平稳地收敛到了 0！</strong></li>
+<li>但是原数列 $a_n = -1, 1, -1, 1 \dots$ 根本不收敛。这就铁证如山地推翻了该命题！</li>
+</ul>
+</li>
+<li><strong>考研必背正反定理对照</strong>：
+<ul>
+<li>🟢 <strong>正命题（真命题 · 柯西第一极限法则）</strong>：若 $a_n \to A$ 收敛，则其算术平均值 $\bar{a}_n \to A$ 必收敛到同一个数！</li>
+<li>🔴 <strong>逆命题（伪命题 · 本句命题）</strong>：若算术平均值 $\bar{a}_n \to A$ 收敛，原数列 $\{a_n\}$ 必收敛 $\implies$ <strong>假命题！反例就是 $a_n = (-1)^n$！</strong></li>
+</ul>
+</li>
+</ol>
+</li>
+<li>
+<p>🔑 <strong>一句话避坑金句</strong>：</p>
+<blockquote>
+<p><strong>“原列收敛均必收，平均收敛原发散；分母无穷如熨斗，分子振荡亦抹平！”</strong></p>
+</blockquote>
+</li>
+</ul>
+</div>
+  </details>
+</article>
+<article class="q-card tier-T4_EXTRA" data-tier="T4_EXTRA" id="q-CY25-M5-D01">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">【21】</span>
+      <span class="q-title">2025超越模拟五（未做带做大题） 第 17 题（`CY25-M5-D01`）</span>
+      <span class="q-badge">📝 未做带做大题</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="CY25-M5-D01"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><p>设函数 $f(x)$ 在 $(0, +\infty)$ 内有连续二阶导数。令 $g(x) = x^2 f(x)$，且 $\lim_{x \to +\infty} g''(x) = 1$。<br />
+求 $\lim_{x \to +\infty} f(x)$ 和 $\lim_{x \to +\infty} x f'(x)$。</p>
+</div>
+  <details class="fold-panel">
+    <summary>👉 闭卷做完后，点击展开：原错题集完整表述（含错误还原、错因诊断、标准解答与二/三刷原录）</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>原错题集原标题</strong>：大题 1：第 17 题（10分）· 高阶无穷远极限逆推与导数关系</p>
+</blockquote>
+<h5>2. 核心数学思想与母题通法</h5>
+<ul>
+<li><strong>母题溯源</strong>：2009 年数二第 17 题。</li>
+<li><strong>核心本质</strong>：$g''(x) \to 1 \implies g(x) \sim \frac{1}{2}x^2$，原函数 $f(x) = \frac{g(x)}{x^2} \to \frac{1}{2}$；乘积求导除以 $2x$ 移项提取一阶导数项。</li>
+</ul>
+<h5>3. 考场满分规范步骤</h5>
+<ol>
+<li>$f(x) = \frac{g(x)}{x^2}$，由拉格朗日可知 $g(x) \to +\infty$，由洛必达法则：
+$$\lim_{x \to +\infty} f(x) = \lim_{x \to +\infty} \frac{g(x)}{x^2} \xlongequal{\text{洛}} \lim_{x \to +\infty} \frac{g'(x)}{2x} \xlongequal{\text{洛}} \lim_{x \to +\infty} \frac{g''(x)}{2} = \boldsymbol{\frac{1}{2}}$$</li>
+<li>由 $g'(x) = 2x f(x) + x^2 f'(x)$，两边除以 $2x$：
+$$\frac{g'(x)}{2x} = f(x) + \frac{1}{2} x f'(x) \implies \frac{1}{2} x f'(x) = \frac{g'(x)}{2x} - f(x)$$
+两边取极限：$\frac{1}{2}\lim x f'(x) = \frac{1}{2} - \frac{1}{2} = 0 \implies \boldsymbol{\lim_{x \to +\infty} x f'(x) = 0}$。</li>
+</ol>
+</div>
+  </details>
+</article><h2 class="tier-heading" id="sec-SUPP"><span>🌟 精选高质量补充模拟题（迁移检验）</span><span class="q-badge">5 题</span></h2>
+<article class="q-card tier-SUPP" data-tier="SUPP" id="q-T01-SUPP-01">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">补充 1</span>
+      <span class="q-title">精选模拟题 1（出处：张宇八套卷）</span>
+      <span class="q-badge">🌟 精选补充模拟题</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="T01-SUPP-01"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><p>设 $f(x)=\int_{0}^{|\sin x|} e^{t^2}\,\mathrm{d}t$，$g(x)=\int_{0}^{|x|} \sin t^2\,\mathrm{d}t$，则在 $(-\pi,\pi)$ 内，（　　）。</p>
+<p>(A) $f(x)$ 是可导的奇函数<br />
+(B) $g(x)$ 是可导的偶函数<br />
+(C) $f(x)$ 是奇函数且 $f'(0)$ 不存在<br />
+(D) $g(x)$ 是偶函数且 $g'(0)$ 不存在</p>
+</div>
+  <details class="fold-panel">
+    <summary>👉 闭卷试做后，点击展开：标准答案、完整解析与名师避坑提醒</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>完整考点标题</strong>：🌟 补充题 1：含绝对值变限积分的奇偶性与可导性综合判断（出处：张宇八套卷）</p>
+</blockquote>
+<blockquote>
+<p><strong>入选理由</strong>：将复合函数奇偶性判定（外奇内偶必为偶）与含绝对值上限的变限积分在分界点 $x=0$ 处的可导性陷阱深度捆绑，精准打击考生易凭直觉误判“带绝对值就不可导”的薄弱点。</p>
+</blockquote>
+<p><strong>【标准答案】</strong>：(B)</p>
+<p><strong>【详细解析】</strong>：</p>
+<ol>
+<li>
+<p><strong>分析 $f(x)$ 的奇偶性与可导性</strong>：
+令 $f_1(u)=\int_{0}^{u} e^{t^2}\,\mathrm{d}t$，$g_1(x)=|\sin x|$，则 $f(x)=f_1[g_1(x)]$，且 $f(0)=0$。</p>
+<ul>
+<li><strong>奇偶性</strong>：因为 $e^{t^2}$ 为偶函数，所以 $f_1(u)$ 为奇函数；又 $g_1(x)=|\sin x|$ 为偶函数，故复合函数 $f(x)=f_1[g_1(x)]$ 满足 $f(-x)=f_1(|\sin(-x)|)=f_1(|\sin x|)=f(x)$，即 $f(x)$ 是偶函数（直接排除 (A)、(C)）。</li>
+<li><strong>可导性</strong>：在 $(-\pi,\pi)$ 内，当 $x\neq 0$ 时，$|\sin x|&gt;0$ 可导，故 $f'(x)$ 存在。在 $x=0$ 处用左右导数定义并结合洛必达法则：
+$$f'_+(0)=\lim_{x\to 0^+}\frac{\int_{0}^{\sin x} e^{t^2}\,\mathrm{d}t}{x}=\lim_{x\to 0^+} e^{(\sin x)^2}\cdot \cos x=1,$$
+$$f'_-(0)=\lim_{x\to 0^-}\frac{\int_{0}^{-\sin x} e^{t^2}\,\mathrm{d}t}{x}=\lim_{x\to 0^-} e^{(-\sin x)^2}\cdot (-\cos x)=-1.$$
+因为 $f'_+(0)\neq f'_-(0)$，故 $f'(0)$ 不存在。</li>
+</ul>
+</li>
+<li>
+<p><strong>分析 $g(x)$ 的奇偶性与可导性</strong>：
+令 $f_2(u)=\int_{0}^{u}\sin t^2\,\mathrm{d}t$，$g_2(x)=|x|$，则 $g(x)=f_2[g_2(x)]$，且 $g(0)=0$。</p>
+<ul>
+<li><strong>奇偶性</strong>：因为 $g_2(-x)=|-x|=|x|=g_2(x)$，所以 $g(-x)=f_2[g_2(-x)]=f_2[g_2(x)]=g(x)$，即 $g(x)$ 是偶函数。</li>
+<li><strong>可导性</strong>：在 $(-\pi,\pi)$ 内，当 $x\neq 0$ 时，$g'(x)$ 显然存在。在 $x=0$ 处计算左右导数：
+$$g'_+(0)=\lim_{x\to 0^+}\frac{\int_{0}^{x}\sin t^2\,\mathrm{d}t}{x}=\lim_{x\to 0^+}\sin x^2=0,$$
+$$g'_-(0)=\lim_{x\to 0^-}\frac{\int_{0}^{-x}\sin t^2\,\mathrm{d}t}{x}=\lim_{x\to 0^-}\sin(-x)^2\cdot (-1)=0.$$
+因为 $g'_+(0)=g'_-(0)=0$，故 $g'(0)$ 存在且 $g'(0)=0$。因此 $g(x)$ 在 $(-\pi,\pi)$ 内是可导的偶函数，选 (B)。</li>
+</ul>
+</li>
+</ol>
+<p><strong>【名师避坑提醒】</strong>：</p>
+<ol>
+<li><strong>复合函数奇偶性口诀</strong>：内偶则必偶（无论外层函数是什么，只要定义域对称，外层套内层偶函数一定是偶函数）。</li>
+<li><strong>绝对值与可导性核心结论</strong>：设 $\varphi(t)$ 连续，变限积分 $H(x)=\int_{0}^{|x|}\varphi(t)\,\mathrm{d}t$ 在 $x=0$ 处可导的充要条件是 $\varphi(0)=0$（此时左右导数分别为 $\varphi(0)$ 与 $-\varphi(0)$，相等当且仅当 $\varphi(0)=0$）。本题中 $e^{0^2}=1\neq 0$ 故 $f(x)$ 在 $0$ 处不可导，而 $\sin 0^2=0$ 故 $g(x)$ 在 $0$ 处可导。</li>
+</ol>
+</div>
+  </details>
+</article>
+<article class="q-card tier-SUPP" data-tier="SUPP" id="q-T01-SUPP-02">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">补充 2</span>
+      <span class="q-title">精选模拟题 2（出处：张宇八套卷）</span>
+      <span class="q-badge">🌟 精选补充模拟题</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="T01-SUPP-02"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><p>设数列 $\{a_n\}$ 满足 $\lim_{n\to\infty}(a_{n+1}-a_n)=0$，下面结论中正确的是（　　）。</p>
+<p>(A) 若 $\{a_n\}$ 是单调的，则 $\{a_n\}$ 必收敛<br />
+(B) 若 $\{a_n\}$ 是有界的，则 $\{a_n\}$ 必收敛<br />
+(C) 若 $\{a_{2n}\}$ 单调增加，而 $\{a_{2n+1}\}$ 单调减少，则 $\{a_n\}$ 必收敛<br />
+(D) 若 $\{a_{2n}\}$ 与 $\{a_{2n+1}\}$ 均是单调增加的，则 $\{a_n\}$ 必收敛</p>
+</div>
+  <details class="fold-panel">
+    <summary>👉 闭卷试做后，点击展开：标准答案、完整解析与名师避坑提醒</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>完整考点标题</strong>：🌟 补充题 2：极限概念反例与保号性反证（相邻项差趋于零的数列敛散性）（出处：张宇八套卷）</p>
+</blockquote>
+<blockquote>
+<p><strong>入选理由</strong>：一题打通数列极限概念高频反例（$\sqrt{n}$ 与 $\sin\sqrt{n}$）与“极限保号性 + 反证法”联用证明奇偶子列有界收敛，专治概念辨析题靠猜和保号性不会主动调用的痛点。</p>
+</blockquote>
+<p><strong>【标准答案】</strong>：(C)</p>
+<p><strong>【详细解析】</strong>：</p>
+<ol>
+<li>
+<p><strong>构造反例排除 (A)、(B)、(D)</strong>：</p>
+<ul>
+<li><strong>排除 (A)、(D)</strong>：取 $a_n=\sqrt{n}$（或 $a_n=\ln n$），显然 $\{a_n\}$ 单调递增，从而其子列 $\{a_{2n}\}$ 与 $\{a_{2n+1}\}$ 也均单调递增，且满足
+$$\lim_{n\to\infty}(a_{n+1}-a_n)=\lim_{n\to\infty}\frac{1}{\sqrt{n+1}+\sqrt{n}}=0.$$
+但 $\lim_{n\to\infty}\sqrt{n}=+\infty$，数列 $\{a_n\}$ 发散，故 (A)、(D) 均错误。</li>
+<li><strong>排除 (B)</strong>：取 $a_n=\sin\sqrt{n}$，显然 $|a_n|\le 1$ 有界，且由和差化积公式得
+$$\begin{aligned}
+     \lim_{n\to\infty}(a_{n+1}-a_n) &amp;= \lim_{n\to\infty}\left(\sin\sqrt{n+1}-\sin\sqrt{n}\right) \\
+     &amp;= \lim_{n\to\infty}2\cos\frac{\sqrt{n+1}+\sqrt{n}}{2}\cdot\sin\frac{\sqrt{n+1}-\sqrt{n}}{2} \\
+     &amp;= \lim_{n\to\infty}2\cos\frac{\sqrt{n+1}+\sqrt{n}}{2}\cdot\sin\frac{1}{2(\sqrt{n+1}+\sqrt{n})}=0
+     \end{aligned}$$
+（有界量乘无穷小仍为无穷小）。但 $\lim_{n\to\infty}\sin\sqrt{n}$ 振荡不存在，故 (B) 错误。</li>
+</ul>
+</li>
+<li>
+<p><strong>用反证法与保号性证明 (C) 正确</strong>：
+已知 $\{a_{2n}\}$ 单调增加，$\{a_{2n+1}\}$ 单调减少，且 $\lim_{n\to\infty}(a_{n+1}-a_n)=0$（从而子列极限 $\lim_{n\to\infty}(a_{2n}-a_{2n+1})=0$）。
+先证对任意 $n=1,2,\cdots$，必有 $a_{2n}\le a_{2n+1}$：</p>
+<ul>
+<li>用反证法：若存在正整数 $k$ 使得 $a_{2k}&gt;a_{2k+1}$，则由 $\{a_{2n}\}$ 单调递增、$\{a_{2n+1}\}$ 单调递减可知，对一切 $n&gt;k$ 必有
+$$a_{2n}\ge a_{2k}&gt;a_{2k+1}\ge a_{2n+1}\implies a_{2n}-a_{2n+1}\ge a_{2k}-a_{2k+1}&gt;0.$$</li>
+<li>两边令 $n\to\infty$，由极限保号性得 $\lim_{n\to\infty}(a_{2n}-a_{2n+1})\ge a_{2k}-a_{2k+1}&gt;0$，这与 $\lim_{n\to\infty}(a_{2n}-a_{2n+1})=0$ 矛盾！</li>
+</ul>
+<p>因此对任意 $n\ge 1$ 均有 $a_{2n}\le a_{2n+1}$，结合单调性立即得到双向有界链：
+$$a_2\le a_{2n}\le a_{2n+1}\le a_1.$$
+由此可见：</p>
+<ul>
+<li>$\{a_{2n}\}$ 单调递增且有上界 $a_1$，故收敛，设 $\lim_{n\to\infty}a_{2n}=A$；</li>
+<li>$\{a_{2n+1}\}$ 单调递减且有下界 $a_2$，故收敛，设 $\lim_{n\to\infty}a_{2n+1}=B$；</li>
+<li>又由 $\lim_{n\to\infty}(a_{2n+1}-a_{2n})=0$ 得 $B-A=0$，即 $A=B$。</li>
+</ul>
+<p>由于奇偶子列收敛于同一极限值，故整个数列 $\{a_n\}$ 必收敛，选 (C)。</p>
+</li>
+</ol>
+<p><strong>【名师避坑提醒】</strong>：</p>
+<ol>
+<li>看到条件 $\lim_{n\to\infty}(a_{n+1}-a_n)=0$ 时，脑中要立刻弹出两个“万能反例库”：<strong>单调无界发散用 $a_n=\sqrt{n}$ 或 $\ln n$</strong>，<strong>有界振荡发散用 $a_n=\sin\sqrt{n}$ 或 $\sin(\ln n)$</strong>。</li>
+<li>切勿将 $\lim_{n\to\infty}(a_{n+1}-a_n)=0$ 与柯西收敛准则混淆：相邻项差趋于零远弱于任意两项差趋于零。</li>
+</ol>
+</div>
+  </details>
+</article>
+<article class="q-card tier-SUPP" data-tier="SUPP" id="q-T01-SUPP-03">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">补充 3</span>
+      <span class="q-title">精选模拟题 3（出处：李艳芳三套卷）</span>
+      <span class="q-badge">🌟 精选补充模拟题</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="T01-SUPP-03"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><p>设函数 $f(x)$ 满足 $\lim_{x\to 0}f(x)=1$ 且 $f(0)=0$，函数 $g(x)$ 满足 $\lim_{x\to 0}g(x)=0$，则下列说法中，正确的是（　　）。</p>
+<p>(A) $\lim_{x\to 0}f(g(x))$ 存在且等于 $0$<br />
+(B) $\lim_{x\to 0}f(g(x))$ 存在且等于 $1$<br />
+(C) $\lim_{x\to 0}f(g(x))$ 存在，但极限值与 $f(x),g(x)$ 的表达式有关<br />
+(D) 以上说法均不正确</p>
+</div>
+  <details class="fold-panel">
+    <summary>👉 闭卷试做后，点击展开：标准答案、完整解析与名师避坑提醒</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>完整考点标题</strong>：🌟 补充题 3：复合函数极限运算法则的失效条件与经典振荡反例（出处：李艳芳三套卷）</p>
+</blockquote>
+<blockquote>
+<p><strong>入选理由</strong>：直击复合函数求极限时最隐蔽的先决条件——“内函数在去心邻域内不等于其极限值 $u_0$”，同时串联海涅归结原则双子列证极限不存在，彻底补齐概念盲区。</p>
+</blockquote>
+<p><strong>【标准答案】</strong>：(D)</p>
+<p><strong>【详细解析】</strong>：</p>
+<p>本题核心考查<strong>复合函数的极限运算法则</strong>：设 $y=f(g(x))$ 在 $x_0$ 的某去心邻域内有定义，若 $\lim_{x\to x_0}g(x)=u_0$，$\lim_{u\to u_0}f(u)=A$，且<strong>存在 $\delta_0&gt;0$，当 $x\in \mathring{U}(x_0,\delta_0)$ 时有 $g(x)\neq u_0$</strong>（或 $f(u)$ 在 $u_0$ 处连续），则 $\lim_{x\to x_0}f(g(x))=\lim_{u\to u_0}f(u)=A$。</p>
+<p>本题中 $f(x)$ 在 $x=0$ 处不连续（$\lim_{x\to 0}f(x)=1\neq 0=f(0)$），且题设并未保证在 $x=0$ 的某去心邻域内 $g(x)\neq 0$，因此复合函数极限运算法则失效，$\lim_{x\to 0}f(g(x))$ 可能等于 $1$、可能等于 $0$，也可能不存在。下面分别构造具体反例：</p>
+<ol>
+<li>
+<p><strong>极限等于 $1$ 的情形（排除 (A)）</strong>：
+取 $g(x)=x$，满足 $\lim_{x\to 0}g(x)=0$ 且在去心邻域内 $g(x)\neq 0$，此时
+$$\lim_{x\to 0}f(g(x))=\lim_{x\to 0}f(x)=1.$$</p>
+</li>
+<li>
+<p><strong>极限等于 $0$ 的情形（排除 (B)）</strong>：
+取 $g(x)\equiv 0$，满足 $\lim_{x\to 0}g(x)=0$，但此时 $f(g(x))\equiv f(0)=0$，从而
+$$\lim_{x\to 0}f(g(x))=0.$$</p>
+</li>
+<li>
+<p><strong>极限不存在的情形（排除 (C)）</strong>：
+取 $g(x)=x\sin\frac{1}{x}$（$x\neq 0$），显然 $\lim_{x\to 0}g(x)=0$，但 $g(x)$ 在 $x=0$ 的任意去心邻域内都无穷次取到 $0$。下面用归结原则取两个趋于 $0$ 的数列：</p>
+<ul>
+<li>令 $x_n=\frac{1}{n\pi}$，则 $\lim_{n\to\infty}x_n=0$，$g(x_n)=\frac{1}{n\pi}\cdot\sin(n\pi)=0$，故
+$$\lim_{n\to\infty}f(g(x_n))=\lim_{n\to\infty}f(0)=0.$$</li>
+<li>令 $y_n=\frac{1}{2n\pi+\frac{\pi}{2}}$，则 $\lim_{n\to\infty}y_n=0$，$g(y_n)=\frac{1}{2n\pi+\frac{\pi}{2}}\cdot 1=\frac{1}{2n\pi+\frac{\pi}{2}}\neq 0$ 且 $g(y_n)\to 0$，故
+$$\lim_{n\to\infty}f(g(y_n))=\lim_{n\to\infty}f\!\left(\frac{1}{2n\pi+\frac{\pi}{2}}\right)=\lim_{u\to 0}f(u)=1.$$
+由于存在两个趋于 $0$ 的数列 $\{x_n\}$、$\{y_n\}$ 使得 $\lim_{n\to\infty}f(g(x_n))\neq \lim_{n\to\infty}f(g(y_n))$，故 $\lim_{x\to 0}f(g(x))$ 不存在。</li>
+</ul>
+</li>
+</ol>
+<p>综上，选项 (A)、(B)、(C) 均不正确，应选 (D)。</p>
+<p><strong>【名师避坑提醒】</strong>：</p>
+<ol>
+<li>复合函数求极限允许直接“换元代入”的两条安全线（满足其一即可）：要么<strong>外函数 $f$ 在 $u_0$ 处连续</strong>，要么<strong>内函数 $g(x)$ 在 $x_0$ 的某去心邻域内恒不等于 $u_0$</strong>。</li>
+<li>遇到 $g(x)\to 0$ 但未说明 $g(x)\neq 0$ 时，请把 <strong>$g(x)=x\sin\frac{1}{x}$</strong> 刻进反例本——它是在 $0$ 附近无穷次触零、专破复合极限定理的“头号杀手”。</li>
+</ol>
+</div>
+  </details>
+</article>
+<article class="q-card tier-SUPP" data-tier="SUPP" id="q-T01-SUPP-04">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">补充 4</span>
+      <span class="q-title">精选模拟题 4（出处：李擂八套卷）</span>
+      <span class="q-badge">🌟 精选补充模拟题</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="T01-SUPP-04"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><p>（本题满分 12 分）设数列 $\{x_n\}$ 满足 $x_{n+1}=x_n-\frac{x_n\ln x_n}{\ln x_n+1}$，$n=1,2,3,\cdots$，$x_1&gt;e^{-1}$ 且 $x_1\neq 1$，则：</p>
+<p>（Ⅰ）证明 $\lim_{n\to\infty}x_n$ 存在并求 $\lim_{n\to\infty}x_n$；<br />
+（Ⅱ）求 $\lim_{n\to\infty}(x_{n+1})^{\frac{1}{\ln^2 x_n}}$。</p>
+</div>
+  <details class="fold-panel">
+    <summary>👉 闭卷试做后，点击展开：标准答案、完整解析与名师避坑提醒</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>完整考点标题</strong>：🌟 补充题 4：递推数列单调有界分类讨论与 $1^\infty$ 型幂指极限（出处：李擂八套卷）</p>
+</blockquote>
+<blockquote>
+<p><strong>入选理由</strong>：将“先化简递推函数求导定单调 + 按初值 $x_1$ 分段归约到 $n\ge 2$ 单调有界”与“递推数列背景下的 $1^\infty$ 型泰勒求极限”融合，精准演练考研数二压轴级数列极限解答题。</p>
+</blockquote>
+<p><strong>【标准答案】</strong>：（Ⅰ）$\lim_{n\to\infty}x_n=1$；（Ⅱ）$e^{\frac{1}{2}}$（即 $\sqrt{e}$）。</p>
+<p><strong>【详细解析】</strong>：</p>
+<p><strong>（Ⅰ）化简递推函数，分类讨论证明有界性与单调性</strong>：</p>
+<ol>
+<li>
+<p><strong>化简递推函数并求导</strong>：
+令
+$$f(x)=x-\frac{x\ln x}{\ln x+1}=\frac{x(\ln x+1)-x\ln x}{\ln x+1}=\frac{x}{\ln x+1}\quad (x&gt;e^{-1}).$$
+求导得
+$$f'(x)=\frac{(\ln x+1)-x\cdot\frac{1}{x}}{(\ln x+1)^2}=\frac{\ln x}{(\ln x+1)^2}.$$
+由此可知：当 $e^{-1}&lt;x&lt;1$ 时，$f'(x)&lt;0$，$f(x)$ 严格单调递减；当 $x&gt;1$ 时，$f'(x)&gt;0$，$f(x)$ 严格单调递增；故 $x=1$ 是 $f(x)$ 在 $(e^{-1},+\infty)$ 上的唯一最小值点，最小值 $f(1)=1$。</p>
+</li>
+<li>
+<p><strong>分初值讨论证明下界 $x_n&gt;1$（$n\ge 2$）</strong>：</p>
+<ul>
+<li><strong>情形 ①</strong>：若 $x_1&gt;1$，用数学归纳法证明对一切 $n\ge 1$ 均有 $x_n&gt;1$：
+$n=1$ 时 $x_1&gt;1$ 成立；假设 $x_k&gt;1$，因 $f(x)$ 在 $[1,+\infty)$ 上严格单调递增，故 $x_{k+1}=f(x_k)&gt;f(1)=1$。由数学归纳法得 $x_n&gt;1$（$n=1,2,3,\cdots$）。</li>
+<li><strong>情形 ②</strong>：若 $e^{-1}&lt;x_1&lt;1$，因 $f(x)$ 在 $(e^{-1},1]$ 上严格单调递减，故第一步即“弹过”最小值点：
+$$x_2=f(x_1)&gt;f(1)=1.$$
+此后与情形 ① 完全相同，由数学归纳法得 $x_n&gt;1$（$n=2,3,4,\cdots$）。</li>
+</ul>
+<p>综上，无论初值落在 $(e^{-1},1)$ 还是 $(1,+\infty)$，从第 $2$ 项起恒有 $x_n&gt;1$（$n=2,3,4,\cdots$），即 $\{x_n\}$ 有下界 $1$。</p>
+</li>
+<li>
+<p><strong>证明单调递减并求极限</strong>：
+当 $n\ge 2$ 时，$x_n&gt;1\implies \ln x_n&gt;0\implies \ln x_n+1&gt;1$，从而
+$$\frac{x_{n+1}}{x_n}=\frac{1}{\ln x_n+1}&lt;1\implies x_{n+1}&lt;x_n\quad (n=2,3,4,\cdots).$$
+因此 $\{x_n\}$ 从第 $2$ 项起严格单调递减且有下界 $1$，由单调有界收敛准则知 $\lim_{n\to\infty}x_n$ 存在。
+设 $\lim_{n\to\infty}x_n=a$（显然 $a\ge 1$），在递推式 $x_{n+1}=\frac{x_n}{\ln x_n+1}$ 两边令 $n\to\infty$ 得
+$$a=\frac{a}{\ln a+1}.$$
+因为 $a\ge 1&gt;0$，两边消去 $a$ 得 $\ln a+1=1\implies \ln a=0\implies a=1$，即 $\lim_{n\to\infty}x_n=1$。</p>
+</li>
+</ol>
+<p><strong>（Ⅱ）利用 $1^\infty$ 型核心公式与等价无穷小（泰勒展开）求极限</strong>：</p>
+<p>由（Ⅰ）知 $\lim_{n\to\infty}x_n=1$，且 $x_n&gt;1$（$n\ge 2$），故 $\lim_{n\to\infty}(x_{n+1})^{\frac{1}{\ln^2 x_n}}$ 为 $1^\infty$ 型未定式。应用 $1^\infty$ 型极限公式 $\lim u^v=\exp\left(\lim(u-1)v\right)$：
+$$\lim_{n\to\infty}(x_{n+1})^{\frac{1}{\ln^2 x_n}}=\exp\!\left(\lim_{n\to\infty}\frac{x_{n+1}-1}{\ln^2 x_n}\right).$$
+计算指数部分的极限，将 $x_{n+1}=\frac{x_n}{\ln x_n+1}$ 代入并令 $t_n=x_n-1\to 0^+$：
+$$\begin{aligned}
+\lim_{n\to\infty}\frac{x_{n+1}-1}{\ln^2 x_n} &amp;= \lim_{n\to\infty}\frac{\dfrac{x_n}{\ln x_n+1}-1}{\ln^2 x_n} \\
+&amp;= \lim_{n\to\infty}\frac{x_n-\ln x_n-1}{(\ln x_n+1)\ln^2 x_n} \\
+&amp;= \lim_{n\to\infty}\frac{x_n-1-\ln(1+x_n-1)}{\ln^2(1+x_n-1)}\quad\left(\text{因 }\lim_{n\to\infty}(\ln x_n+1)=1\right) \\
+&amp;= \lim_{t_n\to 0^+}\frac{t_n-\ln(1+t_n)}{\ln^2(1+t_n)}.
+\end{aligned}$$
+由泰勒公式 $\ln(1+t)=t-\frac{1}{2}t^2+o(t^2)$（$t\to 0$），得 $t_n-\ln(1+t_n)\sim \frac{1}{2}t_n^2$，且 $\ln(1+t_n)\sim t_n$，因此
+$$\lim_{t_n\to 0^+}\frac{t_n-\ln(1+t_n)}{\ln^2(1+t_n)}=\lim_{t_n\to 0^+}\frac{\frac{1}{2}t_n^2}{t_n^2}=\frac{1}{2}.$$
+代回即得
+$$\lim_{n\to\infty}(x_{n+1})^{\frac{1}{\ln^2 x_n}}=e^{\frac{1}{2}}.$$</p>
+<p><strong>【名师避坑提醒】</strong>：</p>
+<ol>
+<li><strong>不要忘了先通分化简递推式</strong>：直接对 $x-\frac{x\ln x}{\ln x+1}$ 求导很繁琐，通分后瞬间变成极其清爽的 $\frac{x}{\ln x+1}$，不仅求导一眼看出极值点，还顺手把单调性变成 $\frac{x_{n+1}}{x_n}=\frac{1}{\ln x_n+1}&lt;1$！</li>
+<li><strong>初值不落在单调侧时的标准处理</strong>：当 $e^{-1}&lt;x_1&lt;1$ 时，只需计算一步 $x_2=f(x_1)&gt;f(1)=1$ 即可归约到 $n\ge 2$ 单调递减，记住数列的敛散性与前有限项无关。</li>
+<li><strong>细节纠错</strong>：第（Ⅱ）问经严格推导与数值迭代验证确为 $e^{\frac{1}{2}}$（部分资料答案简表误印作 $\frac{1}{e^2}$，请以本题严格推导为准）。</li>
+</ol>
+</div>
+  </details>
+</article>
+<article class="q-card tier-SUPP" data-tier="SUPP" id="q-T01-SUPP-05">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">补充 5</span>
+      <span class="q-title">精选模拟题 5（出处：夜雨模拟卷）</span>
+      <span class="q-badge">🌟 精选补充模拟题</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="T01-SUPP-05"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><p>（本题满分 12 分）设函数 $f(x)$，$h(x)$ 在 $[0,1]$ 上恒正且连续。</p>
+<p>（1）证明：对任意自然数 $n$（$n\ge 2$），存在唯一的 $x_n\in(0,1)$，使得
+$$\int_{0}^{x_n} f(t)\,\mathrm{d}t=\int_{x_n}^{1-\frac{1}{n}} h(t)\,\mathrm{d}t;$$
+（2）证明：数列 $\{x_n\}$ 收敛；当 $f(x)=\dfrac{e^{-x}}{e^{2x}+1}$，$h(x)=\dfrac{e^x}{e^{2x}+1}$ 时，求 $\lim_{n\to\infty}x_n$。</p>
+</div>
+  <details class="fold-panel">
+    <summary>👉 闭卷试做后，点击展开：标准答案、完整解析与名师避坑提醒</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>完整考点标题</strong>：🌟 补充题 5：方程根类数列极限（含变限积分方程的唯一性、单调有界与巧求极限）（出处：夜雨模拟卷）</p>
+</blockquote>
+<blockquote>
+<p><strong>入选理由</strong>：精准覆盖数二高频难点“方程根类数列极限（$F_n(x_n)=0$ 型）”，一题练透“零点存在唯一性 $\to$ 方程相减/放缩判单调 $\to$ 取极限化定积分巧算极限值”全流程。</p>
+</blockquote>
+<p><strong>【标准答案】</strong>：（1）证明见解析；（2）$\lim_{n\to\infty}x_n=-\ln\!\left(1+\frac{\pi}{4}-\arctan e\right)$。</p>
+<p><strong>【详细解析】</strong>：</p>
+<p><strong>（1）构造辅助函数证明零点存在且唯一</strong>：</p>
+<p>对任意固定的自然数 $n\ge 2$，令
+$$g_n(x)=\int_{0}^{x} f(t)\,\mathrm{d}t-\int_{x}^{1-\frac{1}{n}} h(t)\,\mathrm{d}t=\int_{0}^{x} f(t)\,\mathrm{d}t+\int_{1-\frac{1}{n}}^{x} h(t)\,\mathrm{d}t,\quad x\in[0,1].$$
+因 $f(x),h(x)$ 在 $[0,1]$ 上连续，故 $g_n(x)$ 在 $[0,1]$ 上连续且可导。</p>
+<ol>
+<li><strong>存在性</strong>：因为 $n\ge 2$，所以 $0&lt;1-\frac{1}{n}&lt;1$，又 $f(x)&gt;0,h(x)&gt;0$，于是
+$$g_n(0)=-\int_{0}^{1-\frac{1}{n}} h(t)\,\mathrm{d}t&lt;0,\qquad g_n\!\left(1-\frac{1}{n}\right)=\int_{0}^{1-\frac{1}{n}} f(t)\,\mathrm{d}t&gt;0.$$
+由闭区间上连续函数的零点存在定理知，存在 $x_n\in\left(0,1-\frac{1}{n}\right)\subset(0,1)$，使得 $g_n(x_n)=0$。</li>
+<li><strong>唯一性</strong>：对 $g_n(x)$ 求导得
+$$g_n'(x)=f(x)+h(x)&gt;0,\quad x\in[0,1],$$
+故 $g_n(x)$ 在 $[0,1]$ 上严格单调递增，从而 $g_n(x)=0$ 在 $(0,1)$ 内的实根 $x_n$ 唯一。</li>
+</ol>
+<p><strong>（2）利用 $g_n(x)$ 单调性证 $\{x_n\}$ 单调有界收敛并求极限</strong>：</p>
+<ol>
+<li>
+<p><strong>证明 $\{x_n\}$ 收敛</strong>：</p>
+<ul>
+<li><strong>有界性</strong>：由（1）知对一切 $n\ge 2$，均有 $0&lt;x_n&lt;1-\frac{1}{n}&lt;1$，故 $\{x_n\}$ 有上界 $1$。</li>
+<li><strong>单调性</strong>：由定义知 $g_n(x_n)=0=g_{n+1}(x_{n+1})$。又因为 $1-\frac{1}{n+1}&gt;1-\frac{1}{n}$ 且 $h(t)&gt;0$，故
+$$\int_{x_{n+1}}^{1-\frac{1}{n+1}} h(t)\,\mathrm{d}t&gt;\int_{x_{n+1}}^{1-\frac{1}{n}} h(t)\,\mathrm{d}t,$$
+两边同乘 $-1$ 并加上 $\int_{0}^{x_{n+1}} f(t)\,\mathrm{d}t$，得到
+$$g_n(x_n)=0=g_{n+1}(x_{n+1})=\int_{0}^{x_{n+1}} f(t)\,\mathrm{d}t-\int_{x_{n+1}}^{1-\frac{1}{n+1}} h(t)\,\mathrm{d}t&lt;\int_{0}^{x_{n+1}} f(t)\,\mathrm{d}t-\int_{x_{n+1}}^{1-\frac{1}{n}} h(t)\,\mathrm{d}t=g_n(x_{n+1}).$$
+由于 $g_n(x)$ 在 $[0,1]$ 上严格单调递增，由 $g_n(x_n)&lt;g_n(x_{n+1})$ 立即推出
+$$x_n&lt;x_{n+1}\quad (n=2,3,\cdots).$$
+因此 $\{x_n\}$ 严格单调递增且有上界 $1$，由单调有界收敛准则知 $\lim_{n\to\infty}x_n$ 存在。</li>
+</ul>
+</li>
+<li>
+<p><strong>具体函数下求极限 $\lim_{n\to\infty}x_n$</strong>：
+设 $\lim_{n\to\infty}x_n=a\in(0,1]$。由于变限积分关于积分上限连续，在等式
+$$\int_{0}^{x_n} f(t)\,\mathrm{d}t=\int_{x_n}^{1-\frac{1}{n}} h(t)\,\mathrm{d}t$$
+两边令 $n\to\infty$，得
+$$\int_{0}^{a} f(t)\,\mathrm{d}t=\int_{a}^{1} h(t)\,\mathrm{d}t.$$
+将 $f(x)=\dfrac{e^{-x}}{e^{2x}+1}$，$h(x)=\dfrac{e^x}{e^{2x}+1}$ 代入，两边同时加上 $\int_{0}^{a} h(x)\,\mathrm{d}x$（<strong>关键拼凑</strong>：把未知上限 $a$ 集中到一侧并消去分母！）：
+$$\int_{0}^{a}\frac{e^x+e^{-x}}{e^{2x}+1}\,\mathrm{d}x=\int_{0}^{1}\frac{e^x}{e^{2x}+1}\,\mathrm{d}x.$$
+分别计算左右两侧积分：</p>
+<ul>
+<li>左侧因 $e^x+e^{-x}=e^{-x}(e^{2x}+1)$，分子分母完美约分：
+$$\int_{0}^{a}\frac{e^x+e^{-x}}{e^{2x}+1}\,\mathrm{d}x=\int_{0}^{a} e^{-x}\,\mathrm{d}x=\left.-e^{-x}\right|_{0}^{a}=1-e^{-a}.$$</li>
+<li>右侧凑微分 $\mathrm{d}(e^x)=e^x\,\mathrm{d}x$：
+$$\int_{0}^{1}\frac{e^x}{e^{2x}+1}\,\mathrm{d}x=\int_{0}^{1}\frac{\mathrm{d}(e^x)}{(e^x)^2+1}=\left.\arctan(e^x)\right|_{0}^{1}=\arctan e-\frac{\pi}{4}.$$
+于是
+$$1-e^{-a}=\arctan e-\frac{\pi}{4}\implies e^{-a}=1+\frac{\pi}{4}-\arctan e,$$
+解得
+$$a=-\ln\!\left(1+\frac{\pi}{4}-\arctan e\right),$$
+即 $\lim_{n\to\infty}x_n=-\ln\!\left(1+\frac{\pi}{4}-\arctan e\right)$。</li>
+</ul>
+</li>
+</ol>
+<p><strong>【名师避坑提醒】</strong>：</p>
+<ol>
+<li><strong>方程根类数列判单调的标准通法</strong>：绝不要盲目猜单调性，用 $g_n(x_n)=0=g_{n+1}(x_{n+1})$ 把 $g_{n+1}(x_{n+1})$ 放缩成 $g_n(x_{n+1})$，再借 $g_n$ 的单调性脱去外层函数即得 $x_n$ 与 $x_{n+1}$ 的大小关系！<strong>直觉校验</strong>：本题右边区间端点 $1-\frac{1}{n}$ 随 $n$ 增大向右扩张，为保持左右两块正面积相等，平衡点 $x_n$ 必然跟着向右移动，即 $\{x_n\}$ 严格单调递增（部分讲义笔误把放缩不等号写反并误判为递减，做题时务必用几何面积直觉反查一遍！）。</li>
+<li><strong>第（2）问求极限的拼凑神技</strong>：方程 $\int_0^a f = \int_a^1 h$ 两边同加 $\int_0^a h$ 化为 $\int_0^a(f+h)=\int_0^1 h$，不仅立刻把含 $a$ 的项归并到一边，还直接触发了 $e^x+e^{-x}=e^{-x}(e^{2x}+1)$ 的约分！</li>
+</ol>
+</div>
+  </details>
+</article>
+  </main>
+</div>
+<script>
+const STORAGE_KEY = "kaoyan_math2_review_done_v1";
+function loadDone() {
+  try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); } catch { return {}; }
+}
+function saveDone(map) {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(map)); } catch {}
+}
+function updateProgress() {
+  const cards = document.querySelectorAll(".q-card");
+  let done = 0;
+  cards.forEach(c => { if (c.classList.contains("done")) done++; });
+  const el = document.getElementById("progress-pill");
+  if (el) el.textContent = `已打卡 ${done} / ${cards.length}`;
+}
+function initCheckboxes() {
+  const map = loadDone();
+  document.querySelectorAll(".q-check").forEach(cb => {
+    const id = cb.dataset.uid;
+    if (map[id]) {
+      cb.checked = true;
+      cb.closest(".q-card").classList.add("done");
+    }
+    cb.addEventListener("change", () => {
+      const m = loadDone();
+      if (cb.checked) {
+        m[id] = true;
+        cb.closest(".q-card").classList.add("done");
+      } else {
+        delete m[id];
+        cb.closest(".q-card").classList.remove("done");
+      }
+      saveDone(m);
+      updateProgress();
+      applyFilter(currentFilter);
+    });
+  });
+  updateProgress();
+}
+function foldAll(open) {
+  document.querySelectorAll("details.fold-panel").forEach(d => { d.open = open; });
+}
+let currentFilter = "ALL";
+function applyFilter(mode) {
+  currentFilter = mode;
+  document.querySelectorAll(".filter-btn").forEach(b => {
+    b.classList.toggle("active", b.dataset.filter === mode);
+  });
+  document.querySelectorAll(".q-card").forEach(card => {
+    const tier = card.dataset.tier;
+    const isDone = card.classList.contains("done");
+    let show = true;
+    if (mode === "UNDONE") show = !isDone;
+    else if (mode !== "ALL") show = (tier === mode);
+    card.classList.toggle("hidden", !show);
+  });
+}
+function toggleTheme() {
+  const cur = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+  document.documentElement.setAttribute("data-theme", cur);
+  try { localStorage.setItem("kaoyan_math2_theme", cur); } catch {}
+}
+document.addEventListener("DOMContentLoaded", () => {
+  try {
+    const saved = localStorage.getItem("kaoyan_math2_theme");
+    if (saved === "dark") document.documentElement.setAttribute("data-theme", "dark");
+  } catch {}
+  initCheckboxes();
+  if (typeof renderMathInElement === "function") {
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left: "$$", right: "$$", display: true},
+        {left: "$", right: "$", display: false},
+        {left: "\\(", right: "\\)", display: false},
+        {left: "\\[", right: "\\]", display: true}
+      ],
+      throwOnError: false,
+      strict: false
+    });
+  }
+});
+</script>
+</body>
+</html>

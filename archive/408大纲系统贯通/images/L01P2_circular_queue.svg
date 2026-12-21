@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 380" width="700" height="380" font-family="Microsoft YaHei, SimHei, sans-serif">
+  <title>循环队列：front==rear 的二义性与三套补信息的方案</title>
+
+  <rect x="0" y="0" width="700" height="380" fill="#ffffff"/>
+
+  <text x="20" y="26" font-size="15" font-weight="bold" fill="#1f2937">为什么 front == rear 既可能是空、也可能是满</text>
+
+  <text x="24" y="58" font-size="12" fill="#475569">① 一个元素都没有</text>
+  <text x="470" y="58" font-size="12" font-weight="bold" fill="#1D4ED8">front == rear</text>
+
+  <rect x="126" y="70" width="48" height="30" rx="4" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1"/>
+  <rect x="180" y="70" width="48" height="30" rx="4" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1"/>
+  <rect x="234" y="70" width="48" height="30" rx="4" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1"/>
+  <rect x="288" y="70" width="48" height="30" rx="4" fill="#DBEAFE" stroke="#2563EB" stroke-width="2"/>
+  <rect x="342" y="70" width="48" height="30" rx="4" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1"/>
+  <rect x="396" y="70" width="48" height="30" rx="4" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1"/>
+  <rect x="450" y="70" width="48" height="30" rx="4" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1"/>
+  <rect x="504" y="70" width="48" height="30" rx="4" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1"/>
+  <text x="312" y="90" font-size="10" fill="#1D4ED8" text-anchor="middle">fr</text>
+
+  <text x="24" y="130" font-size="12" fill="#475569">② 八个格子全塞满</text>
+  <text x="470" y="130" font-size="12" font-weight="bold" fill="#C2410C">front == rear</text>
+
+  <rect x="126" y="142" width="48" height="30" rx="4" fill="#FED7AA" stroke="#EA580C" stroke-width="1"/>
+  <rect x="180" y="142" width="48" height="30" rx="4" fill="#FED7AA" stroke="#EA580C" stroke-width="1"/>
+  <rect x="234" y="142" width="48" height="30" rx="4" fill="#FED7AA" stroke="#EA580C" stroke-width="1"/>
+  <rect x="288" y="142" width="48" height="30" rx="4" fill="#FB923C" stroke="#C2410C" stroke-width="2"/>
+  <rect x="342" y="142" width="48" height="30" rx="4" fill="#FED7AA" stroke="#EA580C" stroke-width="1"/>
+  <rect x="396" y="142" width="48" height="30" rx="4" fill="#FED7AA" stroke="#EA580C" stroke-width="1"/>
+  <rect x="450" y="142" width="48" height="30" rx="4" fill="#FED7AA" stroke="#EA580C" stroke-width="1"/>
+  <rect x="504" y="142" width="48" height="30" rx="4" fill="#FED7AA" stroke="#EA580C" stroke-width="1"/>
+  <text x="312" y="162" font-size="10" fill="#7C2D12" text-anchor="middle">fr</text>
+
+  <text x="24" y="196" font-size="12" font-weight="bold" fill="#C2410C">两个相反的状态给出同一个条件：这不是设计得差，是信息量不够</text>
+  <text x="24" y="216" font-size="11" fill="#475569">占用状态有 n+1 种（0 到 n），两个指针的相对位置只有 n 种。鸽巢原理：必然撞车。</text>
+
+  <rect x="20" y="232" width="212" height="118" rx="10" fill="#F0F7FF" stroke="#3B82F6" stroke-width="1"/>
+  <text x="34" y="254" font-size="12" font-weight="bold" fill="#1D4ED8">方案一　牺牲一个单元</text>
+  <text x="34" y="276" font-size="11" fill="#334155">判空：front == rear</text>
+  <text x="34" y="296" font-size="11" fill="#334155">判满：(rear+1) % n == front</text>
+  <text x="34" y="316" font-size="11" fill="#334155">个数：(rear−front+n) % n</text>
+  <text x="34" y="338" font-size="11" font-weight="bold" fill="#C2410C">代价：最多只能存 n−1 个</text>
+
+  <rect x="244" y="232" width="212" height="118" rx="10" fill="#F0FDF4" stroke="#16A34A" stroke-width="1"/>
+  <text x="258" y="254" font-size="12" font-weight="bold" fill="#15803D">方案二　加计数器 count</text>
+  <text x="258" y="276" font-size="11" fill="#334155">判空：count == 0</text>
+  <text x="258" y="296" font-size="11" fill="#334155">判满：count == n</text>
+  <text x="258" y="316" font-size="11" fill="#334155">入队 count++，出队 count--</text>
+  <text x="258" y="338" font-size="11" font-weight="bold" fill="#15803D">代价：多一个整型变量</text>
+
+  <rect x="468" y="232" width="212" height="118" rx="10" fill="#FDF4FF" stroke="#A855F7" stroke-width="1"/>
+  <text x="482" y="254" font-size="12" font-weight="bold" fill="#7E22CE">方案三　加标志位 tag</text>
+  <text x="482" y="276" font-size="11" fill="#334155">tag=1 上次入队 → 满</text>
+  <text x="482" y="296" font-size="11" fill="#334155">tag=0 上次出队 → 空</text>
+  <text x="482" y="316" font-size="11" fill="#334155">判定前先看 front == rear</text>
+  <text x="482" y="338" font-size="11" font-weight="bold" fill="#7E22CE">代价：只多 1 bit</text>
+
+  <text x="20" y="372" font-size="11" fill="#64748B">图为按 408 考纲口径自绘示意图，非教材原图。</text>
+</svg>

@@ -1,0 +1,2093 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>线代专题一：行列式与初等变换、矩阵综合 · 折叠互动刷题版</title>
+<link rel="stylesheet" href="../_assets/katex/katex.min.css">
+<style>
+:root {
+  --bg: #f6f8fb;
+  --surface: #ffffff;
+  --surface-2: #f1f5f9;
+  --text: #1e293b;
+  --muted: #64748b;
+  --border: #e2e8f0;
+  --primary: #2563eb;
+  --primary-soft: #eff6ff;
+  --danger: #dc2626;
+  --danger-soft: #fef2f2;
+  --success: #16a34a;
+  --success-soft: #f0fdf4;
+  --warn: #d97706;
+  --warn-soft: #fffbeb;
+  --purple: #7c3aed;
+  --purple-soft: #f5f3ff;
+  --shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+  --radius: 12px;
+}
+[data-theme="dark"] {
+  --bg: #0f172a;
+  --surface: #1e293b;
+  --surface-2: #273449;
+  --text: #e2e8f0;
+  --muted: #94a3b8;
+  --border: #334155;
+  --primary: #60a5fa;
+  --primary-soft: #1e3a5f;
+  --danger: #f87171;
+  --danger-soft: #3b1d24;
+  --success: #4ade80;
+  --success-soft: #153425;
+  --warn: #fbbf24;
+  --warn-soft: #3b2e14;
+  --purple: #c084fc;
+  --purple-soft: #2e1d44;
+  --shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.75;
+  font-size: 15.5px;
+}
+a { color: var(--primary); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* Layout */
+.layout { display: flex; min-height: 100vh; }
+.sidebar {
+  width: 260px;
+  flex-shrink: 0;
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  padding: 20px 16px;
+}
+.sidebar h2 { font-size: 15px; margin: 0 0 12px; color: var(--text); }
+.nav-link {
+  display: block;
+  padding: 7px 10px;
+  border-radius: 8px;
+  color: var(--text);
+  font-size: 13.5px;
+  margin-bottom: 4px;
+  transition: background 0.15s;
+}
+.nav-link:hover { background: var(--surface-2); text-decoration: none; }
+.nav-link.home { background: var(--primary-soft); color: var(--primary); font-weight: 600; margin-bottom: 12px; }
+.nav-sep { height: 1px; background: var(--border); margin: 12px 0; }
+.nav-meta { font-size: 12.5px; color: var(--muted); padding: 0 6px; }
+
+.main { flex: 1; min-width: 0; padding: 0 28px 64px; max-width: 1080px; margin: 0 auto; }
+
+/* Sticky Toolbar */
+.toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+  padding: 10px 16px;
+  margin: 0 -28px 22px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+}
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.btn {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  padding: 5px 11px;
+  border-radius: 8px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.15s;
+  font-weight: 500;
+}
+.btn:hover { border-color: var(--primary); color: var(--primary); }
+.btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+.btn.primary { background: var(--primary-soft); color: var(--primary); border-color: transparent; }
+.progress-pill {
+  font-size: 13px;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--success-soft);
+  color: var(--success);
+}
+
+/* Header & Guide Card */
+.hero {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px 26px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow);
+}
+.hero h1 { margin: 0 0 10px; font-size: 24px; line-height: 1.35; }
+.hero-meta { display: flex; flex-wrap: wrap; gap: 10px; font-size: 13.5px; color: var(--muted); }
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: var(--surface-2);
+  padding: 4px 10px;
+  border-radius: 999px;
+  color: var(--text);
+}
+
+.guide-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--primary);
+  border-radius: var(--radius);
+  padding: 18px 22px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow);
+}
+.guide-card h2 { margin-top: 0; font-size: 18px; }
+.syllabus-warn {
+  background: var(--warn-soft);
+  border-left: 3px solid var(--warn);
+  padding: 10px 14px;
+  border-radius: 6px;
+  margin: 12px 0;
+  font-size: 14px;
+}
+
+/* Tier Heading */
+.tier-heading {
+  margin: 30px 0 14px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--border);
+  font-size: 19px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Question Card */
+.q-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px 22px;
+  margin-bottom: 18px;
+  box-shadow: var(--shadow);
+  transition: border-color 0.2s, opacity 0.2s;
+}
+.q-card.done { border-left: 4px solid var(--success); }
+.q-card.tier-T1_SAN { border-top: 3px solid var(--danger); }
+.q-card.tier-SUPP { border-top: 3px solid var(--purple); }
+.q-card.hidden { display: none; }
+
+.q-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px dashed var(--border);
+}
+.q-title-wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.q-num {
+  font-weight: 700;
+  font-size: 14px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  padding: 2px 9px;
+  border-radius: 6px;
+}
+.q-card.tier-T1_SAN .q-num { background: var(--danger-soft); color: var(--danger); }
+.q-card.tier-SUPP .q-num { background: var(--purple-soft); color: var(--purple); }
+.q-title { font-weight: 700; font-size: 15.5px; }
+.q-badge {
+  font-size: 12px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--muted);
+}
+.check-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  cursor: pointer;
+  user-select: none;
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: var(--surface-2);
+}
+.check-label input { width: 16px; height: 16px; cursor: pointer; accent-color: var(--success); }
+
+.q-statement {
+  font-size: 15.5px;
+  padding: 4px 2px 10px;
+  overflow-x: auto;
+}
+.q-statement > p:first-child { margin-top: 0; }
+.q-statement > p:last-child { margin-bottom: 0; }
+
+/* Real Collapsible Details Panel */
+details.fold-panel {
+  margin-top: 10px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface-2);
+  overflow: hidden;
+}
+details.fold-panel[open] {
+  background: var(--surface);
+  border-color: color-mix(in srgb, var(--primary) 40%, var(--border));
+}
+details.fold-panel > summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 11px 16px;
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  user-select: none;
+  background: var(--surface-2);
+}
+details.fold-panel > summary::-webkit-details-marker { display: none; }
+details.fold-panel > summary::before {
+  content: "▶";
+  font-size: 11px;
+  transition: transform 0.18s ease;
+  display: inline-block;
+}
+details.fold-panel[open] > summary::before { transform: rotate(90deg); }
+details.fold-panel > summary:hover { filter: brightness(0.97); }
+.fold-body {
+  padding: 16px 20px;
+  border-top: 1px solid var(--border);
+  overflow-x: auto;
+}
+.fold-body h4, .fold-body h5, .fold-body h6 { margin: 16px 0 8px; color: var(--text); }
+.fold-body blockquote {
+  margin: 10px 0;
+  padding: 8px 14px;
+  border-left: 3px solid var(--primary);
+  background: var(--surface-2);
+  border-radius: 0 6px 6px 0;
+}
+.fold-body table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 12px 0;
+  font-size: 13.5px;
+}
+.fold-body th, .fold-body td {
+  border: 1px solid var(--border);
+  padding: 7px 10px;
+  text-align: left;
+}
+.fold-body th { background: var(--surface-2); }
+.fold-body pre {
+  background: #0f172a;
+  color: #e2e8f0;
+  padding: 12px 14px;
+  border-radius: 8px;
+  overflow-x: auto;
+  font-size: 13px;
+}
+.fold-body code {
+  background: var(--surface-2);
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-size: 0.92em;
+}
+.fold-body pre code { background: transparent; padding: 0; }
+.katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
+
+/* Overview grid */
+.topic-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  gap: 16px;
+  margin-top: 18px;
+}
+.topic-tile {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+}
+.topic-tile h3 { margin: 0 0 6px; font-size: 16.5px; }
+.tile-pages { font-size: 13px; color: var(--muted); }
+.tile-stats { font-size: 13px; display: flex; flex-wrap: wrap; gap: 6px; }
+.tile-bar { height: 7px; background: var(--surface-2); border-radius: 999px; overflow: hidden; }
+.tile-bar > div { height: 100%; background: var(--success); width: 0%; transition: width 0.25s; }
+.tile-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.tile-actions a {
+  font-size: 12.5px;
+  padding: 5px 10px;
+  border-radius: 7px;
+  font-weight: 600;
+  border: 1px solid var(--border);
+}
+.tile-actions a.primary-btn {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+}
+
+@media (max-width: 900px) {
+  .sidebar { display: none; }
+  .main { padding: 0 14px 48px; }
+  .toolbar { margin: 0 -14px 16px; }
+}
+</style>
+<script defer src="../_assets/katex/katex.min.js"></script>
+<script defer src="../_assets/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar">
+    <h2>📚 T09 专题导航</h2>
+    <a class="nav-link home" href="../00_考研数学二_错题专题大复盘_互动主页.html">🏠 返回 12 专题互动主页</a><a class="nav-link" href="#sec-guide">📖 强化讲义页码与病灶</a><a class="nav-link" href="#sec-T2_REAL">📗 第二梯队 (6)</a><a class="nav-link" href="#sec-T3_MOCK">📘 第三梯队 (8)</a><a class="nav-link" href="#sec-SUPP">🌟 精选补充模拟题 (5)</a><div class="nav-sep"></div><div class="nav-meta">快速切换其他专题</div><a class="nav-link" href="../01_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E4%B8%80_%E5%87%BD%E6%95%B0%E6%9E%81%E9%99%90%E4%B8%8E%E8%BF%9E%E7%BB%AD/03_01_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E4%B8%80_%E5%87%BD%E6%95%B0%E6%9E%81%E9%99%90%E4%B8%8E%E8%BF%9E%E7%BB%AD_%E6%8A%98%E5%8F%A0%E4%BA%92%E5%8A%A8%E5%88%B7%E9%A2%98%E7%89%88.html">T01 函数、极限与连续</a><a class="nav-link" href="../02_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E4%BA%8C_%E4%B8%80%E5%85%83%E5%BE%AE%E5%88%86%E6%A6%82%E5%BF%B5%E8%AE%A1%E7%AE%97%E4%B8%8E%E5%87%A0%E4%BD%95%E6%80%A7%E6%80%81/03_02_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E4%BA%8C_%E4%B8%80%E5%85%83%E5%BE%AE%E5%88%86%E6%A6%82%E5%BF%B5%E8%AE%A1%E7%AE%97%E4%B8%8E%E5%87%A0%E4%BD%95%E6%80%A7%E6%80%81_%E6%8A%98%E5%8F%A0%E4%BA%92%E5%8A%A8%E5%88%B7%E9%A2%98%E7%89%88.html">T02 一元微分概念、计算与几何性态</a><a class="nav-link" href="../03_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E4%B8%89_%E4%B8%AD%E5%80%BC%E5%AE%9A%E7%90%86%E4%B8%8D%E7%AD%89%E5%BC%8F%E4%B8%8E%E5%AF%BC%E6%95%B0%E8%AF%81%E6%98%8E/03_03_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E4%B8%89_%E4%B8%AD%E5%80%BC%E5%AE%9A%E7%90%86%E4%B8%8D%E7%AD%89%E5%BC%8F%E4%B8%8E%E5%AF%BC%E6%95%B0%E8%AF%81%E6%98%8E_%E6%8A%98%E5%8F%A0%E4%BA%92%E5%8A%A8%E5%88%B7%E9%A2%98%E7%89%88.html">T03 中值定理、不等式与导数证明</a><a class="nav-link" href="../04_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E5%9B%9B_%E4%B8%80%E5%85%83%E7%A7%AF%E5%88%86%E8%AE%A1%E7%AE%97%E4%B8%8E%E5%8F%98%E9%99%90%E7%A7%AF%E5%88%86/03_04_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E5%9B%9B_%E4%B8%80%E5%85%83%E7%A7%AF%E5%88%86%E8%AE%A1%E7%AE%97%E4%B8%8E%E5%8F%98%E9%99%90%E7%A7%AF%E5%88%86_%E6%8A%98%E5%8F%A0%E4%BA%92%E5%8A%A8%E5%88%B7%E9%A2%98%E7%89%88.html">T04 一元积分计算与变限积分</a><a class="nav-link" href="../05_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E4%BA%94_%E5%8F%8D%E5%B8%B8%E7%A7%AF%E5%88%86%E4%B8%8E%E5%AE%9A%E7%A7%AF%E5%88%86%E5%87%A0%E4%BD%95%E7%89%A9%E7%90%86%E5%BA%94%E7%94%A8/03_05_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E4%BA%94_%E5%8F%8D%E5%B8%B8%E7%A7%AF%E5%88%86%E4%B8%8E%E5%AE%9A%E7%A7%AF%E5%88%86%E5%87%A0%E4%BD%95%E7%89%A9%E7%90%86%E5%BA%94%E7%94%A8_%E6%8A%98%E5%8F%A0%E4%BA%92%E5%8A%A8%E5%88%B7%E9%A2%98%E7%89%88.html">T05 反常积分与定积分几何物理应用</a><a class="nav-link" href="../06_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E5%85%AD_%E5%B8%B8%E5%BE%AE%E5%88%86%E6%96%B9%E7%A8%8B%E4%B8%8E%E5%87%A0%E4%BD%95%E7%BB%BC%E5%90%88%E5%BA%94%E7%94%A8/03_06_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E5%85%AD_%E5%B8%B8%E5%BE%AE%E5%88%86%E6%96%B9%E7%A8%8B%E4%B8%8E%E5%87%A0%E4%BD%95%E7%BB%BC%E5%90%88%E5%BA%94%E7%94%A8_%E6%8A%98%E5%8F%A0%E4%BA%92%E5%8A%A8%E5%88%B7%E9%A2%98%E7%89%88.html">T06 常微分方程与几何综合应用</a><a class="nav-link" href="../07_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E4%B8%83_%E5%A4%9A%E5%85%83%E5%87%BD%E6%95%B0%E5%BE%AE%E5%88%86%E5%AD%A6%E4%B8%8E%E5%81%8F%E5%BE%AE%E5%88%86%E6%96%B9%E7%A8%8B/03_07_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E4%B8%83_%E5%A4%9A%E5%85%83%E5%87%BD%E6%95%B0%E5%BE%AE%E5%88%86%E5%AD%A6%E4%B8%8E%E5%81%8F%E5%BE%AE%E5%88%86%E6%96%B9%E7%A8%8B_%E6%8A%98%E5%8F%A0%E4%BA%92%E5%8A%A8%E5%88%B7%E9%A2%98%E7%89%88.html">T07 多元函数微分学与偏微分方程</a><a class="nav-link" href="../08_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E5%85%AB_%E4%BA%8C%E9%87%8D%E7%A7%AF%E5%88%86%E8%AE%A1%E7%AE%97%E4%B8%8E%E7%BB%BC%E5%90%88%E5%BA%94%E7%94%A8/03_08_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E5%85%AB_%E4%BA%8C%E9%87%8D%E7%A7%AF%E5%88%86%E8%AE%A1%E7%AE%97%E4%B8%8E%E7%BB%BC%E5%90%88%E5%BA%94%E7%94%A8_%E6%8A%98%E5%8F%A0%E4%BA%92%E5%8A%A8%E5%88%B7%E9%A2%98%E7%89%88.html">T08 二重积分计算与综合应用</a><a class="nav-link" href="../09_%E7%BA%BF%E4%BB%A3%E4%B8%93%E9%A2%98%E4%B8%80_%E8%A1%8C%E5%88%97%E5%BC%8F%E4%B8%8E%E5%88%9D%E7%AD%89%E5%8F%98%E6%8D%A2%E7%9F%A9%E9%98%B5%E7%BB%BC%E5%90%88/03_09_%E7%BA%BF%E4%BB%A3%E4%B8%93%E9%A2%98%E4%B8%80_%E8%A1%8C%E5%88%97%E5%BC%8F%E4%B8%8E%E5%88%9D%E7%AD%89%E5%8F%98%E6%8D%A2%E7%9F%A9%E9%98%B5%E7%BB%BC%E5%90%88_%E6%8A%98%E5%8F%A0%E4%BA%92%E5%8A%A8%E5%88%B7%E9%A2%98%E7%89%88.html">👉 T09 行列式与初等变换、矩阵综合</a><a class="nav-link" href="../10_%E7%BA%BF%E4%BB%A3%E4%B8%93%E9%A2%98%E4%BA%8C_%E5%90%91%E9%87%8F%E7%BB%84%E4%B8%8E%E7%BA%BF%E6%80%A7%E6%96%B9%E7%A8%8B%E7%BB%84/03_10_%E7%BA%BF%E4%BB%A3%E4%B8%93%E9%A2%98%E4%BA%8C_%E5%90%91%E9%87%8F%E7%BB%84%E4%B8%8E%E7%BA%BF%E6%80%A7%E6%96%B9%E7%A8%8B%E7%BB%84_%E6%8A%98%E5%8F%A0%E4%BA%92%E5%8A%A8%E5%88%B7%E9%A2%98%E7%89%88.html">T10 向量组与线性方程组</a><a class="nav-link" href="../11_%E7%BA%BF%E4%BB%A3%E4%B8%93%E9%A2%98%E4%B8%89_%E7%89%B9%E5%BE%81%E5%80%BC%E7%89%B9%E5%BE%81%E5%90%91%E9%87%8F%E4%B8%8E%E7%9B%B8%E4%BC%BC%E5%AF%B9%E8%A7%92%E5%8C%96/03_11_%E7%BA%BF%E4%BB%A3%E4%B8%93%E9%A2%98%E4%B8%89_%E7%89%B9%E5%BE%81%E5%80%BC%E7%89%B9%E5%BE%81%E5%90%91%E9%87%8F%E4%B8%8E%E7%9B%B8%E4%BC%BC%E5%AF%B9%E8%A7%92%E5%8C%96_%E6%8A%98%E5%8F%A0%E4%BA%92%E5%8A%A8%E5%88%B7%E9%A2%98%E7%89%88.html">T11 特征值、特征向量与相似对角化</a><a class="nav-link" href="../12_%E7%BA%BF%E4%BB%A3%E4%B8%93%E9%A2%98%E5%9B%9B_%E4%BA%8C%E6%AC%A1%E5%9E%8B%E4%B8%8E%E5%90%88%E5%90%8C%E6%AD%A3%E5%AE%9A%E6%80%A7/03_12_%E7%BA%BF%E4%BB%A3%E4%B8%93%E9%A2%98%E5%9B%9B_%E4%BA%8C%E6%AC%A1%E5%9E%8B%E4%B8%8E%E5%90%88%E5%90%8C%E6%AD%A3%E5%AE%9A%E6%80%A7_%E6%8A%98%E5%8F%A0%E4%BA%92%E5%8A%A8%E5%88%B7%E9%A2%98%E7%89%88.html">T12 二次型与合同、正定性</a>
+  </aside>
+  <main class="main">
+    <div class="toolbar">
+      <div class="toolbar-group">
+        <button class="btn primary" onclick="foldAll(false)">📂 全部折叠</button>
+        <button class="btn" onclick="foldAll(true)">📖 全部展开</button>
+        <button class="btn filter-btn active" data-filter="ALL" onclick="applyFilter('ALL')">全部</button>
+        <button class="btn filter-btn" data-filter="T1_SAN" onclick="applyFilter('T1_SAN')">🔴 三刷高危</button>
+        <button class="btn filter-btn" data-filter="T2_REAL" onclick="applyFilter('T2_REAL')">📗 真题</button>
+        <button class="btn filter-btn" data-filter="T3_MOCK" onclick="applyFilter('T3_MOCK')">📘 超越</button>
+        <button class="btn filter-btn" data-filter="SUPP" onclick="applyFilter('SUPP')">🌟 补充题</button>
+        <button class="btn filter-btn" data-filter="UNDONE" onclick="applyFilter('UNDONE')">⬜ 仅未打卡</button>
+      </div>
+      <div class="toolbar-group">
+        <span class="progress-pill" id="progress-pill">已打卡 0 / 19</span>
+        <button class="btn" onclick="toggleTheme()">🌓 暗/浅</button>
+      </div>
+    </div>
+
+    <section class="hero">
+      <h1>📘 线代专题一：行列式与初等变换、矩阵综合</h1>
+      <div class="hero-meta">
+        <span class="hero-badge">📅 建议排期：Day 9（12月6日）</span>
+        <span class="hero-badge">📕 历史错题 14 项（🔴0 / 📗6 / 📘8 / 💡0）</span>
+        <span class="hero-badge">🌟 精选模拟 5 题</span>
+        <a class="hero-badge" href="#" title="商业强化讲义未上传，请自备正版" target="_blank">📖 直达强化讲义 PDF（第 5 页）</a>
+      </div>
+    </section>
+
+    <section class="guide-card" id="sec-guide">
+      <h2>📖 复习前必读：强化讲义精准页码与病灶聚焦</h2>
+      <p><strong>对应讲义</strong>：<a href="#" title="商业强化讲义未上传，请自备正版" target="_blank">线性代数讲义.pdf（夜雨）</a>（点击新标签页直达 PDF 第 5 页）</p>
+      <div><p>行列式 ＋ 初等变换与矩阵/秩 · 书页 <strong>P1–P11</strong>（PDF <strong>P5–P15</strong>）＋ <strong>P28–P54</strong>（PDF <strong>P32–P58</strong>），偏移 <code>+4</code></p>
+</div>
+      <ul>
+<li><strong>板块一：行列式</strong>（数字型化零降阶/爪形/加边/递推、抽象型行列式）：书页 <code>P1–P11</code>（PDF <code>P5–P15</code>）</li>
+<li><strong>板块二：初等矩阵与初等变换</strong>（三类初等矩阵、行/列等价、左行右列、求逆）：书页 <code>P28–P35</code>（PDF <code>P32–P39</code>）</li>
+<li><strong>板块三：特殊矩阵与伴随矩阵</strong>（秩一矩阵、正交矩阵、伴随矩阵性质与分块逆）：书页 <code>P36–P40</code>（PDF <code>P40–P44</code>）</li>
+<li><strong>板块四：矩阵的高次计算</strong>（哈密顿-凯莱、秩一、幂零、拆分、对角化）：书页 <code>P41–P46</code>（PDF <code>P45–P50</code>）</li>
+<li><strong>板块五：秩的等式和不等式</strong>（初等变换/标准形/广义消法/秩与方程组）：书页 <code>P47–P54</code>（PDF <code>P51–P58</code>）</li>
+</ul>
+
+      <div class="syllabus-warn"><strong>数二考纲与跳读提示：</strong><p>注：夜雨线代讲义 P12–P27 为「向量」，已与 P64–P88「线性方程组」整合为专题十，本专题专注行列式与矩阵运算、秩工具基石。</p>
+</div>
+      <h3>🎯 本考生本专题历史高频失分病灶 TOP 3</h3>
+      <ol>
+<li><strong>左行右列初等变换顺序倒错与伴随逆推导</strong>（如 <code>MATH-15</code>/<code>MATH-49</code>/<code>24超越模一 Q8</code>/<code>24超越模三 Q9</code> 初等变换与伴随矩阵逆/合同判别）</li>
+<li><strong>矩阵高次幂、幂零与非方阵陷阱</strong>（如 <code>MATH-38</code> $A^3=0$ 因式分解、<code>MATH-42</code> 结合律降维、<code>25超越模三 Q10</code> $PP^T=E$ 非方阵陷阱）</li>
+<li><strong>行列式展开漏项与伴随列共线/交换性</strong>（如 <code>MATH-58</code> 四阶循环行列式漏项、<code>MATH-25</code> 伴随行列式公式、<code>25超越模八 Q10</code>/<code>25超越模九 Q8</code>）</li>
+</ol>
+
+    </section>
+
+    <h2 class="tier-heading" id="sec-T2_REAL"><span>📗 第二梯队：历年真题历史错题（2009～2026）</span><span class="q-badge">6 项</span></h2>
+<article class="q-card tier-T2_REAL" data-tier="T2_REAL" id="q-MATH-15">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">【01】</span>
+      <span class="q-title">MATH-15｜2011年 第 7 题</span>
+      <span class="q-badge">🟢 一刷错 / 二刷：4分 🟢</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="MATH-15"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><blockquote>
+<p>设 $A$ 为 3 阶矩阵，将 $A$ 的第 2 列加到第 1 列得矩阵 $B$，再交换 $B$ 的第 2 行与第 3 行得单位矩阵。
+记 $P_1 = \begin{pmatrix} 1 &amp; 0 &amp; 0 \\ 1 &amp; 1 &amp; 0 \\ 0 &amp; 0 &amp; 1 \end{pmatrix}$, $P_2 = \begin{pmatrix} 1 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 1 \\ 0 &amp; 1 &amp; 0 \end{pmatrix}$，则 $A = (\quad)$
+(A) $P_1 P_2$
+(B) $P_1^{-1} P_2$
+(C) $P_2 P_1$
+(D) $P_2 P_1^{-1}$</p>
+</blockquote>
+</div>
+  <details class="fold-panel">
+    <summary>👉 闭卷做完后，点击展开：原错题集完整表述（含错误还原、错因诊断、标准解答与二/三刷原录）</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>原错题集原标题</strong>：📌 【MATH-15】2011 年数二 第 7 题：初等矩阵变换与逆矩阵 (选择)</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th style="text-align:center">题目唯一编号</th>
+<th style="text-align:center">考查科目板块</th>
+<th style="text-align:center">题型与满分</th>
+<th style="text-align:center">历史实得分</th>
+<th style="text-align:center">考场失分</th>
+<th style="text-align:center">核心病灶标签</th>
+<th style="text-align:center">专题分类归属</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center"><strong><code>MATH-15</code></strong></td>
+<td style="text-align:center">线性代数 · 初等变换</td>
+<td style="text-align:center">第 7 题 (4分 / 实得 0分)</td>
+<td style="text-align:center">实得 0分</td>
+<td style="text-align:center"><strong>失 4 分</strong></td>
+<td style="text-align:center"><code>[列变换右乘与行变换左乘顺序搞反]</code></td>
+<td style="text-align:center">专题八：线性代数大题</td>
+</tr>
+</tbody>
+</table>
+<h5>2. ❌ 考场手写作答与思维还原</h5>
+<ul>
+<li><strong>手写作答</strong>：选了 <code>(C)</code>。</li>
+<li><strong>草稿思维还原</strong>：
+考生在草稿纸上写出：$P_2 A P_1 = E$（此步形式正确），但在从 $P_2 A P_1 = E$ 反求 $A$ 时，移项草率地写成 $A = P_2^{-1} P_1 = P_2 P_1$，右边的 $P_1$ 移到等号右边竟然忘记了求逆（漏掉了负一次方）！从而误选了 C。</li>
+</ul>
+<h5>3. 🎯 错因病理解剖与失分诊断</h5>
+<ul>
+<li><strong>错因分类</strong>：<code>[运算失误 / 矩阵求逆移项粗心]</code></li>
+<li><strong>扣分环节</strong>：客观题选错即得 0 分。</li>
+</ul>
+<h5>4. ✅ 官方标准规范解答（分步采分）</h5>
+<p>根据初等变换与初等矩阵乘法的对应性质：</p>
+<ol>
+<li>对矩阵 $A$ 作列变换相当于对 $A$ <strong>右乘</strong>对应的初等矩阵：
+将第 2 列加到第 1 列对应的初等矩阵即为 $P_1 = \begin{pmatrix} 1 &amp; 0 &amp; 0 \\ 1 &amp; 1 &amp; 0 \\ 0 &amp; 0 &amp; 1 \end{pmatrix}$，故有：
+$$A P_1 = B$$</li>
+<li>对矩阵 $B$ 作行变换相当于对 $B$ <strong>左乘</strong>对应的初等矩阵：
+交换第 2 行与第 3 行对应的初等矩阵即为 $P_2 = \begin{pmatrix} 1 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 1 \\ 0 &amp; 1 &amp; 0 \end{pmatrix}$，故有：
+$$P_2 B = E$$</li>
+<li>将 $B = A P_1$ 代入，得到：
+$$P_2 A P_1 = E$$</li>
+<li>两边同时左乘 $P_2^{-1}$，右乘 $P_1^{-1}$：
+$$A = P_2^{-1} E P_1^{-1} = P_2^{-1} P_1^{-1}$$
+因为交换两行构成的对合初等矩阵满足 $P_2^2 = E$，故 $P_2^{-1} = P_2$。
+所以：
+$$A = P_2 P_1^{-1}$$
+正确答案应选 <strong>(D)</strong>。</li>
+</ol>
+<h5>5. 🔑 提分避坑口诀与核心心法</h5>
+<blockquote>
+<p>🔑 <strong>核心口诀</strong>：<strong>“左行右列，先做紧贴”</strong>。
+求解矩阵方程移项时时刻谨记：<strong>左乘移到左边取逆，右乘移到右边取逆</strong>！$P A Q = E \Rightarrow A = P^{-1} Q^{-1}$，切勿手滑丢掉逆符号！</p>
+</blockquote>
+<hr />
+<h5>🎯 二刷实战打卡与闭环自测</h5>
+<ul>
+<li>[x] <strong>二刷记录（MATH-15）</strong>：完成日期 <code>2026年11月02日</code> ｜ 订正得分 <code>4分</code> ｜ 判定：<code>🟢满分闭环</code> ｜ [01批改报告](../../批改与错题库/考研数学二_错题二刷_第2批/01_批改报告_考研数学二_错题二刷_第2批.md)</li>
+<li><strong>复做卡点与反思记录</strong>：________________________________________________</li>
+</ul>
+<hr />
+<hr />
+<h5>🔁 二刷批改原录（第 1～7 批追踪实况）</h5>
+<ul>
+<li><strong>二刷第 2 批成绩总表原行</strong>：
+<blockquote>
+<p>| <strong><code>MATH-15</code></strong> | 2011 第7题 | 线代 · 初等变换 | 4分 | 0分 | <strong>4分</strong> | 满分！准确建立左行右列关系 $P_2 A P_1 = E$，逆变换移项准确选 D | 🟢 <strong>满分闭环</strong> |</p>
+</blockquote>
+</li>
+</ul>
+<p><strong>【二刷第 2 批逐题批改原录】</strong></p>
+<h6>🏷️ 【MATH-15】2011 年第 7 题：初等矩阵变换与逆矩阵 (选择)（满分 4分 ｜ 实得 4分 🟢）</h6>
+<ul>
+<li><strong>考查考点</strong>：初等矩阵的行/列变换性质（“左行右列”）、逆矩阵运算。</li>
+<li><strong>考生答卷表现</strong>：
+<ul>
+<li>准确识别列变换右乘 $A P_1 = B$，行变换左乘 $P_2 B = E$；</li>
+<li>得到 $P_2 A P_1 = E \implies A = P_2^{-1} P_1^{-1} = P_2 P_1^{-1}$；</li>
+<li>初试错选 C，本次二刷精准锁定 <strong>D</strong>。</li>
+</ul>
+</li>
+<li><strong>采分点评定</strong>：
+<ul>
+<li>结论正确，草稿分析透彻。</li>
+<li><strong>实得分</strong>：<strong>4 / 4 分（满分闭环）</strong>。</li>
+</ul>
+</li>
+</ul>
+<hr />
+</div>
+  </details>
+</article>
+<article class="q-card tier-T2_REAL" data-tier="T2_REAL" id="q-MATH-25">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">【02】</span>
+      <span class="q-title">MATH-25｜线性代数 · 行列式 第 14 题</span>
+      <span class="q-badge">🟢 一刷错 / 二刷：A</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="MATH-25"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><blockquote>
+<p>设 $A = (a_{ij})$ 是 3 阶非零矩阵，$|A|$ 为 $A$ 的行列式，$A_{ij}$ 为 $a_{ij}$ 的代数余子式。若 $a_{ij} + A_{ij} = 0$ ($i, j = 1, 2, 3$)，则 $|A| = \underline{\hspace{2cm}}$。</p>
+</blockquote>
+</div>
+  <details class="fold-panel">
+    <summary>👉 闭卷做完后，点击展开：原错题集完整表述（含错误还原、错因诊断、标准解答与二/三刷原录）</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>原错题集原标题</strong>：📌 【MATH-25】2013 年数二 第 14 题：伴随矩阵与代数余子式行列式求值 (填空)</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th style="text-align:center">题目唯一编号</th>
+<th style="text-align:center">考查科目板块</th>
+<th style="text-align:center">题型与满分</th>
+<th style="text-align:center">历史实得分</th>
+<th style="text-align:center">考场失分</th>
+<th style="text-align:center">核心病灶标签</th>
+<th style="text-align:center">专题分类归属</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center"><strong><code>MATH-25</code></strong></td>
+<td style="text-align:center">线性代数 · 行列式</td>
+<td style="text-align:center">第 14 题 (4分 / 实得 0分)</td>
+<td style="text-align:center">实得 0分</td>
+<td style="text-align:center"><strong>失 4 分</strong></td>
+<td style="text-align:center"><code>[伴随矩阵行列式公式|A*|=|A|^(n-1)混淆]</code></td>
+<td style="text-align:center">专题八：线性代数大题</td>
+</tr>
+</tbody>
+</table>
+<h5>2. ❌ 考场手写作答与思维还原</h5>
+<ul>
+<li><strong>手写/提交作答</strong>：
+<blockquote>
+<p>答题卡上未填入最终数值。草稿纸写有：
+$$|A| = a_{11}A_{11} + a_{12}A_{12} + a_{13}A_{13} = -a_{11}^2 - a_{12}^2 - a_{13}^2$$
+$$A_{11} = -a_{11}$$</p>
+</blockquote>
+</li>
+<li><strong>当时思维盲区</strong>：
+在草稿中试图使用行列式按第一行展开的公式，将 $A_{1j}$ 替换为 $-a_{1j}$，得到了元素平方和形式，但由于未知每个具体元素的数值，陷入了纯元素代数的死胡同，未能从<strong>矩阵整体方程</strong>的高度建立联系。</li>
+</ul>
+<h5>3. 🎯 错因病理解剖与失分诊断</h5>
+<ul>
+<li><strong>错因分类</strong>：<code>[解题路径次优]</code> / <code>[矩阵宏观性质认知不足]</code></li>
+<li><strong>扣分环节</strong>：填空题“唯答案论”，最终答案空白，得 0 分。</li>
+</ul>
+<h5>4. ✅ 官方标准规范解答（分步采分）</h5>
+<p>由题设 $a_{ij} + A_{ij} = 0$，得：
+$$A_{ij} = -a_{ij} \quad (i, j = 1, 2, 3)$$</p>
+<p>根据伴随矩阵定义 $A^* = (A_{ji})_{3 \times 3}$，有：
+$$A^* = (-a_{ji})_{3 \times 3} = (-A)^T = -A^T$$</p>
+<p>对等式两边同时取行列式：
+$$|A^*| = |-A^T| = (-1)^3 |A^T| = -|A|$$</p>
+<p>又因为对于 3 阶方阵，恒有性质：
+$$|A^*| = |A|^{3-1} = |A|^2$$</p>
+<p>代入得：
+$$|A|^2 = -|A| \implies |A|(|A| + 1) = 0$$</p>
+<p>若 $|A| = 0$，则由 $AA^* = |A|E = O$，且 $A^* = -A^T$ 得：
+$$A(-A^T) = O \implies A A^T = O$$
+由矩阵内积性质可知 $A = O$，这与题设“$A$ 是非零矩阵”矛盾！</p>
+<p>因此必有：
+$$|A| = -1$$</p>
+<h5>5. 🔑 提分避坑口诀与核心心法</h5>
+<blockquote>
+<p>🔑 <strong>核心记忆法</strong>：
+“代数余子见下标，首选伴随矩阵交；两边行列式一套，阶数符号仔细瞧！”
+遇 $a_{ij}$ 与 $A_{ij}$ 的关系，优先写出 $A^*$ 与 $A^T$ 的矩阵等式，绝不要盲目陷入单行元素展开！</p>
+</blockquote>
+<h5>6. 🚀 变式拓展与举一反三</h5>
+<ul>
+<li><strong>思考题</strong>：如果题设改为“$A$ 为 4 阶非零矩阵，且 $a_{ij} = A_{ij}$”，则 $|A|$ 的取值是什么？
+<em>(提示：$A^* = A^T \implies |A|^3 = |A| \implies |A|(|A|^2 - 1) = 0$)</em></li>
+</ul>
+<hr />
+<h5>🎯 二刷实战打卡与闭环自测</h5>
+<ul>
+<li>[x] <strong>二刷记录（MATH-25）</strong>：完成日期 <code>2026年11月03日</code> ｜ 订正得分 <code>4 / 4分</code> ｜ 判定：<code>🟢满分闭环</code> ｜ [01批改报告](../../批改与错题库/考研数学二_错题二刷_第3批/01_批改报告_考研数学二_错题二刷_第3批.md)</li>
+<li><strong>复做卡点与反思记录</strong>：________________________________________________</li>
+</ul>
+<hr />
+<hr />
+<h5>🔁 二刷批改原录（第 1～7 批追踪实况）</h5>
+<ul>
+<li><strong>二刷第 3 批成绩总表原行</strong>：
+<blockquote>
+<p>| <strong><code>MATH-25</code></strong> | 2013 第 14 题 | 线性代数 · 行列式 | 填空题 (4分) | 0分 | <strong>4分</strong> 🟢 | <strong>+4</strong> | <strong>满分闭环</strong>（A*=-A^T，非零矩阵排除 0，填入 -1 完全正确） |</p>
+</blockquote>
+</li>
+</ul>
+</div>
+  </details>
+</article>
+<article class="q-card tier-T2_REAL" data-tier="T2_REAL" id="q-MATH-38">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">【03】</span>
+      <span class="q-title">MATH-38｜2015年 第 22 题 (II)</span>
+      <span class="q-badge">🟢 一刷错 / 二刷：5分 🟢</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="MATH-38"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><blockquote>
+<p>设矩阵 $A = \begin{pmatrix} a &amp; 1 &amp; 0 \\ 1 &amp; a &amp; -1 \\ 0 &amp; 1 &amp; a \end{pmatrix}$，且 $A^3 = O$。<br />
+(I) 求 $a$ 的值；<br />
+(II) 若矩阵 $X$ 满足 $X - XA^2 - AX + AXA^2 = E$，其中 $E$ 为 3 阶单位矩阵，求 $X$。</p>
+</blockquote>
+</div>
+  <details class="fold-panel">
+    <summary>👉 闭卷做完后，点击展开：原错题集完整表述（含错误还原、错因诊断、标准解答与二/三刷原录）</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>原错题集原标题</strong>：📌 【MATH-38】2015 年数二 第 22 题 (II)：幂零矩阵与可逆矩阵方程求解</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th style="text-align:center">题目唯一编号</th>
+<th style="text-align:center">考查科目板块</th>
+<th style="text-align:center">题型与满分</th>
+<th style="text-align:center">历史实得分</th>
+<th style="text-align:center">考场失分</th>
+<th style="text-align:center">核心病灶标签</th>
+<th style="text-align:center">专题分类归属</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center"><strong><code>MATH-38</code></strong></td>
+<td style="text-align:center">线性代数 · 矩阵方程</td>
+<td style="text-align:center">第 22 题 (II) (5分 / 实得 0分)</td>
+<td style="text-align:center">实得 0分</td>
+<td style="text-align:center"><strong>失 5 分</strong></td>
+<td style="text-align:center"><code>[A^3=0的代数恒等式变形因式分解受阻]</code></td>
+<td style="text-align:center">专题八：线性代数大题</td>
+</tr>
+</tbody>
+</table>
+<h5>2. ❌ 考场手写作答与思维还原</h5>
+<ul>
+<li><strong>手写做题记录</strong>：
+第 (I) 问算得 $a = 0$ 正确。
+第 (II) 问写道：
+$$X - XA^2 - AX + AXA^2 = E \implies XA - XA^3 - AXA + AXA^3 = A$$
+$$(X - AX)A = A$$
+随后设 $X = (x_{ij})_{3\times 3}$，展开硬解 9 个未知数，得出 $X = \begin{pmatrix} 1/2 &amp; 1 &amp; 1/2 \\ 0 &amp; 1 &amp; 0 \\ 1/2 &amp; 1 &amp; 1/2 \end{pmatrix}$。</li>
+<li><strong>当时思维盲区</strong>：
+<ol>
+<li><strong>非同解变形带来伪解</strong>：原方程等号两边右乘 $A$。由于 $|A| = 0$（$A$ 不可逆），右乘不可逆矩阵会丢失信息并引入海量伪解，$(X-AX)A = A$ 根本不等价于原方程！</li>
+<li><strong>缺乏多项式因式分解的矩阵代数意识</strong>：左边 4 项具备极其明显的对称分组形式：$X(E-A^2) - AX(E-A^2) = (E-A)X(E-A^2)$，这是经典的因式分解模型，看出这一点只需利用逆矩阵求积，甚至无需设未知数！</li>
+</ol>
+</li>
+</ul>
+<h5>3. 🎯 错因病理解剖与失分诊断</h5>
+<ul>
+<li><strong>错因分类</strong>：<code>[解法死板·非同解乘法产生伪解·未掌握矩阵方程因式分解]</code></li>
+<li><strong>扣分环节</strong>：第 (II) 问变形错误导致答案错误，扣 5 分。</li>
+</ul>
+<h5>4. ✅ 官方标准规范解答（分步采分）</h5>
+<p><strong>解</strong>：
+(I) 已在考场正确解得 $a = 0$，此时：
+$$A = \begin{pmatrix} 0 &amp; 1 &amp; 0 \\ 1 &amp; 0 &amp; -1 \\ 0 &amp; 1 &amp; 0 \end{pmatrix}, \quad A^2 = \begin{pmatrix} 1 &amp; 0 &amp; -1 \\ 0 &amp; 0 &amp; 0 \\ 1 &amp; 0 &amp; -1 \end{pmatrix}, \quad A^3 = O$$</p>
+<p>(II) 将原方程左边进行因式分解：
+$$X - XA^2 - AX + AXA^2 = (E - A) X - (E - A) X A^2 = (E - A) X (E - A^2)$$
+故原方程等价于：
+$$(E - A) X (E - A^2) = E$$</p>
+<p>由矩阵乘法结合律：
+$$[(E - A^2)(E - A)] X = E \implies (E - A - A^2 + A^3) X = E$$
+因为 $A^3 = O$，所以：
+$$(E - A - A^2) X = E$$
+这表明矩阵 $E - A - A^2$ 可逆，且：
+$$X = (E - A - A^2)^{-1}$$</p>
+<p>计算矩阵 $M = E - A - A^2$：
+$$M = \begin{pmatrix} 1 &amp; 0 &amp; 0 \\ 0 &amp; 1 &amp; 0 \\ 0 &amp; 0 &amp; 1 \end{pmatrix} - \begin{pmatrix} 0 &amp; 1 &amp; 0 \\ 1 &amp; 0 &amp; -1 \\ 0 &amp; 1 &amp; 0 \end{pmatrix} - \begin{pmatrix} 1 &amp; 0 &amp; -1 \\ 0 &amp; 0 &amp; 0 \\ 1 &amp; 0 &amp; -1 \end{pmatrix} = \begin{pmatrix} 0 &amp; -1 &amp; 1 \\ -1 &amp; 1 &amp; 1 \\ -1 &amp; -1 &amp; 2 \end{pmatrix}$$</p>
+<p>利用初等行变换求逆矩阵 $(M \mid E) \to (E \mid M^{-1})$：
+$$\begin{pmatrix} 0 &amp; -1 &amp; 1 &amp; 1 &amp; 0 &amp; 0 \\ -1 &amp; 1 &amp; 1 &amp; 0 &amp; 1 &amp; 0 \\ -1 &amp; -1 &amp; 2 &amp; 0 &amp; 0 &amp; 1 \end{pmatrix} \xrightarrow{r_1 \leftrightarrow r_2} \begin{pmatrix} -1 &amp; 1 &amp; 1 &amp; 0 &amp; 1 &amp; 0 \\ 0 &amp; -1 &amp; 1 &amp; 1 &amp; 0 &amp; 0 \\ -1 &amp; -1 &amp; 2 &amp; 0 &amp; 0 &amp; 1 \end{pmatrix}$$
+$$\xrightarrow{r_3 - r_1} \begin{pmatrix} -1 &amp; 1 &amp; 1 &amp; 0 &amp; 1 &amp; 0 \\ 0 &amp; -1 &amp; 1 &amp; 1 &amp; 0 &amp; 0 \\ 0 &amp; -2 &amp; 1 &amp; 0 &amp; -1 &amp; 1 \end{pmatrix} \xrightarrow{r_3 - 2r_2} \begin{pmatrix} -1 &amp; 1 &amp; 1 &amp; 0 &amp; 1 &amp; 0 \\ 0 &amp; -1 &amp; 1 &amp; 1 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; -1 &amp; -2 &amp; -1 &amp; 1 \end{pmatrix}$$
+化为单位矩阵后，右半部分即为：
+$$X = M^{-1} = \begin{pmatrix} 3 &amp; 1 &amp; -2 \\ 1 &amp; 1 &amp; -1 \\ 2 &amp; 1 &amp; -1 \end{pmatrix}$$</p>
+<h5>5. 🔑 提分避坑口诀与核心心法</h5>
+<blockquote>
+<p><strong>矩阵方程四大禁忌</strong>：</p>
+<ol>
+<li><strong>严禁两边同乘不可逆矩阵</strong>（行列式为 0 会增加无限多伪解）；</li>
+<li><strong>看到 4 项多项式，必须先提取公因式</strong>：$X - X B - A X + A X B = (E - A) X (E - B)$；</li>
+<li><strong>幂零矩阵必可逆伴随</strong>：$A^k = O \implies (E - A)^{-1} = E + A + A^2 + \dots + A^{k-1}$！</li>
+</ol>
+</blockquote>
+<h5>🎯 二刷实战打卡与闭环自测</h5>
+<ul>
+<li>[x] <strong>二刷记录（MATH-38）</strong>：完成日期 <code>2026年11月04日</code> ｜ 订正得分 <code>5 / 5分</code> ｜ 判定：<code>🟢满分闭环</code> ｜ [01批改报告](../../批改与错题库/考研数学二_错题二刷_第4批/01_批改报告_考研数学二_错题二刷_第4批.md)</li>
+<li><strong>复做卡点与反思记录</strong>：________________________________________________</li>
+</ul>
+<hr />
+<hr />
+<hr />
+<h5>🔁 二刷批改原录（第 1～7 批追踪实况）</h5>
+<ul>
+<li><strong>二刷第 4 批成绩总表原行</strong>：
+<blockquote>
+<p>| <strong><code>MATH-38</code></strong> | 2015 第 22 题(II) | 线性代数 · 矩阵方程 | 解答题 (5分) | 0分 | <strong>5分</strong> 🟢 | +5 | <strong>满分闭环</strong>（矩阵因式分解 $(E-A)X(E-A^2)=E$，求逆矩阵完全正确） |</p>
+</blockquote>
+</li>
+</ul>
+</div>
+  </details>
+</article>
+<article class="q-card tier-T2_REAL" data-tier="T2_REAL" id="q-MATH-42">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">【04】</span>
+      <span class="q-title">MATH-42｜2016年 第 23 题 (II)</span>
+      <span class="q-badge">🟢 一刷错 / 二刷：5分 🟢</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="MATH-42"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><p>设 3 阶矩阵 $B = (\alpha_1, \alpha_2, \alpha_3)$ 满足 $B^2 = BA$。记 $B^{100} = (\beta_1, \beta_2, \beta_3)$，将 $\beta_1, \beta_2, \beta_3$ 分别表示为 $\alpha_1, \alpha_2, \alpha_3$ 的线性组合。<br />
+（已知第 (I) 问已求得 $A^{99} = \begin{pmatrix} 2^{99}-2 &amp; -2^{99}+1 &amp; -2^{98}+2 \\ 2^{100}-2 &amp; -2^{100}+1 &amp; -2^{99}+2 \\ 0 &amp; 0 &amp; 0 \end{pmatrix}$）</p>
+</div>
+  <details class="fold-panel">
+    <summary>👉 闭卷做完后，点击展开：原错题集完整表述（含错误还原、错因诊断、标准解答与二/三刷原录）</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>原错题集原标题</strong>：📌 【MATH-42】2016 年数二 第 23 题 (II)：矩阵结合律与高次方幂线性表出</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th style="text-align:center">题目唯一编号</th>
+<th style="text-align:center">考查科目板块</th>
+<th style="text-align:center">题型与满分</th>
+<th style="text-align:center">历史实得分</th>
+<th style="text-align:center">考场失分</th>
+<th style="text-align:center">核心病灶标签</th>
+<th style="text-align:center">专题分类归属</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center"><strong><code>MATH-42</code></strong></td>
+<td style="text-align:center">线性代数 · 矩阵代数</td>
+<td style="text-align:center">第 23 题 (II) (5分 / 实得 0分)</td>
+<td style="text-align:center">实得 0分</td>
+<td style="text-align:center"><strong>失 5 分</strong></td>
+<td style="text-align:center"><code>[B^100=B*A^99结合律降维打击未看出]</code></td>
+<td style="text-align:center">专题八：线性代数大题</td>
+</tr>
+</tbody>
+</table>
+<h5>2. ❌ 考场手写作答与思维还原</h5>
+<ul>
+<li><strong>手写轨迹</strong>：
+考生在答卷最后一行写道：
+$$B^{100} = (B^2)^{50} = (BA)^{50}$$
+随后因发现矩阵乘法不满足交换律（$BA \ne AB$，无法将 $(BA)^{50}$ 拆开），陷入僵局并停止作答。</li>
+<li><strong>核心思维盲区</strong>：
+矩阵幂运算中，$B^2 = BA$ 的核心作用是<strong>右侧持续吃入矩阵 $A$</strong>，即：
+$$B^3 = B(B^2) = B(BA) = B^2 A = (BA)A = B A^2$$
+通过乘法结合律，幂次从 $B$ 顺利转移到了 $A$ 上！因此根本不需要对 $B^2$ 进行 50 次方平方，而是直接将 $B^{100}$ 转化为 $B A^{99}$！</li>
+</ul>
+<hr />
+<h5>3. 🎯 错因病理解剖与失分诊断</h5>
+<p>因为 $B^2 = BA$，利用矩阵乘法结合律：
+$$B^3 = B \cdot B^2 = B(BA) = B^2 A = (BA)A = B A^2$$
+$$B^4 = B \cdot B^3 = B(BA^2) = (B^2)A^2 = (BA)A^2 = B A^3$$
+由数学归纳法，对于任意正整数 $k \ge 1$，均有：
+$$B^{k+1} = B A^k$$
+特别地，取 $k = 99$，有：
+$$B^{100} = B A^{99}$$</p>
+<p>又已知 $B = (\alpha_1, \alpha_2, \alpha_3)$，$B^{100} = (\beta_1, \beta_2, \beta_3)$，代入得：
+$$(\beta_1, \beta_2, \beta_3) = (\alpha_1, \alpha_2, \alpha_3) A^{99}$$
+由第 (I) 问所求：
+$$A^{99} = \begin{pmatrix} 2^{99}-2 &amp; -2^{99}+1 &amp; -2^{98}+2 \\ 2^{100}-2 &amp; -2^{100}+1 &amp; -2^{99}+2 \\ 0 &amp; 0 &amp; 0 \end{pmatrix}$$
+根据矩阵分块乘法的列规则，乘积矩阵的第 $j$ 列等于左矩阵的各列关于第 $j$ 列元素的线性组合：
+$$\beta_1 = (2^{99}-2)\alpha_1 + (2^{100}-2)\alpha_2$$
+$$\beta_2 = (-2^{99}+1)\alpha_1 + (-2^{100}+1)\alpha_2$$
+$$\beta_3 = (-2^{98}+2)\alpha_1 + (-2^{99}+2)\alpha_2$$</p>
+<hr />
+<h5>🎯 二刷实战打卡与闭环自测</h5>
+<ul>
+<li>[x] <strong>二刷记录（MATH-42）</strong>：完成日期 <code>2026年11月05日</code> ｜ 订正得分 <code>5 / 5分</code> ｜ 判定：<code>🟢满分闭环</code> ｜ [01批改报告](../../批改与错题库/考研数学二_错题二刷_第5批/01_批改报告_考研数学二_错题二刷_第5批.md)</li>
+<li><strong>复做卡点与反思记录</strong>：________________________________________________</li>
+</ul>
+<hr />
+<hr />
+<hr />
+<h5>🔁 二刷批改原录（第 1～7 批追踪实况）</h5>
+<ul>
+<li><strong>二刷第 5 批成绩总表原行</strong>：
+<blockquote>
+<p>| <strong><code>MATH-42</code></strong> | 2016 第 23 题(II) | 线性代数 · 矩阵代数 | 解答题 (5分) | 0分 | <strong>5分</strong> 🟢 | +5 | <strong>满分闭环</strong>（巧妙利用结合律 $B^{100}=BA^{99}$ 矩阵乘法降维，三列线性组合完全正确） |</p>
+</blockquote>
+</li>
+</ul>
+<p><strong>【二刷第 5 批逐题批改原录】</strong></p>
+<h6>🏷️ 【MATH-42】2016 年第 23 题 (II)：矩阵结合律与高次方幂线性表出（满分 5分 ｜ 实得 5分 🟢）</h6>
+<ul>
+<li><strong>考查考点</strong>：矩阵乘法结合律、递推消去律、按列分块乘法。</li>
+<li><strong>考生答卷表现</strong>：
+<ul>
+<li>敏锐由递推式 $B^2 = BA$ 推导：
+$$B^3 = BB^2 = B(BA) = B^2 A = BA^2$$
+$$B^4 = BB^3 = B(BA^2) = B^2 A^2 = BA^3 \implies B^{100} = BA^{99}$$</li>
+<li>将 $B$ 按列分块 $B = (\alpha_1, \alpha_2, \alpha_3)$，直接右乘已知矩阵 $A^{99}$；</li>
+<li>准确写出三列的线性组合：
+<ul>
+<li>$\beta_1 = (2^{99}-2)\alpha_1 + (2^{100}-2)\alpha_2$</li>
+<li>$\beta_2 = (-2^{99}+1)\alpha_1 + (-2^{100}+1)\alpha_2$</li>
+<li>$\beta_3 = (-2^{98}+2)\alpha_1 + (-2^{99}+2)\alpha_2$</li>
+</ul>
+</li>
+<li>初刷时因不会运用结合律得 0 分，本次二刷思路清晰无比，5 秒穿透！</li>
+</ul>
+</li>
+<li><strong>采分点评定</strong>：
+<ul>
+<li>递推证明 $B^{100} = BA^{99}$：2 分</li>
+<li>分块矩阵乘法展开与系数对比：3 分</li>
+<li><strong>实得分</strong>：<strong>5 / 5 分（满分闭环）</strong>。</li>
+</ul>
+</li>
+</ul>
+<hr />
+</div>
+  </details>
+</article>
+<article class="q-card tier-T2_REAL" data-tier="T2_REAL" id="q-MATH-49">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">【05】</span>
+      <span class="q-title">MATH-49｜2018年 第 23 题</span>
+      <span class="q-badge">🟢 一刷错 / 二刷：11分 🟢</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="MATH-49"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><p>已知 $a$ 是常数，且矩阵 $A = \begin{pmatrix} 1 &amp; 2 &amp; a \\ 1 &amp; 3 &amp; 0 \\ 2 &amp; 7 &amp; -a \end{pmatrix}$ 可经初等列变换化为矩阵 $B = \begin{pmatrix} 1 &amp; a &amp; 2 \\ 0 &amp; 1 &amp; 1 \\ -1 &amp; 1 &amp; 1 \end{pmatrix}$.<br />
+(I) 求 $a$;<br />
+(II) 求满足 $AP = B$ 的可逆矩阵 $P$.</p>
+</div>
+  <details class="fold-panel">
+    <summary>👉 闭卷做完后，点击展开：原错题集完整表述（含错误还原、错因诊断、标准解答与二/三刷原录）</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>原错题集原标题</strong>：📌 【MATH-49】2018 年数二 第 23 题：矩阵初等列变换化简与可逆矩阵P求解</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th style="text-align:center">题目唯一编号</th>
+<th style="text-align:center">考查科目板块</th>
+<th style="text-align:center">题型与满分</th>
+<th style="text-align:center">历史实得分</th>
+<th style="text-align:center">考场失分</th>
+<th style="text-align:center">核心病灶标签</th>
+<th style="text-align:center">专题分类归属</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center"><strong><code>MATH-49</code></strong></td>
+<td style="text-align:center">线性代数 · 初等变换</td>
+<td style="text-align:center">第 23 题 (11分 / 实得 5分)</td>
+<td style="text-align:center">实得 5分</td>
+<td style="text-align:center"><strong>失 6 分</strong></td>
+<td style="text-align:center"><code>[列变换与右乘初等矩阵P的关系倒错]</code></td>
+<td style="text-align:center">专题八：线性代数大题</td>
+</tr>
+</tbody>
+</table>
+<h5>2. ❌ 考场手写作答与思维还原</h5>
+<ul>
+<li>(I) 问考生用行变换求 $r(A)$ 与 $r(B)$，由 $r(A)=r(B)=2$ 算出 $a=2$，完全正确（5分）。</li>
+<li>(II) 问考生写道：
+<blockquote>
+<p>“$(A : E) = \begin{pmatrix} 1 &amp; 2 &amp; 2 &amp; 1 &amp; 0 &amp; 0 \\ 1 &amp; 3 &amp; 0 &amp; 0 &amp; 1 &amp; 0 \\ 2 &amp; 7 &amp; -2 &amp; 0 &amp; 0 &amp; 1 \end{pmatrix} \Rightarrow \begin{pmatrix} 1 &amp; 2 &amp; 2 &amp; 0 &amp; 0 &amp; 1 \\ 0 &amp; 1 &amp; 1 &amp; 0 &amp; -\frac{1}{3} &amp; 0 \\ -1 &amp; 1 &amp; 1 &amp; -\frac{1}{2} &amp; \frac{2}{3} &amp; -\frac{1}{2} \end{pmatrix} = (B : P)$”<br />
+“即 $P = \begin{pmatrix} 0 &amp; 0 &amp; 1 \\ 0 &amp; -\frac{1}{3} &amp; 0 \\ -\frac{1}{2} &amp; \frac{2}{3} &amp; -\frac{1}{2} \end{pmatrix}$”</p>
+</blockquote>
+</li>
+</ul>
+<h5>3. 🎯 错因病理解剖与失分诊断</h5>
+<ol>
+<li><strong>行/列变换左右乘概念致命混淆</strong>：
+<ul>
+<li>对矩阵施加<strong>初等行变换</strong> $\iff$ <strong>左乘</strong>初等矩阵！将 $(A : E)$ 行变换化为 $(B : Q)$，求出的是满足 $QA = B$ 的左乘矩阵 $Q$，根本不是右乘的 $P$！</li>
+<li>要通过分块初等变换求右乘矩阵 $P$（即 $AP = B$），必须将单位阵 $E$ 放在 $A$ 的<strong>下方</strong>，施以<strong>初等列变换</strong>：$\begin{pmatrix} A \\ E \end{pmatrix} \xrightarrow{\text{列变换}} \begin{pmatrix} B \\ P \end{pmatrix}$！</li>
+</ul>
+</li>
+<li><strong>算出的结果代入不成立</strong>：考生给出的 $P$ 不仅代入后 $AP \ne B$，且 $|P|=0$ 根本不可逆。</li>
+</ol>
+<h5>4. ✅ 官方标准规范解答（分步采分）</h5>
+<p><strong>解法一（解矩阵方程法·最稳妥）</strong>：
+满足 $AP = B$，即求矩阵方程 $AX = B$ 的可逆解。<br />
+设 $P = (\gamma_1, \gamma_2, \gamma_3)$，$B = (\beta_1, \beta_2, \beta_3)$，等价于求解三个非齐次线性方程组 $A\gamma_i = \beta_i (i=1, 2, 3)$。<br />
+对增广矩阵 $(A : B)$ 作初等行变换：
+$$(A : B) = \begin{pmatrix} 1 &amp; 2 &amp; 2 &amp; 1 &amp; 2 &amp; 2 \\ 1 &amp; 3 &amp; 0 &amp; 0 &amp; 1 &amp; 1 \\ 2 &amp; 7 &amp; -2 &amp; -1 &amp; 1 &amp; 1 \end{pmatrix}
+\xrightarrow{r_2 - r_1,\, r_3 - 2r_1}
+\begin{pmatrix} 1 &amp; 2 &amp; 2 &amp; 1 &amp; 2 &amp; 2 \\ 0 &amp; 1 &amp; -2 &amp; -1 &amp; -1 &amp; -1 \\ 0 &amp; 3 &amp; -6 &amp; -3 &amp; -3 &amp; -3 \end{pmatrix}$$
+$$\xrightarrow{r_3 - 3r_2,\, r_1 - 2r_2}
+\begin{pmatrix} 1 &amp; 0 &amp; 6 &amp; 3 &amp; 4 &amp; 4 \\ 0 &amp; 1 &amp; -2 &amp; -1 &amp; -1 &amp; -1 \\ 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 &amp; 0 \end{pmatrix}$$
+齐次方程 $AX = 0$ 的基础解系为 $\xi = \begin{pmatrix} -6 \\ 2 \\ 1 \end{pmatrix}$。<br />
+三个非齐次方程特解分别为 $\begin{pmatrix} 3 \\ -1 \\ 0 \end{pmatrix}$、$\begin{pmatrix} 4 \\ -1 \\ 0 \end{pmatrix}$、$\begin{pmatrix} 4 \\ -1 \\ 0 \end{pmatrix}$。<br />
+故方程 $AP = B$ 的一般解为：
+$$P = \begin{pmatrix} 3 - 6k_1 &amp; 4 - 6k_2 &amp; 4 - 6k_3 \\ -1 + 2k_1 &amp; -1 + 2k_2 &amp; -1 + 2k_3 \\ k_1 &amp; k_2 &amp; k_3 \end{pmatrix}$$
+其中 $k_1, k_2, k_3$ 为任意常数。<br />
+题目要求 $P$ <strong>可逆</strong>，即 $|P| \ne 0$。<br />
+计算列行列式：第二列与第三列之差为 $(k_3 - k_2)\begin{pmatrix} -6 \\ 2 \\ 1 \end{pmatrix}$。<br />
+因此 $|P| \ne 0 \iff k_2 \ne k_3$。<br />
+所以只需取满足 $k_2 \ne k_3$ 的一组实数（例如令 $k_1=0, k_2=0, k_3=1$），得到：
+$$P = \begin{pmatrix} 3 &amp; 4 &amp; -2 \\ -1 &amp; -1 &amp; 1 \\ 0 &amp; 0 &amp; 1 \end{pmatrix}$$
+此时 $|P| = 3(-1) - 4(-1) = 1 \ne 0$，$P$ 可逆，且 $AP = B$！</p>
+<p><strong>解法二（分块初等列变换法）</strong>：
+构造 $6 \times 3$ 分块矩阵 $\begin{pmatrix} A \\ E \end{pmatrix}$：
+$$\begin{pmatrix} 1 &amp; 2 &amp; 2 \\ 1 &amp; 3 &amp; 0 \\ 2 &amp; 7 &amp; -2 \\ \hline 1 &amp; 0 &amp; 0 \\ 0 &amp; 1 &amp; 0 \\ 0 &amp; 0 &amp; 1 \end{pmatrix}
+\xrightarrow{c_2 - 2c_1,\, c_3 - 2c_1}
+\begin{pmatrix} 1 &amp; 0 &amp; 0 \\ 1 &amp; 1 &amp; -2 \\ 2 &amp; 3 &amp; -6 \\ \hline 1 &amp; -2 &amp; -2 \\ 0 &amp; 1 &amp; 0 \\ 0 &amp; 0 &amp; 1 \end{pmatrix}
+\xrightarrow{c_3 + 2c_2}
+\begin{pmatrix} 1 &amp; 0 &amp; 0 \\ 1 &amp; 1 &amp; 0 \\ 2 &amp; 3 &amp; 0 \\ \hline 1 &amp; -2 &amp; -6 \\ 0 &amp; 1 &amp; 2 \\ 0 &amp; 0 &amp; 1 \end{pmatrix}$$
+再通过初等列变换化为目标矩阵 $B$，下方单位阵同步变换即直接得到满足要求的一个可逆矩阵 $P$。</p>
+<h5>5. 🔑 提分避坑口诀与核心心法</h5>
+<blockquote>
+<p>[!CRITICAL]
+<strong>初等变换与左右乘对应金律</strong>：</p>
+<ul>
+<li><strong>左乘初等矩阵</strong> $\iff$ <strong>初等行变换</strong>：$(A : B) \xrightarrow{\text{行}} (E : A^{-1}B)$ 或解方程组；</li>
+<li><strong>右乘初等矩阵</strong> $\iff$ <strong>初等列变换</strong>：$\begin{pmatrix} A \\ E \end{pmatrix} \xrightarrow{\text{列}} \begin{pmatrix} B \\ P \end{pmatrix}$ 满足 $AP = B$！</li>
+<li>若不熟练列变换，<strong>一律将 $AP = B$ 转为解线性方程组 $(A : B)$ 施以行变换</strong>，这是最稳妥绝不出错的考场大道！</li>
+</ul>
+</blockquote>
+<hr />
+<h5>🎯 二刷实战打卡与闭环自测</h5>
+<ul>
+<li>[x] <strong>二刷记录（MATH-49）</strong>：完成日期 <code>2026年11月05日</code> ｜ 订正得分 <code>11 / 11分</code> ｜ 判定：<code>🟢满分闭环</code> ｜ [01批改报告](../../批改与错题库/考研数学二_错题二刷_第5批/01_批改报告_考研数学二_错题二刷_第5批.md)</li>
+<li><strong>复做卡点与反思记录</strong>：________________________________________________</li>
+</ul>
+<hr />
+<hr />
+<hr />
+<h5>🔁 二刷批改原录（第 1～7 批追踪实况）</h5>
+<ul>
+<li><strong>二刷第 5 批成绩总表原行</strong>：
+<blockquote>
+<p>| <strong><code>MATH-49</code></strong> | 2018 第 23 题 | 线性代数 · 初等变换 | 解答题 (11分) | 5分 | <strong>11分</strong> 🟢 | +6 | <strong>满分闭环</strong>（初刷已求 $a=2$，二刷列变换分块求可逆矩阵 $P$ 准确无误，$\det(P)=1\ne 0$） |</p>
+</blockquote>
+</li>
+</ul>
+<p><strong>【二刷第 5 批逐题批改原录】</strong></p>
+<h6>🏷️ 【MATH-49】2018 年第 23 题：初等列变换与可逆矩阵P求解（满分 11分 ｜ 实得 11分 🟢）</h6>
+<ul>
+<li><strong>考查考点</strong>：初等列变换与分块矩阵右乘、初等变换法求矩阵方程可逆解。</li>
+<li><strong>考生答卷表现</strong>：
+<ul>
+<li>初刷时考生第 (I) 问已求得 $a = 2$（得 5 分）；</li>
+<li>本次二刷彻底纠正了初刷“行变换左乘求右乘矩阵”的致命概念倒错，果断采用初等列变换分块求法：
+$$\begin{pmatrix} A \\ E \end{pmatrix} \xrightarrow{\text{列变换}} \begin{pmatrix} B \\ P \end{pmatrix}$$</li>
+<li>构造 6 行 3 列分块矩阵，通过精确列变换化为 $\begin{pmatrix} B \\ P \end{pmatrix}$；</li>
+<li>准确求出 $P = \begin{pmatrix} 3 &amp; 4 &amp; -2 \\ -1 &amp; -1 &amp; 1 \\ 0 &amp; 0 &amp; 1 \end{pmatrix}$；</li>
+<li>经程序与手工验算：$AP = B$ 严格成立，且 $|P| = 1 \ne 0$，$P$ 严格可逆！满分封箱！</li>
+</ul>
+</li>
+<li><strong>采分点评定</strong>：
+<ul>
+<li>第 (I) 问求出 $a = 2$（初刷继承）：5 分</li>
+<li>第 (II) 问列变换分块构造与推演：4 分</li>
+<li>准确求得可逆矩阵 $P$：2 分</li>
+<li><strong>实得分</strong>：<strong>11 / 11 分（满分闭环）</strong>。</li>
+</ul>
+</li>
+</ul>
+<hr />
+</div>
+  </details>
+</article>
+<article class="q-card tier-T2_REAL" data-tier="T2_REAL" id="q-MATH-58">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">【06】</span>
+      <span class="q-title">MATH-58｜2020年 第 14 题</span>
+      <span class="q-badge">🟢 一刷错 / 二刷：4分 🟢</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="MATH-58"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><p>$$\begin{vmatrix} a &amp; 0 &amp; -1 &amp; 1 \\ 0 &amp; a &amp; 1 &amp; -1 \\ -1 &amp; 1 &amp; a &amp; 0 \\ 1 &amp; -1 &amp; 0 &amp; a \end{vmatrix}=\ ?$$</p>
+</div>
+  <details class="fold-panel">
+    <summary>👉 闭卷做完后，点击展开：原错题集完整表述（含错误还原、错因诊断、标准解答与二/三刷原录）</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>原错题集原标题</strong>：📌 【MATH-58】2020 年数二 第 14 题：四阶对称循环三对角行列式展开求值 (填空)</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th style="text-align:center">题目唯一编号</th>
+<th style="text-align:center">考查科目板块</th>
+<th style="text-align:center">题型与满分</th>
+<th style="text-align:center">历史实得分</th>
+<th style="text-align:center">考场失分</th>
+<th style="text-align:center">核心病灶标签</th>
+<th style="text-align:center">专题分类归属</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center"><strong><code>MATH-58</code></strong></td>
+<td style="text-align:center">线性代数 · 行列式</td>
+<td style="text-align:center">第 14 题 (4分 / 实得 0分)</td>
+<td style="text-align:center">实得 0分</td>
+<td style="text-align:center"><strong>失 4 分</strong></td>
+<td style="text-align:center"><code>[按行展开时漏掉一项或正负符号错误]</code></td>
+<td style="text-align:center">专题八：线性代数大题</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>订正记录</strong>：初判为&quot;抄错首行&quot;，2026-10-23 二次复核撤销该结论。卷面首行 $a,a,a,a$ 是<strong>四行之和</strong>（$(a,0,-1,1)+(0,a,1,-1)+(-1,1,a,0)+(1,-1,0,a)=(a,a,a,a)$），而 $R_1\leftarrow R_1+\cdots+R_4$ 行列式不变；后续化简出的 4 阶矩阵也正确。真正的错点在最后一次展开。</p>
+</blockquote>
+<h5>2. ❌ 考场手写作答与思维还原</h5>
+<p>前两步正确：四行相加得首行 $(a,a,a,a)$，提出 $a^2$ 后化简为</p>
+<p>$$\begin{vmatrix}1&amp;1&amp;1&amp;1\\0&amp;a&amp;1&amp;-1\\0&amp;2&amp;a+1&amp;1\\0&amp;0&amp;1&amp;1\end{vmatrix}$$</p>
+<p>按第 4 行 $(0,0,1,1)$ 展开时，<strong>这一行有两个非零元，必须写两项</strong>，卷面只写了第二项：</p>
+<p>$$D_4=\underbrace{(-1)^{4+3}\begin{vmatrix}1&amp;1&amp;1\\0&amp;a&amp;-1\\0&amp;2&amp;1\end{vmatrix}}_{=-(a+2)\ \text{被漏掉}}+\underbrace{(-1)^{4+4}\begin{vmatrix}1&amp;1&amp;1\\0&amp;a&amp;1\\0&amp;2&amp;a+1\end{vmatrix}}_{=a^2+a-2\ \text{卷面只写了这项}}$$</p>
+<h5>3. 🎯 错因病理解剖与失分诊断</h5>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">层次</th>
+<th style="text-align:left">内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>表层</strong></td>
+<td style="text-align:left">第 4 行有两个 $1$，只展开了一个</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>中层</strong></td>
+<td style="text-align:left">视线被最右侧的 $1$ 吸走，把夹在两个 $0$ 中间的那个 $1$ 读成了&quot;该行只有一个非零元&quot;</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>底层</strong></td>
+<td style="text-align:left">前面几步行变换都是&quot;一行只动一个位置&quot;，思维还停在行变换模式，没有切换到&quot;按行展开要枚举整行&quot;的模式</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>元认知</strong></td>
+<td style="text-align:left">结果次数（四次）是对的，很容易误以为万事大吉。<strong>只有代值检验才能一眼看穿</strong>：$a=1$ 时真值 $-3$，卷面答案给 $0$</td>
+</tr>
+</tbody>
+</table>
+<h5>4. ✅ 官方标准规范解答（分步采分）</h5>
+<p>两项补齐后：</p>
+<p>$$D_4=-(a+2)+(a^2+a-2)=a^2-4,\qquad D=a^2(a^2-4)=a^4-4a^2$$</p>
+<p>（一次项恰好相消，这是本题的设计感所在。也可用分块法验算：$M=\begin{pmatrix}aI&amp;C\\C&amp;aI\end{pmatrix}$，$C=\begin{pmatrix}-1&amp;1\\1&amp;-1\end{pmatrix}$，$\det M=\det(aI+C)\det(aI-C)=a(a-2)\cdot a(a+2)=a^2(a^2-4)$。）</p>
+<h5>5. 🔑 提分避坑口诀与核心心法</h5>
+<blockquote>
+<p><strong>「展开之前先数非零元，有几个写几项」</strong>——圈出要展开的那一行，数一遍再动笔；
+<strong>「每写一项标符号、划位置」</strong>——$(-1)^{i+j}$ 当场标，写完一项划掉一个元素，直到整行划完；
+<strong>「参数行列式算完代个值」</strong>——代 $a=0,1,2$，三十秒破一切幻象。</p>
+</blockquote>
+<h5>6. 🚀 变式拓展与举一反三</h5>
+<ul>
+<li>[ ] 重做本题（按第 4 行补齐两项）——日期：<code>____</code>，结果：<code>____</code></li>
+<li>[ ] 用第 3 行（$0,2,a+1,1$，三个非零元）再展开一次，验算是否仍得 $a^2-4$——日期：<code>____</code>，结果：<code>____</code></li>
+</ul>
+<hr />
+<h5>🩹 三、1 分严谨性扣分（本卷仅剩一条·Q22 已订正撤销）</h5>
+<h6>Q16（10 → 9）：洛必达的前提没查</h6>
+<ul>
+<li><strong>失分点</strong>：证 $\lim\limits_{x\to0}g'(x)$ 时，对分子 $-\int_0^xf(u)du+xf(x)$ 直接用洛必达得 $xf'(x)$，<strong>用到了题设没有的 $f$ 可导性</strong>（$f$ 仅连续）。</li>
+<li><strong>一步修好</strong>：把 $g'(x)$ 拆成 $\dfrac{f(x)}{x}-\dfrac{\int_0^xf(u)du}{x^2}$ 两项，第二项用洛必达只需 $f$ 连续：$\lim\dfrac{\int_0^xf}{x^2}=\lim\dfrac{f(x)}{2x}=\dfrac12$，立即得 $\lim g'=1-\frac12=\frac12=g'(0)$。</li>
+<li><strong>口诀</strong>：<strong>「洛必达三问：$0/0$？分母可导且非零？分子可导？」缺一不可</strong>（本题你其实已证出 $f'(0)=1$，但那只能管一点，管不了邻域）。</li>
+</ul>
+<hr />
+<h5>🎭 四、&quot;侥幸题&quot;清单（做对了但依据有瑕）</h5>
+<table>
+<thead>
+<tr>
+<th style="text-align:center">题号</th>
+<th style="text-align:left">结论</th>
+<th style="text-align:left">瑕疵</th>
+<th style="text-align:left">建议</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center"><strong>Q5</strong></td>
+<td style="text-align:left">B（3 个正确）✔</td>
+<td style="text-align:left">判 ② 错时写 $f_x(0,y)=\lim\limits_{x\to0}\frac{xy}{x}=y$，<strong>误用 $f(0,0)=0$ 代替 $f(0,y)=y$</strong></td>
+<td style="text-align:left">正确说法：$y\ne0$ 时 $f_x(0,y)=\lim\limits_{x\to0}\frac{xy-y}{x}=y-\lim\frac{y}{x}$ <strong>不存在</strong>，故 ② 中的混合偏导更无从谈起</td>
+</tr>
+<tr>
+<td style="text-align:center"><strong>Q13</strong></td>
+<td style="text-align:left">1 ✔</td>
+<td style="text-align:left">通解若写成 $y=e^{-x}$（漏 $x$ 因子）也会得 1</td>
+<td style="text-align:left">本例你的推导完整，仅需警惕此类&quot;错法同答案&quot;陷阱</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h5>🎯 二刷实战打卡与闭环自测</h5>
+<ul>
+<li>[x] <strong>二刷记录（MATH-58）</strong>：完成日期 <code>2026年11月06日</code> ｜ 订正得分 <code>4 / 4分</code> ｜ 判定：<code>🟢满分闭环</code> ｜ [01批改报告](../../批改与错题库/考研数学二_错题二刷_第6批/01_批改报告_考研数学二_错题二刷_第6批.md)</li>
+<li><strong>复做卡点与反思记录</strong>：________________________________________________</li>
+</ul>
+<hr />
+<hr />
+<hr />
+<h5>🔁 二刷批改原录（第 1～7 批追踪实况）</h5>
+<ul>
+<li><strong>二刷第 6 批成绩总表原行</strong>：
+<blockquote>
+<p>| <strong><code>MATH-58</code></strong> | 2020 第 14 题 | 线性代数 · 行列式 | 填空题 (4分) | 0分 | <strong>4分</strong> 🟢 | +4 | <strong>满分闭环</strong>（初等行变换与降阶展开，准确算得 $a^2(a^2-4)$） |</p>
+</blockquote>
+</li>
+</ul>
+<p><strong>【二刷第 6 批逐题批改原录】</strong></p>
+<h6>🏷️ 【MATH-58】2020 年第 14 题：四阶对称循环行列式展开求值（满分 4分 ｜ 实得 4分 🟢）</h6>
+<ul>
+<li><strong>考查考点</strong>：四阶行列式初等行变换化简、降阶展开定理。</li>
+<li><strong>考生答卷表现</strong>：
+<ul>
+<li>巧妙运用行列变换，先提公因式或将第 4 行与前几行相加消元；</li>
+<li>降阶为 3 阶行列式展开：$a^2(a^2 - 2 - 2) = a^2(a^2-4)$；</li>
+<li>结果与官方标准答案完全一致！</li>
+</ul>
+</li>
+<li><strong>采分点评定</strong>：
+<ul>
+<li>填空题结果正确：4 分</li>
+<li><strong>实得分</strong>：<strong>4 / 4 分（满分闭环）</strong>。</li>
+</ul>
+</li>
+</ul>
+<hr />
+</div>
+  </details>
+</article><h2 class="tier-heading" id="sec-T3_MOCK"><span>📘 第三梯队：合工大超越模拟卷错题（2025 模 1～10 &amp; 2024 模 1～3）</span><span class="q-badge">8 项</span></h2>
+<article class="q-card tier-T3_MOCK" data-tier="T3_MOCK" id="q-CY25-M3-Q10">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">【07】</span>
+      <span class="q-title">2025超越模拟三 第 10 题（`CY25-M3-Q10`）</span>
+      <span class="q-badge">📘 模拟卷一刷错题</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="CY25-M3-Q10"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><p>矩阵 $P$ 满足 $PP^T = E$，则下列四个式子中必成立有 ( ) 个<br />
+① $P$ 的行向量组为标准正交向量组<br />
+② $P$ 的列向量组为标准正交向量组<br />
+③ $P$ 为正交矩阵<br />
+④ $P$ 为可逆矩阵</p>
+<p>(A) 1<br />
+(B) 2<br />
+(C) 3<br />
+(D) 4</p>
+</div>
+  <details class="fold-panel">
+    <summary>👉 闭卷做完后，点击展开：原错题集完整表述（含错误还原、错因诊断、标准解答与二/三刷原录）</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>原错题集原标题</strong>：🔴 错题 1：第 10 题（选择题 · 丢失 5 分）</p>
+</blockquote>
+<h5>2. 【考生作答痕迹与思维盲区】</h5>
+<ul>
+<li><strong>考生原卷痕迹</strong>：草稿纸上直接写下 $PP^T = E \implies P^T = P^{-1}$，进而判定 $P$ 是正交矩阵、可逆，行向量和列向量均为标准正交向量组，认为四个全部成立，秒选 <strong>(D)</strong>。</li>
+<li><strong>致命思维盲区</strong>：<strong>潜意识默认了 $P$ 是方阵</strong>！考研命题中，“矩阵 $A$ 满足……”如果未冠以“$n$ 阶矩阵”或“方阵”，则该矩阵完全可能是长方矩阵 $m \times n$。当 $m &lt; n$ 时，$PP^T = E_m$ 可以成立（行向量标准正交），但 $P$ 既非方阵不可逆，列向量组也不可能标准正交。</li>
+</ul>
+<h5>3. 【标准解法与反例破局】</h5>
+<ul>
+<li><strong>正确结论</strong>：必成立的只有 ①，选 <strong>(A)</strong>。</li>
+<li><strong>反例秒杀</strong>：
+取长方矩阵 $P = \begin{pmatrix} 1 &amp; 0 &amp; 0 \\ 0 &amp; 1 &amp; 0 \end{pmatrix}_{2 \times 3}$：
+$$PP^T = \begin{pmatrix} 1 &amp; 0 &amp; 0 \\ 0 &amp; 1 &amp; 0 \end{pmatrix} \begin{pmatrix} 1 &amp; 0 \\ 0 &amp; 1 \\ 0 &amp; 0 \end{pmatrix} = \begin{pmatrix} 1 &amp; 0 \\ 0 &amp; 1 \end{pmatrix} = E_2$$
+<ul>
+<li>检验 ①：行向量 $\alpha_1 = (1, 0, 0), \alpha_2 = (0, 1, 0)$，确实为标准正交向量组，① <strong>正确</strong>；</li>
+<li>检验 ②：列向量组含 $(0, 0)^T$，不是正交组，② <strong>错误</strong>；</li>
+<li>检验 ③：正交矩阵的定义前提必须是<strong>方阵</strong>，$P$ 是 $2 \times 3$ 矩阵，不是正交矩阵，③ <strong>错误</strong>；</li>
+<li>检验 ④：非方阵谈不上可逆，④ <strong>错误</strong>。</li>
+</ul>
+</li>
+</ul>
+<hr />
+<h6>📎 附：WorkBuddy 复盘互补原录（🔴 R1｜第 10 题 · $PP^T=E$ 的非方阵陷阱（−5 分））</h6>
+<p><strong>题目（原卷原样）</strong></p>
+<p>矩阵 $P$ 满足 $PP^T=E$，则下列四个式子中必成立有（　）个
+① $P$ 的行向量组为标准正交向量组　② $P$ 的列向量组为标准正交向量组
+③ $P$ 为正交矩阵　④ $P$ 为可逆矩阵
+(A) 1　(B) 2　(C) 3　(D) 4</p>
+<p><strong>标答</strong>：(A) 1 —— 只有 ① 必成立。</p>
+<p><strong>我错在哪（卷面第 4 页）</strong></p>
+<p>我写的是：$PP^T=E\Rightarrow P^T=P^{-1}\Rightarrow$ ①②③④ 全对，选 D。</p>
+<p><strong>病根一句话</strong>：<strong>我在 $P$ 的尺寸上偷偷加了一个题目没给的条件——&quot;$P$ 是方阵&quot;。</strong></p>
+<p>$P^T=P^{-1}$ 这个式子，只有在 $P$ 可逆（方阵）时才有意义。而题目只说&quot;矩阵 $P$&quot;，没有任何&quot;$n$ 阶&quot;的字眼。一旦 $P$ 是 $m\times n$ 且 $m&lt;n$，$P^{-1}$ 根本不存在，$P^T$ 也不是逆矩阵，整条推理链从第一步就错了。</p>
+<p><strong>一票否决的反例</strong>（这种题的标准武器）</p>
+<p>取 $P=\begin{pmatrix}1&amp;0&amp;0\\0&amp;1&amp;0\end{pmatrix}_{2\times3}$：</p>
+<ul>
+<li>$PP^T=\begin{pmatrix}1&amp;0\\0&amp;1\end{pmatrix}=E_2$ ✓ 满足条件；</li>
+<li>行向量 $(1,0,0),(0,1,0)$ 互相正交且长度 1 → ① 成立；</li>
+<li>列向量 $(1,0)^T,(0,1)^T,\mathbf{0}$ → 第三个是零向量，<strong>不可能是标准正交组</strong> → ② 崩；</li>
+<li>$P$ 不是方阵，&quot;正交矩阵&quot;这个词根本不适用 → ③ 崩；</li>
+<li>不是方阵谈不上可逆 → ④ 崩。</li>
+</ul>
+<p><strong>这类题的正确读法（三步）</strong></p>
+<ol>
+<li>圈出所有矩阵/向量的<strong>尺寸信息</strong>：题目说的是&quot;矩阵&quot;还是&quot;$n$ 阶矩阵&quot;？&quot;向量组&quot;是行还是列？</li>
+<li>只要条件里出现 $XX^T=E$、$X^TX=E$ 这类，<strong>第一反应就是&quot;它没说是方阵&quot;</strong>；</li>
+<li>用最低维的非方阵（$2\times3$ 最好用）去试反例。一票否决，比正面推快得多。</li>
+</ol>
+<p><strong>同型母题</strong>：任何&quot;$A^TA=E$ ⇒ $A$ 是正交阵&quot;的选项，在 $A$ 非方阵时全错。数二线性代数选择题近十年屡次用这个点做陷阱，<strong>&quot;未限定方阵&quot;是它唯一的开关</strong>。</p>
+</div>
+  </details>
+</article>
+<article class="q-card tier-T3_MOCK" data-tier="T3_MOCK" id="q-CY25-M5-X02">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">【08】</span>
+      <span class="q-title">2025超越模拟五（选填） 第 8 题（`CY25-M5-X02`）</span>
+      <span class="q-badge">📘 模拟卷一刷错题</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="CY25-M5-X02"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><p>设 3 阶行列式 $|A|$ 中各列元素之和为 2，第一行元素的代数余子式之和 $A_{11} + A_{12} + A_{13} = 2$，$A^*, A^{-1}$ 分别为 $A$ 的伴随矩阵和逆矩阵，则 $|A^* - 2A^{-1}| = $（　　）<br />
+(A) $0$<br />
+(B) $1$<br />
+(C) $2$<br />
+(D) $4$</p>
+</div>
+  <details class="fold-panel">
+    <summary>👉 闭卷做完后，点击展开：原错题集完整表述（含错误还原、错因诊断、标准解答与二/三刷原录）</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>原错题集原标题</strong>：📌 错题二：第 8 题（选择题 · 5分）· 矩阵行列式按行展开与伴随逆矩阵代数</p>
+</blockquote>
+<h5>2. 考生原卷痕迹与病灶诊断</h5>
+<ul>
+<li><strong>考生作答</strong>：选 <code>A</code>（得分：0 / 5 分）</li>
+<li><strong>草稿纸痕迹分析</strong>：
+考生公式变形非常漂亮：
+$$|A^* - 2A^{-1}| = ||A|A^{-1} - 2A^{-1}| = (|A|-2)^3 \cdot |A^{-1}| = \frac{(|A|-2)^3}{|A|}$$
+然而在算 $|A|$ 时卡壳了：
+考生写了 $(1, 1, 1)A = (2, 2, 2)$，但后面把各列之和为 2 与第一行代数余子式之和为 2 搞混了，误以为 $|A| = 2$；代入公式发现 $(2-2)^3 = 0$，直接选了 (A)。</li>
+</ul>
+<hr />
+<h5>3. 官方权威通法详解</h5>
+<p>设 3 阶矩阵为：
+$$A = \begin{pmatrix} a_{11} &amp; a_{12} &amp; a_{13} \\ a_{21} &amp; a_{22} &amp; a_{23} \\ a_{31} &amp; a_{32} &amp; a_{33} \end{pmatrix}$$
+已知各列元素之和为 2，即：
+$$\sum_{i=1}^3 a_{i1} = 2, \quad \sum_{i=1}^3 a_{i2} = 2, \quad \sum_{i=1}^3 a_{i3} = 2$$
+将矩阵 $A$ 的第 2 行、第 3 行同时加到第 1 行（行列式值不变）：
+$$|A| = \begin{vmatrix} a_{11}+a_{21}+a_{31} &amp; a_{12}+a_{22}+a_{32} &amp; a_{13}+a_{23}+a_{33} \\ a_{21} &amp; a_{22} &amp; a_{23} \\ a_{31} &amp; a_{32} &amp; a_{33} \end{vmatrix} = \begin{vmatrix} 2 &amp; 2 &amp; 2 \\ a_{21} &amp; a_{22} &amp; a_{23} \\ a_{31} &amp; a_{32} &amp; a_{33} \end{vmatrix}$$
+提取第 1 行的公因子 2：
+$$|A| = 2 \cdot \begin{vmatrix} 1 &amp; 1 &amp; 1 \\ a_{21} &amp; a_{22} &amp; a_{23} \\ a_{31} &amp; a_{32} &amp; a_{33} \end{vmatrix}$$
+现在将这个新的行列式按<strong>第 1 行展开</strong>！
+注意：第 2、3 行元素就是原来矩阵 $A$ 的元素，因此这个行列式第 1 行各元素的代数余子式，<strong>恰好就是原矩阵 $A$ 的第一行代数余子式 $A_{11}, A_{12}, A_{13}$</strong>！
+按第 1 行展开即得：
+$$\begin{vmatrix} 1 &amp; 1 &amp; 1 \\ a_{21} &amp; a_{22} &amp; a_{23} \\ a_{31} &amp; a_{32} &amp; a_{33} \end{vmatrix} = 1 \cdot A_{11} + 1 \cdot A_{12} + 1 \cdot A_{13} = A_{11} + A_{12} + A_{13}$$
+题目已知 $A_{11} + A_{12} + A_{13} = 2$，故：
+$$\begin{vmatrix} 1 &amp; 1 &amp; 1 \\ a_{21} &amp; a_{22} &amp; a_{23} \\ a_{31} &amp; a_{32} &amp; a_{33} \end{vmatrix} = 2$$
+代回原式：
+$$|A| = 2 \times 2 = 4$$
+既然 $|A| = 4$，代入伴随逆矩阵公式：
+$$|A^* - 2A^{-1}| = \frac{(|A|-2)^3}{|A|} = \frac{(4-2)^3}{4} = \frac{8}{4} = 2$$
+<strong>正确答案为 (C)</strong>。</p>
+</div>
+  </details>
+</article>
+<article class="q-card tier-T3_MOCK" data-tier="T3_MOCK" id="q-CY25-M8-02">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">【09】</span>
+      <span class="q-title">2025超越模拟八（选填） 第 10 题（`CY25-M8-02`）</span>
+      <span class="q-badge">📘 模拟卷一刷错题</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="CY25-M8-02"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><p>设四阶矩阵 $\boldsymbol{A} = (a_{ij})_{4 \times 4}$ 满足 $\displaystyle\sum_{j=1}^4 a_{ij} = 0$ ($i = 1, 2, 3, 4$)，$M_{ij}$ 与 $A_{ij}$ 分别为元素 $a_{ij}$ 的余子式和代数余子式，下列四个式子中必成立的有 ( ) 个：<br />
+① $M_{21} + M_{22} + M_{23} + M_{24} = 0$<br />
+② $A_{21} + A_{22} + A_{23} + A_{24} = 0$<br />
+③ $M_{21} = M_{22} = M_{23} = M_{24}$<br />
+④ $A_{21} = A_{22} = A_{23} = A_{24}$<br />
+(A) 1<br />
+(B) 2<br />
+(C) 3<br />
+(D) 4</p>
+</div>
+  <details class="fold-panel">
+    <summary>👉 闭卷做完后，点击展开：原错题集完整表述（含错误还原、错因诊断、标准解答与二/三刷原录）</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>原错题集原标题</strong>：📌 错题二：第 10 题（行和为零矩阵伴随阵列向量共线）</p>
+</blockquote>
+<h5>🎯 结论 ＆ 题型定位</h5>
+<ul>
+<li><strong>官方标准答案</strong>：<strong>(B)</strong>（必成立的为 ① 和 ④，共 2 个）</li>
+<li><strong>考生考场作答</strong>：选 (A)（仅验证出 ① 成立，漏判 ④）</li>
+<li><strong>题型定位</strong>：线性代数 · 行和为零矩阵的特征值与特征向量、伴随矩阵列向量结构与代数余子式性质。</li>
+</ul>
+<h5>🔍 这类题长什么样（识别信号与特征指纹）</h5>
+<ul>
+<li><strong>识别信号</strong>：矩阵满足“每行元素之和为零（$\sum_{j} a_{ij} = 0$）”或“每列元素之和为常数”。</li>
+<li><strong>特征指纹</strong>：只要看到“行和为零”，必须反射出两大定理：
+<ol>
+<li>向量 $\boldsymbol{\alpha} = (1, 1, 1, 1)^T$ 是齐次方程 $\boldsymbol{A}\boldsymbol{x} = \boldsymbol{0}$ 的非零解（即特征值 $\lambda=0$ 对应的特征向量）；</li>
+<li>$|\boldsymbol{A}| = 0$，伴随矩阵乘积 $\boldsymbol{A}\boldsymbol{A}^* = |\boldsymbol{A}|\boldsymbol{E} = \boldsymbol{0}$，从而伴随矩阵的<strong>每一列向量都是 $\boldsymbol{A}\boldsymbol{x} = \boldsymbol{0}$ 的解</strong>！</li>
+</ol>
+</li>
+</ul>
+<h5>💡 核心数学思想（本质逻辑与解题原理）</h5>
+<ul>
+<li>伴随矩阵的定义：$\boldsymbol{A}^* = \begin{pmatrix} A_{11} &amp; A_{21} &amp; A_{31} &amp; A_{41} \\ A_{12} &amp; A_{22} &amp; A_{32} &amp; A_{42} \\ A_{13} &amp; A_{23} &amp; A_{33} &amp; A_{43} \\ A_{14} &amp; A_{24} &amp; A_{34} &amp; A_{44} \end{pmatrix}$。</li>
+<li>注意转置！$\boldsymbol{A}$ 的第 2 行代数余子式 $(A_{21}, A_{22}, A_{23}, A_{24})$ 恰好构成 $\boldsymbol{A}^*$ 的<strong>第 2 列向量</strong> $\boldsymbol{\beta}_2 = \begin{pmatrix} A_{21} \\ A_{22} \\ A_{23} \\ A_{24} \end{pmatrix}$！</li>
+<li>由 $\boldsymbol{A}\boldsymbol{A}^* = \boldsymbol{0}$，必有 $\boldsymbol{A}\boldsymbol{\beta}_2 = \boldsymbol{0}$。</li>
+<li>若 $r(\boldsymbol{A}) = 3$，齐次线性方程组 $\boldsymbol{A}\boldsymbol{x} = \boldsymbol{0}$ 的解空间维数为 $4 - 3 = 1$。</li>
+<li>而 $\boldsymbol{x} = (1, 1, 1, 1)^T$ 已是该方程的基础解系！</li>
+<li>因此 $\boldsymbol{\beta}_2$ 必须与 $(1, 1, 1, 1)^T$ 线性相关（共线），即存在常数 $c$ 使得：
+$$\begin{pmatrix} A_{21} \\ A_{22} \\ A_{23} \\ A_{24} \end{pmatrix} = c \begin{pmatrix} 1 \\ 1 \\ 1 \\ 1 \end{pmatrix} \implies A_{21} = A_{22} = A_{23} = A_{24} = c.$$
+这就证明了 <strong>结论 ④ 必须恒成立</strong>！</li>
+<li>此时根据代数余子式与余子式的符号关系 $A_{ij} = (-1)^{i+j} M_{ij}$，对于第 2 行（$i=2$）：
+$$M_{21} = -A_{21} = -c, \quad M_{22} = A_{22} = c, \quad M_{23} = -A_{23} = -c, \quad M_{24} = A_{24} = c.$$
+求和：$M_{21} + M_{22} + M_{23} + M_{24} = -c + c - c + c = 0$！<strong>结论 ① 必须恒成立</strong>！</li>
+<li>至于结论 ②，求和为 $c + c + c + c = 4c$，若 $c \ne 0$ 则不为零；结论 ③ 符号相错，当 $c \ne 0$ 时不相等。</li>
+<li>必成立的式子为 ①④，共 2 个！</li>
+</ul>
+<h5>📐 标准做法（考场保底通法）</h5>
+<ol>
+<li><strong>写出矩阵乘以全1向量</strong>：
+$$\boldsymbol{A} \begin{pmatrix} 1 \\ 1 \\ 1 \\ 1 \end{pmatrix} = \begin{pmatrix} \sum a_{1j} \\ \sum a_{2j} \\ \sum a_{3j} \\ \sum a_{4j} \end{pmatrix} = \begin{pmatrix} 0 \\ 0 \\ 0 \\ 0 \end{pmatrix} \implies |\boldsymbol{A}| = 0.$$</li>
+<li><strong>分析伴随矩阵列向量</strong>：
+由 $\boldsymbol{A}\boldsymbol{A}^* = |\boldsymbol{A}|\boldsymbol{E} = \boldsymbol{0}$，记 $\boldsymbol{A}^* = (\boldsymbol{\beta}_1, \boldsymbol{\beta}_2, \boldsymbol{\beta}_3, \boldsymbol{\beta}_4)$，则 $\boldsymbol{A}\boldsymbol{\beta}_j = \boldsymbol{0}$ ($j=1,2,3,4$)。</li>
+<li><strong>区分秩的情况</strong>：
+<ul>
+<li>若 $r(\boldsymbol{A}) &lt; 3$，则 $\boldsymbol{A}^* = \boldsymbol{O}$，所有 $A_{ij} = 0, M_{ij} = 0$，此时 ①②③④ 全部成立；</li>
+<li>若 $r(\boldsymbol{A}) = 3$，方程 $\boldsymbol{A}\boldsymbol{x} = \boldsymbol{0}$ 的解空间为 1 维，基础解系为 $(1,1,1,1)^T$。故 $\boldsymbol{\beta}_2 = c(1,1,1,1)^T$，即 $A_{21} = A_{22} = A_{23} = A_{24} = c$。</li>
+<li>代入 ①：$M_{21}+M_{22}+M_{23}+M_{24} = -A_{21}+A_{22}-A_{23}+A_{24} = -c+c-c+c = 0$ 恒成立！</li>
+<li>代入 ②：$A_{21}+A_{22}+A_{23}+A_{24} = 4c$（当 $c \ne 0$ 时不为 0）；</li>
+<li>代入 ③：$M_{21} = -c, M_{22} = c$，当 $c \ne 0$ 时不相等。</li>
+</ul>
+</li>
+<li><strong>综上</strong>，必成立的式子只有 ① 和 ④，共 2 个。选 (B)。</li>
+</ol>
+<h5>✍️ 考场手写草稿真图深度诊断</h5>
+<ul>
+<li><strong>真迹把脉</strong>：考生在草稿纸上写出 $(1,1,1,1)^T$ 后，成功推算出了 $|A|=0$，并利用初等行变换消元验证出了余子式交错和为 0（判定 ① 为真）。但考生把代数余子式孤立看待，<strong>没有联想到伴随矩阵的列向量结构</strong>，遗漏了 ④ 的恒等性，误选了 A。</li>
+</ul>
+<h5>⚠️ 容易错的地方 ＆ 🔑 核心避坑口诀</h5>
+<ul>
+<li><strong>高频陷阱</strong>：忘记 $\boldsymbol{A}^*$ 是转置矩阵，把第 2 行代数余子式误当作 $\boldsymbol{A}^*$ 的第 2 行（实际上是第 2 列！）。</li>
+<li>🔑 <strong>避坑口诀</strong>：<strong>“行和为零全一解，伴随列是齐次解；第 $i$ 行转第 $i$ 列，代数余子全相同！”</strong></li>
+</ul>
+</div>
+  </details>
+</article>
+<article class="q-card tier-T3_MOCK" data-tier="T3_MOCK" id="q-CY25-M9-03">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">【10】</span>
+      <span class="q-title">2025超越模拟九（选填） 第 8 题（`CY25-M9-03`）</span>
+      <span class="q-badge">📘 模拟卷一刷错题</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="CY25-M9-03"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><p>设 3 阶方阵 $A, B$ 满足方程 $A - 2B^2 = AB$，且 $B$ 可逆，则下列等式<strong>不正确</strong>的是 $(\quad)$<br />
+(A) $AB^{-1} = 2B + A$<br />
+(B) $(B^{-1}-E)^{-1} = \frac{1}{2}B^{-1}A$<br />
+(C) $(E-B)^{-1} = \frac{1}{2}(A+2E)$<br />
+(D) $BA^{-1}B = \frac{1}{2}(E-B)$</p>
+</div>
+  <details class="fold-panel">
+    <summary>👉 闭卷做完后，点击展开：原错题集完整表述（含错误还原、错因诊断、标准解答与二/三刷原录）</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>原错题集原标题</strong>：📌 错题三：MATH-M9-03（第 8 题 · 逆矩阵恒等式、交换性机理与审题反向陷阱）</p>
+</blockquote>
+<h5>🎯 官方标准答案：(C)</h5>
+<ul>
+<li><strong>考生现场作答</strong>：选 (B) ❌</li>
+</ul>
+<h5>🔍 考生原卷痕迹与草稿深度把脉</h5>
+<p>!第8题手写草稿切片*（手写/截图原图（本地留档未上传））*<br />
+<em>(草稿切片存档直达：q8_scratch.png*（手写/截图原图（本地留档未上传））*)</em></p>
+<p>考生的真实草稿笔迹推导如下（字字落实第一现场）：</p>
+<ol>
+<li>$AB^{-1} - 2B = A$</li>
+<li>$A - AB = 2B^2$</li>
+<li>$A B^{-1} B^{-1} - A B^{-1} = 2E$ （两边最右侧同乘 $B^{-2}$）</li>
+<li>$A((B^{-1})^2 - B^{-1}) = 2E$</li>
+<li>$A B^{-1}(B^{-1}-E) = 2E$</li>
+</ol>
+<p><strong>🚨 考生核心卡点与认知冲突</strong>：</p>
+<ul>
+<li>考生由第 5 行两边同除以 2，顺理成章得出：$\left[ \frac{1}{2} A B^{-1} \right] (B^{-1}-E) = E$，从而求出逆矩阵为：
+$$(B^{-1}-E)^{-1} = \frac{1}{2} \mathbf{A B^{-1}}$$</li>
+<li>但抬头对比选项 (B) 时，选项写的是 $\frac{1}{2} \mathbf{B^{-1} A}$！</li>
+<li>考生看到自己推出来的 $A$ 在 $B^{-1}$ 左边，而选项的 $A$ 在 $B^{-1}$ 右边，受“矩阵乘法通常不满足交换律”的思维定势影响，当场误以为**“我推出来的结果刚好顺序反了”**！进而对自己的推导产生怀疑，误将 (B) 判定为错误选项填入答题卡；同时在审题时又被“<strong>选不正确的是</strong>”反向设问双重刺伤！5分痛失！</li>
+</ul>
+<hr />
+<h5>💡 核心数学思想与底层机理（深度解剖两大灵魂拷问）</h5>
+<h6>❓ 深度拷问一：题目根本没提 $A$ 可逆，$A$ 为什么必然可逆？</h6>
+<p><strong>解密</strong>：矩阵方程自身内生锁定了 $A$ 的可逆性，根本无需题设额外说明！</p>
+<ol>
+<li><strong>右逆存在定理秒杀</strong>：
+看草稿第 5 行：$A B^{-1}(B^{-1}-E) = 2E$。
+两边同除以 2，将后面项打包括起：
+$$A \cdot \left[ \frac{1}{2} B^{-1}(B^{-1}-E) \right] = E$$
+令方阵 $M = \frac{1}{2} B^{-1}(B^{-1}-E)$，即有 $A \cdot M = E$。
+根据考研线性代数基础定理：<strong>$n$ 阶方阵若存在右逆 $M$ 使得 $AM=E$，则 $A$ 必然可逆，且其逆矩阵当场确定为 $A^{-1} = M$！</strong></li>
+<li><strong>行列式保非零证明</strong>：
+两边取行列式：$|A| \cdot |B^{-1}| \cdot |B^{-1}-E| = |2E| = 2^3 = 8 \ne 0$。
+因为乘积等于 8（非零），所以每个因子的行列式均不为零，必有 $|A| \ne 0$，故 $A$ 铁定可逆！</li>
+</ol>
+<h6>❓ 深度拷问二：为什么考生推的 $\frac{1}{2}AB^{-1}$ 与选项的 $\frac{1}{2}B^{-1}A$ 完全等价？（$A$ 与 $B$ 的可交换性机理）</h6>
+<p><strong>解密</strong>：$A$ 与 $B$ 并非彼此无关的任意矩阵，$A$ 本质上是方阵 $B$ 的有理函数矩阵！</p>
+<ol>
+<li>由 $A - AB = 2B^2 \implies A(E - B) = 2B^2$。
+因为上面已证明 $|B^{-1}-E| \ne 0$，故 $|E-B| \ne 0$，$(E-B)$ 必可逆。
+两边右乘 $(E-B)^{-1}$ 解出 $A$：
+$$A = 2B^2(E - B)^{-1}$$</li>
+<li><strong>同底矩阵多项式可交换定理</strong>：
+$2B^2$ 是 $B$ 的多项式，$(E-B)^{-1}$ 是 $B$ 的多项式逆矩阵，<strong>同一个方阵 $B$ 的任意多项式与有理式之间必然可以任意交换相乘</strong>！</li>
+<li>实算验证可交换性：
+$$AB = \left[ 2B^2(E-B)^{-1} \right] B = 2B^3(E-B)^{-1}$$
+$$BA = B \left[ 2B^2(E-B)^{-1} \right] = 2B^3(E-B)^{-1}$$
+严格恒等！即 <strong>$AB = BA$ 绝对成立</strong>！</li>
+<li>对 $AB = BA$ 两边同时左乘 $B^{-1}$、右乘 $B^{-1}$：
+$$B^{-1}(AB)B^{-1} = B^{-1}(BA)B^{-1} \implies A B^{-1} = B^{-1} A$$
+<strong>结论</strong>：考生的草稿 $\frac{1}{2} A B^{-1}$ 与官方选项 $\frac{1}{2} B^{-1} A$ <strong>完全是同一个矩阵，分毫不差！</strong></li>
+</ol>
+<hr />
+<h5>📐 标准做法（考场保底通法与全选项地毯式复盘）</h5>
+<ul>
+<li><strong>原方程 $A - 2B^2 = AB$ 的四选项检验</strong>：
+<ul>
+<li><strong>检验 (A)</strong>：方程两边右乘 $B^{-1}$：
+$$(A - 2B^2)B^{-1} = ABB^{-1} \implies AB^{-1} - 2B = A \implies AB^{-1} = 2B + A \quad \text{(正确)}$$</li>
+<li><strong>检验 (B)</strong>：两边右乘 $B^{-2}$ 并提取公因式：
+$$A(B^{-1}-E) = 2B \implies \frac{1}{2}B^{-1}A(B^{-1}-E) = E \implies (B^{-1}-E)^{-1} = \frac{1}{2}B^{-1}A = \frac{1}{2}AB^{-1} \quad \text{(正确)}$$</li>
+<li><strong>检验 (D)</strong>：从 $A(E-B) = 2B^2$，两边同时求逆：
+$$(E-B)^{-1}A^{-1} = \frac{1}{2}B^{-2}$$
+左乘 $(E-B)$，右乘 $B$：$A^{-1}B = \frac{1}{2}(E-B)B^{-1}$。
+左乘 $B$：$BA^{-1}B = \frac{1}{2}B(E-B)B^{-1} = \frac{1}{2}(E-B)$（由可交换性）。<strong>(D式正确)</strong></li>
+<li><strong>反证检验 (C)</strong>（正选）：
+若 $(E-B)^{-1} = \frac{1}{2}(A+2E)$ 成立，两边右乘 $(E-B)$：
+$$E = \frac{1}{2}(A+2E)(E-B) = \frac{1}{2}(A - AB + 2E - 2B)$$
+两边乘 2 整理：
+$$2E = A - AB + 2E - 2B \implies A - AB = 2B$$
+对比原方程已知 $A - AB = 2B^2$，立即得出：
+$$2B^2 = 2B \implies 2B(B-E) = 0$$
+由于 $B$ 可逆且 $(B-E)$ 可逆，乘积不可能为零矩阵，产生不可调和的代数矛盾！故 (C) 式绝对不成立，本题正选 <strong>(C)</strong>。</li>
+</ul>
+</li>
+</ul>
+<hr />
+<h5>🔑 考场避坑军规与保命操作 SOP</h5>
+<ol>
+<li><strong>反向问法强标记</strong>：审题见到“不正确的是”、“不可能的是”，立刻在草稿纸顶部画大感叹号并在选项旁打对勾/叉号，防止把算出的真命题当答案误选；</li>
+<li><strong>逆矩阵直接定义法相乘验证（零推导风险）</strong>：
+判断 $Y = X^{-1}$ 时，考场不要大费周章两边求逆，直接在草稿纸上计算乘积 $X \cdot Y$：
+$$\left( \frac{1}{2} B^{-1} A \right) (B^{-1} - E) = \frac{1}{2} B^{-1} \cdot [A(B^{-1}-E)] = \frac{1}{2} B^{-1} \cdot 2B = E$$
+10 秒钟算出等于 $E$，瞬杀 (B) 为真命题！</li>
+<li><strong>矩阵函数同底可交换铁律</strong>：凡是由同一个矩阵 $B$ 通过加减乘方、求逆生成的表达式（如 $B^2, (E-B)^{-1}, B^{-1}$），彼此之间全部可交换！遇到顺序调换切忌慌张，先看是不是同底有理式！</li>
+</ol>
+</div>
+  </details>
+</article>
+<article class="q-card tier-T3_MOCK" data-tier="T3_MOCK" id="q-CY25-M10-04">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">【11】</span>
+      <span class="q-title">2025超越模拟十（选填） Q8（`CY25-M10-04`）</span>
+      <span class="q-badge">📘 模拟卷一刷错题</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="CY25-M10-04"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><p>设 $\boldsymbol{A}$ 是 $4 \times 3$ 矩阵，$\boldsymbol{A}$ 的列向量组线性无关，则下列结论中：<br />
+① $\boldsymbol{A}^{\mathrm{T}}\boldsymbol{x} = \boldsymbol{0}$ 有非零解<br />
+② 对任意 3 维列向量 $\boldsymbol{\beta}$，$\boldsymbol{A}^{\mathrm{T}}\boldsymbol{x} = \boldsymbol{\beta}$ 有无穷多解<br />
+③ $\boldsymbol{A}^{\mathrm{T}}\boldsymbol{A}\boldsymbol{x} = \boldsymbol{0}$ 只有零解<br />
+④ 对 $3 \times 5$ 矩阵 $\boldsymbol{B}$ 和 $\boldsymbol{C}$，若 $\boldsymbol{A}\boldsymbol{B} = \boldsymbol{A}\boldsymbol{C}$，则 $\boldsymbol{B} = \boldsymbol{C}$<br />
+正确的个数为（　　）<br />
+(A) $1$<br />
+(B) $2$<br />
+(C) $3$<br />
+(D) $4$</p>
+</div>
+  <details class="fold-panel">
+    <summary>👉 闭卷做完后，点击展开：原错题集完整表述（含错误还原、错因诊断、标准解答与二/三刷原录）</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>原错题集原标题</strong>：📌 错题四：Q8 · 矩阵解空间自由元与秩的判定</p>
+</blockquote>
+<h5>2. 考场真实草稿痕迹诊断</h5>
+<ul>
+<li><strong>考生草稿</strong>：
+考生写道：“① $A^{\mathrm{T}} \cdot 3 \times 4 \ \times$”，误以为 ① 错误，认定只有 ②③④ 正确，选了 C。</li>
+<li><strong>致命病根</strong>：
+把 $A x = 0$ 和 $A^{\mathrm{T}} x = 0$ 搞反了！</li>
+</ul>
+<hr />
+<h5>3. 通俗彻底讲透</h5>
+<p>$\boldsymbol{A}$ 是 $4 \times 3$ 矩阵，列线性无关 $\implies r(\boldsymbol{A}) = 3$。
+转置矩阵 $\boldsymbol{A}^{\mathrm{T}}$ 是 <strong>$3 \times 4$</strong> 矩阵，其秩也是 $r(\boldsymbol{A}^{\mathrm{T}}) = 3$。</p>
+<ol>
+<li><strong>看 ①</strong>：方程组 $\boldsymbol{A}^{\mathrm{T}}\boldsymbol{x} = \boldsymbol{0}$。
+未知数个数 $n = 4$（列数是 4）。
+基础解系包含的自由向量个数为 $n - r(\boldsymbol{A}^{\mathrm{T}}) = 4 - 3 = 1 &gt; 0$！
+自由未知量大于 0，齐次方程组<strong>必有非零解</strong>！① 正确！</li>
+<li><strong>看 ②</strong>：$\boldsymbol{A}^{\mathrm{T}}$ 行数为 3，秩为 3（行满秩）。
+对任意 3 维向量 $\boldsymbol{\beta}$，增广矩阵秩 $r(\boldsymbol{A}^{\mathrm{T}}, \boldsymbol{\beta}) = 3 = r(\boldsymbol{A}^{\mathrm{T}})$，方程组必有解；又因为导出组有非零解，故必有无穷多解！② 正确！</li>
+<li><strong>看 ③</strong>：经典结论，$\boldsymbol{A}^{\mathrm{T}}\boldsymbol{A}\boldsymbol{x} = \boldsymbol{0} \iff \boldsymbol{A}\boldsymbol{x} = \boldsymbol{0}$。
+因为 $\boldsymbol{A}$ 列满秩，$r(\boldsymbol{A}) = 3 = n$，故 $\boldsymbol{A}\boldsymbol{x} = \boldsymbol{0}$ 只有零解，所以 $\boldsymbol{A}^{\mathrm{T}}\boldsymbol{A}\boldsymbol{x} = \boldsymbol{0}$ 只有零解。③ 正确！</li>
+<li><strong>看 ④</strong>：$\boldsymbol{A}\boldsymbol{B} = \boldsymbol{A}\boldsymbol{C} \implies \boldsymbol{A}(\boldsymbol{B} - \boldsymbol{C}) = \boldsymbol{O}$。
+将 $\boldsymbol{B} - \boldsymbol{C}$ 按列拆开为 $\boldsymbol{\xi}_j$，则 $\boldsymbol{A}\boldsymbol{\xi}_j = \boldsymbol{0}$。因为 $\boldsymbol{A}\boldsymbol{x} = \boldsymbol{0}$ 只有零解，各列 $\boldsymbol{\xi}_j = \boldsymbol{0}$，从而 $\boldsymbol{B} = \boldsymbol{C}$。④ 正确！</li>
+</ol>
+<ul>
+<li><strong>官方正确答案</strong>：<strong>(D)</strong>（4个全部正确）。</li>
+</ul>
+</div>
+  </details>
+</article>
+<article class="q-card tier-T3_MOCK" data-tier="T3_MOCK" id="q-CY24-M1-05">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">【12】</span>
+      <span class="q-title">2024超越模拟一（选填） Q8（`CY24-M1-05`）</span>
+      <span class="q-badge">📘 模拟卷一刷错题</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="CY24-M1-05"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><p>设 $\boldsymbol{A}^*$ 为 3 阶矩阵 $\boldsymbol{A}$ 的伴随矩阵，先将 $\boldsymbol{A}$ 的第一行与第三行对调得到 $\boldsymbol{B}$，再将 $\boldsymbol{B}$ 的第二列的 $-2$ 倍加到第一列得到 $\boldsymbol{E}$，则 $[2\boldsymbol{A} + (\boldsymbol{A}^*)^*]^{-1} =$ ( )<br />
+(A) $\begin{pmatrix} 0 &amp; 0 &amp; 1 \\ 0 &amp; 1 &amp; 2 \\ 1 &amp; 0 &amp; 0 \end{pmatrix}$<br />
+(B) $\begin{pmatrix} 0 &amp; 0 &amp; 1 \\ 0 &amp; 1 &amp; -2 \\ 1 &amp; 0 &amp; 0 \end{pmatrix}$<br />
+(C) $\begin{pmatrix} 0 &amp; 0 &amp; 1 \\ -2 &amp; 1 &amp; 0 \\ 1 &amp; 0 &amp; 0 \end{pmatrix}$<br />
+(D) $\begin{pmatrix} 0 &amp; 0 &amp; 1 \\ 1 &amp; -2 &amp; 0 \\ 0 &amp; 1 &amp; 0 \end{pmatrix}$</p>
+</div>
+  <details class="fold-panel">
+    <summary>👉 闭卷做完后，点击展开：原错题集完整表述（含错误还原、错因诊断、标准解答与二/三刷原录）</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>原错题集原标题</strong>：📌 错题 05 · Q8（选择）：初等变换与伴随矩阵的逆</p>
+</blockquote>
+<h5>2. 卡点定位与错因标签</h5>
+<ul>
+<li><strong>卡点标签</strong>：<code>[列倍加矩阵位置写反]</code> <code>[逆矩阵乘积顺序未倒置]</code> <code>[忘记(A*)*=|A|A]</code></li>
+<li><strong>核心病根</strong>：“第 2 列的 $-2$ 倍加到第 1 列”容易把 $-2$ 错写在第 1 行第 2 列；算出 $\boldsymbol{A} = \boldsymbol{P}^{-1}\boldsymbol{Q}^{-1}$ 后求逆忘记左右互换顺序。</li>
+</ul>
+<h5>3. 标准解答</h5>
+<ol>
+<li>左行右列写乘积：$\boldsymbol{P}\boldsymbol{A}\boldsymbol{Q} = \boldsymbol{E}$，其中 $\boldsymbol{P} = \begin{pmatrix}0&amp;0&amp;1\\0&amp;1&amp;0\\1&amp;0&amp;0\end{pmatrix}$（$|\boldsymbol{P}|=-1$），$\boldsymbol{Q} = \begin{pmatrix}1&amp;0&amp;0\\-2&amp;1&amp;0\\0&amp;0&amp;1\end{pmatrix}$（第 2 列 $-2$ 倍加到第 1 列，看单位阵第 1 列变 $e_1-2e_2$，$|\boldsymbol{Q}|=1$）。</li>
+<li>解 $|\boldsymbol{A}|$ 与 $\boldsymbol{A}^{-1}$：$|\boldsymbol{A}| = -1$；且 $\boldsymbol{A}^{-1} = \boldsymbol{Q}\boldsymbol{P}$。</li>
+<li>3 阶阵 $(\boldsymbol{A}^*)^* = |\boldsymbol{A}|^{3-2}\boldsymbol{A} = -\boldsymbol{A}$，故 $[2\boldsymbol{A} + (\boldsymbol{A}^*)^*]^{-1} = \boldsymbol{A}^{-1} = \boldsymbol{Q}\boldsymbol{P} = \begin{pmatrix}0&amp;0&amp;1\\0&amp;1&amp;-2\\1&amp;0&amp;0\end{pmatrix}$。</li>
+<li><strong>正确答案</strong>：<strong>(B)</strong>。</li>
+</ol>
+<blockquote>
+<p>🔑 <strong>避坑口诀</strong>：拿单位阵 $\boldsymbol{E}$ 实操一次写 $\boldsymbol{Q}$ 最稳；$\boldsymbol{P}\boldsymbol{A}\boldsymbol{Q} = \boldsymbol{E} \implies \boldsymbol{A}^{-1} = \boldsymbol{Q}\boldsymbol{P}$（左右换位直接出）。</p>
+</blockquote>
+</div>
+  </details>
+</article>
+<article class="q-card tier-T3_MOCK" data-tier="T3_MOCK" id="q-CY24-M1-06">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">【13】</span>
+      <span class="q-title">2024超越模拟一（选填） Q9（`CY24-M1-06`）</span>
+      <span class="q-badge">📘 模拟卷一刷错题</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="CY24-M1-06"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><p>设 $\boldsymbol{A}, \boldsymbol{B}$ 为 $n$ 阶可逆的实对称矩阵，以上（应为“以下”）说法正确的个数为 ( ) 个<br />
+① $\boldsymbol{A}, \boldsymbol{B}$ 的列向量组具有相同的线性相关性<br />
+② $\boldsymbol{A}, \boldsymbol{B}$ 的行向量组具有相同的线性相关性<br />
+③ 存在可逆矩阵 $\boldsymbol{P}$，使 $\boldsymbol{P}^T \boldsymbol{A}^2 \boldsymbol{P} = \boldsymbol{B}^2$<br />
+④ 存在可逆矩阵 $\boldsymbol{P}$，使 $\boldsymbol{P}^{-1} \boldsymbol{A}\boldsymbol{B}\boldsymbol{P} = \boldsymbol{B}\boldsymbol{A}$<br />
+(A) 1<br />
+(B) 2<br />
+(C) 3<br />
+(D) 4</p>
+</div>
+  <details class="fold-panel">
+    <summary>👉 闭卷做完后，点击展开：原错题集完整表述（含错误还原、错因诊断、标准解答与二/三刷原录）</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>原错题集原标题</strong>：📌 错题 06 · Q9（选择）：可逆实对称矩阵与 $\boldsymbol{AB}$ vs $\boldsymbol{BA}$ 全套性质</p>
+</blockquote>
+<h5>2. 卡点定位与错因标签</h5>
+<ul>
+<li><strong>卡点标签</strong>：<code>[把P^-1 ABP=BA误看成AB=BA]</code> <code>[不清楚A^2正定必合同]</code> <code>[想不通为什么不用硬猜P=A]</code></li>
+<li><strong>核心病根</strong>：第④条总觉得矩阵乘法不可交换所以不对，或者觉得 $P = A$ 太像“灵光乍现”不知怎么想到的；其实顺着“实对称”求转置 $(\boldsymbol{AB})^T = \boldsymbol{BA}$ 直接由 $\boldsymbol{M} \sim \boldsymbol{M}^T$ 秒看懂！</li>
+</ul>
+<h5>3. 标准解答与考后追问浓缩精华</h5>
+<ol>
+<li>①②：$\boldsymbol{A}, \boldsymbol{B}$ 可逆满秩，行、列向量组均线性无关，相关性相同，全对。</li>
+<li>③：$\boldsymbol{A}, \boldsymbol{B}$ 可逆对称 $\implies \boldsymbol{A}^2 = \boldsymbol{A}^T\boldsymbol{A}$ 与 $\boldsymbol{B}^2 = \boldsymbol{B}^T\boldsymbol{B}$ 对称且特征值全 $&gt; 0$（对 $\boldsymbol{x}\ne\boldsymbol{0}$ 有 $\|\boldsymbol{Ax}\|^2 &gt; 0$），均正定且合同于 $\boldsymbol{E}$，由传递性相互合同（甚至直接取 $\boldsymbol{P} = \boldsymbol{A}^{-1}\boldsymbol{B}$ 即可），对。</li>
+<li>④：两条路都能证——
+<ul>
+<li><strong>直觉路（转置法）</strong>：$(\boldsymbol{AB})^T = \boldsymbol{B}^T\boldsymbol{A}^T = \boldsymbol{BA}$，方阵总与其转置相似，故 $\boldsymbol{AB} \sim \boldsymbol{BA}$；</li>
+<li><strong>构造路（消左补右）</strong>：$\boldsymbol{A}$ 可逆，取 $\boldsymbol{P}=\boldsymbol{A}$ 即有 $\boldsymbol{A}^{-1}(\boldsymbol{AB})\boldsymbol{A} = \boldsymbol{BA}$，对。</li>
+</ul>
+</li>
+<li><strong>正确答案</strong>：<strong>(D)</strong>。</li>
+</ol>
+<h5>4. $\boldsymbol{AB}$ 与 $\boldsymbol{BA}$ 性质考场速查表（追问沉淀精华）</h5>
+<ul>
+<li><strong>无条件永远相同</strong>（含长方阵 $\boldsymbol{A}_{m\times n}, \boldsymbol{B}_{n\times m}$）：① $\operatorname{tr}(\boldsymbol{AB}) = \operatorname{tr}(\boldsymbol{BA})$；② 非零特征值（含重数）全同（$\lambda^n|\lambda\boldsymbol{E}_m-\boldsymbol{AB}| = \lambda^m|\lambda\boldsymbol{E}_n-\boldsymbol{BA}|$）；③ $\lambda\ne 0$ 且 $\boldsymbol{ABx}=\lambda\boldsymbol{x} \implies \boldsymbol{Bx}$ 是 $\boldsymbol{BA}$ 的特征向量；④ 同阶方阵时 $|\boldsymbol{AB}| = |\boldsymbol{BA}|$。</li>
+<li><strong>秩与相似陷阱</strong>：一般双不可逆阵 $\boldsymbol{AB}$ 与 $\boldsymbol{BA}$ 未必相似且秩可不等（反例：$\boldsymbol{A}=\begin{pmatrix}0&amp;1\\0&amp;0\end{pmatrix}, \boldsymbol{B}=\begin{pmatrix}1&amp;0\\0&amp;0\end{pmatrix}$）；只要<strong>至少一个可逆</strong>或<strong>两者都对称</strong>，必有 $r(\boldsymbol{AB})=r(\boldsymbol{BA})$ 且 $\boldsymbol{AB}\sim\boldsymbol{BA}$。</li>
+<li><strong>对称与正定陷阱</strong>：若 $\boldsymbol{A}, \boldsymbol{B}$ 正定，$\boldsymbol{AB}$ 特征值必全 $&gt; 0$，但一般不对称故<strong>不正定</strong>（充要条件是 $\boldsymbol{AB}=\boldsymbol{BA}$）；还有，可逆实对称阵的乘积 $\boldsymbol{AB}$ 也<strong>未必能对角化</strong>（反例：$\begin{pmatrix}3&amp;1\\1&amp;-1\end{pmatrix}\begin{pmatrix}1&amp;0\\0&amp;-1\end{pmatrix}=\begin{pmatrix}3&amp;-1\\1&amp;1\end{pmatrix}$）。</li>
+</ul>
+<blockquote>
+<p>🔑 <strong>避坑口诀</strong>：$\boldsymbol{AB}$ vs $\boldsymbol{BA}$ 先查三把锁：<strong>可逆？对称？可交换？</strong> 无锁只保迹和非零特征值；实对称翻身就是转置，自然相似！</p>
+</blockquote>
+</div>
+  </details>
+</article>
+<article class="q-card tier-T3_MOCK" data-tier="T3_MOCK" id="q-CY24-M3-05">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">【14】</span>
+      <span class="q-title">2024超越模拟三（选填） Q9（`CY24-M3-05`）</span>
+      <span class="q-badge">📘 模拟卷一刷错题</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="CY24-M3-05"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><p>设 $\boldsymbol{A}$ 为 3 阶实对称可逆矩阵，将 $\boldsymbol{A}$ 的第 1 行的 2 倍加到第 3 行，再将第 1 行乘 2 得到 $\boldsymbol{B}$；将矩阵 $\boldsymbol{B}$ 的第 1 列的 2 倍加到第 3 列，再将第 1 列乘 2 得到矩阵 $\boldsymbol{C}$，则矩阵 $\boldsymbol{A}^*$ 与 $\boldsymbol{C}^*$ ( )<br />
+(A) 合同但不相似　(B) 相似但不合同　(C) 合同且相似　(D) 不合同也不相似</p>
+</div>
+  <details class="fold-panel">
+    <summary>👉 闭卷做完后，点击展开：原错题集完整表述（含错误还原、错因诊断、标准解答与二/三刷原录）</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>原错题集原标题</strong>：📌 错题 05 · Q9（选择 · 主动补录 <code>[假掌握/漏判相似]</code>）：初等变换与伴随矩阵合同/相似判别</p>
+</blockquote>
+<h5>2. 考场草稿还原与盲区解剖</h5>
+<ul>
+<li><strong>手写草稿</strong>（<code>24超越3_2.jpg</code>）：你精准构造出了 $\boldsymbol{P}=\begin{pmatrix}2&amp;0&amp;0\\0&amp;1&amp;0\\2&amp;0&amp;1\end{pmatrix}$、$\boldsymbol{C}=\boldsymbol{P}\boldsymbol{A}\boldsymbol{P}^T$，并用 $(\boldsymbol{P}\boldsymbol{A}\boldsymbol{P}^T)^* = (\boldsymbol{P}^*)^T\boldsymbol{A}^*\boldsymbol{P}^*$ 漂亮证出了 <strong>$\boldsymbol{A}^*$ 与 $\boldsymbol{C}^*$ 合同</strong>；但写完合同就直接选了 A，<strong>完全没检查“相不相似”</strong>（没想到利用行列式不相等一刀毙掉相似）。</li>
+<li><strong>为什么必须补这一刀</strong>：选项 A（合同但不相似）和选项 C（合同且相似）只差在“相似”上！如果题设给的初等变换不带“乘 2”、或者换成正交矩阵 $\boldsymbol{Q}$，两者就可能既合同又相似！</li>
+</ul>
+<h5>3. 考场保底双保险步骤（先查合同，再用行列式查相似）</h5>
+<ol>
+<li><strong>判合同</strong>：<br />
+初等行变换左乘 $\boldsymbol{P}=\boldsymbol{E}_1(2)\boldsymbol{E}_{31}(2)=\begin{pmatrix}2&amp;0&amp;0\\0&amp;1&amp;0\\2&amp;0&amp;1\end{pmatrix}$，对称的初等列变换正好右乘 $\boldsymbol{P}^T$，得 $\boldsymbol{C}=\boldsymbol{P}\boldsymbol{A}\boldsymbol{P}^T$。<br />
+两边取伴随：$\boldsymbol{C}^* = (\boldsymbol{P}\boldsymbol{A}\boldsymbol{P}^T)^* = (\boldsymbol{P}^T)^*\boldsymbol{A}^*\boldsymbol{P}^* = (\boldsymbol{P}^*)^T\boldsymbol{A}^*\boldsymbol{P}^*$。<br />
+因 $\boldsymbol{P}$ 可逆故 $\boldsymbol{P}^*$ 可逆，由合同定义得 <strong>$\boldsymbol{A}^*$ 与 $\boldsymbol{C}^*$ 合同</strong>。</li>
+<li><strong>判相似（利用“相似必同行列式”秒排除！）</strong>：<br />
+相似的必要条件（<strong>四同：同秩、同迹、同行列式、同特征值</strong>）中，最顺手的就是<strong>算行列式</strong>：
+<ul>
+<li>$|\boldsymbol{P}| = 2 \implies |\boldsymbol{C}| = |\boldsymbol{P}|\cdot|\boldsymbol{A}|\cdot|\boldsymbol{P}^T| = |\boldsymbol{P}|^2|\boldsymbol{A}| = 4|\boldsymbol{A}|$；</li>
+<li>对 3 阶矩阵有 $|\boldsymbol{M}^*| = |\boldsymbol{M}|^{3-1} = |\boldsymbol{M}|^2$，于是
+$$|\boldsymbol{C}^*| = |\boldsymbol{C}|^2 = (4|\boldsymbol{A}|)^2 = 16|\boldsymbol{A}|^2 = 16|\boldsymbol{A}^*|$$</li>
+<li>因 $\boldsymbol{A}$ 可逆，$|\boldsymbol{A}|\ne 0 \implies |\boldsymbol{A}^*|\ne 0$，所以 <strong>$|\boldsymbol{C}^*| = 16|\boldsymbol{A}^*| \ne |\boldsymbol{A}^*|$</strong>！<br />
+行列式都不等，<strong>绝不可能相似</strong>！故合同但不相似，<strong>选 (A)</strong>。</li>
+</ul>
+</li>
+<li><strong>万一行列式恰好相等（比如只做倍加变换 $|\boldsymbol{P}|=1$）怎么判？</strong><br />
+只要 $\boldsymbol{P}$ <strong>不是正交矩阵</strong>（即 $\boldsymbol{P}^T \ne \boldsymbol{P}^{-1}$），合同变换 $\boldsymbol{P}\boldsymbol{A}\boldsymbol{P}^T$ 一般会改变特征值（例如取特例 $\boldsymbol{A}=\boldsymbol{E}$，得 $\boldsymbol{A}^*=\boldsymbol{E}$，而 $\boldsymbol{C}^*=\boldsymbol{P}^*\boldsymbol{P}^{*T}\ne\boldsymbol{E}$，特征值全不为 1，立刻不相似！）。</li>
+</ol>
+<blockquote>
+<p>🔑 <strong>避坑口诀</strong>：<strong>写完 $\boldsymbol{C}=\boldsymbol{P}\boldsymbol{A}\boldsymbol{P}^T$ 只证了一半（合同），立刻顺手算 $|\boldsymbol{P}|$ 查 $|\boldsymbol{C}^*|$ 与 $|\boldsymbol{A}^*|$：行列式不等一秒排除相似；行列式相等则看 $\boldsymbol{P}$ 是不是正交阵（不是就取 $\boldsymbol{A}=\boldsymbol{E}$ 秒排）！</strong></p>
+</blockquote>
+</div>
+  </details>
+</article><h2 class="tier-heading" id="sec-SUPP"><span>🌟 精选高质量补充模拟题（迁移检验）</span><span class="q-badge">5 题</span></h2>
+<article class="q-card tier-SUPP" data-tier="SUPP" id="q-T09-SUPP-01">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">补充 1</span>
+      <span class="q-title">精选模拟题 1（出处：2024 合工大超越模拟九 第 16 题）</span>
+      <span class="q-badge">🌟 精选补充模拟题</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="T09-SUPP-01"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><p>已知 $A = \begin{pmatrix} 1 &amp; 2 &amp; 2^2 &amp; 2^3 \\ 1 &amp; 3 &amp; 3^2 &amp; 3^3 \\ 1 &amp; 4 &amp; 4^2 &amp; 4^3 \\ 1 &amp; 5 &amp; 5^2 &amp; 5^3 \end{pmatrix}$，$A_{ij}$ 为 $|A|$ 中元素 $a_{ij}$ 的代数余子式，则 $\displaystyle\sum_{j=1}^4 \sum_{i=1}^4 A_{ij} = \underline{\hspace{2cm}}$。</p>
+</div>
+  <details class="fold-panel">
+    <summary>👉 闭卷试做后，点击展开：标准答案、完整解析与名师避坑提醒</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>完整考点标题</strong>：🌟 补充题 1：范德蒙德行列式与全部代数余子式求和（出处：2024 合工大超越模拟九 第 16 题）</p>
+</blockquote>
+<blockquote>
+<p><strong>入选理由</strong>：针对考生在伴随矩阵与代数余子式行列式求值中的高频失分点（如 2013 真题第 14 题、2025 超越模拟五第 8 题），本题把 4 阶范德蒙德行列式与“全部代数余子式之和”巧妙嫁接，训练考场一眼识别“全 1 列换列秒杀”的底层眼光。</p>
+</blockquote>
+<p><strong>【标准答案】</strong>：$12$</p>
+<p><strong>【详细解析】</strong>：
+<strong>法一（按列展开“换列求和”保底通法，最快秒杀）</strong>：
+固定列标 $j \in \{1, 2, 3, 4\}$，考察第 $j$ 列全部代数余子式之和：
+$$\sum_{i=1}^4 A_{ij} = 1\cdot A_{1j} + 1\cdot A_{2j} + 1\cdot A_{3j} + 1\cdot A_{4j}.$$
+由行列式按第 $j$ 列展开定理，该和恰好等于<strong>将矩阵 $A$ 的第 $j$ 列替换为全 1 列向量 $(1, 1, 1, 1)^T$ 后所得的新行列式</strong>：</p>
+<ul>
+<li>当 $j = 1$ 时，$A$ 的第 $1$ 列本来就是 $(1, 1, 1, 1)^T$，替换后行列式不变，即 $\displaystyle\sum_{i=1}^4 A_{i1} = |A|$；</li>
+<li>当 $j = 2, 3, 4$ 时，将第 $j$ 列替换为 $(1, 1, 1, 1)^T$ 后，第 $j$ 列与第 $1$ 列完全相同，故所得行列式必为 $0$，即 $\displaystyle\sum_{i=1}^4 A_{ij} = 0 \ (j = 2, 3, 4)$。</li>
+</ul>
+<p>因此，全部代数余子式之和化简为：
+$$\sum_{j=1}^4 \sum_{i=1}^4 A_{ij} = |A| + 0 + 0 + 0 = |A|.$$
+又 $|A| = |A^T|$ 是节点为 $x_1=2, x_2=3, x_3=4, x_4=5$ 的标准 4 阶范德蒙德行列式，由公式得：
+$$|A| = \prod_{1 \le i &lt; j \le 4}(x_j - x_i) = (3-2)(4-2)(5-2)(4-3)(5-3)(5-4) = 1 \times 2 \times 3 \times 1 \times 2 \times 1 = 12.$$</p>
+<p><strong>法二（伴随矩阵视角）</strong>：
+记 $e = (1, 1, 1, 1)^T$，全部代数余子式之和即 $A^*$ 所有元素之和 $e^T A^* e$。因 $A$ 的第一列就是 $e$，即 $A e_1 = e$（其中 $e_1 = (1, 0, 0, 0)^T$），两边左乘 $A^*$ 得 $A^* e = A^* A e_1 = |A| e_1$，从而：
+$$e^T A^* e = |A| \, e^T e_1 = |A| \cdot 1 = 12.$$</p>
+<p><strong>【名师避坑提醒】</strong>：</p>
+<ol>
+<li>见到 $\sum A_{ij}$（一行、一列或全部代数余子式线性组合），<strong>第一反应是“用系数向量替换原行列式对应行/列”</strong>，千万不要硬算 16 个 3 阶行列式！</li>
+<li>范德蒙德行列式连乘顺序是**“后减前”（$x_j - x_i, \, j &gt; i$）**，本题 $A$ 是按行排幂次（标准范德蒙德的转置），因 $|A^T| = |A|$ 符号不变，但若行序倒置则需数清逆序数。</li>
+</ol>
+</div>
+  </details>
+</article>
+<article class="q-card tier-SUPP" data-tier="SUPP" id="q-T09-SUPP-02">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">补充 2</span>
+      <span class="q-title">精选模拟题 2（出处：张宇八套卷）</span>
+      <span class="q-badge">🌟 精选补充模拟题</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="T09-SUPP-02"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><p>对 $3$ 阶矩阵 $A$ 的伴随矩阵 $A^*$ 先交换第 $1$ 行和第 $3$ 行，再将第 $2$ 列的 $-2$ 倍加到第 $3$ 列，得到矩阵 $-E$，$E$ 为 $3$ 阶单位矩阵，则 $A =$（　）。</p>
+<p>(A) $\begin{pmatrix} 0 &amp; 0 &amp; 1 \\ 0 &amp; 1 &amp; -2 \\ 1 &amp; 0 &amp; 0 \end{pmatrix}$ 或 $\begin{pmatrix} 0 &amp; 0 &amp; -1 \\ 0 &amp; -1 &amp; 2 \\ -1 &amp; 0 &amp; 0 \end{pmatrix}$<br />
+(B) $\begin{pmatrix} 0 &amp; 0 &amp; 1 \\ 0 &amp; 1 &amp; -2 \\ 1 &amp; 0 &amp; 0 \end{pmatrix}$ 或 $\begin{pmatrix} 0 &amp; 0 &amp; 1 \\ -2 &amp; 1 &amp; 0 \\ 1 &amp; 0 &amp; 0 \end{pmatrix}$<br />
+(C) $\begin{pmatrix} 0 &amp; 0 &amp; 1 \\ -2 &amp; 1 &amp; 0 \\ 1 &amp; 0 &amp; 0 \end{pmatrix}$ 或 $\begin{pmatrix} 0 &amp; 0 &amp; -1 \\ 2 &amp; -1 &amp; 0 \\ -1 &amp; 0 &amp; 0 \end{pmatrix}$<br />
+(D) $\begin{pmatrix} 0 &amp; 0 &amp; -1 \\ 0 &amp; -1 &amp; 2 \\ -1 &amp; 0 &amp; 0 \end{pmatrix}$ 或 $\begin{pmatrix} 0 &amp; 0 &amp; -1 \\ 2 &amp; -1 &amp; 0 \\ -1 &amp; 0 &amp; 0 \end{pmatrix}$</p>
+</div>
+  <details class="fold-panel">
+    <summary>👉 闭卷试做后，点击展开：标准答案、完整解析与名师避坑提醒</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>完整考点标题</strong>：🌟 补充题 2：初等矩阵“左行右列”与伴随矩阵反求原矩阵（出处：张宇八套卷）</p>
+</blockquote>
+<blockquote>
+<p><strong>入选理由</strong>：精准打击考生在“初等矩阵变换方向”与“由 $A^*$ 反求 $A$ 漏正负号”上的连环失误（如 2011 真题第 7 题、2024 超越模拟一第 8 题），同时强化 $(A^*)^{-1} = \frac{1}{|A|}A$ 的两步防错流程。</p>
+</blockquote>
+<p><strong>【标准答案】</strong>：(C)</p>
+<p><strong>【详细解析】</strong>：
+<strong>第一步：按“左行右列”翻译初等矩阵方程。</strong></p>
+<ul>
+<li>交换第 $1$ 行与第 $3$ 行（行变换 $\implies$ 左乘）：对应初等矩阵 $P_1 = \begin{pmatrix} 0 &amp; 0 &amp; 1 \\ 0 &amp; 1 &amp; 0 \\ 1 &amp; 0 &amp; 0 \end{pmatrix}$；</li>
+<li>将第 $2$ 列的 $-2$ 倍加到第 $3$ 列（列变换 $\implies$ 右乘）：对单位阵 $E$ 作相同列变换，得 $P_2 = \begin{pmatrix} 1 &amp; 0 &amp; 0 \\ 0 &amp; 1 &amp; -2 \\ 0 &amp; 0 &amp; 1 \end{pmatrix}$。</li>
+</ul>
+<p>由题意得：
+$$P_1 A^* P_2 = -E.$$</p>
+<p><strong>第二步：先求 $|A|$（绝对不能漏掉负号分支！）。</strong>
+两边取行列式，注意 $A$ 为 $3$ 阶矩阵，$|-E| = (-1)^3 = -1$，$|P_1| = -1$，$|P_2| = 1$：
+$$|P_1| \cdot |A^*| \cdot |P_2| = |-E| \implies (-1) \cdot |A^*| \cdot 1 = -1 \implies |A^*| = 1.$$
+因为 $A$ 为 $3$ 阶方阵，$|A^*| = |A|^{3-1} = |A|^2 = 1$，解得：
+$$|A| = \pm 1.$$</p>
+<p><strong>第三步：利用 $(A^*)^{-1} = \dfrac{1}{|A|} A$ 反求 $A$（避开显式求逆）。</strong>
+由 $P_1 A^* P_2 = -E$，解出 $A^* = -P_1^{-1} P_2^{-1}$，直接两边取逆得：
+$$(A^*)^{-1} = (-P_1^{-1} P_2^{-1})^{-1} = -P_2 P_1 = -\begin{pmatrix} 1 &amp; 0 &amp; 0 \\ 0 &amp; 1 &amp; -2 \\ 0 &amp; 0 &amp; 1 \end{pmatrix}\begin{pmatrix} 0 &amp; 0 &amp; 1 \\ 0 &amp; 1 &amp; 0 \\ 1 &amp; 0 &amp; 0 \end{pmatrix} = -\begin{pmatrix} 0 &amp; 0 &amp; 1 \\ -2 &amp; 1 &amp; 0 \\ 1 &amp; 0 &amp; 0 \end{pmatrix} = \begin{pmatrix} 0 &amp; 0 &amp; -1 \\ 2 &amp; -1 &amp; 0 \\ -1 &amp; 0 &amp; 0 \end{pmatrix}.$$
+又 $A A^* = |A| E \implies A = |A| (A^*)^{-1} = \pm (A^*)^{-1}$，故：
+$$A = \begin{pmatrix} 0 &amp; 0 &amp; 1 \\ -2 &amp; 1 &amp; 0 \\ 1 &amp; 0 &amp; 0 \end{pmatrix} \quad \text{或} \quad A = \begin{pmatrix} 0 &amp; 0 &amp; -1 \\ 2 &amp; -1 &amp; 0 \\ -1 &amp; 0 &amp; 0 \end{pmatrix}.$$
+对照选项可知，应选 <strong>(C)</strong>。</p>
+<p><strong>【名师避坑提醒】</strong>：</p>
+<ol>
+<li><strong>乘法顺序绝不能反</strong>：$(P_1^{-1} P_2^{-1})^{-1} = P_2 P_1$，穿脱原则颠倒就会误算出 $P_1 P_2$ 掉进 (A)/(D) 陷阱！</li>
+<li><strong>奇偶阶决定 $|A|$ 是否出双解</strong>：$3$ 阶方阵 $|A^*| = |A|^2 &gt; 0$（可逆时），必然对应 $|A| = \pm\sqrt{|A^*|}$ 两组互为相反数的解；若 $n$ 为偶数（如 $4$ 阶），$|A^*| = |A|^3$ 实数范围内才唯一确定 $|A|$ 的符号。</li>
+<li><strong>勘误核验说明</strong>：原辅导讲义印刷版答案字母误印为 (D)（其正文推导出的两个矩阵本身正是 (C)），经代入 $P_1 A^* P_2$ 逐项校验，唯一正确选项为 <strong>(C)</strong>。</li>
+</ol>
+</div>
+  </details>
+</article>
+<article class="q-card tier-SUPP" data-tier="SUPP" id="q-T09-SUPP-03">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">补充 3</span>
+      <span class="q-title">精选模拟题 3（出处：张宇八套卷）</span>
+      <span class="q-badge">🌟 精选补充模拟题</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="T09-SUPP-03"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><p>设 $A, B$ 为 $n$ 阶矩阵且 $AB = A + B$，则以下结论：</p>
+<p>① $(A - E)^{-1} = B - E$；<br />
+② $AB = BA$；<br />
+③ $r(A) = r(B)$；<br />
+④ $A, B$ 的特征向量是公共的。</p>
+<p>正确结论的个数为（　）。</p>
+<p>(A) $4$<br />
+(B) $3$<br />
+(C) $2$<br />
+(D) $1$</p>
+</div>
+  <details class="fold-panel">
+    <summary>👉 闭卷试做后，点击展开：标准答案、完整解析与名师避坑提醒</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>完整考点标题</strong>：🌟 补充题 3：矩阵恒等式 $AB = A + B$ 与可交换性、秩及公共特征向量（出处：张宇八套卷）</p>
+</blockquote>
+<blockquote>
+<p><strong>入选理由</strong>：直击考生在 2024 真题第 10 题与 2025 超越模拟九第 8 题暴露的“逆矩阵恒等式配方 + 交换性机理”短板，一题串起“配方求逆、可交换性、等秩证明、公共特征向量”四大高频核心考点。</p>
+</blockquote>
+<p><strong>【标准答案】</strong>：(A)</p>
+<p><strong>【详细解析】</strong>：
+<strong>判断 ①</strong>：对已知恒等式移项并凑单位阵 $E$ 进行因式分解：
+$$AB - A - B = O \implies AB - A - B + E = E \implies (A - E)(B - E) = E.$$
+因为 $A - E$ 与 $B - E$ 均为 $n$ 阶方阵且乘积等于 $E$，由可逆矩阵定义知 $A - E$ 与 $B - E$ 互为逆矩阵，即 $(A - E)^{-1} = B - E$。故 <strong>① 正确</strong>。</p>
+<p><strong>判断 ②</strong>：由 ① 已得 $(A - E)(B - E) = E$，互逆矩阵乘积满足交换律，故：
+$$(B - E)(A - E) = E \implies BA - B - A + E = E \implies BA = A + B.$$
+结合已知 $AB = A + B$，得 $AB = BA$。故 <strong>② 正确</strong>。</p>
+<p><strong>判断 ③</strong>：由 $AB = A + B$ 分别把 $A$ 和 $B$ 独立挪到一侧并提取公因式：</p>
+<ul>
+<li>$B = AB - A = A(B - E) \implies r(B) = r\big(A(B - E)\big) \le r(A)$；</li>
+<li>$A = AB - B = (A - E)B \implies r(A) = r\big((A - E)B\big) \le r(B)$。</li>
+</ul>
+<p>夹逼即得 $r(A) = r(B)$（也可直接由 $B = A(B - E)$ 且 $B - E$ 可逆一步推出 $r(B) = r(A)$）。故 <strong>③ 正确</strong>。</p>
+<p><strong>判断 ④</strong>：设 $\alpha \ne 0$ 是 $B$ 对应于特征值 $\lambda$ 的特征向量，即 $B\alpha = \lambda \alpha$。将恒等式 $A + B - AB = O$ 右乘 $\alpha$：
+$$A\alpha + B\alpha - AB\alpha = 0 \implies A\alpha + \lambda \alpha - \lambda A\alpha = 0 \implies (1 - \lambda)A\alpha = -\lambda \alpha.$$
+检验 $\lambda$ 能否等于 $1$：若 $\lambda = 1$，代入上式得 $0 = -\alpha \implies \alpha = 0$，与特征向量非零矛盾（本质上是因为 $B - E$ 可逆，故 $1$ 绝不是 $B$ 的特征值）！
+因此 $\lambda \ne 1$，两边同除以 $1 - \lambda$ 得：
+$$A\alpha = \frac{\lambda}{\lambda - 1}\alpha.$$
+说明 $\alpha$ 必为 $A$ 的特征向量。由 ② 知 $A, B$ 地位完全对称（$BA = B + A$），同理 $A$ 的任意特征向量也是 $B$ 的特征向量。故 $A, B$ 的特征向量完全相同，<strong>④ 正确</strong>。</p>
+<p>综上，①②③④ 全部正确，个数为 $4$，应选 <strong>(A)</strong>。</p>
+<p><strong>【名师避坑提醒】</strong>：</p>
+<ol>
+<li><strong>通法口诀</strong>：凡见 $AB = \alpha A + \beta B$（$\alpha,\beta \ne 0$），立刻凑常数项配成 $(A - \beta E)(B - \alpha E) = \alpha\beta E$，瞬间白捡“可逆 + 可交换 + 同秩 + 公共特征向量”全家桶！</li>
+<li><strong>慎防概念混淆</strong>：一般仅知道 $AB = BA$，<strong>不能</strong>推出 $A, B$ 特征向量完全公共（例如 $A = E$ 与任意矩阵 $B$ 交换，但任意非零向量都是 $E$ 的特征向量，未必是 $B$ 的特征向量）；本题 ④ 之所以成立，是因为 $A$ 与 $B$ 存在明确的<strong>有理函数关系</strong> $A = B(B-E)^{-1}$ 与 $B = A(A-E)^{-1}$！</li>
+</ol>
+</div>
+  </details>
+</article>
+<article class="q-card tier-SUPP" data-tier="SUPP" id="q-T09-SUPP-04">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">补充 4</span>
+      <span class="q-title">精选模拟题 4（出处：李林六套卷）</span>
+      <span class="q-badge">🌟 精选补充模拟题</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="T09-SUPP-04"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><p>设 $A$ 为 $4$ 阶实矩阵，则 $r(A) - r(A^2)$ 的取值不可能为（　）。</p>
+<p>(A) $0$<br />
+(B) $1$<br />
+(C) $2$<br />
+(D) $3$</p>
+</div>
+  <details class="fold-panel">
+    <summary>👉 闭卷试做后，点击展开：标准答案、完整解析与名师避坑提醒</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>完整考点标题</strong>：🌟 补充题 4：4 阶矩阵秩差 $r(A) - r(A^2)$ 与 Sylvester 秩不等式（出处：李林六套卷）</p>
+</blockquote>
+<blockquote>
+<p><strong>入选理由</strong>：针对考生在幂零矩阵与矩阵乘积秩不等式中的薄弱点（如 2015 真题第 22 题、2025 真题第 10 题），本题完美演示“Sylvester 秩不等式直接锁定上界”与“分块若尔当型特例构造”双轨并进。</p>
+</blockquote>
+<p><strong>【标准答案】</strong>：(D)</p>
+<p><strong>【详细解析】</strong>：
+<strong>法一（Sylvester 秩不等式保底通法，一步封顶）</strong>：
+记 $d = r(A) - r(A^2)$。对 $n = 4$ 阶矩阵 $A$，由 Sylvester 秩不等式 $r(X) + r(Y) \le r(XY) + n$，取 $X = Y = A$ 得：
+$$r(A) + r(A) \le r(A^2) + 4 \implies r(A) - r(A^2) \le 4 - r(A),$$
+即 $d \le 4 - r(A) \implies r(A) \le 4 - d$。</p>
+<p>另一方面，由于 $r(A^2) \ge 0$，有：
+$$r(A) = r(A^2) + d \ge d.$$
+联立两不等式得：
+$$d \le r(A) \le 4 - d \implies 2d \le 4 \implies d \le 2.$$
+因此，$r(A) - r(A^2)$ 最大只能取到 $2$，<strong>绝对不可能为 $3$</strong>！</p>
+<p><strong>法二（穷举讨论 + 特例构造验证 A/B/C 皆可达）</strong>：</p>
+<ul>
+<li>若 $r(A) - r(A^2) = 3$，因 $0 \le r(A^2) \le r(A) \le 4$，只可能出现两种情况：
+<ol>
+<li>$r(A) = 4, \, r(A^2) = 1$：但 $r(A) = 4$ 说明 $A$ 可逆，必有 $r(A^2) = 4$，矛盾；</li>
+<li>$r(A) = 3, \, r(A^2) = 0$：则 $A^2 = O$，由乘积为零的秩公式 $r(A) + r(A) \le 4 \implies r(A) \le 2$，与 $r(A) = 3$ 矛盾！</li>
+</ol>
+</li>
+<li>顺手构造验证 $0, 1, 2$ 均可取到：
+<ul>
+<li>取 $A = E$，则 $r(A) - r(A^2) = 4 - 4 = 0$（排除 A）；</li>
+<li>取 $A = \begin{pmatrix} 0 &amp; 1 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 0 \\ 0 &amp; 0 &amp; 0 &amp; 0 \end{pmatrix}$，有 $A^2 = O$，则 $r(A) - r(A^2) = 1 - 0 = 1$（排除 B）；</li>
+<li>取分块矩阵 $A = \begin{pmatrix} B &amp; O \\ O &amp; B \end{pmatrix}$，其中 $B = \begin{pmatrix} 0 &amp; 1 \\ 0 &amp; 0 \end{pmatrix}$，则 $A^2 = O$ 且 $r(A) = 2$，故 $r(A) - r(A^2) = 2 - 0 = 2$（排除 C）。</li>
+</ul>
+</li>
+</ul>
+<p>综上，应选 <strong>(D)</strong>。</p>
+<p><strong>【名师避坑提醒】</strong>：</p>
+<ol>
+<li><strong>推广记忆（考场秒杀结论）</strong>：对任意 $n$ 阶方阵 $A$，恒有 $0 \le r(A) - r(A^2) \le \left\lfloor \dfrac{n}{2} \right\rfloor$，且一般地 $r(A^k) - r(A^{k+1})$ 随 $k$ 增大<strong>单调不增</strong>（即“秩每乘一次 $A$，下降幅度越来越小”）。</li>
+<li>构造满足 $A^2 = O$ 的高秩矩阵时，不要只盯着 $4$ 阶单块上移矩阵（$N^2 \ne O$），应<strong>用 $2 \times 2$ 幂零块 $\begin{pmatrix} 0 &amp; 1 \\ 0 &amp; 0 \end{pmatrix}$ 沿对角线平铺</strong>，即可把秩拉满到 $\lfloor n/2 \rfloor$！</li>
+</ol>
+</div>
+  </details>
+</article>
+<article class="q-card tier-SUPP" data-tier="SUPP" id="q-T09-SUPP-05">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">补充 5</span>
+      <span class="q-title">精选模拟题 5（出处：张宇八套卷）</span>
+      <span class="q-badge">🌟 精选补充模拟题</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="T09-SUPP-05"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><p>设 $\alpha_1 = \begin{pmatrix} 2 \\ 2 \\ -1 \end{pmatrix}$，$\alpha_2 = \begin{pmatrix} -1 \\ -3 \\ 2 \end{pmatrix}$，$\alpha_3 = \begin{pmatrix} 0 \\ -4 \\ 3 \end{pmatrix}$，并记 $A = \begin{pmatrix} 2 &amp; -1 &amp; 0 \\ 2 &amp; -3 &amp; -4 \\ -1 &amp; 2 &amp; 3 \end{pmatrix}$。</p>
+<p>(1) 求 $\alpha_1, \alpha_2, \alpha_3$ 的一个极大线性无关组；<br />
+(2) 求 $A^n \ (n &gt; 2)$。</p>
+</div>
+  <details class="fold-panel">
+    <summary>👉 闭卷试做后，点击展开：标准答案、完整解析与名师避坑提醒</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>完整考点标题</strong>：🌟 补充题 5：极大线性无关组与满秩分解 $A = BC$ 降阶求高次幂 $A^n$（出处：张宇八套卷）</p>
+</blockquote>
+<blockquote>
+<p><strong>入选理由</strong>：针对考生在矩阵高次方幂运算上的薄弱环节（如 2016 真题第 23 题），并紧密贴合 2026 年数二线代大题“满秩分解 $A = GH$ 求高次幂”的最新命题风向！当 $A$ 不可相似对角化但秩较低时，满秩分解降维求 $A^n = B(CB)^{n-1}C$ 是绝对杀手锏。</p>
+</blockquote>
+<p><strong>【标准答案】</strong>：<br />
+(1) $\alpha_1, \alpha_2$ 是 $\alpha_1, \alpha_2, \alpha_3$ 的一个极大线性无关组（答案不唯一）；<br />
+(2) $A^n = \begin{pmatrix} 2 &amp; 2n - 3 &amp; 4n - 4 \\ 2 &amp; 2n - 5 &amp; 4n - 8 \\ -1 &amp; 3 - n &amp; 5 - 2n \end{pmatrix}$。</p>
+<p><strong>【详细解析】</strong>：
+<strong>(1) 初等行变换求极大线性无关组（只做行变换，保持列线性关系不变）：</strong>
+对矩阵 $(\alpha_1, \alpha_2, \alpha_3)$ 施以初等行变换化为行最简形：
+$$(\alpha_1, \alpha_2, \alpha_3) = \begin{pmatrix} 2 &amp; -1 &amp; 0 \\ 2 &amp; -3 &amp; -4 \\ -1 &amp; 2 &amp; 3 \end{pmatrix} \xrightarrow{\substack{r_1 \leftrightarrow r_3 \\ r_2 + 2r_1 \\ r_3 + 2r_1}} \begin{pmatrix} -1 &amp; 2 &amp; 3 \\ 0 &amp; 1 &amp; 2 \\ 0 &amp; 3 &amp; 6 \end{pmatrix} \xrightarrow{\substack{r_3 - 3r_2 \\ r_1 - 2r_2 \\ (-1)r_1}} \begin{pmatrix} 1 &amp; 0 &amp; 1 \\ 0 &amp; 1 &amp; 2 \\ 0 &amp; 0 &amp; 0 \end{pmatrix}.$$
+由行最简形可知 $r(\alpha_1, \alpha_2, \alpha_3) = 2$，第 $1, 2$ 列为主元列，故 $\alpha_1, \alpha_2$ 是 $\alpha_1, \alpha_2, \alpha_3$ 的一个极大线性无关组，且其余列满足：
+$$\alpha_3 = \alpha_1 + 2\alpha_2.$$</p>
+<p><strong>(2) 满秩分解 $A = BC$ + 结合律降阶求 $A^n$：</strong>
+记 $B = (\alpha_1, \alpha_2) = \begin{pmatrix} 2 &amp; -1 \\ 2 &amp; -3 \\ -1 &amp; 2 \end{pmatrix}$。由 (1) 中 $\alpha_3 = \alpha_1 + 2\alpha_2$，将矩阵 $A$ 按列写成矩阵乘积形式：
+$$A = (\alpha_1, \alpha_2, \alpha_3) = (\alpha_1, \alpha_2) \begin{pmatrix} 1 &amp; 0 &amp; 1 \\ 0 &amp; 1 &amp; 2 \end{pmatrix} = BC,$$
+其中 $C = \begin{pmatrix} 1 &amp; 0 &amp; 1 \\ 0 &amp; 1 &amp; 2 \end{pmatrix}$。</p>
+<p>利用矩阵乘法结合律，将 $3$ 阶高次幂降阶为 $2$ 阶方阵 $CB$ 的高次幂：
+$$A^n = \underbrace{(BC)(BC)\cdots(BC)}_{n\text{ 个}} = B \underbrace{(CB)(CB)\cdots(CB)}_{n-1\text{ 个}} C = B (CB)^{n-1} C.$$
+计算 $2$ 阶矩阵 $CB$：
+$$CB = \begin{pmatrix} 1 &amp; 0 &amp; 1 \\ 0 &amp; 1 &amp; 2 \end{pmatrix} \begin{pmatrix} 2 &amp; -1 \\ 2 &amp; -3 \\ -1 &amp; 2 \end{pmatrix} = \begin{pmatrix} 2 + 0 - 1 &amp; -1 + 0 + 2 \\ 0 + 2 - 2 &amp; 0 - 3 + 4 \end{pmatrix} = \begin{pmatrix} 1 &amp; 1 \\ 0 &amp; 1 \end{pmatrix}.$$
+注意到 $CB = E_2 + N$（其中 $N = \begin{pmatrix} 0 &amp; 1 \\ 0 &amp; 0 \end{pmatrix}$ 满足 $N^2 = O$），由二项式展开（或数学归纳法）立即得：
+$$(CB)^{n-1} = \begin{pmatrix} 1 &amp; 1 \\ 0 &amp; 1 \end{pmatrix}^{n-1} = \begin{pmatrix} 1 &amp; n - 1 \\ 0 &amp; 1 \end{pmatrix}.$$
+代回 $A^n = B(CB)^{n-1}C$ 计算（先算前两项相乘，再乘第三项）：
+$$B(CB)^{n-1} = \begin{pmatrix} 2 &amp; -1 \\ 2 &amp; -3 \\ -1 &amp; 2 \end{pmatrix} \begin{pmatrix} 1 &amp; n - 1 \\ 0 &amp; 1 \end{pmatrix} = \begin{pmatrix} 2 &amp; 2n - 3 \\ 2 &amp; 2n - 5 \\ -1 &amp; 3 - n \end{pmatrix},$$
+于是：
+$$A^n = \begin{pmatrix} 2 &amp; 2n - 3 \\ 2 &amp; 2n - 5 \\ -1 &amp; 3 - n \end{pmatrix} \begin{pmatrix} 1 &amp; 0 &amp; 1 \\ 0 &amp; 1 &amp; 2 \end{pmatrix} = \begin{pmatrix} 2 &amp; 2n - 3 &amp; 4n - 4 \\ 2 &amp; 2n - 5 &amp; 4n - 8 \\ -1 &amp; 3 - n &amp; 5 - 2n \end{pmatrix}.$$</p>
+<p><strong>【名师避坑提醒】</strong>：</p>
+<ol>
+<li><strong>识别信号</strong>：大题第 (1) 问让你求矩阵各列的极大线性无关组，第 (2) 问紧接着让你求 $A^n$——这几乎是 <strong>100% 提示用满秩分解 $A = BC$（列向量用极大无关组表出）</strong>！千万不要盲目硬算特征值企图相似对角化（本题 $CB = \begin{pmatrix} 1 &amp; 1 \\ 0 &amp; 1 \end{pmatrix}$ 不可对角化，故 $A$ 根本不能相似对角化！）。</li>
+<li><strong>考场验算必做</strong>：算出 $A^n$ 表达式后，务必把 $n = 1$ 代入检验是否还原出原矩阵 $A$（本题 $n=1$ 时得 $\begin{pmatrix} 2 &amp; -1 &amp; 0 \\ 2 &amp; -3 &amp; -4 \\ -1 &amp; 2 &amp; 3 \end{pmatrix} = A$），再抽查 $n = 2$ 时 $(1,3)$ 元：$2\cdot 0 + (-1)\cdot(-4) + 0\cdot 3 = 4 = 4(2)-4$，十秒锁定满分！</li>
+</ol>
+</div>
+  </details>
+</article>
+  </main>
+</div>
+<script>
+const STORAGE_KEY = "kaoyan_math2_review_done_v1";
+function loadDone() {
+  try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); } catch { return {}; }
+}
+function saveDone(map) {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(map)); } catch {}
+}
+function updateProgress() {
+  const cards = document.querySelectorAll(".q-card");
+  let done = 0;
+  cards.forEach(c => { if (c.classList.contains("done")) done++; });
+  const el = document.getElementById("progress-pill");
+  if (el) el.textContent = `已打卡 ${done} / ${cards.length}`;
+}
+function initCheckboxes() {
+  const map = loadDone();
+  document.querySelectorAll(".q-check").forEach(cb => {
+    const id = cb.dataset.uid;
+    if (map[id]) {
+      cb.checked = true;
+      cb.closest(".q-card").classList.add("done");
+    }
+    cb.addEventListener("change", () => {
+      const m = loadDone();
+      if (cb.checked) {
+        m[id] = true;
+        cb.closest(".q-card").classList.add("done");
+      } else {
+        delete m[id];
+        cb.closest(".q-card").classList.remove("done");
+      }
+      saveDone(m);
+      updateProgress();
+      applyFilter(currentFilter);
+    });
+  });
+  updateProgress();
+}
+function foldAll(open) {
+  document.querySelectorAll("details.fold-panel").forEach(d => { d.open = open; });
+}
+let currentFilter = "ALL";
+function applyFilter(mode) {
+  currentFilter = mode;
+  document.querySelectorAll(".filter-btn").forEach(b => {
+    b.classList.toggle("active", b.dataset.filter === mode);
+  });
+  document.querySelectorAll(".q-card").forEach(card => {
+    const tier = card.dataset.tier;
+    const isDone = card.classList.contains("done");
+    let show = true;
+    if (mode === "UNDONE") show = !isDone;
+    else if (mode !== "ALL") show = (tier === mode);
+    card.classList.toggle("hidden", !show);
+  });
+}
+function toggleTheme() {
+  const cur = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+  document.documentElement.setAttribute("data-theme", cur);
+  try { localStorage.setItem("kaoyan_math2_theme", cur); } catch {}
+}
+document.addEventListener("DOMContentLoaded", () => {
+  try {
+    const saved = localStorage.getItem("kaoyan_math2_theme");
+    if (saved === "dark") document.documentElement.setAttribute("data-theme", "dark");
+  } catch {}
+  initCheckboxes();
+  if (typeof renderMathInElement === "function") {
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left: "$$", right: "$$", display: true},
+        {left: "$", right: "$", display: false},
+        {left: "\\(", right: "\\)", display: false},
+        {left: "\\[", right: "\\]", display: true}
+      ],
+      throwOnError: false,
+      strict: false
+    });
+  }
+});
+</script>
+</body>
+</html>

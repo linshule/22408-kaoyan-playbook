@@ -1,0 +1,359 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 930" width="1240" height="930" style="background:#0b1120; font-family:'Segoe UI',-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;">
+  <defs>
+    <!-- 渐变色定义 -->
+    <linearGradient id="headerGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0284c7" />
+      <stop offset="50%" stop-color="#38bdf8" />
+      <stop offset="100%" stop-color="#818cf8" />
+    </linearGradient>
+    <linearGradient id="cardGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b" />
+      <stop offset="100%" stop-color="#0f172a" />
+    </linearGradient>
+    <linearGradient id="highlightGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0369a1" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#0f172a" stop-opacity="0.8"/>
+    </linearGradient>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000000" flood-opacity="0.5"/>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#4ade80"/>
+    </marker>
+    <marker id="arrowYellow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#facc15"/>
+    </marker>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#f87171"/>
+    </marker>
+    <marker id="arrowPurple" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#c084fc"/>
+    </marker>
+  </defs>
+
+  <!-- 顶部主标题栏 -->
+  <rect x="20" y="16" width="1200" height="54" rx="10" fill="#1e293b" stroke="#334155" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="40" y="50" font-size="22" font-weight="bold" fill="url(#headerGrad)">L09｜并发的抽象：进程、线程与CPU调度 (408大纲全景图解)</text>
+  <rect x="915" y="28" width="135" height="28" rx="6" fill="#0284c7" fill-opacity="0.3" stroke="#38bdf8" stroke-width="1"/>
+  <text x="925" y="47" font-size="12" font-weight="bold" fill="#38bdf8">2027考纲全覆盖</text>
+  <rect x="1060" y="28" width="145" height="28" rx="6" fill="#a855f7" fill-opacity="0.3" stroke="#c084fc" stroke-width="1"/>
+  <text x="1070" y="47" font-size="12" font-weight="bold" fill="#c084fc">🟣 含潜伏考点全景</text>
+
+  <!-- ======================== 卡片 1 (左上)：系统调用与运行环境 ======================== -->
+  <g transform="translate(20, 85)">
+    <rect width="585" height="400" rx="12" fill="url(#cardGrad)" stroke="#334155" stroke-width="1.5" filter="url(#shadow)"/>
+    <rect x="15" y="14" width="8" height="20" rx="3" fill="#38bdf8"/>
+    <text x="32" y="30" font-size="16" font-weight="bold" fill="#f8fafc">一、运行环境、双重模式与系统调用全链路</text>
+
+    <!-- 双重模式与陷入流水 -->
+    <rect x="20" y="46" width="265" height="180" rx="8" fill="#1e293b" stroke="#0284c7" stroke-width="1.2"/>
+    <rect x="20" y="46" width="265" height="26" rx="8" fill="#0369a1" fill-opacity="0.4"/>
+    <text x="30" y="64" font-size="12" font-weight="bold" fill="#38bdf8">【用户态 vs 内核态】特权级切换</text>
+
+    <!-- 用户态与内核态对比 -->
+    <rect x="30" y="80" width="245" height="60" rx="6" fill="#0f172a" stroke="#475569" stroke-width="0.8"/>
+    <text x="40" y="98" font-size="11" font-weight="bold" fill="#facc15">用户态 (User Mode, CPU Mode=1)</text>
+    <text x="40" y="115" font-size="10" fill="#94a3b8">只能执行非特权指令，访存受界地址保护</text>
+    <text x="40" y="130" font-size="10" fill="#64748b">如: ADD, SUB, JMP, MOV (禁止关中断/I-O)</text>
+
+    <path d="M 152 142 L 152 152" stroke="#f87171" stroke-width="2" marker-end="url(#arrowRed)"/>
+    <text x="160" y="150" font-size="9" fill="#f87171" font-weight="bold">trap/访管/异常/中断</text>
+
+    <rect x="30" y="156" width="245" height="60" rx="6" fill="#0f172a" stroke="#ef4444" stroke-width="0.8"/>
+    <text x="40" y="174" font-size="11" font-weight="bold" fill="#f87171">内核态 (Kernel Mode, CPU Mode=0)</text>
+    <text x="40" y="191" font-size="10" fill="#94a3b8">可执行所有特权指令，访问系统全部资源</text>
+    <text x="40" y="206" font-size="10" fill="#64748b">如: 关中断(CLI), 置PSW, 清内存, 启动I/O</text>
+
+    <!-- 系统调用流转详细微步骤 -->
+    <rect x="295" y="46" width="270" height="180" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="1.2"/>
+    <rect x="295" y="46" width="270" height="26" rx="8" fill="#0369a1" fill-opacity="0.4"/>
+    <text x="305" y="64" font-size="12" font-weight="bold" fill="#38bdf8">【系统调用 6 步流转微架构】</text>
+
+    <text x="305" y="88" font-size="10" fill="#e2e8f0"><tspan fill="#38bdf8" font-weight="bold">① 传参设置：</tspan>寄存器/栈传参，置系统调用号</text>
+    <text x="305" y="106" font-size="10" fill="#e2e8f0"><tspan fill="#facc15" font-weight="bold">② 触发陷阱：</tspan>执行 <tspan fill="#f87171" font-weight="bold">trap/int 0x80/syscall</tspan> 内部异常</text>
+    <text x="305" y="124" font-size="10" fill="#e2e8f0"><tspan fill="#4ade80" font-weight="bold">③ 硬件动作：</tspan>自动压栈保存 PC, PSW; Mode=0</text>
+    <text x="305" y="142" font-size="10" fill="#e2e8f0"><tspan fill="#c084fc" font-weight="bold">④ 查表分派：</tspan>根据调用号检索系统调用表</text>
+    <text x="305" y="160" font-size="10" fill="#e2e8f0"><tspan fill="#38bdf8" font-weight="bold">⑤ 内核执行：</tspan>执行特定服务例程 (sys_xxx)</text>
+    <text x="305" y="178" font-size="10" fill="#e2e8f0"><tspan fill="#f87171" font-weight="bold">⑥ 特权返回：</tspan>执行 <tspan fill="#4ade80" font-weight="bold">sysret / iret</tspan> 恢复用户态现场</text>
+    <text x="305" y="202" font-size="10" fill="#94a3b8" font-style="italic">注: 陷阱指令在用户态执行，引发内中断陷入内核！</text>
+
+    <!-- 下半部分：OS结构与引导 (2027 考纲潜伏考点) -->
+    <rect x="20" y="235" width="265" height="150" rx="8" fill="#1e293b" stroke="#a855f7" stroke-width="1.2"/>
+    <rect x="20" y="235" width="265" height="24" rx="8" fill="#7e22ce" fill-opacity="0.3"/>
+    <text x="30" y="252" font-size="11" font-weight="bold" fill="#c084fc">🟣 OS 内核结构对比 (微内核 vs 宏内核)</text>
+    
+    <text x="28" y="274" font-size="10" fill="#facc15" font-weight="bold">• 宏内核 (Monolithic):</text>
+    <text x="35" y="290" font-size="10" fill="#94a3b8">IPC/调度/内存/文件/驱动全部在内核态</text>
+    <text x="35" y="304" font-size="10" fill="#4ade80">优势: 极高调用性能；劣势: 一处崩溃全崩 (Linux)</text>
+    
+    <text x="28" y="324" font-size="10" fill="#c084fc" font-weight="bold">• 微内核 (Microkernel):</text>
+    <text x="35" y="340" font-size="10" fill="#94a3b8">内核仅留 IPC/调度/基本中断，其余化身用户服务</text>
+    <text x="35" y="354" font-size="10" fill="#f87171">优势: 极高可靠性与扩展性；劣势: 频繁跨态IPC性能差</text>
+    <text x="28" y="374" font-size="9" fill="#64748b">🟣 外核 (Exokernel): 直接暴露物理硬件，OS只负责多路复用</text>
+
+    <!-- 引导流程与虚拟机 -->
+    <rect x="295" y="235" width="270" height="150" rx="8" fill="#1e293b" stroke="#a855f7" stroke-width="1.2"/>
+    <rect x="295" y="235" width="270" height="24" rx="8" fill="#7e22ce" fill-opacity="0.3"/>
+    <text x="305" y="252" font-size="11" font-weight="bold" fill="#c084fc">🟣 OS 引导全流程与虚拟机 1/2 型</text>
+
+    <text x="305" y="274" font-size="10" fill="#38bdf8" font-weight="bold">【引导四部曲】</text>
+    <text x="305" y="290" font-size="9.5" fill="#e2e8f0">① BIOS/UEFI (ROM) 自检 POST $	o$ 读引导设备首扇区</text>
+    <text x="305" y="305" font-size="9.5" fill="#e2e8f0">② MBR (主引导记录 512B) $	o$ 查找活动分区引导扇区 PBR</text>
+    <text x="305" y="320" font-size="9.5" fill="#e2e8f0">③ 启动 Bootloader (如 GRUB) $	o$ 加载 OS 内核到内存</text>
+    <text x="305" y="335" font-size="9.5" fill="#e2e8f0">④ 初始化硬件驱动、创建 0/1 号进程、进入工作就绪态</text>
+
+    <text x="305" y="358" font-size="10" fill="#facc15" font-weight="bold">【虚拟机对比】</text>
+    <text x="305" y="374" font-size="9.5" fill="#94a3b8"><tspan fill="#4ade80">Type 1 (裸机型):</tspan> Hypervisor 直接跑在硬件上 (KVM/Xen)</text>
+    <text x="305" y="388" font-size="9.5" fill="#94a3b8"><tspan fill="#f87171">Type 2 (宿主型):</tspan> Hypervisor 跑在宿主 OS 上 (VirtualBox)</text>
+  </g>
+
+  <!-- ======================== 卡片 2 (右上)：进程实体、状态机与线程模型 ======================== -->
+  <g transform="translate(635, 85)">
+    <rect width="585" height="400" rx="12" fill="url(#cardGrad)" stroke="#334155" stroke-width="1.5" filter="url(#shadow)"/>
+    <rect x="15" y="14" width="8" height="20" rx="3" fill="#4ade80"/>
+    <text x="32" y="30" font-size="16" font-weight="bold" fill="#f8fafc">二、进程内存映像、七状态模型与线程实现</text>
+
+    <!-- 进程内存映像 -->
+    <rect x="20" y="46" width="160" height="340" rx="8" fill="#1e293b" stroke="#3b82f6" stroke-width="1.2"/>
+    <rect x="20" y="46" width="160" height="24" rx="8" fill="#1d4ed8" fill-opacity="0.4"/>
+    <text x="30" y="63" font-size="11" font-weight="bold" fill="#60a5fa">🟣 进程内存映像</text>
+
+    <rect x="30" y="76" width="140" height="30" rx="4" fill="#ef4444" fill-opacity="0.25" stroke="#ef4444"/>
+    <text x="42" y="95" font-size="10" font-weight="bold" fill="#fca5a5">内核虚拟空间 (1GB)</text>
+
+    <rect x="30" y="112" width="140" height="40" rx="4" fill="#38bdf8" fill-opacity="0.2" stroke="#38bdf8"/>
+    <text x="40" y="128" font-size="10" font-weight="bold" fill="#38bdf8">用户栈 (User Stack)</text>
+    <text x="40" y="143" font-size="9" fill="#94a3b8">↓ 向下生长 (函数帧/局部变量)</text>
+
+    <rect x="30" y="158" width="140" height="24" rx="4" fill="#a855f7" fill-opacity="0.2" stroke="#c084fc"/>
+    <text x="40" y="174" font-size="9.5" fill="#c084fc">共享区 (mmap/动态库)</text>
+
+    <rect x="30" y="188" width="140" height="40" rx="4" fill="#4ade80" fill-opacity="0.2" stroke="#4ade80"/>
+    <text x="40" y="204" font-size="10" font-weight="bold" fill="#4ade80">用户堆 (User Heap)</text>
+    <text x="40" y="219" font-size="9" fill="#94a3b8">↑ 向上生长 (malloc 动态分配)</text>
+
+    <rect x="30" y="234" width="140" height="28" rx="4" fill="#facc15" fill-opacity="0.15" stroke="#facc15"/>
+    <text x="40" y="252" font-size="10" fill="#facc15">BSS段 (未初始化全局变量)</text>
+
+    <rect x="30" y="268" width="140" height="28" rx="4" fill="#fb923c" fill-opacity="0.15" stroke="#fb923c"/>
+    <text x="40" y="286" font-size="10" fill="#fb923c">Data段 (已初始化全局变量)</text>
+
+    <rect x="30" y="302" width="140" height="34" rx="4" fill="#64748b" fill-opacity="0.25" stroke="#94a3b8"/>
+    <text x="40" y="318" font-size="10" font-weight="bold" fill="#cbd5e1">Text代码段 (只读二进制)</text>
+    <text x="40" y="331" font-size="8.5" fill="#64748b">0x00000000 逻辑基址</text>
+
+    <rect x="30" y="342" width="140" height="34" rx="4" fill="#0f172a" stroke="#475569" stroke-width="0.8"/>
+    <text x="35" y="356" font-size="8.5" fill="#facc15">PCB 进程控制块 (内核常驻):</text>
+    <text x="35" y="369" font-size="8" fill="#94a3b8">PID/状态/PC/寄存器/页表指针/文件</text>
+
+    <!-- 右侧：七状态转换模型与线程模型 -->
+    <rect x="195" y="46" width="370" height="200" rx="8" fill="#1e293b" stroke="#4ade80" stroke-width="1.2"/>
+    <rect x="195" y="46" width="370" height="24" rx="8" fill="#15803d" fill-opacity="0.4"/>
+    <text x="205" y="63" font-size="11" font-weight="bold" fill="#86efac">【经典五态与七状态挂起模型】</text>
+
+    <!-- 状态框图 -->
+    <rect x="205" y="80" width="55" height="28" rx="5" fill="#0f172a" stroke="#94a3b8"/>
+    <text x="216" y="98" font-size="11" fill="#cbd5e1">创建态</text>
+
+    <path d="M 260 94 L 285 94" stroke="#38bdf8" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+    <rect x="290" y="80" width="60" height="28" rx="5" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5"/>
+    <text x="303" y="98" font-size="11" font-weight="bold" fill="#38bdf8">就绪态</text>
+
+    <path d="M 350 88 L 395 88" stroke="#4ade80" stroke-width="1.5" marker-end="url(#arrowGreen)"/>
+    <text x="355" y="83" font-size="8.5" fill="#4ade80">进程调度</text>
+
+    <path d="M 395 100 L 350 100" stroke="#facc15" stroke-width="1.5" marker-end="url(#arrowYellow)"/>
+    <text x="355" y="110" font-size="8.5" fill="#facc15">时间片完</text>
+
+    <rect x="400" y="80" width="60" height="28" rx="5" fill="#0f172a" stroke="#4ade80" stroke-width="1.5"/>
+    <text x="413" y="98" font-size="11" font-weight="bold" fill="#4ade80">运行态</text>
+
+    <path d="M 460 94 L 490 94" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+    <rect x="495" y="80" width="55" height="28" rx="5" fill="#0f172a" stroke="#ef4444"/>
+    <text x="506" y="98" font-size="11" fill="#fca5a5">终止态</text>
+
+    <!-- 阻塞态 -->
+    <path d="M 430 108 L 430 135" stroke="#f87171" stroke-width="1.5" marker-end="url(#arrowRed)"/>
+    <text x="435" y="125" font-size="8.5" fill="#f87171">等待事件/IO</text>
+
+    <rect x="400" y="140" width="60" height="28" rx="5" fill="#0f172a" stroke="#f87171" stroke-width="1.5"/>
+    <text x="413" y="158" font-size="11" font-weight="bold" fill="#f87171">阻塞态</text>
+
+    <path d="M 400 154 L 320 154 L 320 114" stroke="#4ade80" stroke-width="1.5" marker-end="url(#arrowGreen)"/>
+    <text x="330" y="148" font-size="8.5" fill="#4ade80">事件发生/IO完成</text>
+
+    <!-- 挂起态 (外存) -->
+    <line x1="205" y1="180" x2="550" y2="180" stroke="#475569" stroke-dasharray="3,3"/>
+    <text x="210" y="195" font-size="9" fill="#c084fc" font-weight="bold">【外存挂起 (Suspend) 状态】</text>
+
+    <rect x="285" y="206" width="70" height="26" rx="5" fill="#0f172a" stroke="#c084fc"/>
+    <text x="293" y="223" font-size="10" fill="#c084fc">就绪挂起</text>
+
+    <rect x="395" y="206" width="70" height="26" rx="5" fill="#0f172a" stroke="#c084fc"/>
+    <text x="403" y="223" font-size="10" fill="#c084fc">阻塞挂起</text>
+
+    <path d="M 395 219 L 360 219" stroke="#4ade80" stroke-width="1.2" marker-end="url(#arrowGreen)"/>
+    <path d="M 320 108 L 320 200" stroke="#c084fc" stroke-width="1.2" marker-end="url(#arrowPurple)"/>
+    <path d="M 430 168 L 430 200" stroke="#c084fc" stroke-width="1.2" marker-end="url(#arrowPurple)"/>
+
+    <!-- 线程模型对比 -->
+    <rect x="195" y="255" width="370" height="130" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="1.2"/>
+    <rect x="195" y="255" width="370" height="22" rx="8" fill="#0284c7" fill-opacity="0.3"/>
+    <text x="205" y="271" font-size="11" font-weight="bold" fill="#38bdf8">【线程实现方式：ULT vs KLT 终极对撞】</text>
+
+    <text x="205" y="292" font-size="10" fill="#facc15" font-weight="bold">• 用户级线程 (ULT):</text>
+    <text x="215" y="307" font-size="9.5" fill="#94a3b8">线程库在用户态调度，内核只认进程！切换极快无需陷入内核；</text>
+    <text x="215" y="321" font-size="9.5" fill="#f87171">致命伤: 一个线程系统调用阻塞，整个进程全部线程被迫阻塞！</text>
+
+    <text x="205" y="340" font-size="10" fill="#4ade80" font-weight="bold">• 内核级线程 (KLT):</text>
+    <text x="215" y="355" font-size="9.5" fill="#94a3b8">内核维护 TCB，真正的系统调度基本单元！支持多处理器并发；</text>
+    <text x="215" y="369" font-size="9.5" fill="#facc15">代价: 线程创建/切换均需陷入内核态，开销大于 ULT。</text>
+  </g>
+
+  <!-- ======================== 卡片 3 (左下)：CPU 调度算法与甘特图 ======================== -->
+  <g transform="translate(20, 500)">
+    <rect width="585" height="410" rx="12" fill="url(#cardGrad)" stroke="#334155" stroke-width="1.5" filter="url(#shadow)"/>
+    <rect x="15" y="14" width="8" height="20" rx="3" fill="#facc15"/>
+    <text x="32" y="30" font-size="16" font-weight="bold" fill="#f8fafc">三、CPU 调度准则、性能指标与六大经典算法</text>
+
+    <!-- 调度性能指标公式框 -->
+    <rect x="20" y="46" width="545" height="66" rx="8" fill="#1e293b" stroke="#facc15" stroke-width="1"/>
+    <text x="30" y="66" font-size="11" font-weight="bold" fill="#facc15">【408 必考调度指标计算通式】</text>
+    <text x="30" y="86" font-size="10" fill="#e2e8f0">• 周转时间: <tspan fill="#38bdf8" font-weight="bold">T = 完成时刻 - 到达时刻</tspan> | 等待时间: <tspan fill="#4ade80" font-weight="bold">t_wait = T - 实际运行时间</tspan></text>
+    <text x="30" y="103" font-size="10" fill="#e2e8f0">• 带权周转: <tspan fill="#f87171" font-weight="bold">W = T / 实际运行时间 (≥ 1)</tspan> | 响应比: <tspan fill="#c084fc" font-weight="bold">Rp = 1 + (等待时间 / 运行时间)</tspan></text>
+
+    <!-- 六大算法对比矩阵 -->
+    <rect x="20" y="122" width="545" height="270" rx="8" fill="#0f172a" stroke="#475569" stroke-width="1"/>
+    
+    <!-- 表头 -->
+    <path d="M 20 122 L 565 122 L 565 148 L 20 148 Z" fill="#1e293b"/>
+    <text x="30" y="140" font-size="10" font-weight="bold" fill="#94a3b8">算法名称</text>
+    <text x="130" y="140" font-size="10" font-weight="bold" fill="#94a3b8">剥夺方式</text>
+    <text x="210" y="140" font-size="10" font-weight="bold" fill="#94a3b8">核心调度逻辑</text>
+    <text x="360" y="140" font-size="10" font-weight="bold" fill="#94a3b8">优缺点与考点</text>
+    <text x="495" y="140" font-size="10" font-weight="bold" fill="#94a3b8">饥饿现象</text>
+
+    <!-- 行 1: FCFS -->
+    <line x1="20" y1="180" x2="565" y2="180" stroke="#334155"/>
+    <text x="30" y="165" font-size="10" font-weight="bold" fill="#38bdf8">1. FCFS</text>
+    <text x="130" y="165" font-size="9.5" fill="#e2e8f0">非抢占</text>
+    <text x="210" y="161" font-size="9" fill="#94a3b8">按进程到达先后排队，</text>
+    <text x="210" y="173" font-size="9" fill="#94a3b8">队头出队独占CPU至完</text>
+    <text x="360" y="161" font-size="9" fill="#facc15">简单公平；</text>
+    <text x="360" y="173" font-size="9" fill="#f87171">对长进程有利，带护航效应</text>
+    <text x="495" y="165" font-size="9.5" fill="#4ade80">无饥饿</text>
+
+    <!-- 行 2: SJF/SRTN -->
+    <line x1="20" y1="225" x2="565" y2="225" stroke="#334155"/>
+    <text x="30" y="200" font-size="10" font-weight="bold" fill="#4ade80">2. SJF / SRTN</text>
+    <text x="130" y="196" font-size="9" fill="#e2e8f0">非抢占(SJF)</text>
+    <text x="130" y="210" font-size="9" fill="#f87171">抢占(SRTN)</text>
+    <text x="210" y="198" font-size="9" fill="#94a3b8">挑估计运行时间/剩余</text>
+    <text x="210" y="212" font-size="9" fill="#94a3b8">时间最短的先执行</text>
+    <text x="360" y="198" font-size="9" fill="#4ade80">平均等待/周转最优！</text>
+    <text x="360" y="212" font-size="9" fill="#f87171">需预估时间；长作业饥饿</text>
+    <text x="495" y="205" font-size="9.5" fill="#ef4444" font-weight="bold">有饥饿</text>
+
+    <!-- 行 3: HRRN -->
+    <line x1="20" y1="270" x2="565" y2="270" stroke="#334155"/>
+    <text x="30" y="248" font-size="10" font-weight="bold" fill="#facc15">3. HRRN</text>
+    <text x="130" y="248" font-size="9.5" fill="#e2e8f0">非抢占</text>
+    <text x="210" y="244" font-size="9" fill="#94a3b8">调度时算响应比 Rp，</text>
+    <text x="210" y="258" font-size="9" fill="#94a3b8">动态选 Rp 最大的运行</text>
+    <text x="360" y="244" font-size="9" fill="#facc15">综合折中 FCFS 与 SJF；</text>
+    <text x="360" y="258" font-size="9" fill="#4ade80">等待拉长使长作业必能执行</text>
+    <text x="495" y="248" font-size="9.5" fill="#4ade80">无饥饿</text>
+
+    <!-- 行 4: RR -->
+    <line x1="20" y1="315" x2="565" y2="315" stroke="#334155"/>
+    <text x="30" y="293" font-size="10" font-weight="bold" fill="#38bdf8">4. RR 时间片</text>
+    <text x="130" y="293" font-size="9.5" fill="#f87171">绝对抢占</text>
+    <text x="210" y="289" font-size="9" fill="#94a3b8">按FCFS排队，轮流分</text>
+    <text x="210" y="303" font-size="9" fill="#94a3b8">配时间片 q，用完插队尾</text>
+    <text x="360" y="289" font-size="9" fill="#38bdf8">分时系统标准；</text>
+    <text x="360" y="303" font-size="9" fill="#facc15">q过大变FCFS，q过小切换损耗高</text>
+    <text x="495" y="293" font-size="9.5" fill="#4ade80">无饥饿</text>
+
+    <!-- 行 5: 优先级 -->
+    <line x1="20" y1="355" x2="565" y2="355" stroke="#334155"/>
+    <text x="30" y="335" font-size="10" font-weight="bold" fill="#c084fc">5. 优先级调度</text>
+    <text x="130" y="331" font-size="9" fill="#e2e8f0">非抢占 /</text>
+    <text x="130" y="343" font-size="9" fill="#f87171">抢占式</text>
+    <text x="210" y="331" font-size="9" fill="#94a3b8">按优先级调度，分静态</text>
+    <text x="210" y="343" font-size="9" fill="#94a3b8">(不变)与动态(随等待增加)</text>
+    <text x="360" y="331" font-size="9" fill="#c084fc">区分紧急程度；</text>
+    <text x="360" y="343" font-size="9" fill="#f87171">防优先级倒置(天花板/继承协议)</text>
+    <text x="495" y="335" font-size="9" fill="#facc15">静态有/动态无</text>
+
+    <!-- 行 6: MFQ (集大成者) -->
+    <text x="30" y="378" font-size="10" font-weight="bold" fill="#f43f5e">6. MFQ 多级反馈</text>
+    <text x="130" y="378" font-size="9.5" fill="#f87171">抢占式</text>
+    <text x="210" y="372" font-size="9" fill="#fca5a5">设置多个就绪队列，</text>
+    <text x="210" y="386" font-size="9" fill="#fca5a5">优先级降序/时间片翻倍</text>
+    <text x="360" y="372" font-size="9" fill="#4ade80">集大成者！短作业秒出，</text>
+    <text x="360" y="386" font-size="9" fill="#38bdf8">I/O型常驻高优先，新进程即插即抢</text>
+    <text x="495" y="378" font-size="9" fill="#4ade80">基本无饥饿</text>
+  </g>
+
+  <!-- ======================== 卡片 4 (右下)：IPC、多核与闲逛进程 ======================== -->
+  <g transform="translate(635, 500)">
+    <rect width="585" height="410" rx="12" fill="url(#cardGrad)" stroke="#334155" stroke-width="1.5" filter="url(#shadow)"/>
+    <rect x="15" y="14" width="8" height="20" rx="3" fill="#c084fc"/>
+    <text x="32" y="30" font-size="16" font-weight="bold" fill="#f8fafc">四、进程间通信 (IPC)、多核调度与闲逛进程 🟣</text>
+
+    <!-- 进程通信 IPC 四大方式 -->
+    <rect x="20" y="46" width="545" height="150" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="1.2"/>
+    <rect x="20" y="46" width="545" height="24" rx="8" fill="#0284c7" fill-opacity="0.3"/>
+    <text x="30" y="63" font-size="11" font-weight="bold" fill="#38bdf8">【四大进程间通信 (IPC) 机制对比】</text>
+
+    <text x="30" y="85" font-size="10" fill="#facc15" font-weight="bold">① 共享内存 (Shared Memory):</text>
+    <text x="30" y="100" font-size="9.5" fill="#94a3b8">不同进程虚拟空间映射同一物理内存页；<tspan fill="#4ade80" font-weight="bold">速度最快无需内核拷贝</tspan>，但需自行引入互斥锁/信号量保证同步。</text>
+
+    <text x="30" y="120" font-size="10" fill="#38bdf8" font-weight="bold">② 管道通信 (Pipe):</text>
+    <text x="30" y="135" font-size="9.5" fill="#94a3b8">半双工字节流缓冲区；<tspan fill="#facc15">匿名管道 (Pipe)</tspan> 仅限亲缘进程 (fork)；<tspan fill="#38bdf8">命名管道 (FIFO)</tspan> 允许无亲缘进程通过文件系统路径通信。</text>
+
+    <text x="30" y="155" font-size="10" fill="#4ade80" font-weight="bold">③ 消息传递 (Message Passing):</text>
+    <text x="30" y="170" font-size="9.5" fill="#94a3b8">直接通信 (指定接收进程 PID) vs 间接通信 (经由内核邮箱/消息队列 Mailbox)；内核统一管理消息格式，安全但有拷贝开销。</text>
+
+    <text x="30" y="190" font-size="9.5" fill="#c084fc"><tspan font-weight="bold">④ 信号 (Signal):</tspan> 异步通知机制 (如 SIGINT/kill -9)，由内核在进程返回用户态时捕获处理。</text>
+
+    <!-- 下半部分：多处理器亲和性与闲逛进程 (2027 考纲重点) -->
+    <rect x="20" y="208" width="265" height="184" rx="8" fill="#1e293b" stroke="#a855f7" stroke-width="1.2"/>
+    <rect x="20" y="208" width="265" height="24" rx="8" fill="#7e22ce" fill-opacity="0.3"/>
+    <text x="30" y="225" font-size="11" font-weight="bold" fill="#c084fc">🟣 多处理机调度与亲和性</text>
+
+    <text x="28" y="248" font-size="10" fill="#38bdf8" font-weight="bold">• 对称多处理 (SMP):</text>
+    <text x="35" y="264" font-size="9" fill="#94a3b8">所有 CPU 共享主存与系统总线，统一OS调度</text>
+
+    <text x="28" y="284" font-size="10" fill="#4ade80" font-weight="bold">• CPU 亲和性 (Processor Affinity):</text>
+    <text x="35" y="300" font-size="9" fill="#e2e8f0"><tspan fill="#facc15">软亲和 (Soft):</tspan> 尽可能留在原 CPU，允许迁移</text>
+    <text x="35" y="316" font-size="9" fill="#4ade80">硬亲和 (Hard):</text> 绑定指定 CPU 核心 (taskset)
+    <text x="35" y="332" font-size="9" fill="#64748b">物理根因: 保护 Cache 热数据，防止频繁冷缺失！</text>
+
+    <text x="28" y="352" font-size="10" fill="#fb923c" font-weight="bold">• NUMA 架构感知:</text>
+    <text x="35" y="368" font-size="9" fill="#94a3b8">调度优先绑定本地 Node 内存，防止跨总线高延迟</text>
+    <text x="35" y="382" font-size="8.5" fill="#64748b">负载均衡: Push 迁移 (主动推) / Pull 迁移 (空闲拉)</text>
+
+    <!-- 闲逛进程 -->
+    <rect x="295" y="208" width="270" height="184" rx="8" fill="#1e293b" stroke="#f43f5e" stroke-width="1.2"/>
+    <rect x="295" y="208" width="270" height="24" rx="8" fill="#be123c" fill-opacity="0.3"/>
+    <text x="305" y="225" font-size="11" font-weight="bold" fill="#fca5a5">🟣 闲逛进程 (Idle Process)</text>
+
+    <text x="305" y="248" font-size="10" fill="#facc15" font-weight="bold">【闲逛进程四大神圣属性】</text>
+    <text x="305" y="268" font-size="9.5" fill="#e2e8f0">1. <tspan fill="#38bdf8" font-weight="bold">调度时机：</tspan>就绪队列<tspan fill="#f87171">完全为空</tspan>时调度运行</text>
+    <text x="305" y="286" font-size="9.5" fill="#e2e8f0">2. <tspan fill="#4ade80" font-weight="bold">优先级：</tspan>全系统最低！任何就绪进程均可抢占</text>
+    <text x="305" y="304" font-size="9.5" fill="#e2e8f0">3. <tspan fill="#c084fc" font-weight="bold">核心指令：</tspan>内核态死循环执行 <tspan fill="#facc15" font-weight="bold">HLT (停机)</tspan></text>
+    <text x="315" y="320" font-size="9" fill="#94a3b8">让 CPU 进入低功耗休眠，等待外部中断唤醒</text>
+    <text x="305" y="338" font-size="9.5" fill="#e2e8f0">4. <tspan fill="#fb923c" font-weight="bold">特殊状态：</tspan>永远不需要进入就绪队列！</text>
+    <text x="315" y="354" font-size="9" fill="#94a3b8">无阻塞状态，一旦有任何新进程到来立即让出</text>
+    <text x="305" y="374" font-size="9" fill="#64748b" font-style="italic">注: Linux 下的 0 号进程 (swapper/idle)，内核专用</text>
+  </g>
+
+  <!-- 底部注脚与来源标示 (符合 9.1 规范) -->
+  <text x="30" y="920" font-size="11" fill="#64748b">按 408 考纲口径自绘，非教材原图 ｜ 注意看：系统调用6步微架构、七状态挂起迁移、六大调度算法特性及 2027 考纲新增闲逛进程与多核亲和性</text>
+</svg>

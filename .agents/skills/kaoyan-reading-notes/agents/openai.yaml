@@ -1,0 +1,4 @@
+interface:
+  display_name: "考研英语阅读精讲工作流"
+  short_description: "整理考研英语真题阅读为逐句精讲Markdown的完整流水线"
+  default_prompt: "请用 kaoyan-reading-notes 流程，把 20XX 年考研英语（二）真题阅读 Text 1~4 整理成逐句精讲 Markdown"

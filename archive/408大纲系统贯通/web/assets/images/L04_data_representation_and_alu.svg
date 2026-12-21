@@ -1,0 +1,296 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 860" width="100%" height="100%">
+  <defs>
+    <!-- 渐变定义 -->
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="panelGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#334155" stop-opacity="0.9"/>
+    </linearGradient>
+    <linearGradient id="aluGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#3b82f6"/>
+      <stop offset="100%" stop-color="#1d4ed8"/>
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </linearGradient>
+    <linearGradient id="greenGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#047857"/>
+    </linearGradient>
+    <linearGradient id="purpleGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#8b5cf6"/>
+      <stop offset="100%" stop-color="#6d28d9"/>
+    </linearGradient>
+    
+    <!-- 箭头标记 -->
+    <marker id="arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#94a3b8"/>
+    </marker>
+    <marker id="arrowCyan" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#fbbf24"/>
+    </marker>
+
+    <!-- 阴影滤镜 -->
+    <filter id="dropShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="2" dy="4" stdDeviation="4" flood-color="#000000" flood-opacity="0.4"/>
+    </filter>
+  </defs>
+
+  <style>
+    .title { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 24px; font-weight: bold; fill: #f8fafc; }
+    .subtitle { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 13px; fill: #94a3b8; }
+    .panel-title { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", sans-serif; font-size: 16px; font-weight: bold; fill: #38bdf8; }
+    .label { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 12px; fill: #e2e8f0; }
+    .code-text { font-family: "JetBrains Mono", Consolas, "Courier New", monospace; font-size: 12px; fill: #f1f5f9; }
+    .tag { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 11px; font-weight: bold; }
+    .math-text { font-family: "Cambria Math", "Times New Roman", serif; font-style: italic; }
+  </style>
+
+  <!-- 背景画布 -->
+  <rect width="1200" height="860" fill="url(#bgGrad)"/>
+  <rect x="15" y="15" width="1170" height="830" rx="12" fill="none" stroke="#334155" stroke-width="1.5"/>
+
+  <!-- 顶部主标题 -->
+  <g transform="translate(40, 50)">
+    <circle cx="15" cy="0" r="14" fill="#3b82f6" filter="url(#dropShadow)"/>
+    <text x="15" y="5" font-family="sans-serif" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">04</text>
+    <text x="40" y="6" class="title">有限位宽的世界：数据的机器级表示、运算器架构与标志位生成</text>
+    <text x="40" y="26" class="subtitle">408 组成原理核心底座：性能指标 · 补码加减法硬件逻辑与四大条件码 · 符号/零扩展 · IEEE 754 浮点运算流水</text>
+  </g>
+
+  <!-- ================= 板块 1：左上区 性能指标与时间度量 ================= -->
+  <g transform="translate(40, 95)">
+    <rect width="530" height="340" rx="10" fill="url(#panelGrad)" stroke="#475569" stroke-width="1.2" filter="url(#dropShadow)"/>
+    <rect x="0" y="0" width="530" height="38" rx="10" fill="#1e293b"/>
+    <text x="20" y="25" class="panel-title">① 计算机性能指标：从时钟频率到程序执行耗时</text>
+
+    <!-- 性能金字塔与关系流 -->
+    <g transform="translate(25, 55)">
+      <!-- 主频与时钟周期 -->
+      <rect x="0" y="0" width="220" height="60" rx="6" fill="#0f172a" stroke="#38bdf8" stroke-width="1.2"/>
+      <text x="12" y="22" class="tag" fill="#38bdf8">时钟基准 (Clock Standard)</text>
+      <text x="12" y="44" class="code-text">主频 f = 1 / T (Hz)</text>
+      <text x="150" y="44" class="subtitle" font-size="11">周期 τ (ns)</text>
+
+      <path d="M 220 30 L 260 30" stroke="#38bdf8" stroke-width="1.5" marker-end="url(#arrowCyan)"/>
+
+      <!-- CPI 节点 -->
+      <rect x="260" y="0" width="220" height="60" rx="6" fill="#0f172a" stroke="#fbbf24" stroke-width="1.2"/>
+      <text x="12" y="22" class="tag" fill="#fbbf24">指令开销 (Cycles Per Instruction)</text>
+      <text x="12" y="44" class="code-text">CPI = 总时钟数 / 指令总数 N</text>
+
+      <!-- 核心耗时大公式 -->
+      <rect x="0" y="80" width="480" height="85" rx="8" fill="#1e1e38" stroke="#818cf8" stroke-width="1.5"/>
+      <text x="20" y="105" class="tag" fill="#a5b4fc">🔥 408 核心公式：程序总执行时间 (CPU Execution Time)</text>
+      <text x="20" y="138" font-family="JetBrains Mono, monospace" font-size="15" font-weight="bold" fill="#38bdf8">T_exe = N × CPI × τ = (N × CPI) / f</text>
+      <text x="20" y="156" class="subtitle">其中 N 为动态指令条数（编译器优化），CPI 取决于微架构，τ 与主频取决于半导体工艺</text>
+
+      <!-- MIPS 与 MFLOPS 度量陷阱 -->
+      <rect x="0" y="180" width="230" height="85" rx="6" fill="#0f172a" stroke="#64748b" stroke-width="1"/>
+      <text x="12" y="202" class="tag" fill="#f43f5e">MIPS (百万条指令/秒)</text>
+      <text x="12" y="224" class="code-text">MIPS = f / (CPI × 10^6)</text>
+      <text x="12" y="246" class="subtitle" font-size="11">⚠️ 缺陷：不同架构同 MIPS 性能不等</text>
+
+      <rect x="250" y="180" width="230" height="85" rx="6" fill="#0f172a" stroke="#64748b" stroke-width="1"/>
+      <text x="12" y="202" class="tag" fill="#10b981">MFLOPS / GFLOPS (浮点操作/秒)</text>
+      <text x="12" y="224" class="code-text">FLOPS = 浮点总运算量 / T_exe</text>
+      <text x="12" y="246" class="subtitle" font-size="11">科学计算与 GPU 统一评价硬核标尺</text>
+    </g>
+  </g>
+
+  <!-- ================= 板块 2：右上区 补码加减运算器与四大标志位 ================= -->
+  <g transform="translate(610, 95)">
+    <rect width="550" height="340" rx="10" fill="url(#panelGrad)" stroke="#475569" stroke-width="1.2" filter="url(#dropShadow)"/>
+    <rect x="0" y="0" width="550" height="38" rx="10" fill="#1e293b"/>
+    <text x="20" y="25" class="panel-title">② 补码加减器硬件电路与状态条件码 (ALU Flags)</text>
+
+    <!-- ALU 电路框图 -->
+    <g transform="translate(25, 50)">
+      <!-- 输入 A 和 B -->
+      <rect x="40" y="0" width="90" height="26" rx="4" fill="#334155" stroke="#94a3b8"/>
+      <text x="85" y="18" class="code-text" text-anchor="middle">操作数 A</text>
+
+      <rect x="180" y="0" width="90" height="26" rx="4" fill="#334155" stroke="#94a3b8"/>
+      <text x="225" y="18" class="code-text" text-anchor="middle">操作数 B</text>
+
+      <!-- Sub 信号与异或求反 -->
+      <rect x="310" y="0" width="80" height="26" rx="4" fill="#be123c" stroke="#f43f5e"/>
+      <text x="350" y="18" class="code-text" fill="#fff" text-anchor="middle">Sub/Add</text>
+
+      <!-- 异或门示意 -->
+      <path d="M 225 26 L 225 45" stroke="#94a3b8" stroke-width="1.5"/>
+      <path d="M 350 26 L 350 55 L 245 55" stroke="#f43f5e" stroke-width="1.5" marker-end="url(#arrow)"/>
+      <circle cx="235" cy="55" r="10" fill="#1e293b" stroke="#f43f5e" stroke-width="1.2"/>
+      <text x="235" y="59" class="code-text" font-size="11" text-anchor="middle">⊕</text>
+      <text x="250" y="52" class="subtitle" font-size="10">B ⊕ Sub</text>
+
+      <!-- 进位 Cin = Sub -->
+      <path d="M 350 55 L 350 100 L 290 100" stroke="#f43f5e" stroke-width="1.5" marker-end="url(#arrow)"/>
+      <text x="360" y="85" class="tag" fill="#f43f5e">Cin = Sub</text>
+
+      <!-- n 位加法器梯形本体 -->
+      <polygon points="20,80 290,80 260,140 50,140" fill="url(#aluGrad)" stroke="#60a5fa" stroke-width="1.5" filter="url(#dropShadow)"/>
+      <text x="155" y="115" font-family="sans-serif" font-size="15" font-weight="bold" fill="#ffffff" text-anchor="middle">n-bit Adder (ALU 核心)</text>
+
+      <!-- 输出 F -->
+      <path d="M 155 140 L 155 165" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrowCyan)"/>
+      <rect x="110" y="165" width="90" height="26" rx="4" fill="#0369a1" stroke="#38bdf8"/>
+      <text x="155" y="182" class="code-text" text-anchor="middle">结果 F</text>
+
+      <!-- 四大标志位生成逻辑表 -->
+      <g transform="translate(0, 205)">
+        <rect width="500" height="70" rx="6" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+        
+        <!-- ZF -->
+        <rect x="10" y="10" width="110" height="50" rx="4" fill="#1e293b"/>
+        <text x="20" y="28" class="tag" fill="#38bdf8">ZF (Zero Flag)</text>
+        <text x="20" y="48" class="code-text" font-size="11">ZF = ~(|F)</text>
+
+        <!-- SF -->
+        <rect x="130" y="10" width="110" height="50" rx="4" fill="#1e293b"/>
+        <text x="140" y="28" class="tag" fill="#fbbf24">SF (Sign Flag)</text>
+        <text x="140" y="48" class="code-text" font-size="11">SF = F[n-1]</text>
+
+        <!-- OF (有符号溢出) -->
+        <rect x="250" y="10" width="125" height="50" rx="4" fill="#1e293b"/>
+        <text x="260" y="28" class="tag" fill="#f43f5e">OF (Overflow)</text>
+        <text x="260" y="48" class="code-text" font-size="11">OF = Cn ⊕ Cn-1</text>
+
+        <!-- CF (无符号溢出/借位) -->
+        <rect x="385" y="10" width="105" height="50" rx="4" fill="#1e293b"/>
+        <text x="395" y="28" class="tag" fill="#10b981">CF (Carry Flag)</text>
+        <text x="395" y="48" class="code-text" font-size="11">CF = Cout ⊕ Sub</text>
+      </g>
+    </g>
+  </g>
+
+  <!-- ================= 板块 3：左下区 模运算圆环与类型转换扩展 ================= -->
+  <g transform="translate(40, 460)">
+    <rect width="530" height="360" rx="10" fill="url(#panelGrad)" stroke="#475569" stroke-width="1.2" filter="url(#dropShadow)"/>
+    <rect x="0" y="0" width="530" height="38" rx="10" fill="#1e293b"/>
+    <text x="20" y="25" class="panel-title">③ 定点数模 2ⁿ 圆环本质、截断与扩展</text>
+
+    <!-- 模 2^n 时钟图示 -->
+    <g transform="translate(25, 55)">
+      <!-- 圆环 -->
+      <circle cx="100" cy="100" r="75" fill="none" stroke="#475569" stroke-width="18"/>
+      <!-- 正半圈 -->
+      <path d="M 100 25 A 75 75 0 0 1 100 175" fill="none" stroke="#10b981" stroke-width="18"/>
+      <!-- 负半圈 -->
+      <path d="M 100 175 A 75 75 0 0 1 100 25" fill="none" stroke="#f43f5e" stroke-width="18"/>
+
+      <text x="100" y="20" class="code-text" text-anchor="middle" font-size="11">0 (000...0)</text>
+      <text x="190" y="105" class="code-text" fill="#10b981" font-size="11">+2^(n-1)-1</text>
+      <text x="100" y="195" class="code-text" fill="#f43f5e" text-anchor="middle" font-size="11">-2^(n-1) (100...0)</text>
+      <text x="10" y="105" class="code-text" fill="#f43f5e" font-size="11">-1 (111...1)</text>
+
+      <text x="100" y="98" class="tag" text-anchor="middle" fill="#f8fafc">Mod 2ⁿ 映射</text>
+      <text x="100" y="115" class="subtitle" text-anchor="middle" font-size="10">X + Y ≡ 结果 (mod 2ⁿ)</text>
+
+      <!-- 扩展与截断规则 -->
+      <g transform="translate(210, 5)">
+        <rect width="270" height="75" rx="6" fill="#0f172a" stroke="#10b981" stroke-width="1"/>
+        <text x="12" y="22" class="tag" fill="#10b981">符号扩展 (Sign Extension)</text>
+        <text x="12" y="42" class="subtitle">有符号短变长（如 short → int）：</text>
+        <text x="12" y="60" class="code-text" font-size="11">正数高位全补 0，负数高位全补 1</text>
+
+        <rect y="85" width="270" height="75" rx="6" fill="#0f172a" stroke="#38bdf8" stroke-width="1"/>
+        <text x="12" y="107" class="tag" fill="#38bdf8">零扩展 (Zero Extension)</text>
+        <text x="12" y="127" class="subtitle">无符号短变长（如 unsigned short → int）：</text>
+        <text x="12" y="145" class="code-text" font-size="11">无论正负，高位全部补 0</text>
+
+        <rect y="170" width="270" height="85" rx="6" fill="#0f172a" stroke="#f43f5e" stroke-width="1"/>
+        <text x="12" y="192" class="tag" fill="#f43f5e">截断 (Truncation)</text>
+        <text x="12" y="212" class="subtitle">长变短（如 int → short）：</text>
+        <text x="12" y="230" class="code-text" font-size="11">直接丢弃高位，仅保留低 k 位</text>
+        <text x="12" y="246" class="subtitle" font-size="10">⚠️ 易引发严重数值突变与正负翻转！</text>
+      </g>
+    </g>
+  </g>
+
+  <!-- ================= 板块 4：右下区 IEEE 754 浮点数解剖与流水线 ================= -->
+  <g transform="translate(610, 460)">
+    <rect width="550" height="360" rx="10" fill="url(#panelGrad)" stroke="#475569" stroke-width="1.2" filter="url(#dropShadow)"/>
+    <rect x="0" y="0" width="550" height="38" rx="10" fill="#1e293b"/>
+    <text x="20" y="25" class="panel-title">④ IEEE 754 浮点数结构与加减五步流水线</text>
+
+    <g transform="translate(25, 45)">
+      <!-- 32 位 Float 格式拆解 -->
+      <text x="0" y="18" class="tag" fill="#cbd5e1">IEEE 754 单精度 float (32-bit) 字段划分：</text>
+      
+      <g transform="translate(0, 28)">
+        <!-- 符号位 S -->
+        <rect x="0" y="0" width="30" height="36" fill="#be123c" stroke="#f43f5e"/>
+        <text x="15" y="22" class="code-text" font-size="11" text-anchor="middle">S</text>
+        <text x="15" y="48" class="subtitle" font-size="10" text-anchor="middle">1b</text>
+
+        <!-- 阶码 E -->
+        <rect x="30" y="0" width="130" height="36" fill="#1d4ed8" stroke="#3b82f6"/>
+        <text x="95" y="22" class="code-text" font-size="11" text-anchor="middle">阶码 E (8-bit 移码)</text>
+        <text x="95" y="48" class="subtitle" font-size="10" text-anchor="middle">Bias = 127</text>
+
+        <!-- 尾数 M -->
+        <rect x="160" y="0" width="340" height="36" fill="#047857" stroke="#10b981"/>
+        <text x="330" y="22" class="code-text" font-size="11" text-anchor="middle">尾数原码 M (23-bit 小数，隐含 1.M)</text>
+        <text x="330" y="48" class="subtitle" font-size="10" text-anchor="middle">有效位 24-bit 精度</text>
+      </g>
+
+      <!-- 真值公式 -->
+      <rect x="0" y="85" width="500" height="36" rx="4" fill="#0f172a" stroke="#64748b" stroke-width="1"/>
+      <text x="250" y="108" class="code-text" text-anchor="middle" fill="#fbbf24">真值 Value = (-1)^S × (1 + M / 2^23) × 2^(E - 127)</text>
+
+      <!-- 加减五步法流水线 -->
+      <text x="0" y="145" class="tag" fill="#38bdf8">🔥 408 核心大题：浮点数加减运算五步法标准流水线</text>
+
+      <g transform="translate(0, 155)">
+        <!-- 步骤 1 -->
+        <rect x="0" y="0" width="90" height="50" rx="6" fill="#1e293b" stroke="#38bdf8" stroke-width="1.2"/>
+        <text x="45" y="20" class="tag" fill="#38bdf8" text-anchor="middle">1. 对阶</text>
+        <text x="45" y="38" class="subtitle" font-size="10" text-anchor="middle">小阶向大阶看齐</text>
+
+        <path d="M 90 25 L 102 25" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+        <!-- 步骤 2 -->
+        <rect x="102" y="0" width="90" height="50" rx="6" fill="#1e293b" stroke="#38bdf8" stroke-width="1.2"/>
+        <text x="147" y="20" class="tag" fill="#38bdf8" text-anchor="middle">2. 尾数求和</text>
+        <text x="147" y="38" class="subtitle" font-size="10" text-anchor="middle">定点双符号补码</text>
+
+        <path d="M 192 25 L 204 25" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+        <!-- 步骤 3 -->
+        <rect x="204" y="0" width="90" height="50" rx="6" fill="#1e293b" stroke="#fbbf24" stroke-width="1.2"/>
+        <text x="249" y="20" class="tag" fill="#fbbf24" text-anchor="middle">3. 规格化</text>
+        <text x="249" y="38" class="subtitle" font-size="10" text-anchor="middle">左规 / 右规</text>
+
+        <path d="M 294 25 L 306 25" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+        <!-- 步骤 4 -->
+        <rect x="306" y="0" width="90" height="50" rx="6" fill="#1e293b" stroke="#38bdf8" stroke-width="1.2"/>
+        <text x="351" y="20" class="tag" fill="#38bdf8" text-anchor="middle">4. 舍入</text>
+        <text x="351" y="38" class="subtitle" font-size="10" text-anchor="middle">0舍1入 / 恒置1</text>
+
+        <path d="M 396 25 L 408 25" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+        <!-- 步骤 5 -->
+        <rect x="408" y="0" width="92" height="50" rx="6" fill="#1e293b" stroke="#f43f5e" stroke-width="1.2"/>
+        <text x="454" y="20" class="tag" fill="#f43f5e" text-anchor="middle">5. 溢出判断</text>
+        <text x="454" y="38" class="subtitle" font-size="10" text-anchor="middle">看阶码是否上溢</text>
+      </g>
+
+      <!-- 特殊值表格提醒 -->
+      <rect x="0" y="220" width="500" height="50" rx="6" fill="#0f172a" stroke="#334155"/>
+      <text x="12" y="238" class="subtitle" font-size="11">特殊形态分布：</text>
+      <text x="12" y="256" class="code-text" font-size="11" fill="#93c5fd">E=0, M=0: ±0 | E=0, M≠0: 次正规数 | E=255, M=0: ±∞ | E=255, M≠0: NaN</text>
+    </g>
+  </g>
+
+  <!-- 底部作者与口径水印 -->
+  <text x="600" y="848" class="subtitle" text-anchor="middle" font-size="11">22408 计算机组成原理核心教案 · 按 2027 考研大纲口径自绘 · 严密推导与硬件时序对齐</text>
+</svg>

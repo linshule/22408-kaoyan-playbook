@@ -1,0 +1,151 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="100%" height="100%">
+  <defs>
+    <style>
+      .bg { fill: #fcfcfc; }
+      .box { fill: #f8fafc; stroke: #334155; stroke-width: 1.5; rx: 6px; }
+      .accent-box { fill: #eff6ff; stroke: #2563eb; stroke-width: 1.5; rx: 4px; }
+      .warn-box { fill: #fef2f2; stroke: #dc2626; stroke-width: 1.5; rx: 4px; }
+      .node { fill: #eff6ff; stroke: #2563eb; stroke-width: 2; }
+      .crit-node { fill: #fef08a; stroke: #ea580c; stroke-width: 2.5; }
+      .title { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif; font-weight: 700; fill: #0f172a; }
+      .text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif; fill: #334155; font-size: 13px; }
+      .code-text { font-family: "Consolas", "Courier New", monospace; font-size: 13px; fill: #0f172a; font-weight: bold; }
+      .label { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 11px; fill: #64748b; }
+      .arrow { stroke: #2563eb; stroke-width: 1.8; fill: none; marker-end: url(#arrowhead); }
+      .crit-arrow { stroke: #dc2626; stroke-width: 2.8; fill: none; marker-end: url(#arrowhead-red); }
+      .dashed-arrow { stroke: #64748b; stroke-width: 1.5; stroke-dasharray: 4,3; fill: none; marker-end: url(#arrowhead-gray); }
+    </style>
+    <marker id="arrowhead" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#2563eb" />
+    </marker>
+    <marker id="arrowhead-red" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#dc2626" />
+    </marker>
+    <marker id="arrowhead-gray" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto">
+      <polygon points="0 0, 8 3, 0 6" fill="#64748b" />
+    </marker>
+  </defs>
+
+  <!-- 背景 -->
+  <rect width="960" height="640" class="bg" />
+
+  <!-- 主标题 -->
+  <text x="480" y="32" class="title" font-size="18" text-anchor="middle">408 图工程应用四大金刚：MST、Dijkstra贪心盲区与AOE关键路径</text>
+  <text x="480" y="52" class="label" text-anchor="middle">按 408 考纲口径自绘 · 考查点：Prim/Kruskal 适用边界、负权边失效根因、ve/vl 顺逆推与工期压缩</text>
+
+  <!-- 分割线 -->
+  <line x1="40" y1="65" x2="920" y2="65" stroke="#cbd5e1" stroke-width="1.5" />
+
+  <!-- ==================== 左上区：MST 对比 ==================== -->
+  <g transform="translate(48, 75)">
+    <text x="0" y="15" class="title" font-size="14" fill="#1e293b">一、最小生成树 (MST)：Prim vs Kruskal</text>
+    <rect x="0" y="28" width="410" height="150" class="box" fill="#ffffff" />
+
+    <text x="15" y="52" class="code-text" font-size="12" fill="#2563eb">Prim 算法 (加点法)：</text>
+    <text x="15" y="70" class="text" font-size="11">• 逻辑：维护已选集合 S，挑与 S 最近的切分边加入。</text>
+    <text x="15" y="88" class="text" font-size="11">• 复杂度：<tspan class="code-text">O(V²)</tspan>，与边数无关，<tspan font-weight="bold" fill="#16a34a">极度适合稠密图</tspan>！</text>
+
+    <line x1="15" y1="98" x2="395" y2="98" stroke="#e2e8f0" />
+
+    <text x="15" y="118" class="code-text" font-size="12" fill="#ea580c">Kruskal 算法 (加边法)：</text>
+    <text x="15" y="136" class="text" font-size="11">• 逻辑：全局按边权升序排序，并查集判环无环则收录。</text>
+    <text x="15" y="154" class="text" font-size="11">• 复杂度：<tspan class="code-text">O(E log E)</tspan>，与顶点数无关，<tspan font-weight="bold" fill="#16a34a">极度适合稀疏图</tspan>！</text>
+    <text x="15" y="170" class="label" fill="#dc2626">注：边权各不相同时 MST 唯一；权值有同但最小权值和绝对唯一！</text>
+  </g>
+
+  <!-- ==================== 右上区：Dijkstra 负权失效 ==================== -->
+  <g transform="translate(500, 75)">
+    <text x="0" y="15" class="title" font-size="14" fill="#1e293b">二、Dijkstra 为什么绝不能处理负权边？</text>
+    <rect x="0" y="28" width="410" height="150" class="warn-box" fill="#fef2f2" />
+
+    <!-- 经典反例图 -->
+    <g transform="translate(30, 45)">
+      <circle cx="30" cy="50" r="15" class="crit-node" /><text x="30" y="54" class="code-text" text-anchor="middle">A</text>
+      <circle cx="130" cy="20" r="14" class="node" /><text x="130" y="24" class="code-text" text-anchor="middle">B</text>
+      <circle cx="130" cy="80" r="14" class="node" /><text x="130" y="84" class="code-text" text-anchor="middle">C</text>
+
+      <line x1="45" y1="45" x2="115" y2="25" class="arrow" stroke="#dc2626" />
+      <text x="75" y="26" class="code-text" font-size="11" fill="#dc2626">w=2</text>
+
+      <line x1="45" y1="55" x2="115" y2="75" class="arrow" />
+      <text x="75" y="80" class="code-text" font-size="11">w=5</text>
+
+      <line x1="130" y1="65" x2="130" y2="35" class="arrow" stroke="#dc2626" />
+      <text x="145" y="52" class="code-text" font-size="11" fill="#dc2626">w=-4</text>
+    </g>
+
+    <g transform="translate(200, 45)">
+      <text x="0" y="15" class="title" font-size="12" fill="#b91c1c">贪心假设被彻底摧毁：</text>
+      <text x="0" y="35" class="text" font-size="11">1. 第一步：dist[B]=2, dist[C]=5。</text>
+      <text x="0" y="52" class="text" font-size="11">2. Dijkstra 贪心把最近的 <tspan font-weight="bold">B</tspan> 加入集合 S，</text>
+      <text x="15" y="68" class="text" font-size="11">并认定 A→B 最短距离即为 <tspan font-weight="bold" fill="#dc2626">2</tspan> 且永不修改！</text>
+      <text x="0" y="86" class="text" font-size="11">3. 但真实最短路径是：</text>
+      <text x="15" y="103" class="code-text" font-size="12" fill="#16a34a">A → C → B 长度为 5 + (-4) = 1 ！</text>
+      <text x="0" y="120" class="label" fill="#dc2626">★ 负权边请使用 Floyd (O(V³)) 或 Bellman-Ford！</text>
+    </g>
+  </g>
+
+  <!-- 分割线 -->
+  <line x1="40" y1="260" x2="920" y2="260" stroke="#cbd5e1" stroke-width="1.5" />
+
+  <!-- ==================== 下半区：AOE 网关键路径模型 ==================== -->
+  <text x="48" y="285" class="title" font-size="15" fill="#1e293b">三、AOE 网与关键路径：从事件最早/最迟到时间余量判定</text>
+  <text x="48" y="305" class="text" font-size="12">顶点代表“事件”（状态里程碑）；弧代表“活动”（消耗时间）。最早发生时间顺推取 MAX，最迟发生时间逆推取 MIN。</text>
+
+  <g transform="translate(60, 325)">
+    <!-- AOE 网图形 -->
+    <!-- v1 (源点) -->
+    <circle cx="40" cy="80" r="18" class="crit-node" /><text x="40" y="85" class="code-text" text-anchor="middle">v1</text>
+    <text x="40" y="112" class="label" fill="#ea580c" text-anchor="middle">ve=0, vl=0</text>
+
+    <!-- v2 -->
+    <line x1="56" y1="70" x2="164" y2="30" class="crit-arrow" />
+    <text x="105" y="42" class="code-text" font-size="11" fill="#dc2626">a1=3</text>
+    <circle cx="180" cy="25" r="18" class="crit-node" /><text x="180" y="30" class="code-text" text-anchor="middle">v2</text>
+    <text x="180" y="5" class="label" fill="#ea580c" text-anchor="middle">ve=3, vl=3</text>
+
+    <!-- v3 -->
+    <line x1="56" y1="90" x2="164" y2="130" class="arrow" />
+    <text x="105" y="125" class="code-text" font-size="11">a2=2</text>
+    <circle cx="180" cy="135" r="18" class="node" /><text x="180" y="140" class="code-text" text-anchor="middle">v3</text>
+    <text x="180" y="165" class="label" text-anchor="middle">ve=2, vl=4</text>
+
+    <!-- v4 (汇点) -->
+    <line x1="198" y1="30" x2="302" y2="70" class="crit-arrow" />
+    <text x="255" y="42" class="code-text" font-size="11" fill="#dc2626">a3=5</text>
+
+    <line x1="198" y1="130" x2="302" y2="90" class="arrow" />
+    <text x="255" y="125" class="code-text" font-size="11">a4=4</text>
+
+    <circle cx="320" cy="80" r="18" class="crit-node" /><text x="320" y="85" class="code-text" text-anchor="middle">v4</text>
+    <text x="320" y="112" class="label" fill="#ea580c" text-anchor="middle">ve=8, vl=8</text>
+
+    <!-- 关键路径红线标记 -->
+    <text x="180" y="90" class="title" font-size="12" fill="#dc2626" text-anchor="middle">关键路径: v1 → v2 → v4 (长度 8)</text>
+
+    <!-- 右侧计算参数解析表 -->
+    <g transform="translate(390, 0)">
+      <rect x="0" y="0" width="460" height="260" class="box" fill="#ffffff" />
+      <text x="230" y="24" class="title" font-size="13" text-anchor="middle">四大时间参数极简推演通式</text>
+
+      <g transform="translate(20, 40)">
+        <text x="0" y="15" class="code-text" fill="#2563eb">1. 事件最早时间 ve(k) [顺推取 MAX]:</text>
+        <text x="15" y="32" class="text">所有进入 k 的前驱全部完工才发生：<tspan class="code-text">ve(k) = max{ve(p) + w(p,k)}</tspan></text>
+
+        <text x="0" y="60" class="code-text" fill="#ea580c">2. 事件最迟时间 vl(k) [逆推取 MIN]:</text>
+        <text x="15" y="77" class="text">不延误后继发生的前提下最晚时刻：<tspan class="code-text">vl(k) = min{vl(s) - w(k,s)}</tspan></text>
+
+        <text x="0" y="105" class="code-text" fill="#0f172a">3. 活动时间 e(i) 与 l(i):</text>
+        <text x="15" y="122" class="text">最早开始 <tspan class="code-text">e(i) = ve(起点)</tspan>；最迟开始 <tspan class="code-text">l(i) = vl(终点) - 耗时</tspan></text>
+
+        <text x="0" y="150" class="code-text" fill="#dc2626">4. 关键活动判定 (时间余量 d = 0):</text>
+        <text x="15" y="167" class="text">时间余量 <tspan class="code-text">d(i) = l(i) - e(i) == 0</tspan> 的活动就是关键活动！</text>
+
+        <line x1="0" y1="180" x2="420" y2="180" stroke="#cbd5e1" />
+        <text x="0" y="200" class="label" fill="#dc2626" font-weight="bold">★ 工期压缩考点：缩短非关键活动无法压缩总工期；</text>
+        <text x="0" y="215" class="label" fill="#dc2626" font-weight="bold">若存在多条关键路径，必须同时压缩所有关键路径上的活动！</text>
+      </g>
+    </g>
+  </g>
+
+</svg>

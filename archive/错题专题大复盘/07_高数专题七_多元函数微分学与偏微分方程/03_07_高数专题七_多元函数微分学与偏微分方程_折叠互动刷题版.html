@@ -1,0 +1,2312 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>高数专题七：多元函数微分学与偏微分方程 · 折叠互动刷题版</title>
+<link rel="stylesheet" href="../_assets/katex/katex.min.css">
+<style>
+:root {
+  --bg: #f6f8fb;
+  --surface: #ffffff;
+  --surface-2: #f1f5f9;
+  --text: #1e293b;
+  --muted: #64748b;
+  --border: #e2e8f0;
+  --primary: #2563eb;
+  --primary-soft: #eff6ff;
+  --danger: #dc2626;
+  --danger-soft: #fef2f2;
+  --success: #16a34a;
+  --success-soft: #f0fdf4;
+  --warn: #d97706;
+  --warn-soft: #fffbeb;
+  --purple: #7c3aed;
+  --purple-soft: #f5f3ff;
+  --shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+  --radius: 12px;
+}
+[data-theme="dark"] {
+  --bg: #0f172a;
+  --surface: #1e293b;
+  --surface-2: #273449;
+  --text: #e2e8f0;
+  --muted: #94a3b8;
+  --border: #334155;
+  --primary: #60a5fa;
+  --primary-soft: #1e3a5f;
+  --danger: #f87171;
+  --danger-soft: #3b1d24;
+  --success: #4ade80;
+  --success-soft: #153425;
+  --warn: #fbbf24;
+  --warn-soft: #3b2e14;
+  --purple: #c084fc;
+  --purple-soft: #2e1d44;
+  --shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.75;
+  font-size: 15.5px;
+}
+a { color: var(--primary); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* Layout */
+.layout { display: flex; min-height: 100vh; }
+.sidebar {
+  width: 260px;
+  flex-shrink: 0;
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  padding: 20px 16px;
+}
+.sidebar h2 { font-size: 15px; margin: 0 0 12px; color: var(--text); }
+.nav-link {
+  display: block;
+  padding: 7px 10px;
+  border-radius: 8px;
+  color: var(--text);
+  font-size: 13.5px;
+  margin-bottom: 4px;
+  transition: background 0.15s;
+}
+.nav-link:hover { background: var(--surface-2); text-decoration: none; }
+.nav-link.home { background: var(--primary-soft); color: var(--primary); font-weight: 600; margin-bottom: 12px; }
+.nav-sep { height: 1px; background: var(--border); margin: 12px 0; }
+.nav-meta { font-size: 12.5px; color: var(--muted); padding: 0 6px; }
+
+.main { flex: 1; min-width: 0; padding: 0 28px 64px; max-width: 1080px; margin: 0 auto; }
+
+/* Sticky Toolbar */
+.toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+  padding: 10px 16px;
+  margin: 0 -28px 22px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+}
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.btn {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  padding: 5px 11px;
+  border-radius: 8px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.15s;
+  font-weight: 500;
+}
+.btn:hover { border-color: var(--primary); color: var(--primary); }
+.btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+.btn.primary { background: var(--primary-soft); color: var(--primary); border-color: transparent; }
+.progress-pill {
+  font-size: 13px;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--success-soft);
+  color: var(--success);
+}
+
+/* Header & Guide Card */
+.hero {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px 26px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow);
+}
+.hero h1 { margin: 0 0 10px; font-size: 24px; line-height: 1.35; }
+.hero-meta { display: flex; flex-wrap: wrap; gap: 10px; font-size: 13.5px; color: var(--muted); }
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: var(--surface-2);
+  padding: 4px 10px;
+  border-radius: 999px;
+  color: var(--text);
+}
+
+.guide-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--primary);
+  border-radius: var(--radius);
+  padding: 18px 22px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow);
+}
+.guide-card h2 { margin-top: 0; font-size: 18px; }
+.syllabus-warn {
+  background: var(--warn-soft);
+  border-left: 3px solid var(--warn);
+  padding: 10px 14px;
+  border-radius: 6px;
+  margin: 12px 0;
+  font-size: 14px;
+}
+
+/* Tier Heading */
+.tier-heading {
+  margin: 30px 0 14px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--border);
+  font-size: 19px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Question Card */
+.q-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px 22px;
+  margin-bottom: 18px;
+  box-shadow: var(--shadow);
+  transition: border-color 0.2s, opacity 0.2s;
+}
+.q-card.done { border-left: 4px solid var(--success); }
+.q-card.tier-T1_SAN { border-top: 3px solid var(--danger); }
+.q-card.tier-SUPP { border-top: 3px solid var(--purple); }
+.q-card.hidden { display: none; }
+
+.q-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px dashed var(--border);
+}
+.q-title-wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.q-num {
+  font-weight: 700;
+  font-size: 14px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  padding: 2px 9px;
+  border-radius: 6px;
+}
+.q-card.tier-T1_SAN .q-num { background: var(--danger-soft); color: var(--danger); }
+.q-card.tier-SUPP .q-num { background: var(--purple-soft); color: var(--purple); }
+.q-title { font-weight: 700; font-size: 15.5px; }
+.q-badge {
+  font-size: 12px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--muted);
+}
+.check-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  cursor: pointer;
+  user-select: none;
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: var(--surface-2);
+}
+.check-label input { width: 16px; height: 16px; cursor: pointer; accent-color: var(--success); }
+
+.q-statement {
+  font-size: 15.5px;
+  padding: 4px 2px 10px;
+  overflow-x: auto;
+}
+.q-statement > p:first-child { margin-top: 0; }
+.q-statement > p:last-child { margin-bottom: 0; }
+
+/* Real Collapsible Details Panel */
+details.fold-panel {
+  margin-top: 10px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface-2);
+  overflow: hidden;
+}
+details.fold-panel[open] {
+  background: var(--surface);
+  border-color: color-mix(in srgb, var(--primary) 40%, var(--border));
+}
+details.fold-panel > summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 11px 16px;
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  user-select: none;
+  background: var(--surface-2);
+}
+details.fold-panel > summary::-webkit-details-marker { display: none; }
+details.fold-panel > summary::before {
+  content: "▶";
+  font-size: 11px;
+  transition: transform 0.18s ease;
+  display: inline-block;
+}
+details.fold-panel[open] > summary::before { transform: rotate(90deg); }
+details.fold-panel > summary:hover { filter: brightness(0.97); }
+.fold-body {
+  padding: 16px 20px;
+  border-top: 1px solid var(--border);
+  overflow-x: auto;
+}
+.fold-body h4, .fold-body h5, .fold-body h6 { margin: 16px 0 8px; color: var(--text); }
+.fold-body blockquote {
+  margin: 10px 0;
+  padding: 8px 14px;
+  border-left: 3px solid var(--primary);
+  background: var(--surface-2);
+  border-radius: 0 6px 6px 0;
+}
+.fold-body table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 12px 0;
+  font-size: 13.5px;
+}
+.fold-body th, .fold-body td {
+  border: 1px solid var(--border);
+  padding: 7px 10px;
+  text-align: left;
+}
+.fold-body th { background: var(--surface-2); }
+.fold-body pre {
+  background: #0f172a;
+  color: #e2e8f0;
+  padding: 12px 14px;
+  border-radius: 8px;
+  overflow-x: auto;
+  font-size: 13px;
+}
+.fold-body code {
+  background: var(--surface-2);
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-size: 0.92em;
+}
+.fold-body pre code { background: transparent; padding: 0; }
+.katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
+
+/* Overview grid */
+.topic-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  gap: 16px;
+  margin-top: 18px;
+}
+.topic-tile {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+}
+.topic-tile h3 { margin: 0 0 6px; font-size: 16.5px; }
+.tile-pages { font-size: 13px; color: var(--muted); }
+.tile-stats { font-size: 13px; display: flex; flex-wrap: wrap; gap: 6px; }
+.tile-bar { height: 7px; background: var(--surface-2); border-radius: 999px; overflow: hidden; }
+.tile-bar > div { height: 100%; background: var(--success); width: 0%; transition: width 0.25s; }
+.tile-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.tile-actions a {
+  font-size: 12.5px;
+  padding: 5px 10px;
+  border-radius: 7px;
+  font-weight: 600;
+  border: 1px solid var(--border);
+}
+.tile-actions a.primary-btn {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+}
+
+@media (max-width: 900px) {
+  .sidebar { display: none; }
+  .main { padding: 0 14px 48px; }
+  .toolbar { margin: 0 -14px 16px; }
+}
+</style>
+<script defer src="../_assets/katex/katex.min.js"></script>
+<script defer src="../_assets/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar">
+    <h2>📚 T07 专题导航</h2>
+    <a class="nav-link home" href="../00_考研数学二_错题专题大复盘_互动主页.html">🏠 返回 12 专题互动主页</a><a class="nav-link" href="#sec-guide">📖 强化讲义页码与病灶</a><a class="nav-link" href="#sec-T1_SAN">🔴 第一梯队 (1)</a><a class="nav-link" href="#sec-T2_REAL">📗 第二梯队 (5)</a><a class="nav-link" href="#sec-T3_MOCK">📘 第三梯队 (10)</a><a class="nav-link" href="#sec-T4_EXTRA">💡 第四梯队 (2)</a><a class="nav-link" href="#sec-SUPP">🌟 精选补充模拟题 (5)</a><div class="nav-sep"></div><div class="nav-meta">快速切换其他专题</div><a class="nav-link" href="../01_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E4%B8%80_%E5%87%BD%E6%95%B0%E6%9E%81%E9%99%90%E4%B8%8E%E8%BF%9E%E7%BB%AD/03_01_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E4%B8%80_%E5%87%BD%E6%95%B0%E6%9E%81%E9%99%90%E4%B8%8E%E8%BF%9E%E7%BB%AD_%E6%8A%98%E5%8F%A0%E4%BA%92%E5%8A%A8%E5%88%B7%E9%A2%98%E7%89%88.html">T01 函数、极限与连续</a><a class="nav-link" href="../02_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E4%BA%8C_%E4%B8%80%E5%85%83%E5%BE%AE%E5%88%86%E6%A6%82%E5%BF%B5%E8%AE%A1%E7%AE%97%E4%B8%8E%E5%87%A0%E4%BD%95%E6%80%A7%E6%80%81/03_02_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E4%BA%8C_%E4%B8%80%E5%85%83%E5%BE%AE%E5%88%86%E6%A6%82%E5%BF%B5%E8%AE%A1%E7%AE%97%E4%B8%8E%E5%87%A0%E4%BD%95%E6%80%A7%E6%80%81_%E6%8A%98%E5%8F%A0%E4%BA%92%E5%8A%A8%E5%88%B7%E9%A2%98%E7%89%88.html">T02 一元微分概念、计算与几何性态</a><a class="nav-link" href="../03_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E4%B8%89_%E4%B8%AD%E5%80%BC%E5%AE%9A%E7%90%86%E4%B8%8D%E7%AD%89%E5%BC%8F%E4%B8%8E%E5%AF%BC%E6%95%B0%E8%AF%81%E6%98%8E/03_03_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E4%B8%89_%E4%B8%AD%E5%80%BC%E5%AE%9A%E7%90%86%E4%B8%8D%E7%AD%89%E5%BC%8F%E4%B8%8E%E5%AF%BC%E6%95%B0%E8%AF%81%E6%98%8E_%E6%8A%98%E5%8F%A0%E4%BA%92%E5%8A%A8%E5%88%B7%E9%A2%98%E7%89%88.html">T03 中值定理、不等式与导数证明</a><a class="nav-link" href="../04_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E5%9B%9B_%E4%B8%80%E5%85%83%E7%A7%AF%E5%88%86%E8%AE%A1%E7%AE%97%E4%B8%8E%E5%8F%98%E9%99%90%E7%A7%AF%E5%88%86/03_04_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E5%9B%9B_%E4%B8%80%E5%85%83%E7%A7%AF%E5%88%86%E8%AE%A1%E7%AE%97%E4%B8%8E%E5%8F%98%E9%99%90%E7%A7%AF%E5%88%86_%E6%8A%98%E5%8F%A0%E4%BA%92%E5%8A%A8%E5%88%B7%E9%A2%98%E7%89%88.html">T04 一元积分计算与变限积分</a><a class="nav-link" href="../05_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E4%BA%94_%E5%8F%8D%E5%B8%B8%E7%A7%AF%E5%88%86%E4%B8%8E%E5%AE%9A%E7%A7%AF%E5%88%86%E5%87%A0%E4%BD%95%E7%89%A9%E7%90%86%E5%BA%94%E7%94%A8/03_05_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E4%BA%94_%E5%8F%8D%E5%B8%B8%E7%A7%AF%E5%88%86%E4%B8%8E%E5%AE%9A%E7%A7%AF%E5%88%86%E5%87%A0%E4%BD%95%E7%89%A9%E7%90%86%E5%BA%94%E7%94%A8_%E6%8A%98%E5%8F%A0%E4%BA%92%E5%8A%A8%E5%88%B7%E9%A2%98%E7%89%88.html">T05 反常积分与定积分几何物理应用</a><a class="nav-link" href="../06_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E5%85%AD_%E5%B8%B8%E5%BE%AE%E5%88%86%E6%96%B9%E7%A8%8B%E4%B8%8E%E5%87%A0%E4%BD%95%E7%BB%BC%E5%90%88%E5%BA%94%E7%94%A8/03_06_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E5%85%AD_%E5%B8%B8%E5%BE%AE%E5%88%86%E6%96%B9%E7%A8%8B%E4%B8%8E%E5%87%A0%E4%BD%95%E7%BB%BC%E5%90%88%E5%BA%94%E7%94%A8_%E6%8A%98%E5%8F%A0%E4%BA%92%E5%8A%A8%E5%88%B7%E9%A2%98%E7%89%88.html">T06 常微分方程与几何综合应用</a><a class="nav-link" href="../07_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E4%B8%83_%E5%A4%9A%E5%85%83%E5%87%BD%E6%95%B0%E5%BE%AE%E5%88%86%E5%AD%A6%E4%B8%8E%E5%81%8F%E5%BE%AE%E5%88%86%E6%96%B9%E7%A8%8B/03_07_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E4%B8%83_%E5%A4%9A%E5%85%83%E5%87%BD%E6%95%B0%E5%BE%AE%E5%88%86%E5%AD%A6%E4%B8%8E%E5%81%8F%E5%BE%AE%E5%88%86%E6%96%B9%E7%A8%8B_%E6%8A%98%E5%8F%A0%E4%BA%92%E5%8A%A8%E5%88%B7%E9%A2%98%E7%89%88.html">👉 T07 多元函数微分学与偏微分方程</a><a class="nav-link" href="../08_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E5%85%AB_%E4%BA%8C%E9%87%8D%E7%A7%AF%E5%88%86%E8%AE%A1%E7%AE%97%E4%B8%8E%E7%BB%BC%E5%90%88%E5%BA%94%E7%94%A8/03_08_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E5%85%AB_%E4%BA%8C%E9%87%8D%E7%A7%AF%E5%88%86%E8%AE%A1%E7%AE%97%E4%B8%8E%E7%BB%BC%E5%90%88%E5%BA%94%E7%94%A8_%E6%8A%98%E5%8F%A0%E4%BA%92%E5%8A%A8%E5%88%B7%E9%A2%98%E7%89%88.html">T08 二重积分计算与综合应用</a><a class="nav-link" href="../09_%E7%BA%BF%E4%BB%A3%E4%B8%93%E9%A2%98%E4%B8%80_%E8%A1%8C%E5%88%97%E5%BC%8F%E4%B8%8E%E5%88%9D%E7%AD%89%E5%8F%98%E6%8D%A2%E7%9F%A9%E9%98%B5%E7%BB%BC%E5%90%88/03_09_%E7%BA%BF%E4%BB%A3%E4%B8%93%E9%A2%98%E4%B8%80_%E8%A1%8C%E5%88%97%E5%BC%8F%E4%B8%8E%E5%88%9D%E7%AD%89%E5%8F%98%E6%8D%A2%E7%9F%A9%E9%98%B5%E7%BB%BC%E5%90%88_%E6%8A%98%E5%8F%A0%E4%BA%92%E5%8A%A8%E5%88%B7%E9%A2%98%E7%89%88.html">T09 行列式与初等变换、矩阵综合</a><a class="nav-link" href="../10_%E7%BA%BF%E4%BB%A3%E4%B8%93%E9%A2%98%E4%BA%8C_%E5%90%91%E9%87%8F%E7%BB%84%E4%B8%8E%E7%BA%BF%E6%80%A7%E6%96%B9%E7%A8%8B%E7%BB%84/03_10_%E7%BA%BF%E4%BB%A3%E4%B8%93%E9%A2%98%E4%BA%8C_%E5%90%91%E9%87%8F%E7%BB%84%E4%B8%8E%E7%BA%BF%E6%80%A7%E6%96%B9%E7%A8%8B%E7%BB%84_%E6%8A%98%E5%8F%A0%E4%BA%92%E5%8A%A8%E5%88%B7%E9%A2%98%E7%89%88.html">T10 向量组与线性方程组</a><a class="nav-link" href="../11_%E7%BA%BF%E4%BB%A3%E4%B8%93%E9%A2%98%E4%B8%89_%E7%89%B9%E5%BE%81%E5%80%BC%E7%89%B9%E5%BE%81%E5%90%91%E9%87%8F%E4%B8%8E%E7%9B%B8%E4%BC%BC%E5%AF%B9%E8%A7%92%E5%8C%96/03_11_%E7%BA%BF%E4%BB%A3%E4%B8%93%E9%A2%98%E4%B8%89_%E7%89%B9%E5%BE%81%E5%80%BC%E7%89%B9%E5%BE%81%E5%90%91%E9%87%8F%E4%B8%8E%E7%9B%B8%E4%BC%BC%E5%AF%B9%E8%A7%92%E5%8C%96_%E6%8A%98%E5%8F%A0%E4%BA%92%E5%8A%A8%E5%88%B7%E9%A2%98%E7%89%88.html">T11 特征值、特征向量与相似对角化</a><a class="nav-link" href="../12_%E7%BA%BF%E4%BB%A3%E4%B8%93%E9%A2%98%E5%9B%9B_%E4%BA%8C%E6%AC%A1%E5%9E%8B%E4%B8%8E%E5%90%88%E5%90%8C%E6%AD%A3%E5%AE%9A%E6%80%A7/03_12_%E7%BA%BF%E4%BB%A3%E4%B8%93%E9%A2%98%E5%9B%9B_%E4%BA%8C%E6%AC%A1%E5%9E%8B%E4%B8%8E%E5%90%88%E5%90%8C%E6%AD%A3%E5%AE%9A%E6%80%A7_%E6%8A%98%E5%8F%A0%E4%BA%92%E5%8A%A8%E5%88%B7%E9%A2%98%E7%89%88.html">T12 二次型与合同、正定性</a>
+  </aside>
+  <main class="main">
+    <div class="toolbar">
+      <div class="toolbar-group">
+        <button class="btn primary" onclick="foldAll(false)">📂 全部折叠</button>
+        <button class="btn" onclick="foldAll(true)">📖 全部展开</button>
+        <button class="btn filter-btn active" data-filter="ALL" onclick="applyFilter('ALL')">全部</button>
+        <button class="btn filter-btn" data-filter="T1_SAN" onclick="applyFilter('T1_SAN')">🔴 三刷高危</button>
+        <button class="btn filter-btn" data-filter="T2_REAL" onclick="applyFilter('T2_REAL')">📗 真题</button>
+        <button class="btn filter-btn" data-filter="T3_MOCK" onclick="applyFilter('T3_MOCK')">📘 超越</button>
+        <button class="btn filter-btn" data-filter="SUPP" onclick="applyFilter('SUPP')">🌟 补充题</button>
+        <button class="btn filter-btn" data-filter="UNDONE" onclick="applyFilter('UNDONE')">⬜ 仅未打卡</button>
+      </div>
+      <div class="toolbar-group">
+        <span class="progress-pill" id="progress-pill">已打卡 0 / 23</span>
+        <button class="btn" onclick="toggleTheme()">🌓 暗/浅</button>
+      </div>
+    </div>
+
+    <section class="hero">
+      <h1>📘 高数专题七：多元函数微分学与偏微分方程</h1>
+      <div class="hero-meta">
+        <span class="hero-badge">📅 建议排期：Day 7（12月4日）</span>
+        <span class="hero-badge">📕 历史错题 18 项（🔴1 / 📗5 / 📘10 / 💡2）</span>
+        <span class="hero-badge">🌟 精选模拟 5 题</span>
+        <a class="hero-badge" href="#" title="商业强化讲义未上传，请自备正版" target="_blank">📖 直达强化讲义 PDF（第 168 页）</a>
+      </div>
+    </section>
+
+    <section class="guide-card" id="sec-guide">
+      <h2>📖 复习前必读：强化讲义精准页码与病灶聚焦</h2>
+      <p><strong>对应讲义</strong>：<a href="#" title="商业强化讲义未上传，请自备正版" target="_blank">26武忠祥《高等数学辅导讲义》.pdf</a>（点击新标签页直达 PDF 第 168 页）</p>
+      <div><p>第五章 全章 · 书页 <strong>P157–P187</strong>（PDF 实际页码 <strong>P168–P198</strong>，偏移 <code>+11</code>）</p>
+</div>
+      <ul>
+<li><strong>第一节 重极限、连续、偏导数、全微分（概念、理论）</strong>：书页 <code>P157–P164</code>（PDF <code>P168–P175</code>）</li>
+<li><strong>第二节 偏导数与全微分的计算</strong>：书页 <code>P165–P177</code>（PDF <code>P176–P188</code>）
+<ul>
+<li>一点处偏导与全微分 / 具体表达式计算：书页 <code>P165–P169</code>（PDF <code>P176–P180</code>）</li>
+<li>抽象复合函数偏导与全微分（含偏微分方程变量代换与逆向积分）：书页 <code>P170–P174</code>（PDF <code>P181–P185</code>）</li>
+<li>隐函数（及隐函数组）的偏导数与全微分：书页 <code>P175–P177</code>（PDF <code>P186–P188</code>）</li>
+</ul>
+</li>
+<li><strong>第三节 极值与最值</strong>（无条件极值 Hessian 判别、拉格朗日乘数法与闭区域最值）：书页 <code>P178–P187</code>（PDF <code>P189–P198</code>）</li>
+</ul>
+
+      <div class="syllabus-warn"><strong>数二考纲与跳读提示：</strong><p>第五章全章为数二核心必考；注意多元微分在空间几何上的应用（切平面/法线/方向导数/梯度，第八章）属数一超纲，绝不引入。</p>
+</div>
+      <h3>🎯 本考生本专题历史高频失分病灶 TOP 3</h3>
+      <ol>
+<li><strong>一阶/二阶偏微分方程变量代换与逆向偏积分还原</strong>（如 <code>MATH-63</code> 偏积分漏带待定函数 $C(y)$、<code>MATH-13</code> 退化解排查、<code>MATH-32</code> 复合高阶偏导）</li>
+<li><strong>无条件/隐函数/条件极值驻点漏解与符号滑手</strong>（如 <code>25超越模一 Q19</code> 漏解 4 个非零驻点、<code>25超越模二 Q19</code> 负数驻点代入漏负号、<code>MATH-47</code> 三元拉格朗日）</li>
+<li><strong>二元分段函数可微性、偏导连续与混合偏导存在性</strong>（如 <code>2024 Q5</code>/<code>25超越模九 Q5</code>/<code>24超越模一 Q6</code>/<code>24超越模二 Q6</code> 严谨定义校验）</li>
+</ol>
+
+    </section>
+
+    <h2 class="tier-heading" id="sec-T1_SAN"><span>🔴 第一梯队：三刷攻坚 &amp; 二刷失分核心顽疾题（最高优先级）</span><span class="q-badge">1 项</span></h2>
+<article class="q-card tier-T1_SAN" data-tier="T1_SAN" id="q-MATH-63">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">【01】</span>
+      <span class="q-title">MATH-63｜2022年 Q20 (II)</span>
+      <span class="q-badge">🔴 三刷高危攻坚</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="MATH-63"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><p>已知可微函数 $f(u,v)$ 满足 $\frac{\partial f(u,v)}{\partial u} - \frac{\partial f(u,v)}{\partial v} = 2(u-v)e^{-(u+v)}$，且 $f(u,0) = u^2 e^{-u}$。<br />
+(I) 记 $g(x,y) = f(x, y-x)$，求 $\frac{\partial g(x,y)}{\partial x}$；<br />
+(II) 求 $f(u,v)$ 的表达式与极值。</p>
+</div>
+  <details class="fold-panel">
+    <summary>👉 闭卷做完后，点击展开：原错题集完整表述（含错误还原、错因诊断、标准解答与二/三刷原录）</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>原错题集原标题</strong>：📌 【MATH-63】2022 年数二 Q20 (II)：一阶偏微分方程变量代换逆向积分与无条件极值</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th style="text-align:center">题目唯一编号</th>
+<th style="text-align:center">考查科目板块</th>
+<th style="text-align:center">题型与满分</th>
+<th style="text-align:center">历史实得分</th>
+<th style="text-align:center">考场失分</th>
+<th style="text-align:center">核心病灶标签</th>
+<th style="text-align:center">专题分类归属</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center"><strong><code>MATH-63</code></strong></td>
+<td style="text-align:center">高等数学 · 多元微分</td>
+<td style="text-align:center">Q20 (II) (7分 / 实得 0分)</td>
+<td style="text-align:center">实得 0分</td>
+<td style="text-align:center"><strong>失 7 分</strong></td>
+<td style="text-align:center"><code>[逆向积分漏记待定函数phi(y)/极值驻点漏解]</code></td>
+<td style="text-align:center">专题三：多元微分学</td>
+</tr>
+</tbody>
+</table>
+<h5>2. ❌ 考场手写作答与思维还原</h5>
+<ol>
+<li><strong>第 (I) 问作答堪称教科书</strong>：
+$$\frac{\partial g}{\partial x} = f'_1(x, y-x)\cdot 1 + f'_2(x, y-x)\cdot(-1) = 2(2x-y)e^{-y}$$
+这一问 4 分稳稳拿到手。</li>
+<li><strong>第 (II) 问思维突然出现严重断流与违规操作</strong>：
+<ul>
+<li>你没有利用第 (I) 问已经求出的 $\frac{\partial g}{\partial x}$，而是回头去求边界导数：
+$$f'_1(u,0) = \frac{d f(u,0)}{du} = (2u-u^2)e^{-u}$$</li>
+<li>代入原方程求出：$f'_2(u,0) = -u^2 e^{-u}$。</li>
+<li>接着你写出了极其致命的式子：
+$$\int f'_2(u,0) dv = -u^2 e^{-u} v + C(u)$$
+并得出 $f(u,v) = u^2 e^{-u}(v+1)$。</li>
+<li><strong>算到这里完全停笔，未求驻点，未求极值</strong>！</li>
+</ul>
+</li>
+</ol>
+<hr />
+<h5>3. 🎯 错因病理解剖与失分诊断</h5>
+<pre><code class="language-mermaid">flowchart TD
+    A[&quot;考生错误路径&quot;] --&gt; A1[&quot;求出边界偏导 f'_2(u,0)&quot;]
+    A1 --&gt; A2[&quot;把 f'_2(u,0) 当作常数直接对 v 积分 ❌&quot;]
+    A2 --&gt; A3[&quot;得出错误表达式并放弃后续极值求解 ❌&quot;]
+    
+    B[&quot;官方标准出题逻辑&quot;] --&gt; B1[&quot;第(I)问：偏导方程化简为关于单个变量的偏导 ∂g/∂x&quot;]
+    B1 --&gt; B2[&quot;第(II)问：对 x 偏积分还原 g(x,y)，带入待定函数 φ(y)&quot;]
+    B2 --&gt; B3[&quot;利用初值 g(x,x)=f(x,0) 锁定 φ(y)，换元还原 f(u,v)&quot;]
+    B3 --&gt; B4[&quot;令驻点偏导为0，二阶充分条件判别极值&quot;]
+    
+    style A2 fill:#ffebee,stroke:#c62828
+    style B2 fill:#e8f5e9,stroke:#2e7d32
+</code></pre>
+
+<ul>
+<li><strong>本质错因一：混淆了“偏导数的定值”与“偏导数函数”</strong>：
+$f'_2(u,0)$ 只是偏导数在平面曲线 $v=0$ 上的截面值！当 $v \ne 0$ 时，$f'_2(u,v)$ 随 $v$ 的变化而变化，根本不能把截面值直接当成关于 $v$ 的常数来积分！</li>
+<li><strong>本质错因二：忽视了考研大题的“台阶设计”</strong>：
+在考研数学中，<strong>只要第 (I) 问求了一个中间函数的导数，第 (II) 问 99% 是利用这个导数通过积分还原原函数</strong>！放着求出来的 $\frac{\partial g}{\partial x}$ 不积分，属于典型的“有现成梯子不爬，自己徒手爬墙”。</li>
+</ul>
+<hr />
+<h5>4. ✅ 官方标准规范解答（分步采分）</h5>
+<h5>第一步：积分还原 $g(x,y)$</h5>
+<p>由第 (I) 问，$\frac{\partial g(x,y)}{\partial x} = 2(2x-y)e^{-y} = (4x-2y)e^{-y}$。<br />
+两边关于 $x$ 积分（$y$ 视为常数）：
+$$g(x,y) = \int (4x - 2y)e^{-y} dx = (2x^2 - 2xy)e^{-y} + \varphi(y)$$
+其中 $\varphi(y)$ 是关于 $y$ 的任意可微待定函数。</p>
+<h5>第二步：定出待定函数 $\varphi(y)$ 并还原 $f(u,v)$</h5>
+<p>由 $g(x,y) = f(x, y-x)$，令 $y = x$，则 $y-x = 0$：
+$$g(x,x) = f(x,0) = x^2 e^{-x}$$
+代入 $g(x,y)$ 表达式：
+$$(2x^2 - 2x^2)e^{-x} + \varphi(x) = x^2 e^{-x} \implies \varphi(x) = x^2 e^{-x}$$
+故 $\varphi(y) = y^2 e^{-y}$，从而：
+$$g(x,y) = (2x^2 - 2xy + y^2)e^{-y}$$
+令 $x = u, y-x = v$（即 $y = u+v$），还原 $f(u,v)$：
+$$f(u,v) = [2u^2 - 2u(u+v) + (u+v)^2]e^{-(u+v)} = (u^2 + v^2)e^{-(u+v)}$$</p>
+<h5>第三步：求驻点</h5>
+<p>分别求一阶偏导数：
+$$\frac{\partial f}{\partial u} = [2u - (u^2+v^2)]e^{-(u+v)} = 0$$
+$$\frac{\partial f}{\partial v} = [2v - (u^2+v^2)]e^{-(u+v)} = 0$$
+因 $e^{-(u+v)} \ne 0$，两式相减得：$2(u-v) = 0 \implies u = v$。<br />
+代入第一式得 $2u - 2u^2 = 0 \implies 2u(1-u) = 0 \implies u = 0$ 或 $u = 1$。<br />
+因此驻点为两个：$(0,0)$ 与 $(1,1)$。</p>
+<h5>第四步：二阶充分条件判别极值</h5>
+<p>求二阶偏导数：
+$$A = \frac{\partial^2 f}{\partial u^2} = (u^2 + v^2 - 4u + 2)e^{-(u+v)}$$
+$$B = \frac{\partial^2 f}{\partial u \partial v} = (u^2 + v^2 - 2u - 2v)e^{-(u+v)}$$
+$$C = \frac{\partial^2 f}{\partial v^2} = (u^2 + v^2 - 4v + 2)e^{-(u+v)}$$</p>
+<ol>
+<li><strong>在点 $(0,0)$ 处</strong>：
+$A = 2, B = 0, C = 2$。
+$$AC - B^2 = 2\times 2 - 0 = 4 &gt; 0, \quad A = 2 &gt; 0$$
+因此点 $(0,0)$ 为<strong>极小值点</strong>，极小值为 $f(0,0) = 0$。</li>
+<li><strong>在点 $(1,1)$ 处</strong>：
+$A = 0, B = -2e^{-2}, C = 0$。
+$$AC - B^2 = 0 - (-2e^{-2})^2 = -4e^{-4} &lt; 0$$
+因此点 $(1,1)$ 不是极值点。</li>
+</ol>
+<p>综上所述，$f(u,v)$ 只有极小值，极小值为 $f(0,0) = 0$。</p>
+<hr />
+<h5>5. 🔑 提分避坑口诀与核心心法</h5>
+<ul>
+<li>[ ] <strong>D+1（10-29）</strong>：闭卷重写 Q20(II)，限时 8 分钟完整写出驻点与极值判别。</li>
+<li>[ ] <strong>同类母题巩固</strong>：2010 年数二大题（偏导数方程换元积分求函数表达式）。</li>
+</ul>
+<hr />
+<h5>🎯 二刷实战打卡与闭环自测</h5>
+<ul>
+<li>[x] <strong>二刷记录（MATH-63）</strong>：完成日期 <code>2026年11月07日</code> ｜ 独立手写耗时 <code>掐表实战</code> 分钟 ｜ 订正得分 <code>7 / 7分</code> ｜ 判定：<code>🟢满分闭环</code></li>
+<li><strong>复做卡点与反思记录</strong>：________________________________________________</li>
+</ul>
+<hr />
+<hr />
+<h5>🔁 二刷批改原录（第 1～7 批追踪实况）</h5>
+<ul>
+<li><strong>二刷第 7 批成绩总表原行</strong>：
+<blockquote>
+<p>| <strong><code>MATH-63</code></strong> | 2022 第 20 题(II) | 高等数学 · 多元微分 | 解答题 (7分) | 0分 | <strong>7分</strong> 🟢 | +7 | <strong>满分翻盘</strong>（准确运用偏积分引入待定函数 $C(y)$，由初值条件锁定并还原 $f(u,v) = e^{-(u+v)}(u^2+v^2)$，二阶充分条件判定 $(0,0)$ 为极小值点极小值 0、$(1,1)$ 不是极值点，步步到位） |</p>
+</blockquote>
+</li>
+</ul>
+<p><strong>【二刷第 7 批逐题批改原录】</strong></p>
+<h6>🏷️ 【MATH-63】2022 年第 20 题(II)：一阶偏微分方程变量代换与无条件极值（满分 7分 ｜ 实得 7分 🟢）</h6>
+<ul>
+<li><strong>考查考点</strong>：偏积分还原原函数、待定函数 $C(y)$ 锁定、二元函数无条件极值充分条件。</li>
+<li><strong>考生答卷表现</strong>：
+<ul>
+<li>巧妙利用偏导数 $\frac{\partial g}{\partial x} = 2(2x-y)e^{-y}$ 关于 $x$ 积分：
+$$g(x,y) = \int 2(2x-y)e^{-y} dx = \frac{1}{2}e^{-y}(2x-y)^2 + C(y)$$</li>
+<li>令 $y = x$，代入初值 $g(x,x) = f(x,0) = x^2 e^{-x}$，精准解出待定函数 $C(y) = \frac{1}{2}y^2 e^{-y}$；</li>
+<li>换元 $x = u, y = u+v$，化简得到极其对称优雅的表达式：
+$$f(u,v) = e^{-(u+v)}(u^2+v^2)$$</li>
+<li>联立一阶偏导方程，准确求得两个驻点 $(0,0)$ 与 $(1,1)$；</li>
+<li>计算二阶偏导数判别式 $AC - B^2$：
+<ul>
+<li>在 $(0,0)$ 处：$A=2, B=0, C=2 \implies AC-B^2 = 4 &gt; 0, A&gt;0$，判定极小值 $f(0,0) = 0$；</li>
+<li>在 $(1,1)$ 处：$A=0, B=-2e^{-2}, C=0 \implies AC-B^2 = -4e^{-4} &lt; 0$，判定不是极值点。</li>
+</ul>
+</li>
+<li>相比初刷 0 分，二刷作答堪称满分教科书！</li>
+</ul>
+</li>
+<li><strong>采分点评定</strong>：
+<ul>
+<li>偏积分还原 $g(x,y)$ 与待定函数设定：2 分</li>
+<li>利用初值锁定 $C(y)$ 并求出 $f(u,v)$：2 分</li>
+<li>联立一阶偏导求得驻点 $(0,0)$ 与 $(1,1)$：1 分</li>
+<li>二阶偏导判别式判定 $(0,0)$ 极小值与 $(1,1)$ 非极值：2 分</li>
+<li><strong>实得分</strong>：<strong>7 / 7 分（满分闭环）</strong>。</li>
+</ul>
+</li>
+</ul>
+<hr />
+<hr />
+<h5>🎯 三刷攻坚本原录（考前终极封箱病理解剖与破局心法）</h5>
+<table>
+<thead>
+<tr>
+<th style="text-align:center">题目唯一编号</th>
+<th style="text-align:center">考查科目板块</th>
+<th style="text-align:center">题型与满分</th>
+<th style="text-align:center">二刷实得分</th>
+<th style="text-align:center">二刷失分项</th>
+<th style="text-align:center">入选三刷标签</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center"><strong><code>MATH-63</code></strong></td>
+<td style="text-align:center">高等数学 · 多元微分</td>
+<td style="text-align:center">解答题 (7分)</td>
+<td style="text-align:center">实得 7分</td>
+<td style="text-align:center"><strong>失 0 分</strong></td>
+<td style="text-align:center"><code>[思维进阶·考生主动加练]</code></td>
+</tr>
+</tbody>
+</table>
+<h6>1. 📝 考场纯净无提示盲写题干</h6>
+<blockquote>
+<p><strong>【2022年数二 第20题】</strong><br />
+已知可微函数 $f(u,v)$ 满足 $\frac{\partial f(u,v)}{\partial u} - \frac{\partial f(u,v)}{\partial v} = 2(u-v)e^{-(u+v)}$，且 $f(u,0) = u^2 e^{-u}$。<br />
+(I) 记 $g(x,y) = f(x, y-x)$，求 $\frac{\partial g(x,y)}{\partial x}$；<br />
+(II) 求 $f(u,v)$ 的表达式与极值。</p>
+</blockquote>
+<h6>2. 🚨 考场破局第一心法（不踩坑锦囊）</h6>
+<ul>
+<li><strong>第(I)问破局</strong>：复合求导 $\frac{\partial g}{\partial x} = f_1' \cdot 1 + f_2' \cdot (-1) = f_1' - f_2' = 2(2x-y)e^{-y}$。</li>
+<li><strong>第(II)问破局三大步</strong>：
+<ul>
+<li><strong>第一步（借梯爬楼）</strong>：绝不另起炉灶！直接对第(I)问求出的 $\frac{\partial g}{\partial x} = (4x-2y)e^{-y}$ 关于 $x$ 偏积分（$y$ 视作常数）：
+$$g(x,y) = \int (4x-2y)e^{-y} dx = (2x^2 - 2xy)e^{-y} + C(y)$$
+务必记住：多元不定积分常数是关于另一个变量的待定函数 $C(y)$！</li>
+<li><strong>第二步（寻找消元巧点定 $C(y)$）</strong>：
+边界条件是第二元为 0（$f(u, 0) = u^2 e^{-u}$）。看 $g(x, y) = f(x, y-x)$，令 $y = x$ 即可让第二元变成 0！
+$$g(x, x) = f(x, 0) = 0 + C(x) = x^2 e^{-x} \implies C(y) = y^2 e^{-y}$$
+代回得 $g(x, y) = (2x^2 - 2xy + y^2)e^{-y}$。令 $x = u, y = u+v$，化简即得 $f(u, v) = (u^2 + v^2)e^{-(u+v)}$！</li>
+<li><strong>第三步（求驻点与极值判别）</strong>：
+一阶偏导置零解得驻点 $(0, 0)$ 与 $(1, 1)$。
+计算 Hessian 判别式：$(0, 0)$ 处 $AC - B^2 = 4 &gt; 0, A = 2 &gt; 0 \implies$ 极小值 $f(0, 0) = 0$；$(1, 1)$ 处 $AC - B^2 = -4e^{-4} &lt; 0 \implies$ 不是极值点。</li>
+</ul>
+</li>
+</ul>
+<h6>3. ⚡ 考场极速秒杀心法</h6>
+<p>偏微分方程题，第(I)问的导数就是第(II)问积分的被积函数！对 $x$ 积出 $C(y)$，令 $y=x$ 借边界初值锁定 $C(y)$，对称换元还原原函数，Hessian 判别式一锤定音！</p>
+<h6>4. ✅ 官方标准规范解答</h6>
+<p><strong>👉 盲写完成后，点击展开官方采点与标准答案对账</strong></p>
+<p><strong>【解】</strong><br />
+<strong>(I) 求 $\frac{\partial g(x,y)}{\partial x}$：</strong><br />
+由复合函数求导法则：<br />
+$$\frac{\partial g(x,y)}{\partial x} = \frac{\partial f}{\partial u}\frac{\partial u}{\partial x} + \frac{\partial f}{\partial v}\frac{\partial v}{\partial x} = f_1'(x, y-x)\cdot 1 + f_2'(x, y-x)\cdot(-1) = f_1' - f_2'$$<br />
+将 $u = x, v = y-x$ 代入已知偏导方程：<br />
+$$\frac{\partial g(x,y)}{\partial x} = 2[x - (y-x)]e^{-[x+(y-x)]} = 2(2x-y)e^{-y} = (4x-2y)e^{-y}$$</p>
+<p><strong>(II) 求 $f(u,v)$ 的表达式与极值：</strong><br />
+两边关于 $x$ 积分（$y$ 视为常数）：<br />
+$$g(x,y) = \int (4x-2y)e^{-y} dx = (2x^2 - 2xy)e^{-y} + \varphi(y)\quad (\text{2分})$$<br />
+令 $y = x$，则 $y-x = 0$：<br />
+$$g(x,x) = f(x,0) = (2x^2 - 2x^2)e^{-x} + \varphi(x) = \varphi(x)$$<br />
+又 $f(x,0) = x^2 e^{-x}$，故 $\varphi(x) = x^2 e^{-x} \implies \varphi(y) = y^2 e^{-y}$。（1分）<br />
+所以：$g(x,y) = (2x^2 - 2xy + y^2)e^{-y}$。<br />
+令 $x = u, y-x = v$（即 $y = u+v$），得：<br />
+$$f(u,v) = [2u^2 - 2u(u+v) + (u+v)^2]e^{-(u+v)} = (u^2 + v^2)e^{-(u+v)}\quad (\text{1分})$$<br />
+求一阶偏导数：<br />
+$$\frac{\partial f}{\partial u} = [2u - (u^2+v^2)]e^{-(u+v)} = 0$$<br />
+$$\frac{\partial f}{\partial v} = [2v - (u^2+v^2)]e^{-(u+v)} = 0$$<br />
+两式相减得 $2(u-v) = 0 \implies u = v$。代入得 $2u - 2u^2 = 0$，解得驻点 $(0,0)$ 与 $(1,1)$。（1分）<br />
+求二阶偏导数：<br />
+$$f_{uu}'' = [2 - 4u + (u^2+v^2)]e^{-(u+v)}$$<br />
+$$f_{uv}'' = [-2u - 2v + (u^2+v^2)]e^{-(u+v)}$$<br />
+$$f_{vv}'' = [2 - 4v + (u^2+v^2)]e^{-(u+v)}$$</p>
+<ul>
+<li>在点 $(0,0)$ 处：$A = 2, B = 0, C = 2 \implies AC - B^2 = 4 &gt; 0, A &gt; 0$。<br />
+故 $f(0,0) = 0$ 为极小值。（1分）</li>
+<li>在点 $(1,1)$ 处：$A = 0, B = -2e^{-2}, C = 0 \implies AC - B^2 = -4e^{-4} &lt; 0$。<br />
+故 $(1,1)$ 不是极值点。（1分）</li>
+</ul>
+<h6>🎯 三刷实战打卡与闭环自测</h6>
+<ul>
+<li>[ ] <strong>三刷记录（MATH-63）</strong>：完成日期 <code>2026年12月__日</code> ｜ 独立手写耗时 <code>____</code> 分钟 ｜ 订正得分 <code>____ / 7分</code> ｜ 判定：<code>🟢彻底歼灭封箱 / 🔴仍有疑点需单独盯防</code></li>
+</ul>
+<hr />
+</div>
+  </details>
+</article><h2 class="tier-heading" id="sec-T2_REAL"><span>📗 第二梯队：历年真题历史错题（2009～2026）</span><span class="q-badge">5 项</span></h2>
+<article class="q-card tier-T2_REAL" data-tier="T2_REAL" id="q-MATH-02">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">【02】</span>
+      <span class="q-title">MATH-02｜2009年 第 17 题</span>
+      <span class="q-badge">🟢 一刷错 / 二刷：10分 🟢</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="MATH-02"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><blockquote>
+<p>设 $z = f(x+y, x-y, xy)$，其中 $f$ 具有二阶连续偏导数，求 $dz$ 与 $\frac{\partial^2 z}{\partial x \partial y}$。</p>
+</blockquote>
+</div>
+  <details class="fold-panel">
+    <summary>👉 闭卷做完后，点击展开：原错题集完整表述（含错误还原、错因诊断、标准解答与二/三刷原录）</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>原错题集原标题</strong>：📌 【MATH-02】2009 年数二 第 17 题：复合函数全微分与二阶混合偏导</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th style="text-align:center">题目唯一编号</th>
+<th style="text-align:center">考查科目板块</th>
+<th style="text-align:center">题型与满分</th>
+<th style="text-align:center">历史实得分</th>
+<th style="text-align:center">考场失分</th>
+<th style="text-align:center">核心病灶标签</th>
+<th style="text-align:center">专题分类归属</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center"><strong><code>MATH-02</code></strong></td>
+<td style="text-align:center">高等数学 · 多元微分</td>
+<td style="text-align:center">第 17 题 (10分 / 实得 4分)</td>
+<td style="text-align:center">实得 4分</td>
+<td style="text-align:center"><strong>失 6 分</strong></td>
+<td style="text-align:center"><code>[链式求导符号混淆/乘积法则误用]</code></td>
+<td style="text-align:center">专题三：多元微分学</td>
+</tr>
+</tbody>
+</table>
+<h5>2. ❌ 考场手写作答与思维还原</h5>
+<ul>
+<li><strong>手本作答记录</strong>：
+<blockquote>
+<p>$\frac{\partial z}{\partial x} = f_1' + f_2'(-1) + f_3' y$ （错误，中间位置变量 $v=x-y$ 对 $x$ 偏导为 $+1$ 非 $-1$）<br />
+$\frac{\partial z}{\partial y} = f_1' + f_2'(-1) + f_3' x$<br />
+则 $dz = (f_1'-f_2'+f_3'y)dx + (f_1'-f_2'+f_3'x)dy$<br />
+$\frac{\partial^2 z}{\partial x \partial y} = \frac{\partial(\frac{\partial z}{\partial x})}{\partial y} = f_{11}'' - f_{12}'' + f_{13}''x - (f_{21}'' - f_{22}'' + f_{23}''x) + (f_{31}'' - f_{32}'' + f_{33}''x)y + f_1' - f_2' + f_3'y$<br />
+（求导乘积法则错误，把 $f_3'$ 抄混成 $\frac{\partial z}{\partial x}$）</p>
+</blockquote>
+</li>
+<li><strong>当时思维盲区</strong>：
+<ol>
+<li>机械套用公式时符号混淆：将 $v = x - y$ 对 $x$ 求偏导 $\frac{\partial v}{\partial x} = 1$ 与对 $y$ 求偏导 $\frac{\partial v}{\partial y} = -1$ 记混，在算 $\frac{\partial z}{\partial x}$ 时写了 $-1$。</li>
+<li>求二阶偏导 $\frac{\partial}{\partial y}(y f_3')$ 时，对<strong>乘积求导法则</strong>概念混乱：误以为对 $y$ 求导后留下的 $1 \cdot f_3'$ 是对整个 $z$ 的一阶导数，把之前错误的 $\frac{\partial z}{\partial x}$ 整个表达式直接搬到了尾部。</li>
+</ol>
+</li>
+</ul>
+<h5>3. 🎯 错因病理解剖与失分诊断</h5>
+<ul>
+<li><strong>错因标签</strong>：<code>[链式求导符号混淆/乘积法则误用]</code></li>
+<li><strong>失分环节</strong>：$\frac{\partial z}{\partial x}$ 符号扣 2 分；$\frac{\partial^2 z}{\partial x \partial y}$ 乘积法则与展开项组合严重错误，扣 4 分。</li>
+</ul>
+<h5>4. ✅ 官方标准规范解答（分步采分）</h5>
+<p><strong>【解】</strong></p>
+<p>令中间变量 $u = x + y,\ v = x - y,\ w = xy$。对应一阶偏导数为：
+$$\frac{\partial u}{\partial x} = 1, \quad \frac{\partial u}{\partial y} = 1;$$
+$$\frac{\partial v}{\partial x} = 1, \quad \frac{\partial v}{\partial y} = -1;$$
+$$\frac{\partial w}{\partial x} = y, \quad \frac{\partial w}{\partial y} = x.$$</p>
+<p><strong>1. 计算一阶偏导数与全微分：</strong>
+$$
+\begin{aligned}
+\frac{\partial z}{\partial x} &amp;= f_1' \frac{\partial u}{\partial x} + f_2' \frac{\partial v}{\partial x} + f_3' \frac{\partial w}{\partial x} \\
+&amp;= f_1' \cdot 1 + f_2' \cdot 1 + f_3' \cdot y = f_1' + f_2' + y f_3'
+\end{aligned}
+$$
+$$
+\begin{aligned}
+\frac{\partial z}{\partial y} &amp;= f_1' \frac{\partial u}{\partial y} + f_2' \frac{\partial v}{\partial y} + f_3' \frac{\partial w}{\partial y} \\
+&amp;= f_1' \cdot 1 + f_2' \cdot (-1) + f_3' \cdot x = f_1' - f_2' + x f_3'
+\end{aligned}
+$$</p>
+<p>故全微分：
+$$
+\begin{aligned}
+dz &amp;= \frac{\partial z}{\partial x} dx + \frac{\partial z}{\partial y} dy \\
+&amp;= (f_1' + f_2' + y f_3') dx + (f_1' - f_2' + x f_3') dy
+\end{aligned}
+$$</p>
+<p><strong>2. 计算二阶混合偏导数：</strong>
+$$\frac{\partial^2 z}{\partial x \partial y} = \frac{\partial}{\partial y}\left( \frac{\partial z}{\partial x} \right) = \frac{\partial}{\partial y}(f_1') + \frac{\partial}{\partial y}(f_2') + \frac{\partial}{\partial y}(y f_3')$$</p>
+<p>逐项运用链式法则与乘积求导法则：
+$$\frac{\partial}{\partial y}(f_1') = f_{11}'' \cdot 1 + f_{12}'' \cdot (-1) + f_{13}'' \cdot x = f_{11}'' - f_{12}'' + x f_{13}''$$
+$$\frac{\partial}{\partial y}(f_2') = f_{21}'' \cdot 1 + f_{22}'' \cdot (-1) + f_{23}'' \cdot x = f_{21}'' - f_{22}'' + x f_{23}''$$
+$$
+\begin{aligned}
+\frac{\partial}{\partial y}(y f_3') &amp;= 1 \cdot f_3' + y \cdot \frac{\partial}{\partial y}(f_3') \\
+&amp;= f_3' + y (f_{31}'' \cdot 1 - f_{32}'' \cdot 1 + x f_{33}'') \\
+&amp;= f_3' + y f_{31}'' - y f_{32}'' + x y f_{33}''
+\end{aligned}
+$$</p>
+<p>因 $f$ 具有二阶连续偏导数，混合偏导与求导次序无关，即 $f_{12}'' = f_{21}''$，$f_{13}'' = f_{31}''$，$f_{23}'' = f_{32}''$。
+合并同类项：</p>
+<ul>
+<li>$-f_{12}'' + f_{21}'' = 0$（完全对消）；</li>
+<li>$x f_{13}'' + y f_{31}'' = (x + y) f_{13}''$；</li>
+<li>$x f_{23}'' - y f_{32}'' = (x - y) f_{23}''$。</li>
+</ul>
+<p>故最终结果为：
+$$\frac{\partial^2 z}{\partial x \partial y} = f_{11}'' - f_{22}'' + (x + y) f_{13}'' + (x - y) f_{23}'' + x y f_{33}'' + f_3'$$</p>
+<h5>5. 🔑 提分避坑口诀与核心心法</h5>
+<blockquote>
+<p>🔑 <strong>核心记忆法</strong>：<br />
+<strong>“链式求导写清中间元，一阶符号细分清；乘积求导先导后不导，二阶对称同类并！”</strong></p>
+</blockquote>
+<h5>6. 🚀 变式拓展与举一反三</h5>
+<ul>
+<li><strong>思考题</strong>：若改为求 $\frac{\partial^2 z}{\partial x^2}$，请写出表达式。<br />
+<em>提示</em>：$\frac{\partial}{\partial x}(f_1' + f_2' + y f_3') = \frac{\partial f_1'}{\partial x} + \frac{\partial f_2'}{\partial x} + y \frac{\partial f_3'}{\partial x}$，注意此时 $y$ 为对 $x$ 而言的常数，不产生乘积单项。</li>
+</ul>
+<hr />
+<h5>🎯 二刷实战打卡与闭环自测</h5>
+<ul>
+<li>[x] <strong>二刷记录（MATH-02）</strong>：完成日期 <code>2026年11月01日</code> ｜ 订正得分 <code>10分</code> ｜ 判定：<code>🟢</code> ｜ [01批改报告](../../批改与错题库/考研数学二_错题二刷_第1批/01_批改报告_考研数学二_错题二刷_第1批.md)</li>
+<li><strong>复做卡点与反思记录</strong>：________________________________________________</li>
+</ul>
+<hr />
+<hr />
+<h5>🔁 二刷批改原录（第 1～7 批追踪实况）</h5>
+<ul>
+<li><strong>二刷第 1 批成绩总表原行</strong>：
+<blockquote>
+<p>| <strong><code>MATH-02</code></strong> | 2009 第17题 | 高数 · 多元微分 | 10分 | 4分 | <strong>10分</strong> | 满分！全微分与二阶混合偏导链式法则+乘积法则零失误对消 | 🟢 <strong>满分闭环</strong> |</p>
+</blockquote>
+</li>
+</ul>
+<p><strong>【二刷第 1 批逐题批改原录】</strong></p>
+<h6>🏷️ 【MATH-02】2009 年第 17 题：复合函数全微分与二阶混合偏导（满分 10分 ｜ 实得 10分 🟢）</h6>
+<ul>
+<li><strong>考查考点</strong>：多元复合函数一阶偏导数、全微分形式不变性、二阶混合偏导数链式法则与乘积求导法则。</li>
+<li><strong>考生答卷表现</strong>：
+<ol>
+<li>一阶偏导 $\frac{\partial z}{\partial x} = f_1' + f_2' + y f_3'$ 与 $\frac{\partial z}{\partial y} = f_1' - f_2' + x f_3'$ 正确，全微分 $dz = \frac{\partial z}{\partial x} dx + \frac{\partial z}{\partial y} dy$ 书写规范；</li>
+<li>求二阶偏导 $\frac{\partial^2 z}{\partial x \partial y}$ 时，对 $y f_3'$ 运用乘积法则展开为 $f_3' + y \frac{\partial f_3'}{\partial y}$；</li>
+<li>运用二阶偏导连续性消去 $-f_{12}'' + f_{21}'' = 0$，将交叉项合并为 $(x+y)f_{13}''$ 与 $(x-y)f_{23}''$，结果完全准确。</li>
+</ol>
+</li>
+<li><strong>采分点评定</strong>：
+<ul>
+<li>一阶偏导与全微分 $dz$ 表达式：4 分</li>
+<li>二阶混合偏导链式求导与乘积展开过程：4 分</li>
+<li>合并同类项化简最终结果：2 分</li>
+<li><strong>实得分</strong>：<strong>10 / 10 分（满分闭环）</strong>。</li>
+</ul>
+</li>
+</ul>
+<hr />
+</div>
+  </details>
+</article>
+<article class="q-card tier-T2_REAL" data-tier="T2_REAL" id="q-MATH-13">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">【03】</span>
+      <span class="q-title">MATH-13｜2010年 第 19 题</span>
+      <span class="q-badge">🟢 一刷错 / 二刷：10分 🟢</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="MATH-13"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><p>设 $u=f(x,y)$ 满足 $4u_{xx} + 12u_{xy} + 5u_{yy} = 0$。求 $a, b$ 使变换 $\xi = x+ay, \eta = x+by$ 下化简为 $\frac{\partial^2 u}{\partial\xi\partial\eta} = 0$。</p>
+</div>
+  <details class="fold-panel">
+    <summary>👉 闭卷做完后，点击展开：原错题集完整表述（含错误还原、错因诊断、标准解答与二/三刷原录）</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>原错题集原标题</strong>：📌 【MATH-13】2010 年数二 第 19 题：偏微分方程变量代换未剔除退化解</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th style="text-align:center">题目唯一编号</th>
+<th style="text-align:center">考查科目板块</th>
+<th style="text-align:center">题型与满分</th>
+<th style="text-align:center">历史实得分</th>
+<th style="text-align:center">考场失分</th>
+<th style="text-align:center">核心病灶标签</th>
+<th style="text-align:center">专题分类归属</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center"><strong><code>MATH-13</code></strong></td>
+<td style="text-align:center">高等数学 · 偏微分方程</td>
+<td style="text-align:center">第 19 题 (10分 / 实得 9分)</td>
+<td style="text-align:center">实得 9分</td>
+<td style="text-align:center"><strong>失 1 分</strong></td>
+<td style="text-align:center"><code>[齐次二次方程退化解未明确排除]</code></td>
+<td style="text-align:center">专题四：微分方程应用</td>
+</tr>
+</tbody>
+</table>
+<h5>2. ❌ 考场手写作答与思维还原</h5>
+<ul>
+<li><strong>手写作答</strong>：
+求得 $5k^2 + 12k + 4 = 0$ 的根为 $-2, -2/5$。
+在最终答案中列出了 3 组：
+$\begin{cases}a=-2\\b=-2\end{cases}$、$\begin{cases}a=-2\\b=-2/5\end{cases}$、$\begin{cases}a=-2/5\\b=-2\end{cases}$。</li>
+<li><strong>当时思维盲区</strong>：
+没有检验 $a=b=-2$ 这一组。如果 $a=b=-2$，交叉项系数 $8+12(-4)+10(4) = 0$ 会导致整个方程系数全为 0，并且 $\xi=\eta$ 导致变量退化，不能构成合法的二元坐标代换。</li>
+</ul>
+<h5>3. 🎯 错因病理解剖与失分诊断</h5>
+<ul>
+<li><strong>错因分类</strong>：<code>[讨论不全·未排增解]</code></li>
+<li><strong>扣分环节</strong>：多写了一组不合格的增解，扣 1 分。</li>
+</ul>
+<h5>4. ✅ 官方标准规范解答（分步采分）</h5>
+<p>方程化简后系数满足：
+$$\begin{cases} 5a^2 + 12a + 4 = 0 \\ 5b^2 + 12b + 4 = 0 \\ 8 + 12(a+b) + 10ab \ne 0 \\ a \ne b \end{cases}$$
+解 $5k^2 + 12k + 4 = 0$ 得 $k_1 = -2, k_2 = -\frac{2}{5}$。
+因为变量代换可逆必须满足行列式 $\begin{vmatrix} 1 &amp; a \\ 1 &amp; b \end{vmatrix} = b - a \ne 0$，即 $a \ne b$。
+若 $a=b=-2$，交叉项系数为 $8 + 12(-4) + 10(4) = 0$ 且变换不可逆，舍去。
+故参数 $a, b$ 的取值为：
+$$\begin{cases} a = -2 \\ b = -\frac{2}{5} \end{cases} \quad \text{或} \quad \begin{cases} a = -\frac{2}{5} \\ b = -2 \end{cases}$$</p>
+<hr />
+<h5>🎯 二刷实战打卡与闭环自测</h5>
+<ul>
+<li>[x] <strong>二刷记录（MATH-13）</strong>：完成日期 <code>2026年11月02日</code> ｜ 订正得分 <code>10分</code> ｜ 判定：<code>🟢满分闭环</code> ｜ [01批改报告](../../批改与错题库/考研数学二_错题二刷_第2批/01_批改报告_考研数学二_错题二刷_第2批.md)</li>
+<li><strong>复做卡点与反思记录</strong>：________________________________________________</li>
+</ul>
+<hr />
+<hr />
+<h5>🔁 二刷批改原录（第 1～7 批追踪实况）</h5>
+<ul>
+<li><strong>二刷第 2 批成绩总表原行</strong>：
+<blockquote>
+<p>| <strong><code>MATH-13</code></strong> | 2010 第19题 | 高数 · 偏导变量代换 | 10分 | 9分 | <strong>10分</strong> | 满分！二阶混合偏导链式求导系数对比无误，解出两组对称参数 $a, b$ | 🟢 <strong>满分闭环</strong> |</p>
+</blockquote>
+</li>
+</ul>
+<p><strong>【二刷第 2 批逐题批改原录】</strong></p>
+<h6>🏷️ 【MATH-13】2010 年第 19 题：偏微分方程变量代换未剔除退化解（满分 10分 ｜ 实得 10分 🟢）</h6>
+<ul>
+<li><strong>考查考点</strong>：二阶偏微分方程变量代换、链式法则与二次方程系数匹配。</li>
+<li><strong>考生答卷表现</strong>：
+<ul>
+<li>考生巧妙反解 $x, y$ 建立复合函数求导，导出方程系数匹配关系：
+$$\frac{ab}{4} = \frac{-(a+b)}{12} = \frac{1}{5} \implies 5t^2 + 12t + 4 = 0$$</li>
+<li>解得两组对偶解：$\begin{cases} a = -2 \\ b = -2/5 \end{cases}$ 或 $\begin{cases} a = -2/5 \\ b = -2 \end{cases}$；</li>
+<li>整个变量代换过程无任何符号遗漏。</li>
+</ul>
+</li>
+<li><strong>采分点评定</strong>：
+<ul>
+<li>链式求导展开与方程化简：6 分</li>
+<li>解二次方程并给出两组对应解：4 分</li>
+<li><strong>实得分</strong>：<strong>10 / 10 分（满分闭环）</strong>。</li>
+</ul>
+</li>
+</ul>
+<hr />
+</div>
+  </details>
+</article>
+<article class="q-card tier-T2_REAL" data-tier="T2_REAL" id="q-MATH-32">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">【04】</span>
+      <span class="q-title">MATH-32｜2014年 第 18 题</span>
+      <span class="q-badge">🟢 一刷错 / 二刷：10分 🟢</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="MATH-32"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><blockquote>
+<p>设函数 $f(u)$ 具有 2 阶连续导数，$z = f(e^x \cos y)$ 满足：
+$$\frac{\partial^2 z}{\partial x^2} + \frac{\partial^2 z}{\partial y^2} = (4z + e^x \cos y) e^{2x}$$
+若 $f(0) = 0, f'(0) = 0$，求 $f(u)$ 的表达式。</p>
+</blockquote>
+</div>
+  <details class="fold-panel">
+    <summary>👉 闭卷做完后，点击展开：原错题集完整表述（含错误还原、错因诊断、标准解答与二/三刷原录）</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>原错题集原标题</strong>：📌 【MATH-32】2014 年数二 第 18 题：复合函数高阶偏导与常微分方程综合求解</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th style="text-align:center">题目唯一编号</th>
+<th style="text-align:center">考查科目板块</th>
+<th style="text-align:center">题型与满分</th>
+<th style="text-align:center">历史实得分</th>
+<th style="text-align:center">考场失分</th>
+<th style="text-align:center">核心病灶标签</th>
+<th style="text-align:center">专题分类归属</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center"><strong><code>MATH-32</code></strong></td>
+<td style="text-align:center">高等数学 · 多元微分</td>
+<td style="text-align:center">第 18 题 (10分 / 实得 2分)</td>
+<td style="text-align:center">实得 2分</td>
+<td style="text-align:center"><strong>失 8 分</strong></td>
+<td style="text-align:center"><code>[链式求导与二阶偏导自变量混淆]</code></td>
+<td style="text-align:center">专题三：多元微分学</td>
+</tr>
+</tbody>
+</table>
+<h5>2. ❌ 考场手写作答与思维还原</h5>
+<ul>
+<li><strong>手写做题记录</strong>：
+求出一阶偏导后，二阶偏导写成：
+$$\frac{\partial^2 z}{\partial x^2} = f'' e^x\cos y \cdot e^x\cos y + f' e^x(\cos y - \sin y)$$
+$$\frac{\partial^2 z}{\partial y^2} = f'' e^x(-\sin y) \cdot e^x(-\sin y) + f' e^x(-\sin y - \cos y)$$
+相加后得到 $f'' e^x - 2f' e^x \sin y = (4z + u)e^{2x}$，由于多出无法消去的 $\sin y$ 项，方程无法转化为仅含 $u$ 的常微分方程，后续作答完全停滞放弃。</li>
+<li><strong>当时思维盲区</strong>：
+复合函数链式法则概念模糊：对 $x$ 求导时，中间的自变量 $y$ 是常数，$\frac{\partial}{\partial x}(e^x \cos y) = e^x \cos y$，考生却莫名其妙减去了一个 $\sin y$；且在相加提取 $e^{2x}$ 时指数运算法则混淆。</li>
+</ul>
+<h5>3. 🎯 错因病理解剖与失分诊断</h5>
+<ul>
+<li><strong>错因分类</strong>：<code>[运算法则混淆·二阶偏导链式求导严重失误]</code></li>
+<li><strong>扣分环节</strong>：仅有一阶导数正确得 2 分，二阶偏导、ODE建立、通解、特解、初值全部失分，扣 8 分。</li>
+</ul>
+<h5>4. ✅ 官方标准规范解答（分步采分）</h5>
+<p>设 $u = e^x \cos y$。
+对 $x$ 求一阶偏导数与二阶偏导数：
+$$\frac{\partial z}{\partial x} = f'(u) \cdot \frac{\partial u}{\partial x} = f'(u) e^x \cos y$$
+$$\frac{\partial^2 z}{\partial x^2} = \frac{\partial}{\partial x}[f'(u)] e^x \cos y + f'(u) \frac{\partial}{\partial x}[e^x \cos y] = f''(u) (e^x \cos y)^2 + f'(u) e^x \cos y = f''(u) e^{2x} \cos^2 y + f'(u) e^x \cos y$$
+对 $y$ 求一阶偏导数与二阶偏导数：
+$$\frac{\partial z}{\partial y} = f'(u) \cdot \frac{\partial u}{\partial y} = f'(u)(-e^x \sin y) = -f'(u) e^x \sin y$$
+$$\frac{\partial^2 z}{\partial y^2} = \frac{\partial}{\partial y}[-f'(u)] e^x \sin y - f'(u) \frac{\partial}{\partial y}[e^x \sin y] = f''(u) e^x \sin y \cdot e^x \sin y - f'(u) e^x \cos y = f''(u) e^{2x} \sin^2 y - f'(u) e^x \cos y$$
+两式相加：
+$$\frac{\partial^2 z}{\partial x^2} + \frac{\partial^2 z}{\partial y^2} = f''(u) e^{2x} (\cos^2 y + \sin^2 y) + f'(u)(e^x \cos y - e^x \cos y) = f''(u) e^{2x}$$
+代入原偏微分方程：
+$$f''(u) e^{2x} = (4 f(u) + u) e^{2x}$$
+因为 $e^{2x} \ne 0$，两边同除以 $e^{2x}$ 得常微分方程：
+$$f''(u) - 4 f(u) = u$$
+<strong>求解该常系数线性非齐次微分方程</strong>：</p>
+<ol>
+<li>齐次特征方程：$r^2 - 4 = 0 \implies r_1 = 2, r_2 = -2$。
+齐次通解为：$C_1 e^{2u} + C_2 e^{-2u}$。</li>
+<li>设特解形式为 $f^*(u) = A u + B$。
+代入方程：$-4(Au + B) = u \implies A = -\frac{1}{4}, B = 0$。
+特解为：$f^*(u) = -\frac{1}{4}u$。</li>
+<li>原方程通解为：
+$$f(u) = C_1 e^{2u} + C_2 e^{-2u} - \frac{1}{4}u$$</li>
+<li>代入初始条件 $f(0) = 0, f'(0) = 0$：
+$$f(0) = C_1 + C_2 = 0 \implies C_2 = -C_1$$
+$$f'(u) = 2C_1 e^{2u} - 2C_2 e^{-2u} - \frac{1}{4} \implies f'(0) = 2(C_1 - C_2) - \frac{1}{4} = 4C_1 - \frac{1}{4} = 0 \implies C_1 = \frac{1}{16}$$
+故 $C_2 = -\frac{1}{16}$。
+综上所述，$f(u)$ 的表达式为：
+$$f(u) = \frac{1}{16}(e^{2u} - e^{-2u}) - \frac{1}{4}u \quad \left(\text{亦可写为 } \frac{1}{8}\sinh(2u) - \frac{1}{4}u\right)$$</li>
+</ol>
+<h5>5. 🔑 提分避坑口诀与核心心法</h5>
+<blockquote>
+<p>🔑 <strong>核心记忆法</strong>：
+“复合求偏导，链式分两旁；求谁谁是变，不求视作常；一旦算不消，必是求导荒！”</p>
+</blockquote>
+<hr />
+<h5>🎯 二刷实战打卡与闭环自测</h5>
+<ul>
+<li>[x] <strong>二刷记录（MATH-32）</strong>：完成日期 <code>2026年11月04日</code> ｜ 订正得分 <code>10 / 10分</code> ｜ 判定：<code>🟢满分闭环</code> ｜ [01批改报告](../../批改与错题库/考研数学二_错题二刷_第4批/01_批改报告_考研数学二_错题二刷_第4批.md)</li>
+<li><strong>复做卡点与反思记录</strong>：________________________________________________</li>
+</ul>
+<hr />
+<hr />
+<h5>🔁 二刷批改原录（第 1～7 批追踪实况）</h5>
+<ul>
+<li><strong>二刷第 4 批成绩总表原行</strong>：
+<blockquote>
+<p>| <strong><code>MATH-32</code></strong> | 2014 第 18 题 | 高等数学 · 多元微分 | 解答题 (10分) | 2分 | <strong>10分</strong> 🟢 | +8 | <strong>满分闭环</strong>（二阶偏导链式求导化简无瑕，常微分特解初值全中） |</p>
+</blockquote>
+</li>
+</ul>
+</div>
+  </details>
+</article>
+<article class="q-card tier-T2_REAL" data-tier="T2_REAL" id="q-MATH-47">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">【05】</span>
+      <span class="q-title">MATH-47｜2018年 第 19 题</span>
+      <span class="q-badge">🟢 一刷错 / 二刷：10分 🟢</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="MATH-47"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><p>将长为 2m 的铁丝分成三段，依次围成圆、正方形与正三角形。问：三个图形的面积和是否存在最小值？若存在，求出最小值。</p>
+</div>
+  <details class="fold-panel">
+    <summary>👉 闭卷做完后，点击展开：原错题集完整表述（含错误还原、错因诊断、标准解答与二/三刷原录）</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>原错题集原标题</strong>：📌 【MATH-47】2018 年数二 第 19 题：铁丝围成三图形面积和拉格朗日乘数法最值</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th style="text-align:center">题目唯一编号</th>
+<th style="text-align:center">考查科目板块</th>
+<th style="text-align:center">题型与满分</th>
+<th style="text-align:center">历史实得分</th>
+<th style="text-align:center">考场失分</th>
+<th style="text-align:center">核心病灶标签</th>
+<th style="text-align:center">专题分类归属</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center"><strong><code>MATH-47</code></strong></td>
+<td style="text-align:center">高等数学 · 多元极值</td>
+<td style="text-align:center">第 19 题 (10分 / 实得 4分)</td>
+<td style="text-align:center">实得 4分</td>
+<td style="text-align:center"><strong>失 6 分</strong></td>
+<td style="text-align:center"><code>[三元条件极值线性约束代数计算繁琐]</code></td>
+<td style="text-align:center">专题三：多元微分学</td>
+</tr>
+</tbody>
+</table>
+<h5>2. ❌ 考场手写作答与思维还原</h5>
+<p>考生设定三段长度 $l_1, l_2, l_3$，满足 $l_1 + l_2 + l_3 = 2$。<br />
+并正确推导总面积：
+$$S = \frac{l_1^2}{4\pi} + \frac{l_2^2}{16} + \frac{\sqrt{3}l_3^2}{36}$$
+此步完全正确，获得 4 分。但随后考卷直接留白，未进行拉格朗日函数构造，未求出驻点，未回答最小值问题。</p>
+<h5>3. 🎯 错因病理解剖与失分诊断</h5>
+<ul>
+<li><strong>考场留白放弃</strong>：极可能是因为在 Q18 上强行求导浪费了过多时间，导致本题列完式子后时间不够，白白丢掉 6 分。</li>
+<li><strong>解法意识</strong>：本题既可以用标准的<strong>拉格朗日乘数法</strong>，也可以用<strong>柯西不等式秒杀</strong>，计算量其实非常小！</li>
+</ul>
+<h5>4. ✅ 官方标准规范解答（分步采分）</h5>
+<p><strong>解法一（拉格朗日乘数法·考场标准规范）</strong>：
+设三段长分别为 $x, y, z$（分别对应圆、正方形、正三角形），约束条件为 $x + y + z = 2$ ($x,y,z&gt;0$)。<br />
+目标函数：
+$$S(x, y, z) = \frac{x^2}{4\pi} + \frac{y^2}{16} + \frac{\sqrt{3}z^2}{36}$$
+构造拉格朗日函数：
+$$L(x, y, z, \lambda) = \frac{x^2}{4\pi} + \frac{y^2}{16} + \frac{\sqrt{3}z^2}{36} - \lambda(x + y + z - 2)$$
+求偏导令为 0：
+$$\begin{cases}
+L_x' = \frac{x}{2\pi} - \lambda = 0 \implies x = 2\pi \lambda \\
+L_y' = \frac{y}{8} - \lambda = 0 \implies y = 8\lambda \\
+L_z' = \frac{\sqrt{3}z}{18} - \lambda = 0 \implies z = 6\sqrt{3}\lambda \\
+x + y + z = 2
+\end{cases}$$
+代入约束条件：
+$$\lambda(2\pi + 8 + 6\sqrt{3}) = 2 \implies \lambda = \frac{1}{\pi + 4 + 3\sqrt{3}}$$
+解得唯一驻点：
+$$x = \frac{2\pi}{\pi + 4 + 3\sqrt{3}}, \quad y = \frac{8}{\pi + 4 + 3\sqrt{3}}, \quad z = \frac{6\sqrt{3}}{\pi + 4 + 3\sqrt{3}}$$
+此时各段长度均大于 0，由实际物理背景，三个图形面积和的最小值必然存在，故在唯一驻点处取得最小值。<br />
+代入计算最小面积：
+$$\begin{aligned}
+S_{\min} &amp;= \frac{x^2}{4\pi} + \frac{y^2}{16} + \frac{\sqrt{3}z^2}{36} \\
+&amp;= \frac{1}{2}x\lambda + \frac{1}{2}y\lambda + \frac{1}{2}z\lambda \\
+&amp;= \frac{1}{2}\lambda(x + y + z) = \frac{1}{2}\lambda \cdot 2 = \lambda \\
+&amp;= \frac{1}{\pi + 4 + 3\sqrt{3}}\,\text{m}^2
+\end{aligned}$$</p>
+<p><strong>解法二（柯西不等式秒杀·10秒口算验算）</strong>：
+由柯西不等式：
+$$\left(\frac{x^2}{4\pi} + \frac{y^2}{16} + \frac{\sqrt{3}z^2}{36}\right) \left(4\pi + 16 + \frac{36}{\sqrt{3}}\right) \ge (x + y + z)^2 = 2^2 = 4$$
+化简右侧常数项：$4\pi + 16 + 12\sqrt{3} = 4(\pi + 4 + 3\sqrt{3})$。<br />
+两边同除以 $4(\pi + 4 + 3\sqrt{3})$：
+$$S \ge \frac{4}{4(\pi + 4 + 3\sqrt{3})} = \frac{1}{\pi + 4 + 3\sqrt{3}}$$
+当且仅当 $\frac{x}{4\pi} = \frac{y}{16} = \frac{z}{12\sqrt{3}}$ 时等号成立！</p>
+<h5>5. 🔑 提分避坑口诀与核心心法</h5>
+<blockquote>
+<p>[!TIP]</p>
+<ol>
+<li><strong>二次型目标函数最值代入技巧</strong>：若 $S = \sum a_i x_i^2$，由 $L_{x_i}' = 2a_i x_i - \lambda = 0 \implies a_i x_i^2 = \frac{1}{2}\lambda x_i$！因此在驻点处总目标值必为 $S = \frac{1}{2}\lambda \sum x_i$！这一性质可秒算最后结果，避免繁琐代入！</li>
+</ol>
+</blockquote>
+<hr />
+<h5>🎯 二刷实战打卡与闭环自测</h5>
+<ul>
+<li>[x] <strong>二刷记录（MATH-47）</strong>：完成日期 <code>2026年11月05日</code> ｜ 订正得分 <code>10 / 10分</code> ｜ 判定：<code>🟢满分闭环</code> ｜ [01批改报告](../../批改与错题库/考研数学二_错题二刷_第5批/01_批改报告_考研数学二_错题二刷_第5批.md)</li>
+<li><strong>复做卡点与反思记录</strong>：________________________________________________</li>
+</ul>
+<hr />
+<hr />
+<h5>🔁 二刷批改原录（第 1～7 批追踪实况）</h5>
+<ul>
+<li><strong>二刷第 5 批成绩总表原行</strong>：
+<blockquote>
+<p>| <strong><code>MATH-47</code></strong> | 2018 第 19 题 | 高等数学 · 多元极值 | 解答题 (10分) | 4分 | <strong>10分</strong> 🟢 | +6 | <strong>满分闭环</strong>（设正三角形边长为 $2z$ 巧妙消根，四元拉格朗日乘数法求得最小值 $\frac{1}{\pi+4+3\sqrt{3}}$） |</p>
+</blockquote>
+</li>
+</ul>
+<p><strong>【二刷第 5 批逐题批改原录】</strong></p>
+<h6>🏷️ 【MATH-47】2018 年第 19 题：铁丝围成三图形面积和拉格朗日乘数法（满分 10分 ｜ 实得 10分 🟢）</h6>
+<ul>
+<li><strong>考查考点</strong>：几何周长与面积公式建模、四元条件极值（拉格朗日乘数法）、线性方程组消元求解。</li>
+<li><strong>考生答卷表现</strong>：
+<ul>
+<li>极其聪明地设正三角形边长为 <strong>$2z$</strong>（高为 $\sqrt{3}z$，面积为 $\sqrt{3}z^2$），<strong>直接彻底消灭了分母 4</strong>！</li>
+<li>约束条件：$2\pi x + 4y + 6z = 2$；面积目标：$S = \pi x^2 + y^2 + \sqrt{3}z^2$；</li>
+<li>构造拉格朗日函数 $F(x, y, z, \lambda) = \pi x^2 + y^2 + \sqrt{3}z^2 + \lambda(2\pi x + 4y + 6z - 2)$；</li>
+<li>联立求偏导：$x = -\lambda, y = -2\lambda, z = -\sqrt{3}\lambda$；</li>
+<li>代入约束条件，解出 $\lambda = -\frac{1}{\pi + 4 + 3\sqrt{3}}$；</li>
+<li>回代目标函数直接利用平方提取：$S = (\pi + 4 + 3\sqrt{3})\lambda^2 = \frac{1}{\pi + 4 + 3\sqrt{3}}$；</li>
+<li>由几何物理实际，闭区域边界趋向正无穷，驻点必为全局最小值！</li>
+</ul>
+</li>
+<li><strong>采分点评定</strong>：
+<ul>
+<li>变量设置与目标函数/约束条件建立：2 分</li>
+<li>拉格朗日乘数法构造与一阶偏导方程组：3 分</li>
+<li>解出唯一驻点：3 分</li>
+<li>计算最小值并简述极值存在性理由：2 分</li>
+<li><strong>实得分</strong>：<strong>10 / 10 分（满分闭环）</strong>。</li>
+</ul>
+</li>
+</ul>
+<hr />
+</div>
+  </details>
+</article>
+<article class="q-card tier-T2_REAL" data-tier="T2_REAL" id="q-REAL-2024-07">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">【06】</span>
+      <span class="q-title">2024年真题 第 5 题（`REAL-2024-07`）</span>
+      <span class="q-badge">📗 真题一刷错题</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="REAL-2024-07"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><p>(5) 设已知函数 $f(x,y) = \begin{cases} (x^2+y^2)\sin\frac{1}{xy}, &amp; xy \ne 0 \\ 0, &amp; xy = 0 \end{cases}$，则函数 $f(x,y)$ 在 $(0,0)$ 处（ ）.<br />
+(A) $\frac{\partial f(x,y)}{\partial x}$ 连续，$f(x,y)$ 可微.<br />
+(B) $\frac{\partial f(x,y)}{\partial x}$ 连续，$f(x,y)$ 不可微.<br />
+(C) $\frac{\partial f(x,y)}{\partial x}$ 不连续，$f(x,y)$ 可微.<br />
+(D) $\frac{\partial f(x,y)}{\partial x}$ 不连续，$f(x,y)$ 不可微.</p>
+</div>
+  <details class="fold-panel">
+    <summary>👉 闭卷做完后，点击展开：原错题集完整表述（含错误还原、错因诊断、标准解答与二/三刷原录）</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>原错题集原标题</strong>：📌 错题七：第 5 题（二元分段函数偏导连续性与可微性判定 · ⚠️卷面对但定义遗忘蒙对 / 考生主动申报升级）</p>
+</blockquote>
+<h5>2. 考生考场思维盲区与“猜对”还原</h5>
+<ul>
+<li><strong>考场作答</strong>：选 <strong>C</strong>（卷面实得 5 分，但考生复盘主动申报：考场忘记了多元函数可微的公理化定义式，仅排查出偏导不连续后靠直觉蒙对 C）。</li>
+<li><strong>思维误区深度解剖</strong>：
+<ul>
+<li>❓ <strong>考生自述与复盘盲区</strong>：“第五题是猜的，我只推出了不连续。可微的定义式我当时忘记的了，请你补充到错题本。”</li>
+<li>🔍 <strong>数学机理深度剖析（为什么考生能推出不连续，却卡在可微定义？）</strong>：
+<ol>
+<li><strong>偏导数不连续的推导（考生推对的部分）</strong>：
+当 $xy \ne 0$ 时，求偏导：
+$$\frac{\partial f}{\partial x} = 2x \sin\frac{1}{xy} + (x^2+y^2)\cos\frac{1}{xy} \cdot \left(-\frac{1}{x^2 y}\right) = 2x \sin\frac{1}{xy} - \frac{x^2+y^2}{x^2 y}\cos\frac{1}{xy}$$
+沿着特殊路径 $y = x \to 0$ 逼近原点：
+$$\left. \frac{\partial f}{\partial x} \right|_{y=x} = 2x \sin\frac{1}{x^2} - \frac{2}{x}\cos\frac{1}{x^2}$$
+当 $x \to 0$ 时，后半部分 $-\frac{2}{x}\cos\frac{1}{x^2}$ 发生剧烈高频无界振荡，极限根本不存在！
+而原点处的偏导数为 $f_x(0,0) = \lim_{x\to 0} \frac{f(x,0)-f(0,0)}{x} = \lim_{x\to 0} \frac{0-0}{x} = 0$。
+因为 $\lim_{(x,y)\to (0,0)} f_x(x,y) \ne f_x(0,0)$，所以<strong>偏导数在 $(0,0)$ 处必不连续</strong>（排除 A、B）。</li>
+<li><strong>可微性公理化判别式（考生考场卡壳的致命死穴）</strong>：
+多元函数可微的判断<strong>只有唯一的一条官方公理化检验步骤</strong>（三步法）：
+<ul>
+<li><strong>第一步</strong>：算原点处的偏导数 $A = f_x(0,0) = 0$，$B = f_y(0,0) = 0$；</li>
+<li><strong>第二步</strong>：列出全增量与线性增量之差：
+$$\Delta z - (A\Delta x + B\Delta y) = f(\Delta x, \Delta y) - f(0,0) - (0 + 0) = (\Delta x^2 + \Delta y^2)\sin\frac{1}{\Delta x \Delta y}$$</li>
+<li><strong>第三步</strong>：除以距离 $\rho = \sqrt{\Delta x^2 + \Delta y^2}$ 检验极限是否为零：
+$$\lim_{\rho \to 0} \frac{\Delta z - (A\Delta x + B\Delta y)}{\rho} = \lim_{\rho \to 0} \frac{\rho^2 \sin\frac{1}{\Delta x \Delta y}}{\rho} = \lim_{\rho \to 0} \rho \sin\frac{1}{\Delta x \Delta y}$$
+由于 $|\sin(\dots)| \le 1$（有界量），而 $\rho \to 0$（无穷小量），由“无穷小 $\times$ 有界量 = 无穷小”公理：
+$$\lim_{\rho \to 0} \rho \sin\frac{1}{\Delta x \Delta y} = 0$$
+极限等于 0，<strong>故函数在 $(0,0)$ 处完全可微！</strong></li>
+</ul>
+</li>
+</ol>
+</li>
+</ul>
+</li>
+</ul>
+<h5>3. 教育部官方标准解答</h5>
+<ol>
+<li>由偏导数定义：
+$$f_x(0,0) = \lim_{x\to 0} \frac{f(x,0) - 0}{x} = \lim_{x\to 0} \frac{0}{x} = 0, \quad f_y(0,0) = \lim_{y\to 0} \frac{f(0,y) - 0}{y} = \lim_{y\to 0} \frac{0}{y} = 0$$</li>
+<li>由全微分定义：
+$$\Delta z - [f_x(0,0)\Delta x + f_y(0,0)\Delta y] = (\Delta x^2 + \Delta y^2)\sin\frac{1}{\Delta x \Delta y}$$
+记 $\rho = \sqrt{\Delta x^2 + \Delta y^2}$，则：
+$$\lim_{\rho\to 0} \frac{\Delta z - [f_x(0,0)\Delta x + f_y(0,0)\Delta y]}{\rho} = \lim_{\rho\to 0} \rho \sin\frac{1}{\Delta x \Delta y} = 0$$
+因此函数 $f(x,y)$ 在 $(0,0)$ 处<strong>可微</strong>。</li>
+<li>当 $xy \ne 0$ 时，$\frac{\partial f}{\partial x} = 2x\sin\frac{1}{xy} - \frac{x^2+y^2}{x^2 y}\cos\frac{1}{xy}$。
+沿路径 $y = x$，$\lim_{x\to 0} f_x(x,x) = \lim_{x\to 0} \left( 2x\sin\frac{1}{x^2} - \frac{2}{x}\cos\frac{1}{x^2} \right)$ 不存在。
+因此偏导数 $\frac{\partial f}{\partial x}$ 在 $(0,0)$ 处<strong>不连续</strong>。
+综上，选 <strong>C</strong>。</li>
+</ol>
+<h5>4. 核心避坑口诀与长效防御</h5>
+<blockquote>
+<p>🔑 <strong>避坑口诀</strong>：<br />
+“多元可微看定义，先算零点两偏导；增量减去切平面，除以 $\rho$ 算极限！无穷小乘有界量，极限为零必可微！”</p>
+</blockquote>
+</div>
+  </details>
+</article><h2 class="tier-heading" id="sec-T3_MOCK"><span>📘 第三梯队：合工大超越模拟卷错题（2025 模 1～10 &amp; 2024 模 1～3）</span><span class="q-badge">10 项</span></h2>
+<article class="q-card tier-T3_MOCK" data-tier="T3_MOCK" id="q-CY25-M1-02">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">【07】</span>
+      <span class="q-title">2025超越模拟一 第 19 题（`CY25-M1-02`）</span>
+      <span class="q-badge">📘 模拟卷一刷错题</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="CY25-M1-02"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><p>求二元函数 $f(x, y) = (x^2 + y^2) e^{-(x^2+2y^2)}$ 的极值。</p>
+</div>
+  <details class="fold-panel">
+    <summary>👉 闭卷做完后，点击展开：原错题集完整表述（含错误还原、错因诊断、标准解答与二/三刷原录）</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>原错题集原标题</strong>：🔴 错题 2：第 19 题（二元驻点方程漏解非零根导致极大值遗漏）</p>
+</blockquote>
+<h5>2. 【考生考场手写作答痕迹诊断】</h5>
+<ul>
+<li><strong>手写切片存证</strong>：<code>手写试卷/25超越1_10.jpg</code>*（手写/截图原图（本地留档未上传））*</li>
+<li><strong>考场真实笔迹复现</strong>：
+考生成功求出了一阶偏导：
+$f'_x = 2e^{-(x^2+2y^2)} (x - x^3 - xy^2), \; f'_y = 2e^{-(x^2+2y^2)} (y - 2y^3 - 2x^2 y)$。
+但在令偏导等于 0 时，考生直接写道：
+$$\text{令} \begin{cases} f'_x(x, y) = 0 \\ f'_y(x, y) = 0 \end{cases} \implies \begin{cases} x = 0 \\ y = 0 \end{cases}$$
+随后仅对 $(0, 0)$ 点计算了 Hessian 矩阵判别式，得出极小值 $f(0, 0) = 0$ 便戛然而止。</li>
+<li><strong>考场病理根因剖析</strong>：
+驻点方程因式分解为：
+$$\begin{cases} x(1 - x^2 - y^2) = 0 \\ y(1 - 2x^2 - 2y^2) = 0 \end{cases}$$
+这是两个乘积形式方程的联立，必须分四种可能情况完全穷举：
+<ol>
+<li>$x = 0$ 且 $y = 0 \implies (0, 0)$；</li>
+<li>$x = 0$ 且 $1 - 2y^2 = 0 \implies \left(0, \pm \frac{1}{\sqrt{2}}\right)$；</li>
+<li>$y = 0$ 且 $1 - x^2 = 0 \implies (\pm 1, 0)$；</li>
+<li>$1 - x^2 - y^2 = 0$ 且 $1 - 2(x^2+y^2) = 0 \implies$ 无解。
+考生在考场上被“零点一眼看出来”的惯性思维麻痹，直接默认只有 $x=0, y=0$，导致痛失 4 个非零驻点、极大值 $e^{-1}$ 以及鞍点的完整判定，白丢 5 分！</li>
+</ol>
+</li>
+</ul>
+<h5>3. 【官方标准分步解答与采分点】</h5>
+<p>求函数一阶偏导数：
+$$\frac{\partial f}{\partial x} = 2x(1 - x^2 - y^2) e^{-(x^2+2y^2)}, \quad \frac{\partial f}{\partial y} = 2y(1 - 2x^2 - 2y^2) e^{-(x^2+2y^2)}. \quad \text{[2分]}$$
+令一阶偏导数为 0，得驻点方程组：
+$$\begin{cases} x(1 - x^2 - y^2) = 0 \\ y(1 - 2x^2 - 2y^2) = 0 \end{cases} \quad \text{[4分]}$$
+分类求解得 5 个驻点：$(0, 0), \; (\pm 1, 0), \; \left(0, \pm \frac{1}{\sqrt{2}}\right)$。<br />
+计算二阶偏导矩阵并在驻点求值：</p>
+<ol>
+<li><strong>在点 $(0, 0)$ 处</strong>：$A = 2, B = 0, C = 2 \implies AC - B^2 = 4 &gt; 0, A &gt; 0$，故取得<strong>极小值 $f(0, 0) = 0$</strong>。 $\text{[9分]}$</li>
+<li><strong>在点 $(\pm 1, 0)$ 处</strong>：$A = -4e^{-1}, B = 0, C = -2e^{-1} \implies AC - B^2 = 8e^{-2} &gt; 0, A &lt; 0$，故取得<strong>极大值 $f(\pm 1, 0) = e^{-1}$</strong>。 $\text{[11分]}$</li>
+<li><strong>在点 $\left(0, \pm \frac{1}{\sqrt{2}}\right)$ 处</strong>：$A = e^{-1}, B = 0, C = -4e^{-1} \implies AC - B^2 = -4e^{-2} &lt; 0$，不是极值点（鞍点）。<br />
+综上，$f(x, y)$ 在 $(0, 0)$ 取得极小值 0；在 $(\pm 1, 0)$ 取得极大值 $e^{-1}$。 $\text{[12分]}$</li>
+</ol>
+<h5>4. 🔑 【核心避坑口诀】</h5>
+<blockquote>
+<p><strong>因式乘积求驻点，逻辑分支必须全；既看零解也看括，画出分支不漏解！</strong></p>
+</blockquote>
+</div>
+  </details>
+</article>
+<article class="q-card tier-T3_MOCK" data-tier="T3_MOCK" id="q-CY25-M2-D02">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">【08】</span>
+      <span class="q-title">2025超越模拟二（大题） 第 19 题（`CY25-M2-D02`）</span>
+      <span class="q-badge">📘 模拟卷一刷错题</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="CY25-M2-D02"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><p>设 $z = z(x, y)$ 由方程 $x^3 + 2y^2 + z^2 - 8yz - 3x + 23 = 0$ 确定的函数，求 $z(x, y)$ 的极值。</p>
+</div>
+  <details class="fold-panel">
+    <summary>👉 闭卷做完后，点击展开：原错题集完整表述（含错误还原、错因诊断、标准解答与二/三刷原录）</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>原错题集原标题</strong>：🔴 错题 2：第 19 题（解答题 · 丢失 4 分）</p>
+</blockquote>
+<ul>
+<li><strong>【失分病灶】</strong>：驻点求出 4 个（完全正确）。但在二阶导公式 $C = \frac{14z}{(z-4y)^2}$ 中代入负数驻点时，考生草稿上遗漏了 $z$ 的负号（算成了正数），导致判定 $AC - B^2 &lt; 0$，误将真实极大值点 $(1, -2\sqrt{3}, -\sqrt{3})$ 判为不是极值点，反将鞍点误判为极小值。</li>
+<li><strong>【标准修正】</strong>：
+在驻点处因 $y = 2z$，$A = \frac{6x}{14z} = \frac{3x}{7z}$，$B = 0$，$C = \frac{4}{14z} = \frac{2}{7z}$。
+判别式为：$AC - B^2 = \frac{6x}{49z^2}$。
+<ul>
+<li>$x = 1$ 时，判别式必大于 0！
+<ul>
+<li>$z = \sqrt{3} &gt; 0 \implies A &gt; 0$，取得<strong>极小值 $\sqrt{3}$</strong>；</li>
+<li>$z = -\sqrt{3} &lt; 0 \implies A &lt; 0$，取得<strong>极大值 $-\sqrt{3}$</strong>！</li>
+</ul>
+</li>
+<li>$x = -1$ 时，判别式必小于 0，均为鞍点，不是极值点。</li>
+</ul>
+</li>
+</ul>
+</div>
+  </details>
+</article>
+<article class="q-card tier-T3_MOCK" data-tier="T3_MOCK" id="q-CY25-M2-X06">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">【09】</span>
+      <span class="q-title">2025超越模拟二（选填） 第 14 题（`CY25-M2-X06`）</span>
+      <span class="q-badge">📘 模拟卷一刷错题</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="CY25-M2-X06"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><ul>
+<li><strong>【原题重现】</strong>：<br />
+已知 $f'_x(x, y) + f(x, y) = xy$，且 $f(0, y) = y$，则 $f(x, y) = $ ______。</li>
+</ul>
+</div>
+  <details class="fold-panel">
+    <summary>👉 闭卷做完后，点击展开：原错题集完整表述（含错误还原、错因诊断、标准解答与二/三刷原录）</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>原错题集原标题</strong>：🔴 错题 5：第 14 题（填空题 · 5分）</p>
+</blockquote>
+<ul>
+<li><strong>【官方答案】</strong>：$(x-1)y + 2ye^{-x}$（或 $y(x-1+2e^{-x})$）</li>
+<li><strong>【考生作答】</strong>：未填（卡壳）</li>
+<li><strong>【考生草稿真迹诊断】</strong>：
+考生试图对等式两边对 $x$ 积分：$f(x, y) + \int_0^x f(t, y) dt = y \frac{x^2}{2} + C(y)$，误将一阶线性微分方程搞成了难解的变上限积分方程。</li>
+<li><strong>【正解与破局关键】</strong>：
+方程中只有对 $x$ 的偏导，视 $y$ 为常数参量！
+乘积分因子 $e^x$：$[f e^x]' = y x e^x \implies f e^x = y(x-1)e^x + C(y)$。
+代入初值 $f(0, y) = y \implies -y + C(y) = y \implies C(y) = 2y$。
+通解为 $(x-1)y + 2ye^{-x}$。</li>
+<li><strong>【避坑金规】</strong>：微分方程优先用积分因子解，绝不在两边强加积分号！</li>
+</ul>
+</div>
+  </details>
+</article>
+<article class="q-card tier-T3_MOCK" data-tier="T3_MOCK" id="q-CY25-M2-X07">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">【10】</span>
+      <span class="q-title">2025超越模拟二（选填） 第 15 题（`CY25-M2-X07`）</span>
+      <span class="q-badge">📘 模拟卷一刷错题</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="CY25-M2-X07"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><ul>
+<li><strong>【原题重现】</strong>：<br />
+设函数 $z = x^2 f\left(\dfrac{y}{x}\right)$，其中 $f$ 具有连续二阶导数，且 $\dfrac{\partial^2 z}{\partial x^2} - \dfrac{y^2}{x^2}\dfrac{\partial^2 z}{\partial y^2} = 2\dfrac{y}{x}, \; f(1) = 0$，则 $f(x) = $ ______。</li>
+</ul>
+</div>
+  <details class="fold-panel">
+    <summary>👉 闭卷做完后，点击展开：原错题集完整表述（含错误还原、错因诊断、标准解答与二/三刷原录）</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>原错题集原标题</strong>：🔴 错题 6：第 15 题（填空题 · 5分）</p>
+</blockquote>
+<ul>
+<li><strong>【官方答案】</strong>：$-x\ln x$</li>
+<li><strong>【考生作答】</strong>：未填（卡壳）</li>
+<li><strong>【考生草稿真迹诊断】</strong>：
+考生求导时，在二阶偏导展开式中将 $\frac{\partial}{\partial x}[-y f'(y/x)]$ 错写为 $-y f''(y/x) (-\frac{1}{x^2})$（漏乘了内层导数分子上的 $y$）！
+导致高阶项未能抵消，自变量 $x$ 无法消去，陷入卡壳。</li>
+<li><strong>【正解与破局关键】</strong>：
+正确求导：$\frac{\partial^2 z}{\partial x^2} = 2f(t) - 2t f'(t) + t^2 f''(t)$。
+与 $t^2 f''(t)$ 相减后二阶导完全抵消，得到一阶欧拉型方程 $t f'(t) - f(t) = -t$。
+除以 $t^2$ 得到 $(\frac{f(t)}{t})' = -\frac{1}{t} \implies f(t) = -t\ln t + Ct$。由 $f(1)=0$ 确定 $C=0$。
+答案即为 $-x\ln x$。</li>
+<li><strong>【避坑金规】</strong>：复合求导内层对 $x$ 求导，分式 $-\frac{y}{x^2}$ 分子上的 $y$ 必须圈出核对！</li>
+</ul>
+</div>
+  </details>
+</article>
+<article class="q-card tier-T3_MOCK" data-tier="T3_MOCK" id="q-CY25-M9-02">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">【11】</span>
+      <span class="q-title">2025超越模拟九（选填） 第 5 题（`CY25-M9-02`）</span>
+      <span class="q-badge">📘 模拟卷一刷错题</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="CY25-M9-02"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><p>设函数 $f(x,y) = \begin{cases} 1, &amp; 0 &lt; y &lt; x^2 \\ 0, &amp; \text{其他} \end{cases}$，则下列关于 $f(x,y)$ 在点 $(0,0)$ 的说法正确的有 $(\quad)$ 个<br />
+① 沿路径 $y = kx$ 极限存在<br />
+② 连续<br />
+③ 偏导数存在<br />
+④ 可微<br />
+(A) 1 $\quad$ (B) 2 $\quad$ (C) 3 $\quad$ (D) 4</p>
+</div>
+  <details class="fold-panel">
+    <summary>👉 闭卷做完后，点击展开：原错题集完整表述（含错误还原、错因诊断、标准解答与二/三刷原录）</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>原错题集原标题</strong>：📌 错题二：MATH-M9-02（第 5 题 · 二元分段函数多变量性质全景判定）</p>
+</blockquote>
+<h5>🎯 官方标准答案：(B)（2个，即 ① 和 ③ 正确）</h5>
+<ul>
+<li><strong>考生现场作答</strong>：选 (A) ❌</li>
+</ul>
+<h5>🔍 考生原卷痕迹与草稿深度把脉</h5>
+<p>考生画出了抛物线带状区域，也算出了沿直线路径极限为 0，并且看出了沿曲线路径不连续。但考生误以为函数在原点“既然都不连续了，偏导数肯定也不存在”，漏选了 ③，导致误选了 (A)。</p>
+<hr />
+<h5>🖼️ 定义域几何切片全景真图（纠偏开口与夹缝认知）</h5>
+<p>!定义域几何切片全景真图*（手写/截图原图（本地留档未上传））*<br />
+<em>(高清矢量切片直达：q5_geometric_region.png*（手写/截图原图（本地留档未上传））*)</em></p>
+<h5>💡 核心数学思想（底层几何地形与代数机理）</h5>
+<h6>1. 真实几何空间直观（“碗底外侧的极细针尖夹缝”）</h6>
+<ul>
+<li><strong>抛物线的真实开口</strong>：$y = x^2$ 是开口<strong>向上</strong>（像一个朝天端着的碗 $\cup$）的标准二次抛物线，顶点在原点 $(0,0)$；</li>
+<li><strong>高台区域的位置</strong>：$0 &lt; y &lt; x^2$ 既不在碗里（碗里是 $y &gt; x^2$），也不在地下（地下是 $y &lt; 0$），而是在<strong>抛物线碗壁下方与水平地面（$x$ 轴）之间夹着的极细针尖形牛角夹缝</strong>（高度为 1 米）；</li>
+<li><strong>原点接触处的极度扁平</strong>：因为抛物线在原点处的切线斜率 $y' = 2x = 0$，抛物线是完全水平贴地切出去的，所以在靠近原点处，这道夹缝被压得比头发丝还要细千百倍！</li>
+</ul>
+<h6>2. 直线 vs 曲线的路径对决</h6>
+<ul>
+<li><strong>直线路径（太硬，刺穿夹缝）</strong>：任何直线 $y = kx$（$k \ne 0$）是一阶线性增长。在原点附近，一次方对二次方形成绝对降维压制（$|kx| \gg x^2$），直线会硬生生从夹缝上方刺入碗内（$f=0$ 区）。因此沿任意直线走，脚下踩的都是 0，极限必为 0！</li>
+<li><strong>弯曲路径（太柔，潜伏缝中）</strong>：路径 $y = \frac{1}{2}x^2$ 是一条高度永远为抛物线一半的曲线，它严丝合缝地全程包在夹缝正中央。沿此路径走脚下踩的全是 1 米高台，而原点 $f(0,0)=0$，瞬间跌下断崖，二重极限当场暴毙！</li>
+</ul>
+<hr />
+<h5>📐 标准做法（考场保底通法 ＆ 严密代数证明）</h5>
+<h6>📝 检验 ① 的严格代数证明（穷举分类讨论解不等式）</h6>
+<p>目标证明：对任意常数 $k$，沿直线 $y = kx$ 必有 $\lim_{x\to 0} f(x, kx) = 0$。<br />
+点 $(x, kx)$ 要想进入 $f=1$ 区，充要条件是同时满足不等式组：
+$$\begin{cases} kx &gt; 0 &amp; \text{(条件一)} \\ kx &lt; x^2 &amp; \text{(条件二)} \end{cases}$$</p>
+<ol>
+<li><strong>若 $k = 0$（即 $x$ 轴）</strong>：<br />
+条件一为 $0 \cdot x &gt; 0 \iff 0 &gt; 0$，代数上恒为假命题，故对任意 $x \ne 0$，恒有 $f(x, 0) = 0 \implies \lim_{x\to 0} f(x, 0) = 0$；</li>
+<li><strong>若 $k &gt; 0$（正斜率直线）</strong>：
+<ul>
+<li>当 $x &lt; 0$ 时：$kx &lt; 0$，条件一直接不成立；</li>
+<li>当 $x &gt; 0$ 时：条件一成立。条件二为 $kx &lt; x^2$，两边同除以正数 $x$ 得 $x &gt; k$。<br />
+这意味着：只有当 $x &gt; k$ 时才在夹缝内；但在我们求 $x \to 0^+$ 的极限时，只要取去心邻域 $0 &lt; |x| &lt; k$，此时 $x &lt; k$，条件二必不成立！</li>
+<li>故在去心邻域 $0 &lt; |x| &lt; k$ 内恒有 $f(x, kx) = 0 \implies \lim_{x\to 0} f(x, kx) = 0$；</li>
+</ul>
+</li>
+<li><strong>若 $k &lt; 0$（负斜率直线）</strong>：
+<ul>
+<li>当 $x &gt; 0$ 时：$kx &lt; 0$，条件一不成立；</li>
+<li>当 $x &lt; 0$ 时：$kx &gt; 0$ 成立。条件二为 $kx &lt; x^2$，两边同除以负数 $x$（<strong>不等号反向</strong>）得 $k &gt; x \iff x &lt; k$。<br />
+同样，在求 $x \to 0^-$ 极限时，只要取去心邻域 $0 &lt; |x| &lt; |k|$，在此邻域内 $x &gt; k$，$x &lt; k$ 绝不可能成立！</li>
+<li>故在去心邻域内恒有 $f(x, kx) = 0 \implies \lim_{x\to 0} f(x, kx) = 0$。</li>
+</ul>
+</li>
+</ol>
+<ul>
+<li><strong>代数结论</strong>：对任意 $k$，取 $\delta = |k| &gt; 0$（$k=0$ 时取任意 $\delta&gt;0$），在去心邻域 $0 &lt; |x| &lt; \delta$ 内恒有 $f(x, kx) \equiv 0$。故 $\lim_{x\to 0} f(x, kx) = 0$ 必然成立！<strong>结论 ① 正确！</strong></li>
+</ul>
+<h6>📝 检验 ②（连续性）</h6>
+<p>选曲线路径 $y = \frac{1}{2}x^2$。当 $x \ne 0$ 时恒有 $0 &lt; \frac{1}{2}x^2 &lt; x^2$，故 $f(x, \frac{1}{2}x^2) \equiv 1$。<br />
+沿此路径极限 $\lim_{x\to 0} f(x, \frac{1}{2}x^2) = 1 \ne f(0,0) = 0$。<br />
+不同路径极限不相等，二重极限不存在，函数在 $(0,0)$ 处<strong>不连续</strong>！<strong>结论 ② 错误！</strong></p>
+<h6>📝 检验 ③（偏导数存在性）</h6>
+<p>严格按偏导数定义计算两条坐标轴上的割线斜率极限：
+$$f'_x(0,0) = \lim_{x\to 0} \frac{f(x, 0) - f(0,0)}{x} = \lim_{x\to 0} \frac{0 - 0}{x} = 0$$
+$$f'_y(0,0) = \lim_{y\to 0} \frac{f(0, y) - f(0,0)}{y} = \lim_{y\to 0} \frac{0 - 0}{y} = 0$$
+两坐标轴偏导数不仅存在，且数值均为 0！<strong>结论 ③ 正确！</strong></p>
+<h6>📝 检验 ④（可微性）</h6>
+<p>考研铁律：<strong>可微必连续，不连续必不可微</strong>！由结论 ② 已证不连续，一票否决！<strong>结论 ④ 错误！</strong></p>
+<ul>
+<li><strong>综合判定</strong>：正确的有 ① 和 ③，共 2 个，选 (B)。</li>
+</ul>
+</div>
+  </details>
+</article>
+<article class="q-card tier-T3_MOCK" data-tier="T3_MOCK" id="q-CY25-M9-06">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">【12】</span>
+      <span class="q-title">2025超越模拟九（选填） 第 15 题（`CY25-M9-06`）</span>
+      <span class="q-badge">📘 模拟卷一刷错题</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="CY25-M9-06"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><p>设 $z = z(x,y)$ 是由方程 $xy = xf(z) + yg(z)$ 所确定，其中 $f, g$ 具有连续导数，且 $xf'(z) + yg'(z) \ne 0$，则 $x \frac{\partial z}{\partial x} + y \frac{\partial z}{\partial y} = \_\_\_\_\_.$</p>
+</div>
+  <details class="fold-panel">
+    <summary>👉 闭卷做完后，点击展开：原错题集完整表述（含错误还原、错因诊断、标准解答与二/三刷原录）</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>原错题集原标题</strong>：📌 错题六：MATH-M9-06（第 15 题 · 多元隐函数偏导与方程回代化简）</p>
+</blockquote>
+<h5>🎯 官方标准答案：$\frac{xy}{xf'(z) + yg'(z)}$</h5>
+<ul>
+<li><strong>考生现场作答</strong>：$-\frac{xf(z)+yg(z)-2xy}{xf'(z)+yg'(z)}$ ⚠️（严判 0 分，宽判 5 分）</li>
+</ul>
+<h5>🔍 考生原卷痕迹与草稿深度把脉</h5>
+<p>考生推导全对！
+$\frac{\partial z}{\partial x} = -\frac{y - f(z)}{xf'(z)+yg'(z)}$，$\frac{\partial z}{\partial y} = -\frac{x - g(z)}{xf'(z)+yg'(z)}$。
+然后相加：
+$$x\frac{\partial z}{\partial x} + y\frac{\partial z}{\partial y} = -\frac{x(y-f(z)) + y(x-g(z))}{xf'(z)+yg'(z)} = -\frac{2xy - (xf(z)+yg(z))}{xf'(z)+yg'(z)}$$
+考生写到了这一步，就直接把答案抄上了答题卡！完全忘记了看一眼题干原方程：
+原方程第一行赫然写着：<strong>$xy = xf(z) + yg(z)$</strong>！</p>
+<h5>💡 核心数学思想与考场避坑</h5>
+<p>只要把 $xf(z) + yg(z) = xy$ 代入分子：
+$$-(2xy - xy) = -xy \implies -(-xy) = xy$$
+答案直接简化为四个字符：$\frac{xy}{xf'(z)+yg'(z)}$！
+在全国统考数学阅卷中（尤其是严判区），填空题只要含有原方程本可消去的非最简项，阅卷老师极易直接给 0 分！考场上必须养成“临门一脚回代化简”的肌肉记忆！</p>
+</div>
+  </details>
+</article>
+<article class="q-card tier-T3_MOCK" data-tier="T3_MOCK" id="q-CY24-M1-04">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">【13】</span>
+      <span class="q-title">2024超越模拟一（选填） Q6（`CY24-M1-04`）</span>
+      <span class="q-badge">📘 模拟卷一刷错题</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="CY24-M1-04"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><p>设 $f(x, y) = \begin{cases} \dfrac{x^2 y}{x^2 + y^2}, &amp; x^2 + y^2 \ne 0, \\ 0, &amp; x^2 + y^2 = 0, \end{cases}$ 则 ( )<br />
+(A) $f''_{xy}(0,0), \; f''_{yx}(0,0)$ 均存在<br />
+(B) $f''_{xy}(0,0), \; f''_{yx}(0,0)$ 均不存在<br />
+(C) $f''_{xy}(0,0)$ 存在，$f''_{yx}(0,0)$ 不存在<br />
+(D) $f''_{xy}(0,0)$ 不存在，$f''_{yx}(0,0)$ 存在</p>
+<blockquote>
+<p>⚠️ <strong>原卷避坑</strong>：本地 PDF 选项 A、B 第二个偏导被错印为 $f''_{xx}(0,0)$，正确应为 $f''_{yx}(0,0)$。</p>
+</blockquote>
+</div>
+  <details class="fold-panel">
+    <summary>👉 闭卷做完后，点击展开：原错题集完整表述（含错误还原、错因诊断、标准解答与二/三刷原录）</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>原错题集原标题</strong>：📌 错题 04 · Q6（选择）：二元函数混合偏导数的存在性判别</p>
+</blockquote>
+<h5>2. 卡点定位与错因标签</h5>
+<ul>
+<li><strong>卡点标签</strong>：<code>[PDF下标错印干扰]</code> <code>[求混合偏导次序搞反]</code> <code>[在分段原点乱套导数公式]</code></li>
+<li><strong>核心病根</strong>：搞混 $f''_{xy}$（先 $x$ 后 $y$）与 $f''_{yx}$（先 $y$ 后 $x$）顺序；或者不会在坐标轴上直接用定义算 $f'_x(0, y)$ 和 $f'_y(x, 0)$。</li>
+</ul>
+<h5>3. 标准解答（定义法 3 步走，零失误）</h5>
+<ol>
+<li>原点一阶偏导：$f'_x(0,0) = \lim_{x\to 0}\frac{f(x,0)-0}{x} = 0$，$f'_y(0,0) = \lim_{y\to 0}\frac{f(0,y)-0}{y} = 0$。</li>
+<li>轴上非原点处用定义直接算一阶偏导（固定另一个轴为 $0$）：
+<ul>
+<li>$y \ne 0$ 时：$f'_x(0, y) = \lim_{h\to 0}\frac{f(h, y) - f(0, y)}{h} = \lim_{h\to 0}\frac{hy}{h^2+y^2} = 0$；</li>
+<li>$x \ne 0$ 时：$f'_y(x, 0) = \lim_{h\to 0}\frac{f(x, h) - f(x, 0)}{h} = \lim_{h\to 0}\frac{x^2}{x^2+h^2} = 1$。</li>
+</ul>
+</li>
+<li>代入二阶混合偏导定义：
+<ul>
+<li>$f''_{xy}(0,0) = \lim_{y\to 0}\frac{f'_x(0, y) - 0}{y} = 0$（存在）；</li>
+<li>$f''_{yx}(0,0) = \lim_{x\to 0}\frac{f'_y(x, 0) - 0}{x} = \lim_{x\to 0}\frac{1}{x}$（不存在）。</li>
+</ul>
+</li>
+<li><strong>正确答案</strong>：<strong>(C)</strong>。</li>
+</ol>
+<blockquote>
+<p>🔑 <strong>避坑口诀</strong>：$f''_{xy}$ 从左往右读（先 $x$ 后 $y$）；算 $f'_x(0, y)$ 先把 $y$ 死死锁住再对 $h$ 取极限，绝不把非原点当分段点！</p>
+</blockquote>
+</div>
+  </details>
+</article>
+<article class="q-card tier-T3_MOCK" data-tier="T3_MOCK" id="q-CY24-M1-09">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">【14】</span>
+      <span class="q-title">2024超越模拟一（选填） Q13（`CY24-M1-09`）</span>
+      <span class="q-badge">📘 模拟卷一刷错题</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="CY24-M1-09"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><p>设 $z = z(u, v)$ 由方程 $z = e^{uvz}$ 确定，$u = u(x), \; v = v(x)$ 由方程组
+$$\begin{cases} u^2 + 2v + e^x = 2, \\ u - v + x = 1 \end{cases}$$
+确定，其中 $u &gt; 0$，则 $\left.\dfrac{dz}{dx}\right|_{x=0} = \underline{\hspace{2cm}}.$</p>
+</div>
+  <details class="fold-panel">
+    <summary>👉 闭卷做完后，点击展开：原错题集完整表述（含错误还原、错因诊断、标准解答与二/三刷原录）</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>原错题集原标题</strong>：📌 错题 09 · Q13（填空）：隐函数组全微分与链式求导</p>
+</blockquote>
+<h5>2. 卡点定位与错因标签</h5>
+<ul>
+<li><strong>卡点标签</strong>：<code>[指数里的 z 漏求微分]</code> <code>[未先代点就硬套链式公式]</code></li>
+<li><strong>核心病根</strong>：在原点 $x = 0$ 处求导数值时，先代数字定出 $(x, u, v, z)$ 再求全微分最省事；一上来先写抽象偏导分式极易抄错号。</li>
+</ul>
+<h5>3. 标准解答</h5>
+<ol>
+<li>代入 $x = 0$：$u^2 + 2v = 1, \; v = u - 1 \implies u^2 + 2u - 3 = 0$。由 $u &gt; 0$ 取 $u = 1, \; v = 0$，代入 $z = e^{uvz}$ 得 $z = 1$。</li>
+<li>对外层 $z = e^{uvz}$ 求全微分：$dz = e^{uvz}(vz\,du + uz\,dv + uv\,dz)$。代入 $(1, 0, 1)$ 直接化简为 <strong>$dz = dv$</strong>。</li>
+<li>对内层方程组求全微分并代入 $x=0, u=1$：
+$$\begin{cases} 2\,du + 2\,dv + dx = 0, \\ du - dv + dx = 0. \end{cases}$$
+第 2 式乘 $2$ 减第 1 式得 $-4\,dv + dx = 0 \implies dv = \frac{1}{4}\,dx$。</li>
+<li><strong>正确答案</strong>：<strong>$\dfrac{1}{4}$</strong>。</li>
+</ol>
+<blockquote>
+<p>🔑 <strong>避坑口诀</strong>：定点求导先代点，抓紧条件筛正根；全微分后数字 0 一塞，立马变成口算一次方程！</p>
+</blockquote>
+</div>
+  </details>
+</article>
+<article class="q-card tier-T3_MOCK" data-tier="T3_MOCK" id="q-CY24-M2-01">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">【15】</span>
+      <span class="q-title">2024超越模拟二（选填） Q6（`CY24-M2-01`）</span>
+      <span class="q-badge">📘 模拟卷一刷错题</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="CY24-M2-01"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><p>设函数 $f(x,y)$ 在全平面内具有连续偏导数，对任意的两点 $(x_1,y_1),(x_2,y_2)$，不等式
+$$|f(x_1,y_1)-f(x_2,y_2)| \le |x_1-x_2|+|y_1-y_2|$$
+成立的一个充分条件为 ( )<br />
+(A) $\left|\dfrac{\partial f}{\partial x}\right|\ge 1,\;\left|\dfrac{\partial f}{\partial y}\right|\le 1$<br />
+(B) $\left|\dfrac{\partial f}{\partial x}\right|\le 1,\;\left|\dfrac{\partial f}{\partial y}\right|\ge 1$<br />
+(C) $\left|\dfrac{\partial f}{\partial x}\right|\ge 1,\;\left|\dfrac{\partial f}{\partial y}\right|\ge 1$<br />
+(D) $\left|\dfrac{\partial f}{\partial x}\right|\le 1,\;\left|\dfrac{\partial f}{\partial y}\right|\le 1$</p>
+</div>
+  <details class="fold-panel">
+    <summary>👉 闭卷做完后，点击展开：原错题集完整表述（含错误还原、错因诊断、标准解答与二/三刷原录）</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>原错题集原标题</strong>：📌 错题 01 · Q6（选择）：多元函数的增量估计与 Lipschitz 充分条件</p>
+</blockquote>
+<h5>2. 考场草稿还原与错因剖析</h5>
+<ul>
+<li><strong>手写草稿</strong>：在 <code>24超越2_1.jpg</code> 只写了一行 <code>df  -(\Delta x + \Delta y) \le 0</code>，随后选了 <strong>(C)</strong>。</li>
+<li><strong>哪里想岔了</strong>：
+<ol>
+<li><strong>把“放缩压住”的方向记反了</strong>：题目要的是函数值的差<strong>不超过</strong>自变量差的绝对值和（坡度不能太陡），偏导数代表坡度，所以坡度必须<strong>被 1 压住</strong>（$\le 1$），而不是大于等于 1！</li>
+<li><strong>没有取具体直线函数验算</strong>：只要拿最简单的斜平面 $f(x,y) = 2x+2y$ 试一下：它满足 (C)（$|f_x|=2\ge 1, |f_y|=2\ge 1$），但取两点 $(1,0)$ 和 $(0,0)$，左边 $|2-0|=2$，右边 $|1-0|+|0-0|=1$，$2 \le 1$ 直接矛盾！</li>
+</ol>
+</li>
+</ul>
+<h5>3. 考场保底标准做法（走直角折线，拆成两次一元中值定理）</h5>
+<p>从点 $(x_1, y_1)$ 走到点 $(x_2, y_2)$，斜着走不好用一元定理，<strong>先横着走到过渡点 $(x_2, y_1)$，再竖着走到终点 $(x_2, y_2)$</strong>：</p>
+<ol>
+<li><strong>插入过渡点并拆绝对值</strong>：
+$$|f(x_1,y_1)-f(x_2,y_2)| = |[f(x_1,y_1)-f(x_2,y_1)] + [f(x_2,y_1)-f(x_2,y_2)]| \le |f(x_1,y_1)-f(x_2,y_1)| + |f(x_2,y_1)-f(x_2,y_2)|$$</li>
+<li><strong>两段分别套一元拉格朗日中值定理</strong>：
+<ul>
+<li>第一段只变 $x$（$y_1$ 固定）：存在 $\xi$ 在 $x_1, x_2$ 之间，使得 $f(x_1,y_1)-f(x_2,y_1) = f'_x(\xi, y_1)(x_1-x_2)$；</li>
+<li>第二段只变 $y$（$x_2$ 固定）：存在 $\eta$ 在 $y_1, y_2$ 之间，使得 $f(x_2,y_1)-f(x_2,y_2) = f'_y(x_2, \eta)(y_1-y_2)$。</li>
+</ul>
+</li>
+<li><strong>代回放缩</strong>：
+$$|f(x_1,y_1)-f(x_2,y_2)| \le |f'_x(\xi, y_1)|\cdot|x_1-x_2| + |f'_y(x_2, \eta)|\cdot|y_1-y_2|$$
+只要全平面满足 <strong>$\left|\frac{\partial f}{\partial x}\right|\le 1$ 且 $\left|\frac{\partial f}{\partial y}\right|\le 1$</strong>，右端立刻 $\le |x_1-x_2| + |y_1-y_2|$。<strong>选 (D)</strong>。</li>
+</ol>
+<blockquote>
+<p>🔑 <strong>避坑口诀</strong>：<strong>函数差想被自变量差“压住”，坡度必须有上界（$\le 1$）；考场拿 $f=2x+2y$ 秒杀一切反向条件！</strong></p>
+</blockquote>
+</div>
+  </details>
+</article>
+<article class="q-card tier-T3_MOCK" data-tier="T3_MOCK" id="q-CY24-M2-03">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">【16】</span>
+      <span class="q-title">2024超越模拟二（选填） Q13（`CY24-M2-03`）</span>
+      <span class="q-badge">📘 模拟卷一刷错题</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="CY24-M2-03"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><p>设 $f(x,y)$ 具有二阶连续偏导数，且满足 $\dfrac{\partial^2 f}{\partial x^2}+\dfrac{\partial^2 f}{\partial y^2}=0$，$u=f\left(\dfrac{y-x}{xy},\dfrac{z-y}{yz}\right)$，则 $x^2\dfrac{\partial^2 u}{\partial x\partial y}+z^2\dfrac{\partial^2 u}{\partial z\partial y}=$ ______。</p>
+</div>
+  <details class="fold-panel">
+    <summary>👉 闭卷做完后，点击展开：原错题集完整表述（含错误还原、错因诊断、标准解答与二/三刷原录）</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>原错题集原标题</strong>：📌 错题 03 · Q13（填空 · ⚠️ 严判记号高危预警）：复合二阶偏导数化简</p>
+</blockquote>
+<h5>2. 考场草稿还原与记号排雷</h5>
+<ul>
+<li><strong>手写草稿</strong>：你已经极其漂亮地把两项混合偏导全部求对，并把 Laplace 条件 $-f_{11}-f_{22}=0$ 代进去化出了 <strong><code>$\frac{1}{y^2}(2f_{12})$</code></strong>！</li>
+<li><strong>危险一改</strong>：在写最终答案时，你大概觉得“题目没定义 $f''_{12}$ 这个记号，它是用 $\frac{\partial^2 f}{\partial x^2}$ 写的”，于是把 $f_{12}$ 翻译成了 <strong><code>$\frac{2}{y^2}\frac{\partial^2 f}{\partial x\partial y}$</code></strong>。</li>
+<li><strong>为什么在严判口径区必须判高危</strong>：
+<ul>
+<li>$x, y, z$ 在本题里已经是外层函数 $u(x,y,z)$ 的自变量，答案前面刚写了一个 $\frac{2}{y^2}$（外层坐标 $y$），紧跟着又写 $\frac{\partial^2 f}{\partial x\partial y}$，同一个符号 $y$ 在同一个公式里既表示外层自变量、又表示 $f$ 的第二个内部槽位，在阅卷标准上极易被认定为<strong>记号混用 / 对外层变量求导</strong>而判 0 分！</li>
+<li>官方标准答案写的是：<strong><code>$\dfrac{2}{y^2}f&#x27;&#x27;_{12}$</code></strong>（角标 $1, 2$ 是考研数学最规范、永远不会与外层变量碰撞的写法）。</li>
+</ul>
+</li>
+</ul>
+<h5>3. 规范推导（核心消元）</h5>
+<p>令 $v = \frac{1}{x}-\frac{1}{y}, \; w = \frac{1}{y}-\frac{1}{z}$，则 $u = f(v,w)$：</p>
+<ul>
+<li>$u'_x = -\frac{1}{x^2}f'_1 \implies u''_{xy} = -\frac{1}{x^2 y^2}(f''_{11} - f''_{12})$；</li>
+<li>$u'_z = \frac{1}{z^2}f'_2 \implies u''_{zy} = \frac{1}{z^2 y^2}(f''_{21} - f''_{22})$（二阶偏导连续故 $f''_{21}=f''_{12}$）。</li>
+<li>代入原式：$x^2 u''_{xy} + z^2 u''_{zy} = \frac{1}{y^2}(-f''_{11} - f''_{22} + 2f''_{12}) = \mathbf{\dfrac{2}{y^2}f''_{12}}$。</li>
+</ul>
+<blockquote>
+<p>🔑 <strong>避坑口诀</strong>：<strong>抽象复合函数求偏导，结果死守数字下标 $f'_1, f''_{12}$，绝不回头写 $\partial x\partial y$！</strong></p>
+</blockquote>
+</div>
+  </details>
+</article><h2 class="tier-heading" id="sec-T4_EXTRA"><span>💡 第四梯队：考后专项追问、准错题与未做带做大题</span><span class="q-badge">2 项</span></h2>
+<article class="q-card tier-T4_EXTRA" data-tier="T4_EXTRA" id="q-REAL-2020-Q5-LUCKY">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">【17】</span>
+      <span class="q-title">2020年真题 第5/13题（侥幸命中瑕疵清单）｜四、&quot;侥幸题&quot;清单（做对了但依据有瑕）</span>
+      <span class="q-badge">💡 专项追问 / 准错题</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="REAL-2020-Q5-LUCKY"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><p style="color:var(--muted);">📌 专项追问 / 考后防坑备忘笔记（点击下方折叠条展开全文）</p></div>
+  <details class="fold-panel">
+    <summary>👉 点击展开：专项追问 / 备忘完整原录</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>原错题集原标题</strong>：🎭 四、&quot;侥幸题&quot;清单（做对了但依据有瑕）</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th style="text-align:center">题号</th>
+<th style="text-align:left">结论</th>
+<th style="text-align:left">瑕疵</th>
+<th style="text-align:left">建议</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center"><strong>Q5</strong></td>
+<td style="text-align:left">B（3 个正确）✔</td>
+<td style="text-align:left">判 ② 错时写 $f_x(0,y)=\lim\limits_{x\to0}\frac{xy}{x}=y$，<strong>误用 $f(0,0)=0$ 代替 $f(0,y)=y$</strong></td>
+<td style="text-align:left">正确说法：$y\ne0$ 时 $f_x(0,y)=\lim\limits_{x\to0}\frac{xy-y}{x}=y-\lim\frac{y}{x}$ <strong>不存在</strong>，故 ② 中的混合偏导更无从谈起</td>
+</tr>
+<tr>
+<td style="text-align:center"><strong>Q13</strong></td>
+<td style="text-align:left">1 ✔</td>
+<td style="text-align:left">通解若写成 $y=e^{-x}$（漏 $x$ 因子）也会得 1</td>
+<td style="text-align:left">本例你的推导完整，仅需警惕此类&quot;错法同答案&quot;陷阱</td>
+</tr>
+</tbody>
+</table>
+</div>
+  </details>
+</article>
+<article class="q-card tier-T4_EXTRA" data-tier="T4_EXTRA" id="q-CY25-M5-D03">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">【18】</span>
+      <span class="q-title">2025超越模拟五（未做带做大题） 第 19 题（`CY25-M5-D03`）</span>
+      <span class="q-badge">📝 未做带做大题</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="CY25-M5-D03"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><p>已知函数 $z = z(x,y)$ 在上半平面 $D = \{(x,y) \mid y &gt; 0\}$ 上可微，证明 $z = z(x,y)$ 满足方程 $y \frac{\partial z}{\partial x} + x \frac{\partial z}{\partial y} = 0$ 的充要条件是 $z(x,y) = f(x^2 - y^2)$，其中 $f$ 是可导函数。</p>
+</div>
+  <details class="fold-panel">
+    <summary>👉 闭卷做完后，点击展开：原错题集完整表述（含错误还原、错因诊断、标准解答与二/三刷原录）</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>原错题集原标题</strong>：大题 3：第 19 题（12分）· 多元偏微分方程充要证明与特征线代换</p>
+</blockquote>
+<h5>2. 核心数学思想与母题通法</h5>
+<ul>
+<li><strong>母题溯源</strong>：2011 年数二第 19 题、2018 年数二第 18 题。</li>
+<li><strong>核心本质</strong>：充分性直接求偏导相消；必要性根据设问目标令 $u = x^2 - y^2, v = x$，代入原方程后 $\frac{\partial z}{\partial u}$ 项自动抵消，剩下 $y \frac{\partial z}{\partial v} = 0 \implies \frac{\partial z}{\partial v} = 0 \implies z = f(u)$。</li>
+</ul>
+<h5>3. 考场满分规范步骤</h5>
+<ol>
+<li><strong>充分性</strong>：代入 $z_x = 2x f', z_y = -2y f'$，左端 $2xy f' - 2xy f' = 0$ 恒成立；</li>
+<li><strong>必要性</strong>：令 $\begin{cases} u = x^2 - y^2 \\ v = x \end{cases}$，链式求导：
+$$\frac{\partial z}{\partial x} = 2x \frac{\partial z}{\partial u} + \frac{\partial z}{\partial v}, \quad \frac{\partial z}{\partial y} = -2y \frac{\partial z}{\partial u}$$
+代入得 $y \left(2x z_u + z_v\right) - 2xy z_u = y \frac{\partial z}{\partial v} = 0$；因 $y &gt; 0$，故 $\frac{\partial z}{\partial v} = 0 \implies \boldsymbol{z = f(x^2 - y^2)}$。</li>
+</ol>
+</div>
+  </details>
+</article><h2 class="tier-heading" id="sec-SUPP"><span>🌟 精选高质量补充模拟题（迁移检验）</span><span class="q-badge">5 题</span></h2>
+<article class="q-card tier-SUPP" data-tier="SUPP" id="q-T07-SUPP-01">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">补充 1</span>
+      <span class="q-title">精选模拟题 1（出处：李艳芳三套卷）</span>
+      <span class="q-badge">🌟 精选补充模拟题</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="T07-SUPP-01"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><p>设函数
+$$f(x, y) = \begin{cases} \left(\dfrac{1}{x^2+y^2}\right)^{|x|+|y|}, &amp; (x, y) \ne (0, 0), \\ 1, &amp; (x, y) = (0, 0), \end{cases}$$
+则下列说法中，正确的是 ( )</p>
+<p>(A) $f(x, y)$ 在点 $(0, 0)$ 处的二重极限不存在.<br />
+(B) $f(x, y)$ 在点 $(0, 0)$ 处的二重极限存在，但在该点处不连续.<br />
+(C) $f(x, y)$ 在点 $(0, 0)$ 处连续但不可微.<br />
+(D) $f(x, y)$ 在点 $(0, 0)$ 处可微.</p>
+</div>
+  <details class="fold-panel">
+    <summary>👉 闭卷试做后，点击展开：标准答案、完整解析与名师避坑提醒</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>完整考点标题</strong>：🌟 补充题 1：二元分段幂指函数的极限、连续与可微综合判别（出处：李艳芳三套卷）</p>
+</blockquote>
+<blockquote>
+<p><strong>入选理由</strong>：一题串联多元函数「二重极限存在 $\to$ 连续 $\to$ 偏导数存在 $\to$ 可微」四层核心逻辑链。极易在幂指函数取对数放缩（$|x|+|y|\le\sqrt{2(x^2+y^2)}$）和偏导定义极限的左右极限异号处翻车，是检验多元微分基础概念是否扎实的高频母题。</p>
+</blockquote>
+<p><strong>【标准答案】</strong>：<strong>(C)</strong></p>
+<p><strong>【详细解析】</strong>：</p>
+<p><strong>第一步：判别二重极限与连续性（对数化 + 夹逼准则）</strong></p>
+<p>当 $(x, y) \ne (0, 0)$ 时，$f(x, y) &gt; 0$，对其取自然对数得
+$$\ln f(x, y) = -(|x| + |y|)\ln(x^2 + y^2).$$
+由基本不等式 $(|x| - |y|)^2 \ge 0$ 可得 $2|xy| \le x^2 + y^2$，从而
+$$(|x| + |y|)^2 = x^2 + y^2 + 2|xy| \le 2(x^2 + y^2) \implies |x| + |y| \le \sqrt{2(x^2 + y^2)}.$$
+因此有放缩不等式
+$$0 \le |\ln f(x, y)| = (|x| + |y|)\left|\ln(x^2 + y^2)\right| \le \sqrt{2(x^2 + y^2)}\left|\ln(x^2 + y^2)\right|.$$
+令 $t = \sqrt{x^2 + y^2}$，当 $(x, y) \to (0, 0)$ 时 $t \to 0^+$，且当 $0 &lt; t &lt; 1$ 时 $\ln t &lt; 0$，于是
+$$\sqrt{2(x^2 + y^2)}\left|\ln(x^2 + y^2)\right| = \sqrt{2}\,t\left|\ln t^2\right| = 2\sqrt{2}\,t|\ln t| = -2\sqrt{2}\,t\ln t.$$
+对 $\displaystyle\lim_{t\to 0^+} t\ln t$（$0 \cdot \infty$ 型未定式）化为 $\dfrac{\infty}{\infty}$ 型并应用洛必达法则：
+$$\lim_{t\to 0^+} t|\ln t| = -\lim_{t\to 0^+} \frac{\ln t}{\frac{1}{t}} \xlongequal{\text{洛必达}} -\lim_{t\to 0^+} \frac{\frac{1}{t}}{-\frac{1}{t^2}} = \lim_{t\to 0^+} t = 0.$$
+由此得到 $\displaystyle\lim_{(x,y)\to(0,0)} \sqrt{2(x^2+y^2)}\left|\ln(x^2+y^2)\right| = 0$。由夹逼准则知
+$$\lim_{(x,y)\to(0,0)} |\ln f(x, y)| = 0 \implies \lim_{(x,y)\to(0,0)} \ln f(x, y) = 0.$$
+再由指数函数的连续性得
+$$\lim_{(x,y)\to(0,0)} f(x, y) = \lim_{(x,y)\to(0,0)} e^{\ln f(x, y)} = e^0 = 1 = f(0, 0).$$
+因此，$f(x, y)$ 在点 $(0, 0)$ 处的二重极限存在且在该点连续，排除 (A)、(B)。</p>
+<p><strong>第二步：按定义检验偏导数与可微性</strong></p>
+<p>因为「可微 $\implies$ 偏导数存在」，先按偏导数定义考察 $f'_x(0, 0)$：
+$$\left.\frac{\partial f}{\partial x}\right|_{(0,0)} = \lim_{x\to 0} \frac{f(x, 0) - f(0, 0)}{x - 0} = \lim_{x\to 0} \frac{\left(\frac{1}{x^2}\right)^{|x|} - 1}{x} = \lim_{x\to 0} \frac{e^{-|x|\ln x^2} - 1}{x}.$$
+由于当 $x \to 0$ 时，$-|x|\ln x^2 = -2|x|\ln|x| \to 0$，利用等价无穷小 $e^u - 1 \sim u$（$u \to 0$），得
+$$\lim_{x\to 0} \frac{e^{-|x|\ln x^2} - 1}{x} = \lim_{x\to 0} \frac{-|x|\ln x^2}{x}.$$
+分左右极限讨论：</p>
+<ul>
+<li>当 $x \to 0^+$ 时，$\dfrac{-|x|\ln x^2}{x} = -\ln x^2 \to +\infty$；</li>
+<li>当 $x \to 0^-$ 时，$\dfrac{-|x|\ln x^2}{x} = \ln x^2 \to -\infty$。</li>
+</ul>
+<p>左右极限均为无穷大（且异号），故 $\left.\dfrac{\partial f}{\partial x}\right|_{(0,0)}$ 不存在（由对称性，$\left.\dfrac{\partial f}{\partial y}\right|_{(0,0)}$ 也不存在）。<br />
+因为一阶偏导数不存在，所以 $f(x, y)$ 在点 $(0, 0)$ 处必然<strong>不可微</strong>，排除 (D)，选 <strong>(C)</strong>。</p>
+<p><strong>【名师避坑提醒】</strong>：</p>
+<ol>
+<li><strong>判别顺序口诀</strong>：遇到分段二元函数问「极限/连续/可微」，先看<strong>二重极限与连续</strong>，再算<strong>一阶偏导（必须用定义、不能对分段表达式直接求导再代入）</strong>，偏导不存在直接秒杀「不可微」，偏导都存在时再套全微分定义式 $\lim_{\rho\to 0}\frac{\Delta z - A\Delta x - B\Delta y}{\rho} = 0$。</li>
+<li><strong>警惕假等价</strong>：用 $e^u - 1 \sim u$ 前必须确认 $u = -|x|\ln x^2 \to 0$（确实趋于 $0$），且去绝对值 $|x|$ 时必须区分 $x \to 0^+$ 与 $x \to 0^-$。</li>
+</ol>
+</div>
+  </details>
+</article>
+<article class="q-card tier-SUPP" data-tier="SUPP" id="q-T07-SUPP-02">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">补充 2</span>
+      <span class="q-title">精选模拟题 2（出处：李林六套卷）</span>
+      <span class="q-badge">🌟 精选补充模拟题</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="T07-SUPP-02"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><p>设连续函数 $f(x, y)$ 满足 $\displaystyle\lim_{(x,y)\to(1,0)} \frac{f(x, y) - x + 2y + 2}{\sqrt{(x - 1)^2 + y^2}} = 0$，则 $\displaystyle\lim_{u\to 0} \frac{f(1 + 3u, 0) - f(1, 2u)}{u} = (\quad)$.</p>
+<p>(A) $1$<br />
+(B) $3$<br />
+(C) $5$<br />
+(D) $7$</p>
+</div>
+  <details class="fold-panel">
+    <summary>👉 闭卷试做后，点击展开：标准答案、完整解析与名师避坑提醒</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>完整考点标题</strong>：🌟 补充题 2：全微分定义极限式反推函数值、偏导数与组合差商极限（出处：李林六套卷）</p>
+</blockquote>
+<blockquote>
+<p><strong>入选理由</strong>：考研数二极高频的非原点可微定义题型。考生常犯两大错：①忘记先利用「连续性 + 分母趋于 $0$」求出 $f(1,0)$；②把题干条件凑成 $f(x,y) - f(1,0) - A(x-1) - B(y-0)$ 时正负号抄错，或错误地对未声明偏导连续的函数直接套用洛必达法则。</p>
+</blockquote>
+<p><strong>【标准答案】</strong>：<strong>(D)</strong></p>
+<p><strong>【详细解析】</strong>：</p>
+<p><strong>第一步：先由连续性求出 $f(1, 0)$</strong></p>
+<p>利用极限的四则运算法则，将已知分式乘以分母 $\sqrt{(x - 1)^2 + y^2}$：
+$$\lim_{(x,y)\to(1,0)} [f(x, y) - x + 2y + 2] = \lim_{(x,y)\to(1,0)} \frac{f(x, y) - x + 2y + 2}{\sqrt{(x - 1)^2 + y^2}} \cdot \sqrt{(x - 1)^2 + y^2} = 0 \times 0 = 0.$$
+因为 $f(x, y)$ 为连续函数，所以 $\displaystyle\lim_{(x,y)\to(1,0)} f(x, y) = f(1, 0)$，代入上式得
+$$f(1, 0) - 1 + 2 \times 0 + 2 = 0 \implies f(1, 0) = -1.$$</p>
+<p><strong>第二步：按全微分定义配凑，反推 $f'_x(1, 0)$ 与 $f'_y(1, 0)$</strong></p>
+<p>在点 $(1, 0)$ 处，自变量增量为 $\Delta x = x - 1$，$\Delta y = y - 0 = y$。将 $f(1, 0) = -1$ 代回原分子进行恒等变形：
+$$f(x, y) - x + 2y + 2 = f(x, y) - (-1) - (x - 1) - (-2)y = f(x, y) - f(1, 0) - 1\cdot(x - 1) - (-2)\cdot(y - 0).$$
+于是原极限条件等价于
+$$\lim_{(x,y)\to(1,0)} \frac{f(x, y) - f(1, 0) - 1\cdot(x - 1) - (-2)\cdot(y - 0)}{\sqrt{(x - 1)^2 + y^2}} = 0,$$
+即
+$$f(x, y) - f(1, 0) = 1\cdot(x - 1) + (-2)\cdot(y - 0) + o\left(\sqrt{(x - 1)^2 + y^2}\right).$$
+根据二元函数在一点处可微的定义，可知 $f(x, y)$ 在点 $(1, 0)$ 处可微，且一阶偏导数为
+$$f'_x(1, 0) = 1, \qquad f'_y(1, 0) = -2.$$</p>
+<p><strong>第三步：拆项凑偏导数定义求目标极限</strong></p>
+<p>在目标极限分子中插入 $-f(1, 0) + f(1, 0)$，拆成两个标准偏导数定义极限：
+$$\begin{aligned}
+\lim_{u\to 0} \frac{f(1 + 3u, 0) - f(1, 2u)}{u}
+&amp;= \lim_{u\to 0} \left[\frac{f(1 + 3u, 0) - f(1, 0)}{u} - \frac{f(1, 2u) - f(1, 0)}{u}\right] \\
+&amp;= 3\lim_{u\to 0} \frac{f(1 + 3u, 0) - f(1, 0)}{3u} - 2\lim_{u\to 0} \frac{f(1, 2u) - f(1, 0)}{2u} \\
+&amp;= 3f'_x(1, 0) - 2f'_y(1, 0) \\
+&amp;= 3 \times 1 - 2 \times (-2) = 7.
+\end{aligned}$$
+故应选 <strong>(D)</strong>。</p>
+<p><strong>【名师避坑提醒】</strong>：</p>
+<ol>
+<li><strong>符号避坑铁律</strong>：全微分定义是 $f(x, y) - f(x_0, y_0) - A(x - x_0) - B(y - y_0) = o(\rho)$，注意前面是<strong>减号</strong>！看到分子里的 $-x + 2y$，先改写成 $-(x - 1) - (-2)y$，才能准确读出 $A = +1, B = -2$（错看成 $B = +2$ 会误选 (A) $1$ 或 (B) $3$）。</li>
+<li><strong>慎用洛必达法则</strong>：本题仅推出 $f$ 在点 $(1, 0)$ 单点可微，未保证在 $(1, 0)$ 邻域内可微或偏导连续，严格来说不能对 $\frac{f(1+3u,0)-f(1,2u)}{u}$ 用洛必达法则，必须用「加减 $f(1,0)$ 凑偏导定义」或直接把线性主部 $f(x,y) = -1 + (x-1) - 2y + o(\rho)$ 代入计算。</li>
+</ol>
+</div>
+  </details>
+</article>
+<article class="q-card tier-SUPP" data-tier="SUPP" id="q-T07-SUPP-03">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">补充 3</span>
+      <span class="q-title">精选模拟题 3（出处：张宇八套卷）</span>
+      <span class="q-badge">🌟 精选补充模拟题</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="T07-SUPP-03"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><p>设 $z = z(u, v)$ 具有二阶连续偏导数，且 $z = z(x - 2y, x + 3y)$ 满足
+$$6\frac{\partial^2 z}{\partial x^2} + \frac{\partial^2 z}{\partial x\partial y} - \frac{\partial^2 z}{\partial y^2} = 3\frac{\partial z}{\partial x} - \frac{\partial z}{\partial y}, \qquad \frac{d[z(0, v)]}{dv} = \frac{1}{5}z(0, v) + e^v, \qquad z(u, 0) = u^2.$$
+(1) 证明：$\dfrac{\partial^2 z}{\partial u\partial v} = \dfrac{1}{5}\cdot\dfrac{\partial z}{\partial u}$；<br />
+(2) 求 $z = z(u, v)$ 的表达式。</p>
+</div>
+  <details class="fold-panel">
+    <summary>👉 闭卷试做后，点击展开：标准答案、完整解析与名师避坑提醒</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>完整考点标题</strong>：🌟 补充题 3：二阶偏微分方程线性换元化简与双边界定解（出处：张宇八套卷）</p>
+</blockquote>
+<blockquote>
+<p><strong>入选理由</strong>：高度贴合近年数二高频压轴题风格（偏微分方程 + 二阶链式法则 + 一阶线性常微分方程定解）。完整覆盖「二阶复合偏导计算（防漏混合偏导 $2$ 倍项）$\to$ 对 $u$ 积分产生任意函数 $\varphi_1(v)$ $\to$ 解关于 $v$ 的一阶线性 ODE 产生 $C(u)$ $\to$ 逐次代入双边界条件」全流程。</p>
+</blockquote>
+<p><strong>【标准答案】</strong>：
+(1) 证明见详细解析；<br />
+(2) $z(u, v) = \dfrac{5}{4}e^v + \left(u^2 - \dfrac{5}{4}\right)e^{\frac{v}{5}}$。</p>
+<p><strong>【详细解析】</strong>：</p>
+<p><strong>(1) 证明：</strong></p>
+<p>令中间变量 $u = x - 2y$，$v = x + 3y$，则
+$$\frac{\partial u}{\partial x} = 1, \quad \frac{\partial u}{\partial y} = -2, \quad \frac{\partial v}{\partial x} = 1, \quad \frac{\partial v}{\partial y} = 3.$$
+由多元复合函数求导的链式法则，计算一阶偏导数：
+$$\frac{\partial z}{\partial x} = \frac{\partial z}{\partial u}\cdot 1 + \frac{\partial z}{\partial v}\cdot 1 = \frac{\partial z}{\partial u} + \frac{\partial z}{\partial v},$$
+$$\frac{\partial z}{\partial y} = \frac{\partial z}{\partial u}\cdot (-2) + \frac{\partial z}{\partial v}\cdot 3 = -2\frac{\partial z}{\partial u} + 3\frac{\partial z}{\partial v}.$$
+因为 $z = z(u, v)$ 具有二阶连续偏导数，所以混合偏导数相等：$\dfrac{\partial^2 z}{\partial u\partial v} = \dfrac{\partial^2 z}{\partial v\partial u}$。继续对一阶偏导数求二阶偏导数：
+$$\begin{aligned}
+\frac{\partial^2 z}{\partial x^2} &amp;= \frac{\partial}{\partial x}\left(\frac{\partial z}{\partial u} + \frac{\partial z}{\partial v}\right) = \left(\frac{\partial^2 z}{\partial u^2} + \frac{\partial^2 z}{\partial u\partial v}\right) + \left(\frac{\partial^2 z}{\partial v\partial u} + \frac{\partial^2 z}{\partial v^2}\right) = \frac{\partial^2 z}{\partial u^2} + 2\frac{\partial^2 z}{\partial u\partial v} + \frac{\partial^2 z}{\partial v^2}, \\[6pt]
+\frac{\partial^2 z}{\partial x\partial y} &amp;= \frac{\partial}{\partial y}\left(\frac{\partial z}{\partial u} + \frac{\partial z}{\partial v}\right) = \left(-2\frac{\partial^2 z}{\partial u^2} + 3\frac{\partial^2 z}{\partial u\partial v}\right) + \left(-2\frac{\partial^2 z}{\partial v\partial u} + 3\frac{\partial^2 z}{\partial v^2}\right) = -2\frac{\partial^2 z}{\partial u^2} + \frac{\partial^2 z}{\partial u\partial v} + 3\frac{\partial^2 z}{\partial v^2}, \\[6pt]
+\frac{\partial^2 z}{\partial y^2} &amp;= \frac{\partial}{\partial y}\left(-2\frac{\partial z}{\partial u} + 3\frac{\partial z}{\partial v}\right) = -2\left(-2\frac{\partial^2 z}{\partial u^2} + 3\frac{\partial^2 z}{\partial u\partial v}\right) + 3\left(-2\frac{\partial^2 z}{\partial v\partial u} + 3\frac{\partial^2 z}{\partial v^2}\right) = 4\frac{\partial^2 z}{\partial u^2} - 12\frac{\partial^2 z}{\partial u\partial v} + 9\frac{\partial^2 z}{\partial v^2}.
+\end{aligned}$$
+分别代入原偏微分方程左、右两端：</p>
+<ul>
+<li><strong>左端</strong>：
+$$\begin{aligned}
+  6\frac{\partial^2 z}{\partial x^2} + \frac{\partial^2 z}{\partial x\partial y} - \frac{\partial^2 z}{\partial y^2}
+  &amp;= (6 - 2 - 4)\frac{\partial^2 z}{\partial u^2} + (12 + 1 + 12)\frac{\partial^2 z}{\partial u\partial v} + (6 + 3 - 9)\frac{\partial^2 z}{\partial v^2} \\
+  &amp;= 25\frac{\partial^2 z}{\partial u\partial v}.
+  \end{aligned}$$</li>
+<li><strong>右端</strong>：
+$$3\frac{\partial z}{\partial x} - \frac{\partial z}{\partial y} = 3\left(\frac{\partial z}{\partial u} + \frac{\partial z}{\partial v}\right) - \left(-2\frac{\partial z}{\partial u} + 3\frac{\partial z}{\partial v}\right) = 5\frac{\partial z}{\partial u}.$$</li>
+</ul>
+<p>联立左右两端得 $25\dfrac{\partial^2 z}{\partial u\partial v} = 5\dfrac{\partial z}{\partial u}$，两边同除以 $25$ 即证得
+$$\frac{\partial^2 z}{\partial u\partial v} = \frac{1}{5}\cdot\frac{\partial z}{\partial u}.$$</p>
+<p><strong>(2) 解：</strong></p>
+<p>由 (1) 的结论，将方程改写为关于 $u$ 的偏导数形式：
+$$\frac{\partial}{\partial u}\left(\frac{\partial z}{\partial v}\right) = \frac{1}{5}\frac{\partial z}{\partial u}.$$
+将 $v$ 视为常数，两边关于 $u$ 不定积分，产生关于 $v$ 的任意函数 $\varphi_1(v)$：
+$$\frac{\partial z(u, v)}{\partial v} = \frac{1}{5}z(u, v) + \varphi_1(v).$$
+在上式中令 $u = 0$，注意到 $\left.\dfrac{\partial z(u, v)}{\partial v}\right|_{u=0} = \dfrac{d[z(0, v)]}{dv}$，得
+$$\frac{d[z(0, v)]}{dv} = \frac{1}{5}z(0, v) + \varphi_1(v).$$
+与题设条件 $\dfrac{d[z(0, v)]}{dv} = \dfrac{1}{5}z(0, v) + e^v$ 对比，立即解得 $\varphi_1(v) = e^v$。</p>
+<p>于是 $z(u, v)$ 满足关于 $v$ 的一阶线性非齐次微分方程（把 $u$ 看作参变量）：
+$$\frac{\partial z}{\partial v} - \frac{1}{5}z = e^v.$$
+套用一阶线性微分方程通解公式（注意积分常数是关于 $u$ 的任意函数 $C(u)$）：
+$$\begin{aligned}
+z(u, v) &amp;= e^{\int \frac{1}{5}dv}\left[\int e^{-\int \frac{1}{5}dv}\cdot e^v\,dv + C(u)\right] \\
+&amp;= e^{\frac{v}{5}}\left[\int e^{\frac{4}{5}v}\,dv + C(u)\right] \\
+&amp;= e^{\frac{v}{5}}\left[\frac{5}{4}e^{\frac{4}{5}v} + C(u)\right] = \frac{5}{4}e^v + C(u)e^{\frac{v}{5}}.
+\end{aligned}$$
+最后代入第二个初始条件 $z(u, 0) = u^2$：
+$$z(u, 0) = \frac{5}{4}e^0 + C(u)e^0 = \frac{5}{4} + C(u) = u^2 \implies C(u) = u^2 - \frac{5}{4}.$$
+回代即得所求函数表达式为
+$$z(u, v) = \frac{5}{4}e^v + \left(u^2 - \frac{5}{4}\right)e^{\frac{v}{5}}.$$</p>
+<p><strong>【名师避坑提醒】</strong>：</p>
+<ol>
+<li><strong>对哪个变量积分，常数就是「另一个变量」的函数</strong>：本题先对 $u$ 积分必须写 $+\varphi_1(v)$，后对 $v$ 解线性方程必须写 $+C(u)$，切忌写成普通常数 $C_1, C_2$！</li>
+<li><strong>先积分还是先解方程要看初始条件</strong>：本题也可以把 $\frac{\partial^2 z}{\partial u\partial v} = \frac{1}{5}\frac{\partial z}{\partial u}$ 看成关于 $p = \frac{\partial z}{\partial u}$ 的一阶方程 $\frac{\partial p}{\partial v} = \frac{1}{5}p$，但那样对 $u$ 积分时不好直接利用 $\frac{d[z(0,v)]}{dv}$ 的条件；先对 $u$ 积分得到 $\frac{\partial z}{\partial v} = \frac{1}{5}z + \varphi_1(v)$ 恰好与题干条件同构，一步定出 $\varphi_1(v)$！</li>
+</ol>
+</div>
+  </details>
+</article>
+<article class="q-card tier-SUPP" data-tier="SUPP" id="q-T07-SUPP-04">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">补充 4</span>
+      <span class="q-title">精选模拟题 4（出处：张宇八套卷）</span>
+      <span class="q-badge">🌟 精选补充模拟题</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="T07-SUPP-04"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><p>已知可微函数 $f(u, v)$ 满足
+$$\frac{\partial [f(u, v)]}{\partial u} + \frac{\partial [f(u, v)]}{\partial v} = e^{\cos v}(1 - u\sin v) + u,$$
+且 $f(u, 0) = eu + \dfrac{u^2}{2}$。记 $g(x, y) = f(x, x - y)$。<br />
+(1) 计算 $\dfrac{\partial [g(x, y)]}{\partial x}$；<br />
+(2) 求 $f(x, y)$ 的表达式。</p>
+</div>
+  <details class="fold-panel">
+    <summary>👉 闭卷试做后，点击展开：标准答案、完整解析与名师避坑提醒</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>完整考点标题</strong>：🌟 补充题 4：一阶偏微分方程换元、分部抵消积分与变量还原（出处：张宇八套卷）</p>
+</blockquote>
+<blockquote>
+<p><strong>入选理由</strong>：集齐数二偏微分方程解答题三大杀招：①利用特征变量代换 $g(x,y)=f(x,x-y)$ 消去偏导之和；②对 $x$ 积分时遇到「积不出来的初等函数 $\int e^{\cos(x-y)}dx$」，必须用分部积分与后项神奇抵消；③初值条件 $f(u,0)$ 对应的并非 $y=0$ 而是 $x=y=u$，且最终必须把 $g(x,y)$ 准确还原成 $f(x,y)$。</p>
+</blockquote>
+<p><strong>【标准答案】</strong>：
+(1) $\dfrac{\partial [g(x, y)]}{\partial x} = e^{\cos(x - y)}[1 - x\sin(x - y)] + x$；<br />
+(2) $f(x, y) = xe^{\cos y} + \dfrac{x^2}{2}$。</p>
+<p><strong>【详细解析】</strong>：</p>
+<p><strong>(1) 解：</strong></p>
+<p>令 $u = x$，$v = x - y$，则 $\dfrac{\partial u}{\partial x} = 1$，$\dfrac{\partial v}{\partial x} = 1$。<br />
+由复合函数链式求导法则，结合题设方程得
+$$\begin{aligned}
+\frac{\partial [g(x, y)]}{\partial x}
+&amp;= \frac{\partial [f(u, v)]}{\partial u}\cdot\frac{\partial u}{\partial x} + \frac{\partial [f(u, v)]}{\partial v}\cdot\frac{\partial v}{\partial x} \\
+&amp;= \frac{\partial [f(u, v)]}{\partial u} + \frac{\partial [f(u, v)]}{\partial v} \\
+&amp;= e^{\cos v}(1 - u\sin v) + u \\
+&amp;= e^{\cos(x - y)}[1 - x\sin(x - y)] + x.
+\end{aligned}$$</p>
+<p><strong>(2) 解：</strong></p>
+<p>由 (1) 的结果，将 $y$ 视为常数，两边对 $x$ 不定积分，产生关于 $y$ 的任意函数 $\varphi(y)$：
+$$\begin{aligned}
+g(x, y) &amp;= \int \left\{e^{\cos(x - y)}[1 - x\sin(x - y)] + x\right\} dx \\
+&amp;= \int e^{\cos(x - y)}\,dx - \int x e^{\cos(x - y)}\sin(x - y)\,dx + \frac{x^2}{2} + \varphi(y).
+\end{aligned}$$
+注意到 $\displaystyle\int e^{\cos(x - y)}\,dx$ 的原函数非初等函数，对其应用<strong>分部积分法</strong>（取 $U = e^{\cos(x - y)}, dV = dx$，则 $dU = -e^{\cos(x - y)}\sin(x - y)\,dx$）：
+$$\int e^{\cos(x - y)}\,dx = x e^{\cos(x - y)} - \int x \left[-e^{\cos(x - y)}\sin(x - y)\right] dx = x e^{\cos(x - y)} + \int x e^{\cos(x - y)}\sin(x - y)\,dx.$$
+代回 $g(x, y)$ 的表达式，两个不可积项恰好正负相消：
+$$g(x, y) = x e^{\cos(x - y)} + \frac{x^2}{2} + \varphi(y).$$
+<em>(注：也可直接观察到导数乘积法则 $\dfrac{\partial}{\partial x}\left[xe^{\cos(x-y)}\right] = e^{\cos(x-y)} - xe^{\cos(x-y)}\sin(x-y)$，一步写出原函数。)</em></p>
+<p>接下来利用初始条件 $f(u, 0) = eu + \dfrac{u^2}{2}$ 确定 $\varphi(y)$：<br />
+因为 $g(x, y) = f(x, x - y)$，要使第二分量 $x - y = 0$ 且第一分量 $x = u$，应令 $x = y = u$，此时
+$$g(u, u) = f(u, 0) = eu + \frac{u^2}{2}.$$
+另一方面，将 $x = y = u$ 代入已求得的 $g(x, y)$ 表达式：
+$$g(u, u) = u e^{\cos 0} + \frac{u^2}{2} + \varphi(u) = eu + \frac{u^2}{2} + \varphi(u).$$
+联立两式得
+$$eu + \frac{u^2}{2} + \varphi(u) = eu + \frac{u^2}{2} \implies \varphi(u) \equiv 0 \quad (\text{即 } \varphi(y) \equiv 0).$$
+因此
+$$g(x, y) = f(x, x - y) = x e^{\cos(x - y)} + \frac{x^2}{2}.$$
+最后还原 $f$ 的表达式：记 $u = x$，$v = x - y$，立得
+$$f(u, v) = u e^{\cos v} + \frac{u^2}{2}.$$
+将自变量记号改写为 $(x, y)$，故所求函数为
+$$f(x, y) = x e^{\cos y} + \frac{x^2}{2}.$$</p>
+<p><strong>【名师避坑提醒】</strong>：</p>
+<ol>
+<li><strong>千万别把 $g(x, y)$ 直接当成 $f(x, y)$ 交卷！</strong> 考场最后一步最常丢 2～3 分的坑就是算出 $g(x,y) = xe^{\cos(x-y)} + \frac{x^2}{2}$ 后忘了还原成 $f(u, v) = ue^{\cos v} + \frac{u^2}{2}$，再改回记号 $f(x,y)$。</li>
+<li><strong>初值对齐检查</strong>：已知的是 $f(u, 0)$，不是 $g(x, 0)$！必须解出 $x - y = 0 \implies y = x$，代入 $g(u, u)$ 才能对接 $f(u, 0)$。</li>
+<li><strong>「积不出来」必是抵消信号</strong>：不定积分中若出现 $\int e^{\cos t}dt$、$\int e^{t^2}dt$、$\int \frac{\sin t}{t}dt$ 等典型非初等积分，立刻对其中一项做分部积分，99% 会与另一项完全抵消！</li>
+</ol>
+</div>
+  </details>
+</article>
+<article class="q-card tier-SUPP" data-tier="SUPP" id="q-T07-SUPP-05">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">补充 5</span>
+      <span class="q-title">精选模拟题 5（出处：2024合工大超越数学二模拟六 第20题）</span>
+      <span class="q-badge">🌟 精选补充模拟题</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="T07-SUPP-05"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><p>设 $f(x, y) = x^2 - 4xy + 2y^2$。<br />
+(1) 证明：$f(x, y)$ 在任意开区域内不存在最值；<br />
+(2) 求函数在条件 $x^2 + 2y^2 = 1$ 上的最大值和最小值。</p>
+</div>
+  <details class="fold-panel">
+    <summary>👉 闭卷试做后，点击展开：标准答案、完整解析与名师避坑提醒</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>完整考点标题</strong>：🌟 补充题 5：二元无条件极值鞍点判定与拉格朗日条件最值（出处：2024合工大超越数学二模拟六 第20题）</p>
+</blockquote>
+<blockquote>
+<p><strong>入选理由</strong>：一题双杀多元极值两大核心大题板块！第 (1) 问结合「开区域最值必为极值」与二阶判别法 $AC-B^2 &lt; 0$ 严密证鞍点无极值；第 (2) 问则是经典的椭圆约束拉格朗日乘数法，且联立驻点方程时用「齐次线性方程组有非零解 $\iff$ 系数行列式为 $0$」求解 $\lambda$，丝滑打通高数与线代思维！</p>
+</blockquote>
+<p><strong>【标准答案】</strong>：
+(1) 证明见详细解析；<br />
+(2) 最大值为 $1 + \sqrt{2}$，最小值为 $1 - \sqrt{2}$。</p>
+<p><strong>【详细解析】</strong>：</p>
+<p><strong>(1) 证明：</strong></p>
+<p>函数 $f(x, y) = x^2 - 4xy + 2y^2$ 在整个平面 $\mathbb{R}^2$ 上具有二阶连续偏导数。<br />
+计算一阶偏导数并令其等于 $0$，求全平面内的所有驻点：
+$$\begin{cases} f'_x(x, y) = 2x - 4y = 0, \\ f'_y(x, y) = -4x + 4y = 0. \end{cases}$$
+解得全平面内唯一的驻点为 $(0, 0)$。</p>
+<p>再计算二阶偏导数：
+$$A = f''_{xx}(x, y) = 2, \qquad B = f''_{xy}(x, y) = -4, \qquad C = f''_{yy}(x, y) = 4.$$
+在唯一驻点 $(0, 0)$ 处，二阶极值判别式满足
+$$AC - B^2 = 2 \times 4 - (-4)^2 = -8 &lt; 0 \quad (\text{即 } B^2 - AC = 8 &gt; 0).$$
+根据二元函数无条件极值的充分条件，驻点 $(0, 0)$ 不是极值点（为鞍点）。因此，$f(x, y)$ 在全平面 $\mathbb{R}^2$ 内不存在任何极值点。</p>
+<p>对于任意开区域 $D \subset \mathbb{R}^2$，由于 $D$ 中每一点都是内点，若可微函数 $f(x, y)$ 在 $D$ 内某点取得最大值或最小值，则该点必为 $f(x, y)$ 的极值点（且必为驻点）。因为 $f(x, y)$ 在全平面内没有任何极值点（若 $D$ 不含 $(0,0)$ 则连驻点都没有；若 $D$ 含 $(0,0)$ 则唯一驻点为鞍点），所以 $f(x, y)$ 在任意开区域内均不存在最值。</p>
+<p><strong>(2) 解（保底通法：拉格朗日乘数法）：</strong></p>
+<p>构造拉格朗日函数：
+$$L(x, y, \lambda) = x^2 - 4xy + 2y^2 + \lambda(x^2 + 2y^2 - 1).$$
+分别对 $x, y, \lambda$ 求偏导数并令其为 $0$，得驻点方程组：
+$$\begin{cases}
+L'_x = 2x - 4y + 2\lambda x = 0, \\
+L'_y = -4x + 4y + 4\lambda y = 0, \\
+L'_\lambda = x^2 + 2y^2 - 1 = 0.
+\end{cases}$$
+将前两式分别除以 $2$ 与 $4$，化为关于 $x, y$ 的齐次线性方程组：
+$$\begin{cases}
+(1 + \lambda)x - 2y = 0, \\
+-x + (1 + \lambda)y = 0.
+\end{cases}$$
+由于 $(x, y)$ 满足约束 $x^2 + 2y^2 = 1$，故 $(x, y) \ne (0, 0)$，即上述齐次线性方程组必有非零解，充要条件是系数行列式等于 $0$：
+$$\begin{vmatrix} 1 + \lambda &amp; -2 \\ -1 &amp; 1 + \lambda \end{vmatrix} = (1 + \lambda)^2 - 2 = 0 \implies 1 + \lambda = \pm\sqrt{2}.$$
+分两种情形求解驻点与函数值：</p>
+<ul>
+<li>
+<p><strong>情形一：$1 + \lambda = \sqrt{2}$</strong><br />
+代入方程 $-x + (1 + \lambda)y = 0$ 得 $x = \sqrt{2}y$。代入约束条件 $x^2 + 2y^2 = 1$：
+$$(\sqrt{2}y)^2 + 2y^2 = 1 \implies 4y^2 = 1 \implies y = \pm\frac{1}{2}, \quad x = \pm\frac{\sqrt{2}}{2}.$$
+得两个驻点 $\left(\dfrac{\sqrt{2}}{2}, \dfrac{1}{2}\right)$ 和 $\left(-\dfrac{\sqrt{2}}{2}, -\dfrac{1}{2}\right)$（$x, y$ 同号），代入目标函数得
+$$f\left(\frac{\sqrt{2}}{2}, \frac{1}{2}\right) = f\left(-\frac{\sqrt{2}}{2}, -\frac{1}{2}\right) = \frac{1}{2} - 4\left(\frac{\sqrt{2}}{4}\right) + 2\left(\frac{1}{4}\right) = 1 - \sqrt{2}.$$</p>
+</li>
+<li>
+<p><strong>情形二：$1 + \lambda = -\sqrt{2}$</strong><br />
+代入方程 $-x + (1 + \lambda)y = 0$ 得 $x = -\sqrt{2}y$。代入约束条件 $x^2 + 2y^2 = 1$：
+$$(-\sqrt{2}y)^2 + 2y^2 = 1 \implies 4y^2 = 1 \implies y = \pm\frac{1}{2}, \quad x = \mp\frac{\sqrt{2}}{2}.$$
+得两个驻点 $\left(-\dfrac{\sqrt{2}}{2}, \dfrac{1}{2}\right)$ 和 $\left(\dfrac{\sqrt{2}}{2}, -\dfrac{1}{2}\right)$（$x, y$ 异号），代入目标函数得
+$$f\left(-\frac{\sqrt{2}}{2}, \frac{1}{2}\right) = f\left(\frac{\sqrt{2}}{2}, -\frac{1}{2}\right) = \frac{1}{2} - 4\left(-\frac{\sqrt{2}}{4}\right) + 2\left(\frac{1}{4}\right) = 1 + \sqrt{2}.$$</p>
+</li>
+</ul>
+<p>因为椭圆 $x^2 + 2y^2 = 1$ 是平面上的有界闭集，连续函数 $f(x, y)$ 在其上必存在最大值和最小值，且必在条件驻点处取得。比较上述函数值可知：</p>
+<ul>
+<li>最大值为 $1 + \sqrt{2}$；</li>
+<li>最小值为 $1 - \sqrt{2}$。</li>
+</ul>
+<p><strong>【考场巧法验算（椭圆三角参数化，仅适用于圆/椭圆型二次约束）】</strong>：<br />
+令 $x = \cos\theta$，$y = \dfrac{\sqrt{2}}{2}\sin\theta$（$\theta \in [0, 2\pi)$），代入目标函数：
+$$f(x, y) = \cos^2\theta - 2\sqrt{2}\sin\theta\cos\theta + \sin^2\theta = 1 - \sqrt{2}\sin 2\theta.$$
+因为 $\sin 2\theta \in [-1, 1]$，5 秒即可验算出最大值为 $1 + \sqrt{2}$，最小值为 $1 - \sqrt{2}$！（注意：解答题建议优先写规范的拉格朗日乘数法保底拿满采分点，再用参数化秒核答案；一旦遇到非椭圆复杂约束，三角参数化失效，须回归拉格朗日通法。）</p>
+<p><strong>【名师避坑提醒】</strong>：</p>
+<ol>
+<li><strong>符号别混淆</strong>：教材常记 $AC - B^2 &gt; 0$ 为极值点、$AC - B^2 &lt; 0$ 为非极值点；部分解析写成 $B^2 - AC &lt; 0$ 为极值点、$B^2 - AC &gt; 0$ 为非极值点。考场书写务必把符号方向写清楚，切忌搞反！</li>
+<li><strong>齐次线性化避丢根</strong>：拉格朗日乘数法中若目标函数与约束条件均为二次齐次式（如 $x^2 - 4xy + 2y^2$ 与 $x^2 + 2y^2 = 1$），千万不要贸然两边同除以 $x$ 或 $y$（容易漏掉 $x=0$ 或 $y=0$ 的解），直接用「系数行列式 $= 0$」解出 $\lambda$ 最稳、绝不丢根！</li>
+<li><strong>写明「有界闭集」最值存在性</strong>：严判区在求闭曲线上的最大/最小值时，补写一句「椭圆为有界闭集，连续函数必取到最值」可稳保完整步骤分。</li>
+</ol>
+</div>
+  </details>
+</article>
+  </main>
+</div>
+<script>
+const STORAGE_KEY = "kaoyan_math2_review_done_v1";
+function loadDone() {
+  try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); } catch { return {}; }
+}
+function saveDone(map) {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(map)); } catch {}
+}
+function updateProgress() {
+  const cards = document.querySelectorAll(".q-card");
+  let done = 0;
+  cards.forEach(c => { if (c.classList.contains("done")) done++; });
+  const el = document.getElementById("progress-pill");
+  if (el) el.textContent = `已打卡 ${done} / ${cards.length}`;
+}
+function initCheckboxes() {
+  const map = loadDone();
+  document.querySelectorAll(".q-check").forEach(cb => {
+    const id = cb.dataset.uid;
+    if (map[id]) {
+      cb.checked = true;
+      cb.closest(".q-card").classList.add("done");
+    }
+    cb.addEventListener("change", () => {
+      const m = loadDone();
+      if (cb.checked) {
+        m[id] = true;
+        cb.closest(".q-card").classList.add("done");
+      } else {
+        delete m[id];
+        cb.closest(".q-card").classList.remove("done");
+      }
+      saveDone(m);
+      updateProgress();
+      applyFilter(currentFilter);
+    });
+  });
+  updateProgress();
+}
+function foldAll(open) {
+  document.querySelectorAll("details.fold-panel").forEach(d => { d.open = open; });
+}
+let currentFilter = "ALL";
+function applyFilter(mode) {
+  currentFilter = mode;
+  document.querySelectorAll(".filter-btn").forEach(b => {
+    b.classList.toggle("active", b.dataset.filter === mode);
+  });
+  document.querySelectorAll(".q-card").forEach(card => {
+    const tier = card.dataset.tier;
+    const isDone = card.classList.contains("done");
+    let show = true;
+    if (mode === "UNDONE") show = !isDone;
+    else if (mode !== "ALL") show = (tier === mode);
+    card.classList.toggle("hidden", !show);
+  });
+}
+function toggleTheme() {
+  const cur = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+  document.documentElement.setAttribute("data-theme", cur);
+  try { localStorage.setItem("kaoyan_math2_theme", cur); } catch {}
+}
+document.addEventListener("DOMContentLoaded", () => {
+  try {
+    const saved = localStorage.getItem("kaoyan_math2_theme");
+    if (saved === "dark") document.documentElement.setAttribute("data-theme", "dark");
+  } catch {}
+  initCheckboxes();
+  if (typeof renderMathInElement === "function") {
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left: "$$", right: "$$", display: true},
+        {left: "$", right: "$", display: false},
+        {left: "\\(", right: "\\)", display: false},
+        {left: "\\[", right: "\\]", display: true}
+      ],
+      throwOnError: false,
+      strict: false
+    });
+  }
+});
+</script>
+</body>
+</html>

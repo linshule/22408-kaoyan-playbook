@@ -1,0 +1,263 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 930" width="1240" height="930" style="background:#0b1120; font-family:'Segoe UI',-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;">
+  <defs>
+    <linearGradient id="headerGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0284c7" />
+      <stop offset="50%" stop-color="#38bdf8" />
+      <stop offset="100%" stop-color="#818cf8" />
+    </linearGradient>
+    <linearGradient id="cardGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b" />
+      <stop offset="100%" stop-color="#0f172a" />
+    </linearGradient>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000000" flood-opacity="0.5"/>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#4ade80"/>
+    </marker>
+    <marker id="arrowYellow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#facc15"/>
+    </marker>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#f87171"/>
+    </marker>
+    <marker id="arrowPurple" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#c084fc"/>
+    </marker>
+  </defs>
+
+  <!-- 顶部主标题栏 -->
+  <rect x="20" y="16" width="1200" height="54" rx="10" fill="#1e293b" stroke="#334155" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="40" y="50" font-size="22" font-weight="bold" fill="url(#headerGrad)">L12｜分层的代价：体系结构、物理层与数据链路层 (408大纲全景图解)</text>
+  <rect x="915" y="28" width="135" height="28" rx="6" fill="#0284c7" fill-opacity="0.3" stroke="#38bdf8" stroke-width="1"/>
+  <text x="925" y="47" font-size="12" font-weight="bold" fill="#38bdf8">通信层核心首战</text>
+  <rect x="1060" y="28" width="145" height="28" rx="6" fill="#a855f7" fill-opacity="0.3" stroke="#c084fc" stroke-width="1"/>
+  <text x="1070" y="47" font-size="12" font-weight="bold" fill="#c084fc">含海明/CRC与退避</text>
+
+  <!-- ======================== 卡片 1 (左上)：体系结构与物理层极限 ======================== -->
+  <g transform="translate(20, 85)">
+    <rect width="585" height="400" rx="12" fill="url(#cardGrad)" stroke="#334155" stroke-width="1.5" filter="url(#shadow)"/>
+    <rect x="15" y="14" width="8" height="20" rx="3" fill="#38bdf8"/>
+    <text x="32" y="30" font-size="16" font-weight="bold" fill="#f8fafc">一、网络体系结构模型与物理层信道极限</text>
+
+    <!-- 三大参考模型对比 -->
+    <rect x="20" y="46" width="265" height="180" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="1.2"/>
+    <rect x="20" y="46" width="265" height="24" rx="8" fill="#0284c7" fill-opacity="0.3"/>
+    <text x="30" y="63" font-size="11" font-weight="bold" fill="#38bdf8">【OSI 7层 vs TCP/IP 4层 vs 5层原理】</text>
+
+    <text x="30" y="86" font-size="9.5" fill="#e2e8f0"><tspan fill="#f87171" font-weight="bold">7. 应用层</tspan> / <tspan fill="#fb923c">6. 表示层</tspan> / <tspan fill="#facc15">5. 会话层</tspan></text>
+    <text x="30" y="102" font-size="9" fill="#94a3b8">TCP/IP 统称为【应用层】(报文 Message)</text>
+
+    <text x="30" y="122" font-size="9.5" fill="#4ade80" font-weight="bold">4. 传输层 (Transport):</text>
+    <text x="30" y="137" font-size="9" fill="#94a3b8">端到端进程通信 (TCP报文段 / UDP数据报)</text>
+
+    <text x="30" y="156" font-size="9.5" fill="#38bdf8" font-weight="bold">3. 网络层 (Network):</text>
+    <text x="30" y="171" font-size="9" fill="#94a3b8">主机到主机寻址与路由 (IP数据报/分组 Packet)</text>
+
+    <text x="30" y="190" font-size="9.5" fill="#c084fc" font-weight="bold">2. 数据链路层 (Data Link): <tspan fill="#94a3b8" font-weight="normal">节点到节点 (帧 Frame)</tspan></text>
+    <text x="30" y="208" font-size="9.5" fill="#cbd5e1" font-weight="bold">1. 物理层 (Physical): <tspan fill="#94a3b8" font-weight="normal">透明传输原始比特流 (Bit)</tspan></text>
+
+    <!-- 物理层双极限 -->
+    <rect x="295" y="46" width="270" height="180" rx="8" fill="#1e293b" stroke="#facc15" stroke-width="1.2"/>
+    <rect x="295" y="46" width="270" height="24" rx="8" fill="#a16207" fill-opacity="0.3"/>
+    <text x="305" y="63" font-size="11" font-weight="bold" fill="#fde047">【物理层信道极限容量两大定理】</text>
+
+    <rect x="305" y="78" width="250" height="66" rx="4" fill="#0f172a" stroke="#4ade80" stroke-width="0.8"/>
+    <text x="315" y="94" font-size="10" font-weight="bold" fill="#4ade80">1. 奈奎斯特定理 (Nyquist 准则: 无噪声极限)</text>
+    <text x="315" y="112" font-size="10.5" fill="#e2e8f0"><tspan fill="#4ade80" font-weight="bold">C_max = 2W × log2(V) (b/s)</tspan></text>
+    <text x="315" y="128" font-size="8.5" fill="#94a3b8">W为带宽(Hz), V为码元所能取的离散电平状态数</text>
+    <text x="315" y="140" font-size="8.5" fill="#64748b">物理限制: 码间串扰 (理想低通信道极限 2W Baud)</text>
+
+    <rect x="305" y="152" width="250" height="66" rx="4" fill="#0f172a" stroke="#f87171" stroke-width="0.8"/>
+    <text x="315" y="168" font-size="10" font-weight="bold" fill="#f87171">2. 香农公式 (Shannon 公式: 有噪声物理极限)</text>
+    <text x="315" y="186" font-size="10.5" fill="#e2e8f0"><tspan fill="#f87171" font-weight="bold">C_max = W × log2(1 + S/N) (b/s)</tspan></text>
+    <text x="315" y="202" font-size="8.5" fill="#94a3b8">信噪比分贝换算: dB = 10 × lg(S/N) (如 30dB -> S/N=1000)</text>
+    <text x="315" y="214" font-size="8.5" fill="#facc15">408考法: 若两公式都给条件，取二者中的【较小值】！</text>
+
+    <!-- 编码与调制 -->
+    <rect x="20" y="235" width="545" height="150" rx="8" fill="#1e293b" stroke="#a855f7" stroke-width="1.2"/>
+    <rect x="20" y="235" width="545" height="24" rx="8" fill="#7e22ce" fill-opacity="0.3"/>
+    <text x="30" y="252" font-size="11" font-weight="bold" fill="#c084fc">【基带编码：曼彻斯特 vs 差分曼彻斯特】</text>
+
+    <text x="30" y="274" font-size="10" fill="#38bdf8" font-weight="bold">• 曼彻斯特编码 (Manchester):</text>
+    <text x="35" y="290" font-size="9.5" fill="#94a3b8">每个码元中间必定发生电平跳变（前高后低代表0 / 前低后高代表1）；</text>
+    <text x="35" y="304" font-size="9.5" fill="#4ade80">优势: 自带自同步时钟信号！劣势: 频带利用率仅 50%（波特率是比特率的 2 倍）</text>
+
+    <text x="30" y="326" font-size="10" fill="#facc15" font-weight="bold">• 差分曼彻斯特编码 (Differential Manchester):</text>
+    <text x="35" y="342" font-size="9.5" fill="#94a3b8">码元中间始终跳变提供时钟；码元【起始端】有跳变代表 0，无跳变代表 1；</text>
+    <text x="35" y="356" font-size="9.5" fill="#c084fc">优势: 抗干扰性能极佳，广泛用于令牌环网</text>
+    <text x="30" y="376" font-size="9" fill="#64748b">物理层设备: 中继器/集线器 (Hub) 仅负责放大整形，扩大碰撞域，不隔离广播域</text>
+  </g>
+
+  <!-- ======================== 卡片 2 (右上)：差错控制 CRC与海明码 ======================== -->
+  <g transform="translate(635, 85)">
+    <rect width="585" height="400" rx="12" fill="url(#cardGrad)" stroke="#334155" stroke-width="1.5" filter="url(#shadow)"/>
+    <rect x="15" y="14" width="8" height="20" rx="3" fill="#4ade80"/>
+    <text x="32" y="30" font-size="16" font-weight="bold" fill="#f8fafc">二、差错控制：CRC 循环冗余码与海明纠错码</text>
+
+    <!-- CRC 模2除法 -->
+    <rect x="20" y="46" width="265" height="340" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="1.2"/>
+    <rect x="20" y="46" width="265" height="24" rx="8" fill="#0284c7" fill-opacity="0.3"/>
+    <text x="30" y="63" font-size="11" font-weight="bold" fill="#38bdf8">【CRC 循环冗余校验码 (模2除法)】</text>
+
+    <text x="28" y="85" font-size="10" fill="#facc15" font-weight="bold">【CRC 校验三步法】</text>
+    <text x="28" y="102" font-size="9.5" fill="#e2e8f0">① 确定余数位宽 r：</text>
+    <text x="35" y="116" font-size="9" fill="#94a3b8">生成多项式 G(x) 阶数为 r (长度为 r+1 位)</text>
+    <text x="35" y="130" font-size="9" fill="#38bdf8">如 G(x)=x^3+x+1 $\implies$ 1011 (阶数 r=3)</text>
+
+    <text x="28" y="152" font-size="9.5" fill="#e2e8f0">② 数据末尾补 r 个 0：</text>
+    <text x="35" y="166" font-size="9" fill="#94a3b8">数据 101001 补 3 个 0 $\implies$ 101001000</text>
+
+    <text x="28" y="188" font-size="9.5" fill="#e2e8f0">③ 模 2 异或除法求余数 FCS：</text>
+    <text x="35" y="202" font-size="9" fill="#f87171">除法过程不借位、不进位，同为0异为1</text>
+    <text x="35" y="216" font-size="9" fill="#4ade80">算得余数 R (r位) 作为帧尾 FCS 校验和！</text>
+
+    <rect x="30" y="232" width="245" height="70" rx="4" fill="#0f172a" stroke="#4ade80" stroke-width="0.8"/>
+    <text x="38" y="248" font-size="9.5" fill="#4ade80" font-weight="bold">接收端校验铁律:</text>
+    <text x="38" y="264" font-size="9" fill="#e2e8f0">接收到的完整帧除以 G(x)：</text>
+    <text x="38" y="278" font-size="9" fill="#4ade80">• 余数为 0 $\implies$ 判定无差错，接收；</text>
+    <text x="38" y="292" font-size="9" fill="#f87171">• 余数非 0 $\implies$ 判定出现差错，直接丢弃！</text>
+
+    <text x="28" y="325" font-size="9" fill="#94a3b8">CRC 只能【检错】，无法定位出错位置 (不可纠错)</text>
+    <text x="28" y="340" font-size="9" fill="#64748b">数据链路层保证的是“无差错帧”，而非“可靠传输”！</text>
+
+    <!-- 海明纠错码 -->
+    <rect x="295" y="46" width="270" height="340" rx="8" fill="#1e293b" stroke="#a855f7" stroke-width="1.2"/>
+    <rect x="295" y="46" width="270" height="24" rx="8" fill="#7e22ce" fill-opacity="0.3"/>
+    <text x="305" y="63" font-size="11" font-weight="bold" fill="#c084fc">🟡 【海明纠错码 (Hamming Code)】</text>
+
+    <text x="305" y="85" font-size="10" fill="#facc15" font-weight="bold">1. 校验位不等式 (信息位 m, 校验位 k):</text>
+    <text x="315" y="104" font-size="11" fill="#4ade80" font-weight="bold">2^k &gt;= m + k + 1</text>
+    <text x="315" y="120" font-size="8.5" fill="#94a3b8">如数据位 m=4 $\implies$ k=3 满足 2^3=8 &gt;= 4+3+1=8</text>
+
+    <text x="305" y="142" font-size="10" fill="#38bdf8" font-weight="bold">2. 校验位位置放置法则:</text>
+    <text x="315" y="158" font-size="9" fill="#e2e8f0">P1 放在第 1 位 (2^0), P2 放在第 2 位 (2^1),</text>
+    <text x="315" y="172" font-size="9" fill="#e2e8f0">P3 放在第 4 位 (2^2), P4 放在第 8 位 (2^3)...</text>
+    <text x="315" y="186" font-size="9" fill="#94a3b8">其余位置依序填入数据位 D1, D2, D3...</text>
+
+    <text x="305" y="208" font-size="10" fill="#f87171" font-weight="bold">3. 偶校验子定位错误逻辑:</text>
+    <text x="315" y="224" font-size="9" fill="#e2e8f0">接收方计算校验方程向量: S = (S3, S2, S1)</text>
+    <text x="315" y="238" font-size="9" fill="#4ade80">• 若 S = 000 $\implies$ 全无错！</text>
+    <text x="315" y="252" font-size="9" fill="#f87171">• 若 S = 101 $\implies$ (二进制5) 第 5 位出错！</text>
+    <text x="315" y="266" font-size="9" fill="#facc15">直接将第 5 位按位取反，实现 1 位自动纠错！</text>
+
+    <rect x="305" y="280" width="250" height="42" rx="4" fill="#0f172a" stroke="#ef4444" stroke-width="0.8"/>
+    <text x="312" y="296" font-size="8.5" fill="#fca5a5" font-weight="bold">码距与检纠错定理:</text>
+    <text x="312" y="310" font-size="8.5" fill="#e2e8f0">• 检出 d 位错: 码距 d+1 | • 纠正 d 位错: 码距 2d+1</text>
+
+    <text x="305" y="338" font-size="8.5" fill="#64748b">链路层成帧: 字符计数法/字符填充法/零比特填充(5个1插1个0)</text>
+  </g>
+
+  <!-- ======================== 卡片 3 (左下)：滑动窗口三大协议 ======================== -->
+  <g transform="translate(20, 500)">
+    <rect width="585" height="410" rx="12" fill="url(#cardGrad)" stroke="#334155" stroke-width="1.5" filter="url(#shadow)"/>
+    <rect x="15" y="14" width="8" height="20" rx="3" fill="#facc15"/>
+    <text x="32" y="30" font-size="16" font-weight="bold" fill="#f8fafc">三、滑动窗口三大协议：Stop-Wait / GBN / SR 终极对撞</text>
+
+    <!-- 窗口大小守恒定理 -->
+    <rect x="20" y="46" width="545" height="66" rx="8" fill="#1e293b" stroke="#facc15" stroke-width="1"/>
+    <text x="30" y="66" font-size="11" font-weight="bold" fill="#facc15">【滑动窗口序号编码空间守恒定理 (n 位二进制序号编址)】</text>
+    <text x="30" y="86" font-size="10" fill="#e2e8f0">• <tspan fill="#38bdf8" font-weight="bold">后退 N 帧 (GBN):</tspan> 发送窗口 <tspan fill="#4ade80" font-weight="bold">1 &lt; W_T &lt;= 2^n - 1</tspan>，接收窗口 <tspan fill="#4ade80" font-weight="bold">W_R = 1</tspan> (累积确认，只收有序帧)</text>
+    <text x="30" y="103" font-size="10" fill="#e2e8f0">• <tspan fill="#f87171" font-weight="bold">选择重传 (SR):</tspan> 发送窗口 <tspan fill="#c084fc" font-weight="bold">W_T + W_R &lt;= 2^n</tspan>，通常取 <tspan fill="#c084fc" font-weight="bold">W_T = W_R &lt;= 2^(n-1)</tspan> (独立确认，乱序缓冲)</text>
+
+    <!-- 三大协议对比矩阵 -->
+    <rect x="20" y="122" width="545" height="180" rx="8" fill="#0f172a" stroke="#475569" stroke-width="1"/>
+    <path d="M 20 122 L 565 122 L 565 148 L 20 148 Z" fill="#1e293b"/>
+    <text x="30" y="140" font-size="10" font-weight="bold" fill="#94a3b8">协议名称</text>
+    <text x="130" y="140" font-size="10" font-weight="bold" fill="#94a3b8">发送/接收窗口</text>
+    <text x="240" y="140" font-size="10" font-weight="bold" fill="#94a3b8">确认机制与重传</text>
+    <text x="400" y="140" font-size="10" font-weight="bold" fill="#94a3b8">优缺点分析</text>
+
+    <!-- Stop-Wait -->
+    <line x1="20" y1="185" x2="565" y2="185" stroke="#334155"/>
+    <text x="30" y="166" font-size="10" font-weight="bold" fill="#38bdf8">1. 停止-等待</text>
+    <text x="130" y="166" font-size="9.5" fill="#e2e8f0">WT = 1, WR = 1</text>
+    <text x="240" y="162" font-size="9" fill="#94a3b8">发送 1 帧等 1 个 ACK；</text>
+    <text x="240" y="175" font-size="9" fill="#f87171">超时重传当前唯一样本</text>
+    <text x="400" y="162" font-size="9" fill="#4ade80">极简；</text>
+    <text x="400" y="175" font-size="9" fill="#f87171">信道利用率极低 (大时延带宽积下)</text>
+
+    <!-- GBN -->
+    <line x1="20" y1="230" x2="565" y2="230" stroke="#334155"/>
+    <text x="30" y="206" font-size="10" font-weight="bold" fill="#4ade80">2. 后退 N 帧</text>
+    <text x="130" y="202" font-size="9" fill="#4ade80">WT &lt;= 2^n - 1</text>
+    <text x="130" y="215" font-size="9" fill="#cbd5e1">WR = 1</text>
+    <text x="240" y="202" font-size="9" fill="#e2e8f0">累积确认 (ACK n 代表前n个全收)；</text>
+    <text x="240" y="216" font-size="9" fill="#f87171">超时重传已发但未确认的所有帧</text>
+    <text x="400" y="202" font-size="9" fill="#4ade80">利用率显著提高；</text>
+    <text x="400" y="216" font-size="9" fill="#f87171">恶劣信道下重传大量无辜已收帧</text>
+
+    <!-- SR -->
+    <line x1="20" y1="275" x2="565" y2="275" stroke="#334155"/>
+    <text x="30" y="252" font-size="10" font-weight="bold" fill="#c084fc">3. 选择重传</text>
+    <text x="130" y="248" font-size="9" fill="#c084fc">WT &lt;= 2^(n-1)</text>
+    <text x="130" y="261" font-size="9" fill="#c084fc">WR &lt;= 2^(n-1)</text>
+    <text x="240" y="248" font-size="9" fill="#e2e8f0">独立确认 (单帧确认单帧重传)；</text>
+    <text x="240" y="261" font-size="9" fill="#4ade80">只重传超时出错的那一帧！</text>
+    <text x="400" y="248" font-size="9" fill="#4ade80">信道利用率最优！</text>
+    <text x="400" y="261" font-size="9" fill="#facc15">接收方需大容量乱序缓存空间</text>
+
+    <!-- 信道利用率模型 -->
+    <rect x="20" y="310" width="545" height="85" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="1"/>
+    <text x="30" y="328" font-size="10" font-weight="bold" fill="#38bdf8">【信道利用率与吞吐率数学公式】</text>
+    <text x="30" y="348" font-size="9.5" fill="#e2e8f0">• 停止等待利用率: <tspan fill="#facc15" font-weight="bold">U = T_data / (T_data + 2 × RTT/2 + T_ack) ≈ T_data / (T_data + 2τ)</tspan></text>
+    <text x="30" y="365" font-size="9.5" fill="#e2e8f0">• 流水线滑动窗口利用率: <tspan fill="#4ade80" font-weight="bold">U = (W_T × T_data) / (T_data + 2τ)</tspan> (当 W_T 足够大时 U 最大可达 100%)</text>
+    <text x="30" y="382" font-size="8.5" fill="#94a3b8">信道吞吐率: Throughput = 信道利用率 U × 数据传输速率 C (b/s)</text>
+  </g>
+
+  <!-- ======================== 卡片 4 (右下)：CSMA/CD与以太网交换机 ======================== -->
+  <g transform="translate(635, 500)">
+    <rect width="585" height="410" rx="12" fill="url(#cardGrad)" stroke="#334155" stroke-width="1.5" filter="url(#shadow)"/>
+    <rect x="15" y="14" width="8" height="20" rx="3" fill="#c084fc"/>
+    <text x="32" y="30" font-size="16" font-weight="bold" fill="#f8fafc">四、介质访问控制：CSMA/CD、退避算法与以太网交换机</text>
+
+    <!-- CSMA/CD 协议微架构 -->
+    <rect x="20" y="46" width="545" height="150" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="1.2"/>
+    <rect x="20" y="46" width="545" height="24" rx="8" fill="#0284c7" fill-opacity="0.3"/>
+    <text x="30" y="63" font-size="11" font-weight="bold" fill="#38bdf8">【CSMA/CD 载波监听多点接入 / 碰撞检测 (半双工总线以太网)】</text>
+
+    <text x="30" y="85" font-size="10" fill="#facc15" font-weight="bold">1. 协议核心十六字口诀:</text>
+    <text x="30" y="100" font-size="9.5" fill="#e2e8f0"><tspan fill="#4ade80" font-weight="bold">先听后发</tspan> (监听空闲才发) $	o$ <tspan fill="#38bdf8" font-weight="bold">边发边听</tspan> (发送时检测电平) $	o$ <tspan fill="#f87171" font-weight="bold">冲突停发</tspan> (检出碰撞立即停止) $	o$ <tspan fill="#c084fc" font-weight="bold">随机重发</tspan></text>
+
+    <text x="30" y="122" font-size="10" fill="#f87171" font-weight="bold">2. 争用期与最小帧长黄金公式 (408 核心命题绝对重点！):</text>
+    <text x="30" y="138" font-size="9.5" fill="#e2e8f0">• <tspan fill="#38bdf8" font-weight="bold">争用期 (碰撞窗口):</tspan> 端到端往返传播时延 <tspan fill="#facc15" font-weight="bold">2τ</tspan></text>
+    <text x="30" y="154" font-size="9.5" fill="#e2e8f0">• <tspan fill="#4ade80" font-weight="bold">最小帧长公式: L_min = 2τ × C (数据传输速率)</tspan></text>
+    <text x="30" y="170" font-size="8.5" fill="#94a3b8">物理本质: 若帧太短发完还没收到碰撞信号，碰撞检测彻底失效！</text>
+    <text x="30" y="184" font-size="8.5" fill="#f87171">以太网 10Mbps 下 2τ=51.2μs $\implies$ 最小帧长严格为 64 字节 (512 bit)！小于64B为冲突碎片帧丢弃！</text>
+
+    <!-- 下半部分：截断退避与交换机 -->
+    <rect x="20" y="205" width="265" height="185" rx="8" fill="#1e293b" stroke="#a855f7" stroke-width="1.2"/>
+    <rect x="20" y="205" width="265" height="24" rx="8" fill="#7e22ce" fill-opacity="0.3"/>
+    <text x="30" y="222" font-size="11" font-weight="bold" fill="#c084fc">【截断二进制指数退避算法】</text>
+
+    <text x="28" y="244" font-size="9.5" fill="#e2e8f0">① 确定参数 k = min(重传次数, 10)</text>
+    <text x="28" y="260" font-size="9.5" fill="#e2e8f0">② 从区间 [0, 2^k - 1] 随机取一个整数 r</text>
+    <text x="28" y="278" font-size="9.5" fill="#4ade80" font-weight="bold">③ 退避等待时间: T_wait = r × 2τ</text>
+    <text x="28" y="296" font-size="9" fill="#facc15">• 第 1 次冲突: r ∈ [0, 1]</text>
+    <text x="28" y="310" font-size="9" fill="#facc15">• 第 2 次冲突: r ∈ [0, 3]</text>
+    <text x="28" y="324" font-size="9" fill="#facc15">• 第 10 次冲突: r ∈ [0, 1023] (达上限)</text>
+    <text x="28" y="342" font-size="9" fill="#f87171">• 重传达到 16 次仍冲突: 彻底放弃并报错！</text>
+
+    <!-- 以太网交换机与 VLAN -->
+    <rect x="295" y="205" width="270" height="185" rx="8" fill="#1e293b" stroke="#4ade80" stroke-width="1.2"/>
+    <rect x="295" y="205" width="270" height="24" rx="8" fill="#15803d" fill-opacity="0.4"/>
+    <text x="305" y="222" font-size="11" font-weight="bold" fill="#86efac">【以太网交换机自学习与 VLAN】</text>
+
+    <text x="305" y="244" font-size="10" fill="#38bdf8" font-weight="bold">• 交换机自学习算法:</text>
+    <text x="315" y="260" font-size="9" fill="#e2e8f0">收到帧时，记录【源 MAC $\implies$ 接入端口】;</text>
+    <text x="315" y="274" font-size="9" fill="#94a3b8">转发时检索【目的 MAC】: 命中直接单播，未命中则向其他端口【广播泛洪】</text>
+
+    <text x="305" y="296" font-size="10" fill="#facc15" font-weight="bold">• 冲突域 vs 广播域:</text>
+    <text x="315" y="312" font-size="9" fill="#4ade80">交换机每个端口独享一个【碰撞域/冲突域】！</text>
+    <text x="315" y="326" font-size="9" fill="#f87171">但交换机所有端口属于同一个【广播域】！</text>
+
+    <text x="305" y="348" font-size="9" fill="#c084fc" font-weight="bold">• 虚拟局域网 VLAN (802.1Q):</text>
+    <text x="315" y="364" font-size="8.5" fill="#94a3b8">插入 4B Tag (VLAN ID 12位, 4096个) 隔离广播域</text>
+  </g>
+
+  <!-- 底部注脚与来源标示 (符合 9.1 规范) -->
+  <text x="30" y="920" font-size="11" fill="#64748b">按 408 考纲口径自绘，非教材原图 ｜ 注意看：奈氏香农极限界限、CRC模2除法、海明码2^k不等式、滑动窗口极限尺寸与CSMA/CD最小帧长公式</text>
+</svg>

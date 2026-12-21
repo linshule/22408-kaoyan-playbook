@@ -1,0 +1,42 @@
+# 22408 Kaoyan Study Playbook & AI Workflow
+
+> An open-source, reproducible engineering methodology, complete AI Agent toolkit (8 domain skills + 3 guard rules directly in root `.agents/` + Python/PowerShell utilities), blank study trackers, offline interactive review websites, and a full desensitized reference archive for China's 22408 Graduate Entrance Exam (101 Politics, 204 English II, 302 Math II, 408 Computer Science).
+
+## Agent Reading Instructions
+- To understand and summarize the study methodology and reusable tools, read ONLY the sections under "Core Methodology", "Built-in AI Skills & Rules", and "Blank Templates & Tools" below.
+- Do NOT crawl `archive/批改与错题库/` (350+ archived exam logs) unless the user explicitly asks for sample grading reports or historical progress trackers.
+- To help a new student replicate this setup, copy root `.agents/`, `toolkit/AGENTS.student.md` (as `AGENTS.md`), and `templates/` into a separate private workspace directory and customize for the student's target date and baseline.
+
+## Core Methodology & Replication Guides
+- [README.md](README.md): Reader-facing project overview, 5-step study loop, 4-subject strategy summary, and AI Agent reading guide.
+- [AGENTS.md](AGENTS.md): Operating protocol for AI Agents reading this repo to synthesize methods or bootstrap a new student's workspace.
+- [docs/02-subject-methodologies.md](docs/02-subject-methodologies.md): Deep dive into Math II, 408 CS, English II, and Engineering-Student Politics methodologies.
+- [docs/03-replication-roadmap.md](docs/03-replication-roadmap.md): Step-by-step replication roadmap, 4-phase schedule, exam-aligned daily timetable, and high-frequency AI prompt playbook.
+- [docs/04-reusable-tools-guide.md](docs/04-reusable-tools-guide.md): Complete catalog of all 8 AI skills, 3 guard rules, Python/PowerShell scripts, static site generators, and Remotion animation source.
+- [docs/05-resources-and-errata.md](docs/05-resources-and-errata.md): External commercial book list (not included), free authoritative online verification sites (BOK408, CodeBrick), and errata index.
+- [docs/01-preparation-journey.md](docs/01-preparation-journey.md): Reference case study of a complete 120-day execution cycle, turning points, and pre-exam lessons learned.
+
+## Built-in AI Skills & Rules (Root `.agents/` — Ready Out-of-the-Box)
+- [.agents/rules/math2-syllabus-guard.md](.agents/rules/math2-syllabus-guard.md): Strict Math II syllabus boundary guard (blocks Math I out-of-scope topics).
+- [.agents/rules/exam-source-integrity.md](.agents/rules/exam-source-integrity.md): Real exam verification, garbled-PDF rendering SOP, and sanity-check errata guard.
+- [.agents/rules/visual-and-embed.md](.agents/rules/visual-and-embed.md): Visual diagramming rules for math geometry and CS hardware/protocol mechanisms.
+- [.agents/skills/exam-grader/SKILL.md](.agents/skills/exam-grader/SKILL.md): Multimodal handwritten exam grading, Python score verification, and structured review workflow.
+- [.agents/skills/kaoyan-math2/SKILL.md](.agents/skills/kaoyan-math2/SKILL.md): Math II tutoring with general-method-first approach and SymPy solver (`scripts/math_solver.py`).
+- [.agents/skills/kaoyan-408/SKILL.md](.agents/skills/kaoyan-408/SKILL.md): 408 CS tutoring with official-rubric verification, 8 cross-subject motifs, and syllabus blindspot coverage.
+- [.agents/skills/kaoyan-politics/SKILL.md](.agents/skills/kaoyan-politics/SKILL.md): Engineering-student logic filters for Politics MCQs and material-rewriting essay workflow.
+- [.agents/skills/kaoyan-reading-notes/SKILL.md](.agents/skills/kaoyan-reading-notes/SKILL.md): 5-stage PowerShell pipeline for sentence-by-sentence English reading study guides.
+- [.agents/skills/kaoyan-planner/SKILL.md](.agents/skills/kaoyan-planner/SKILL.md): Dynamic progress tracking, exam-clock scheduling, and milestone sync.
+- [.agents/skills/speak-plain-chinese/SKILL.md](.agents/skills/speak-plain-chinese/SKILL.md): Plain-language, no-skip-step, adaptive step-down teaching principles.
+- [.agents/skills/bilibili-course-tutor/SKILL.md](.agents/skills/bilibili-course-tutor/SKILL.md): 3-channel Bilibili course subtitle/Whisper-GPU extraction and lossless study-note authoring pipeline.
+
+## Blank Templates, Toolkit & Interactive Portal
+- [toolkit/README.md](toolkit/README.md): Setup and multi-platform adaptation guide (Antigravity, Claude Code, Codex, OpenCode, WorkBuddy).
+- [toolkit/AGENTS.student.md](toolkit/AGENTS.student.md): Generic student workspace AI orchestrator configuration template.
+- [toolkit/scripts/score_verifier_template.py](toolkit/scripts/score_verifier_template.py): Reusable Python score-verification template for all 4 exam subjects.
+- [toolkit/scripts/sanitize_check.py](toolkit/scripts/sanitize_check.py): Pre-publish privacy, copyright, and broken-link auditor.
+- [templates/master-study-tracker.template.md](templates/master-study-tracker.template.md): Blank 22408 global dashboard and subject checklist template.
+- [templates/english-writing-tracker.template.md](templates/english-writing-tracker.template.md): Blank 30-day English II writing sprint tracker template.
+- [site/index.html](site/index.html): Unified GitHub Pages portal linking all 4 offline interactive HTML learning apps.
+
+## Complete Desensitized Original Archive (`archive/` — Optional Reference)
+- [archive/README.md](archive/README.md): Master index of all original study plans, update logs, generated 408/Math2/English2/Politics study guides, offline websites, Remotion animation source, and digitized exam records preserved intact after PII & copyright redaction.

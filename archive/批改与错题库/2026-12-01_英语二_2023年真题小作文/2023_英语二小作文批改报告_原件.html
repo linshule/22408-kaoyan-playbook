@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2023 考研英语二小作文批改报告</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans+Code:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/*
+ * Tier 2 Balanced (Humanities & Education) · Split hero (headline left, emphasis score right)
+ * Section order: Hero -> Dimension SVG Chart -> Original Essay -> Error Table -> Dual Revised Essays -> Next Steps
+ * Fonts: Noto Serif SC + Newsreader (headlines & callouts), Noto Sans SC + Plus Jakarta Sans (body), Google Sans Code (chart ticks & table headers)
+ * Palette: Cool architectural white #F7F8FA, ink #111418, mute #434B54 (AAA >= 7:1), teacher-pen crimson #B91C1C / #8F1111, cobalt #1D4ED8 / #163A9E
+ * Image radius: 0px (no photos) · Emphasis moment: Giant score numeral 5.5–6.5 · Signature element: 4-dimension Kaoyan scoring bar chart
+ */
+:root {
+  --paper: #F7F8FA;
+  --ink: #111418;
+  --ink2: #242A32;
+  --mute: #434B54;
+  --hair: #D2D8E0;
+  --accent: #B91C1C;
+  --accent-text: #8F1111;
+  --accent-2: #1D4ED8;
+  --accent-2-text: #163A9E;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Plus Jakarta Sans', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 16px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  padding: 64px clamp(24px, 9.5vw, 112px) 92px;
+  background: var(--paper);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.sec {
+  margin-top: 92px;
+  padding-top: 32px;
+  border-top: 1px solid var(--hair);
+}
+
+/* Hero */
+.hero {
+  align-items: end;
+  padding-bottom: 44px;
+  border-bottom: 2px solid var(--ink);
+}
+
+.hero-main {
+  grid-column: 1 / 9;
+}
+
+.hero-score {
+  grid-column: 9 / 13;
+  text-align: right;
+  padding-left: 24px;
+  border-left: 1px solid var(--hair);
+}
+
+h1 {
+  font-family: 'Noto Serif SC', 'Newsreader', Georgia, serif;
+  font-size: clamp(36px, 4.6vw, 60px);
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  color: var(--ink);
+}
+
+.deck {
+  margin-top: 20px;
+  font-size: 17px;
+  line-height: 1.72;
+  color: var(--ink2);
+  max-width: 62ch;
+}
+
+.score-num {
+  font-family: 'Newsreader', Georgia, serif;
+  font-size: clamp(56px, 6.2vw, 88px);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--accent-text);
+  white-space: nowrap;
+}
+
+.score-denom {
+  font-family: 'Noto Sans SC', sans-serif;
+  font-size: 18px;
+  font-weight: 500;
+  color: var(--mute);
+  margin-left: 4px;
+}
+
+.score-meta {
+  margin-top: 12px;
+  font-size: 14px;
+  color: var(--mute);
+  line-height: 1.6;
+}
+
+.score-meta strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* Headings */
+h2 {
+  font-family: 'Noto Serif SC', 'Newsreader', Georgia, serif;
+  font-size: clamp(26px, 2.8vw, 38px);
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  color: var(--ink);
+  margin-bottom: 20px;
+  text-wrap: balance;
+}
+
+h3 {
+  font-family: 'Noto Serif SC', 'Newsreader', Georgia, serif;
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--ink);
+  margin-bottom: 10px;
+}
+
+p {
+  color: var(--ink2);
+  font-size: 16px;
+  line-height: 1.75;
+}
+
+p + p {
+  margin-top: 14px;
+}
+
+.measure {
+  max-width: 68ch;
+}
+
+/* Score progression strip */
+.band-strip {
+  margin-top: 32px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+}
+
+.band-item {
+  padding-top: 14px;
+  border-top: 1px solid var(--hair);
+}
+
+.band-val {
+  font-family: 'Newsreader', Georgia, serif;
+  font-size: 30px;
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.band-val.current {
+  color: var(--accent-text);
+}
+
+.band-val.target {
+  color: var(--accent-2-text);
+}
+
+.band-label {
+  margin-top: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.band-desc {
+  margin-top: 4px;
+  font-size: 14px;
+  color: var(--mute);
+  line-height: 1.6;
+}
+
+/* Figure & SVG chart */
+figure {
+  margin: 0;
+}
+
+.fig-title {
+  font-family: 'Noto Serif SC', 'Newsreader', Georgia, serif;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--ink);
+  margin-bottom: 16px;
+}
+
+figcaption {
+  margin-top: 12px;
+  font-size: 13px;
+  color: var(--mute);
+  line-height: 1.5;
+}
+
+svg.chart {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+/* Asymmetric split for original essay */
+.split-left {
+  grid-column: 1 / 5;
+}
+
+.split-right {
+  grid-column: 5 / 13;
+}
+
+.essay-block {
+  font-family: 'Newsreader', Georgia, serif;
+  font-size: 18px;
+  line-height: 1.85;
+  color: var(--ink);
+  padding-left: 24px;
+  border-left: 2px solid var(--hair);
+}
+
+.essay-block p {
+  font-family: 'Newsreader', Georgia, serif;
+  font-size: 18px;
+  line-height: 1.85;
+  color: var(--ink);
+}
+
+.essay-block p + p {
+  margin-top: 14px;
+}
+
+.essay-sign {
+  text-align: right;
+  margin-top: 16px;
+}
+
+.err {
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  color: var(--accent-text);
+}
+
+.err-num {
+  font-family: 'Google Sans Code', monospace;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--accent-text);
+  vertical-align: super;
+  margin-left: 2px;
+}
+
+.fix {
+  font-weight: 600;
+  color: var(--accent-2-text);
+  text-decoration: underline;
+  text-decoration-color: var(--accent-2);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+}
+
+/* Open Table */
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 8px;
+  font-size: 15px;
+}
+
+th {
+  font-family: 'Google Sans Code', 'Noto Sans SC', monospace;
+  font-size: 13px;
+  font-weight: 500;
+  text-align: left;
+  color: var(--mute);
+  padding: 12px 14px 12px 0;
+  border-bottom: 2px solid var(--ink);
+  white-space: nowrap;
+}
+
+td {
+  padding: 16px 14px 16px 0;
+  border-bottom: 1px solid var(--hair);
+  vertical-align: top;
+  color: var(--ink2);
+  line-height: 1.65;
+}
+
+td.col-id {
+  font-family: 'Google Sans Code', monospace;
+  font-size: 13px;
+  color: var(--accent-text);
+  white-space: nowrap;
+  width: 56px;
+}
+
+td.col-orig {
+  font-family: 'Newsreader', Georgia, serif;
+  font-size: 16px;
+  color: var(--accent-text);
+  width: 26%;
+}
+
+td.col-fix {
+  font-family: 'Newsreader', Georgia, serif;
+  font-size: 16px;
+  color: var(--accent-2-text);
+  font-weight: 600;
+  width: 28%;
+}
+
+td.col-note strong {
+  color: var(--ink);
+}
+
+/* Dual Revised Essays */
+.col-half-l {
+  grid-column: 1 / 7;
+  padding-right: 20px;
+}
+
+.col-half-r {
+  grid-column: 7 / 13;
+  padding-left: 24px;
+  border-left: 1px solid var(--hair);
+}
+
+.version-score {
+  font-family: 'Newsreader', Georgia, serif;
+  font-size: 17px;
+  font-style: italic;
+  color: var(--accent-2-text);
+  margin-bottom: 16px;
+}
+
+.essay-revised {
+  font-family: 'Newsreader', Georgia, serif;
+  font-size: 17.5px;
+  line-height: 1.82;
+  color: var(--ink);
+}
+
+.essay-revised p {
+  font-family: 'Newsreader', Georgia, serif;
+  font-size: 17.5px;
+  line-height: 1.82;
+  color: var(--ink);
+}
+
+.essay-revised p + p {
+  margin-top: 12px;
+}
+
+/* Pull quote */
+.pullquote {
+  margin-top: 72px;
+  padding: 28px 0;
+  border-top: 1px solid var(--hair);
+  border-bottom: 1px solid var(--hair);
+  font-family: 'Noto Serif SC', 'Newsreader', Georgia, serif;
+  font-size: clamp(22px, 2.4vw, 30px);
+  line-height: 1.5;
+  color: var(--ink);
+  max-width: 44ch;
+}
+
+/* 3-column action strip */
+.action-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 32px;
+  margin-top: 12px;
+}
+
+.action-col {
+  padding-top: 16px;
+  border-top: 1px solid var(--hair);
+}
+
+.action-col p {
+  font-size: 15px;
+  line-height: 1.72;
+}
+
+code {
+  font-family: 'Google Sans Code', monospace;
+  font-size: 13.5px;
+  color: var(--ink);
+}
+
+@media (max-width: 860px) {
+  .hero-main,
+  .hero-score,
+  .split-left,
+  .split-right,
+  .col-half-l,
+  .col-half-r {
+    grid-column: 1 / -1;
+    padding-left: 0;
+    padding-right: 0;
+    border-left: none;
+    text-align: left;
+  }
+  .hero-score {
+    margin-top: 16px;
+    padding-top: 20px;
+    border-top: 1px solid var(--hair);
+  }
+  .col-half-r {
+    margin-top: 32px;
+    padding-top: 28px;
+    border-top: 1px solid var(--hair);
+  }
+  .band-strip,
+  .action-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
+</style>
+</head>
+<body>
+
+<header class="grid hero">
+  <div class="hero-main">
+    <h1>卷面工整但硬伤集中：2023 英语二小作文批改报告</h1>
+    <p class="deck">依据 2023 年考研英语（二）Part A（满分 10 分）五档评分标准逐句精批。文章结构清晰、字数达标，但开头从句缺主语、可数名词连续裸奔与建议信模板错位将成绩压在第三档中上。</p>
+  </div>
+  <div class="hero-score">
+    <div class="score-num">5.5–6.5<span class="score-denom">/ 10</span></div>
+    <p class="score-meta"><strong>当前档位：第三档中上</strong><br>正文 112 词 · 共 7 处语法/拼写硬伤</p>
+  </div>
+</header>
+
+<section class="band-strip" aria-label="分数进阶路径">
+  <div class="band-item">
+    <div class="band-val current">5.5–6.5 分</div>
+    <div class="band-label">当前原稿（第三档）</div>
+    <div class="band-desc">完成了“选机器人展并给理由”的基本任务，但 7 处基础语言硬伤与模板痕迹限制了档位。</div>
+  </div>
+  <div class="band-item">
+    <div class="band-val target">7.0–7.5 分</div>
+    <div class="band-label">仅修复语法后（第四档）</div>
+    <div class="band-desc">保留原有框架与思路，清零拼写、从句主语缺失与单复数错误即可稳进四档。</div>
+  </div>
+  <div class="band-item">
+    <div class="band-val target">8.5–9.0 分</div>
+    <div class="band-label">逻辑与表达升格（第五档）</div>
+    <div class="band-desc">改用“二选一推荐”逻辑、贴合朋友语域，并融入前沿科技地道表达后可冲高分。</div>
+  </div>
+</section>
+
+<section class="sec">
+  <figure>
+    <div class="fig-title">语言准确性是最大失分项，仅 5.0 分拖累整体跌入第三档</div>
+    <svg class="chart" viewBox="0 0 680 300" width="100%" role="img" aria-label="四大评分维度预估得分柱状图">
+      <!-- Vertical gridlines for 0, 2, 4, 6, 8, 10 (x from 165 to 585, width = 420, 42px per point) -->
+      <line x1="165" y1="24" x2="165" y2="244" stroke="#D2D8E0" stroke-width="1"/>
+      <line x1="249" y1="24" x2="249" y2="244" stroke="#D2D8E0" stroke-width="1"/>
+      <line x1="333" y1="24" x2="333" y2="244" stroke="#D2D8E0" stroke-width="1"/>
+      <line x1="417" y1="24" x2="417" y2="244" stroke="#D2D8E0" stroke-width="1"/>
+      <line x1="501" y1="24" x2="501" y2="244" stroke="#D2D8E0" stroke-width="1"/>
+      <line x1="585" y1="24" x2="585" y2="244" stroke="#D2D8E0" stroke-width="1"/>
+
+      <!-- Fourth band reference line at 7.0 (165 + 7*42 = 459) -->
+      <line x1="459" y1="18" x2="459" y2="248" stroke="#163A9E" stroke-width="1.5" stroke-dasharray="4 4"/>
+      <text x="459" y="12" text-anchor="middle" font-family="'Noto Sans SC', sans-serif" font-size="13" fill="#163A9E" font-weight="600">第四档门槛 7.0</text>
+
+      <!-- Row 1: 格式与卷面 8.0 -->
+      <text x="150" y="57" text-anchor="end" font-family="'Noto Sans SC', sans-serif" font-size="15" fill="#111418" font-weight="500">格式与卷面</text>
+      <rect x="165" y="38" width="336" height="28" fill="#1D4ED8"/>
+      <text x="513" y="57" font-family="'Google Sans Code', monospace" font-size="15" fill="#163A9E" font-weight="500">8.0</text>
+
+      <!-- Row 2: 衔接与结构 7.0 -->
+      <text x="150" y="113" text-anchor="end" font-family="'Noto Sans SC', sans-serif" font-size="15" fill="#111418" font-weight="500">衔接与结构</text>
+      <rect x="165" y="94" width="294" height="28" fill="#526071"/>
+      <text x="471" y="113" font-family="'Google Sans Code', monospace" font-size="15" fill="#242A32" font-weight="500">7.0</text>
+
+      <!-- Row 3: 内容与审题 6.5 -->
+      <text x="150" y="169" text-anchor="end" font-family="'Noto Sans SC', sans-serif" font-size="15" fill="#111418" font-weight="500">内容与审题</text>
+      <rect x="165" y="150" width="273" height="28" fill="#526071"/>
+      <text x="450" y="169" font-family="'Google Sans Code', monospace" font-size="15" fill="#242A32" font-weight="500">6.5</text>
+
+      <!-- Row 4: 语法与词汇 5.0 (focal accent) -->
+      <text x="150" y="225" text-anchor="end" font-family="'Noto Sans SC', sans-serif" font-size="15" fill="#8F1111" font-weight="700">语法与词汇</text>
+      <rect x="165" y="206" width="210" height="28" fill="#B91C1C"/>
+      <text x="387" y="225" font-family="'Google Sans Code', monospace" font-size="15" fill="#8F1111" font-weight="600">5.0</text>
+
+      <!-- X-axis ticks -->
+      <text x="165" y="270" text-anchor="middle" font-family="'Google Sans Code', monospace" font-size="13" fill="#434B54">0</text>
+      <text x="249" y="270" text-anchor="middle" font-family="'Google Sans Code', monospace" font-size="13" fill="#434B54">2</text>
+      <text x="333" y="270" text-anchor="middle" font-family="'Google Sans Code', monospace" font-size="13" fill="#434B54">4</text>
+      <text x="417" y="270" text-anchor="middle" font-family="'Google Sans Code', monospace" font-size="13" fill="#434B54">6</text>
+      <text x="501" y="270" text-anchor="middle" font-family="'Google Sans Code', monospace" font-size="13" fill="#434B54">8</text>
+      <text x="585" y="270" text-anchor="middle" font-family="'Google Sans Code', monospace" font-size="13" fill="#434B54">10</text>
+      <text x="375" y="294" text-anchor="middle" font-family="'Noto Sans SC', sans-serif" font-size="13" fill="#434B54">各维度折合分值（十分制，依据考研英语二 Part A 评分细则估算）</text>
+    </svg>
+    <figcaption>数据来源：基于手写原稿 112 词实测表现与 2023 年考研英语二小作文评分标准逐项拆解。</figcaption>
+  </figure>
+  <p class="measure" style="margin-top: 24px;">手写卷面干净工整，三段式布局和衔接词（<code>First of all / In addition / Finally</code>）使用得当，且具备分词作状语（<code>making friends with them</code>）的句式意识。真正拉低总分的是语言准确度：开头第一句即出现明显语法残缺，紧接着 <code>robot</code> 连续三次未加复数，在快速阅卷中极易被直接划入第三档。</p>
+</section>
+
+<section class="sec grid">
+  <div class="split-left">
+    <h2>你的手写原文与错点定位</h2>
+    <p>真题要求：周日将举办一场艺术展和一场机器人展，朋友 David 询问该去哪一个，请回信<strong>给出建议</strong>并<strong>说明理由</strong>。</p>
+    <p>右侧为手写稿逐字转录，红线标出全部 7 处语法与拼写硬伤，编号与下方批改表一一对应。</p>
+  </div>
+  <div class="split-right">
+    <div class="essay-block">
+      <p>Dear David,</p>
+      <p>I am writing this email to share some <span class="err">pratical</span><span class="err-num">1</span> suggestions about <span class="err">which an art exhibition and a robot show should go to</span><span class="err-num">2</span>. My main ideas are as follows.</p>
+      <p>First of all, I <span class="err">suggest that the robot show is the best choice</span><span class="err-num">3</span>, which can <span class="err">help look at</span><span class="err-num">4</span> an interesting show about <span class="err">modern robot</span><span class="err-num">5</span>. In addition, it would be a good idea to learn about the use of <span class="err">robot</span><span class="err-num">6</span>, because <span class="err">robot is more and more convenient for our life</span><span class="err-num">7</span>. Finally, you can also communicate with like-minded people, making friends with them, and this will make everything much better.</p>
+      <p>I truly hope you will find my suggestions helpful. I look forward to your early reply.</p>
+      <p class="essay-sign">Yours sincerely,<br>Li Ming</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <h2>7 处语法与拼写硬伤精批</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>编号</th>
+          <th>原文表达</th>
+          <th>最小语法修正</th>
+          <th>错误类型与原因</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="col-id">#01</td>
+          <td class="col-orig">pratical</td>
+          <td class="col-fix">practical</td>
+          <td class="col-note"><strong>拼写错误</strong>：漏写字母 <code>c</code>，出现在第一句较显眼。</td>
+        </tr>
+        <tr>
+          <td class="col-id">#02</td>
+          <td class="col-orig">which an art exhibition and a robot show should go to</td>
+          <td class="col-fix">whether you should go to the art exhibition or the robot show</td>
+          <td class="col-note"><strong>从句结构与缺主语</strong>：丢失主语 <code>you</code>，且“二选一”宾语从句应用 <code>whether... or...</code> 引导。</td>
+        </tr>
+        <tr>
+          <td class="col-id">#03</td>
+          <td class="col-orig">suggest that the robot show is the best choice</td>
+          <td class="col-fix">suggest that you choose the robot show</td>
+          <td class="col-note"><strong>动词虚拟语气搭配</strong>：<code>suggest</code> 表建议时从句应用 <code>(should) + 动词原形</code>，不宜直接接陈述句 <code>is</code>。</td>
+        </tr>
+        <tr>
+          <td class="col-id">#04</td>
+          <td class="col-orig">help look at</td>
+          <td class="col-fix">help you see</td>
+          <td class="col-note"><strong>缺宾语与动宾搭配</strong>：<code>help</code> 缺宾语 <code>you</code>；观看展览/演出固定用 <code>see a show</code>，不用 <code>look at</code>。</td>
+        </tr>
+        <tr>
+          <td class="col-id">#05</td>
+          <td class="col-orig">modern robot</td>
+          <td class="col-fix">modern robots</td>
+          <td class="col-note"><strong>可数名词单复数</strong>：<code>robot</code> 为可数名词，泛指现代机器人必须用复数。</td>
+        </tr>
+        <tr>
+          <td class="col-id">#06</td>
+          <td class="col-orig">the use of robot</td>
+          <td class="col-fix">the use of robots</td>
+          <td class="col-note"><strong>可数名词单复数</strong>：同上，不可数化裸用单数会被连续扣分。</td>
+        </tr>
+        <tr>
+          <td class="col-id">#07</td>
+          <td class="col-orig">robot is more and more convenient for our life</td>
+          <td class="col-fix">robots make our life more and more convenient</td>
+          <td class="col-note"><strong>单复数与中式搭配</strong>：<code>convenient</code> 通常不以具体机器作主语，应表达为“使我们的生活越来越方便”。</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="sec grid">
+  <div class="col-half-l">
+    <h2>仅修复语法版范文</h2>
+    <div class="version-score">预估 7.0–7.5 分 · 第四档 · 最大程度保留原稿框架</div>
+    <div class="essay-revised">
+      <p>Dear David,</p>
+      <p>I am writing this email to share some <span class="fix">practical</span> suggestions about <span class="fix">whether you should go to the art exhibition or the robot show</span>. My main ideas are as follows.</p>
+      <p>First of all, I <span class="fix">suggest that you choose the robot show</span>, which can <span class="fix">help you see</span> an interesting show about <span class="fix">modern robots</span>. In addition, it would be a good idea to learn about the use of <span class="fix">robots</span>, because <span class="fix">robots make our life more and more convenient</span>. Finally, you can also communicate with like-minded people, making friends with them, and this will make everything much better.</p>
+      <p>I truly hope you will find my suggestions helpful. I look forward to your early reply.</p>
+      <p class="essay-sign">Yours sincerely,<br>Li Ming</p>
+    </div>
+  </div>
+  <div class="col-half-r">
+    <h2>高分升格版范文</h2>
+    <div class="version-score">预估 8.5–9.0 分 · 第五档 · 融入前沿科技与科学知识地道表达</div>
+    <div class="essay-revised">
+      <p>Dear David,</p>
+      <p>Knowing that you are wondering whether to attend the art exhibition or the robot show this Sunday, I am writing to share my advice. Personally, I strongly recommend the robot show for the following reasons.</p>
+      <p>First of all, it offers a great opportunity to <span class="fix">learn about the cutting-edge field of robotics</span>, which is sure to be an eye-opening experience. In addition, you can <span class="fix">acquire advanced scientific knowledge</span> and see how robots are bringing increasing convenience to our daily lives. Finally, the show will gather many like-minded enthusiasts, allowing you to exchange ideas and make new friends.</p>
+      <p>I hope my suggestion helps, and I'm sure you will have a wonderful time there!</p>
+      <p class="essay-sign">Yours,<br>Li Ming</p>
+    </div>
+  </div>
+</section>
+
+<blockquote class="pullquote">
+  考研英语二小作文的提分顺序永远是：先消灭低级语法与单复数硬伤稳住第四档，再把套话换成紧扣题型的精准表达冲刺第五档。
+</blockquote>
+
+<section class="sec">
+  <h2>考前直接落地的三项改稿习惯</h2>
+  <div class="action-grid">
+    <div class="action-col">
+      <h3>区分“多条建议”与“二选一推荐”</h3>
+      <p>遇到 A/B 二选一题型，第一段直接亮明推荐项（<code>I strongly recommend...</code>），第二段三句话全部围绕“为什么选它”展开，避免再套用 <code>it would be a good idea to...</code> 等并列建议句型。</p>
+    </div>
+    <div class="action-col">
+      <h3>写完后专查可数名词与主语</h3>
+      <p>留出 1 分钟专门扫描两类高危错点：第一，高频可数名词（如 <code>robot / exhibition / suggestion</code>）前有无冠词或后有无复数；第二，长宾语从句里动作发出者 <code>you</code> 是否写完整。</p>
+    </div>
+    <div class="action-col">
+      <h3>固化本次积累的 3 组加分词块</h3>
+      <p>把今天刚问过的表达直接纳入个人语料库：看展用 <code>see / attend a show</code>；了解前沿机器人领域用 <code>learn about the cutting-edge field of robotics</code>；学科学知识用 <code>acquire advanced scientific knowledge</code>（注意 <code>knowledge</code> 不可数）。</p>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>

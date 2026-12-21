@@ -1,0 +1,2831 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light" data-font="md">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2027 考研政治大题「抄材料 + 写满」终极实战教程 · 图文互动阅读版</title>
+<style>
+:root {
+  --bg: #faf8f4;
+  --bg-soft: #f2eee6;
+  --surface: #ffffff;
+  --surface-alt: #f7f4ee;
+  --border: #e4ddd0;
+  --border-strong: #cfc5b4;
+  --ink: #1f242d;
+  --ink-2: #4a5363;
+  --ink-3: #768091;
+  --red: #c23b2b;
+  --red-bg: #fdf0ee;
+  --red-border: #f3c4bd;
+  --blue: #23537d;
+  --blue-bg: #eef5fb;
+  --blue-border: #bfd8ee;
+  --green: #1d7552;
+  --green-bg: #edf8f2;
+  --green-border: #b6e0cc;
+  --amber: #ad6410;
+  --amber-bg: #fef7eb;
+  --amber-border: #f1d39d;
+  --purple: #6b3fa0;
+  --purple-bg: #f5effb;
+  --purple-border: #d8c2f0;
+  --solid-red: #c23b2b;
+  --solid-blue: #23537d;
+  --solid-green: #1d7552;
+  --solid-amber: #ad6410;
+  --solid-purple: #6b3fa0;
+  --shadow-sm: 0 2px 8px rgba(31, 36, 45, 0.05);
+  --shadow-md: 0 8px 24px rgba(31, 36, 45, 0.08);
+  --radius: 14px;
+  --radius-sm: 9px;
+  --sidebar-w: 280px;
+  --topbar-h: 58px;
+  --base-size: 16px;
+}
+
+[data-theme="dark"] {
+  --bg: #11161e;
+  --bg-soft: #171d27;
+  --surface: #1a222e;
+  --surface-alt: #212b3a;
+  --border: #2b3647;
+  --border-strong: #3e4d63;
+  --ink: #e9eef5;
+  --ink-2: #b6c2d3;
+  --ink-3: #8392a8;
+  --red: #f06a5a;
+  --red-bg: rgba(240, 106, 90, 0.13);
+  --red-border: rgba(240, 106, 90, 0.35);
+  --blue: #6cb0eb;
+  --blue-bg: rgba(108, 176, 235, 0.13);
+  --blue-border: rgba(108, 176, 235, 0.35);
+  --green: #53c594;
+  --green-bg: rgba(83, 197, 148, 0.13);
+  --green-border: rgba(83, 197, 148, 0.35);
+  --amber: #f2b454;
+  --amber-bg: rgba(242, 180, 84, 0.13);
+  --amber-border: rgba(242, 180, 84, 0.35);
+  --purple: #be95f4;
+  --purple-bg: rgba(190, 149, 244, 0.14);
+  --purple-border: rgba(190, 149, 244, 0.35);
+  --solid-red: #c43f30;
+  --solid-blue: #235c8d;
+  --solid-green: #1c7853;
+  --solid-amber: #a86210;
+  --solid-purple: #6d41a3;
+  --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.28);
+  --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.42);
+}
+
+[data-font="sm"] { --base-size: 14.5px; }
+[data-font="md"] { --base-size: 16px; }
+[data-font="lg"] { --base-size: 18px; }
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; font-size: var(--base-size); }
+body {
+  margin: 0;
+  font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei UI", "Noto Sans SC", system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.8;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Top Reading Progress Bar */
+.read-progress {
+  position: fixed; top: 0; left: 0; right: 0; height: 3px;
+  background: transparent; z-index: 120; pointer-events: none;
+}
+.read-progress-fill {
+  height: 100%; width: 0%;
+  background: linear-gradient(90deg, var(--red), var(--amber), var(--green));
+  transition: width 0.12s linear;
+}
+
+/* Top Bar */
+.topbar {
+  position: fixed; top: 0; left: 0; right: 0; height: var(--topbar-h);
+  background: color-mix(in srgb, var(--surface) 90%, transparent);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 18px; z-index: 100; gap: 12px;
+}
+.topbar-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.menu-btn {
+  display: none; background: var(--surface-alt); border: 1px solid var(--border);
+  color: var(--ink); border-radius: 8px; padding: 6px 10px; cursor: pointer; font-size: 0.88rem;
+  font-weight: 700; white-space: nowrap; flex-shrink: 0; align-items: center; gap: 4px;
+}
+.brand {
+  display: flex; align-items: center; gap: 9px; font-weight: 700;
+  font-size: 0.98rem; color: var(--ink); text-decoration: none; white-space: nowrap;
+  overflow: hidden; text-overflow: ellipsis;
+}
+.brand-seal {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 28px; height: 28px; border-radius: 7px;
+  background: var(--red); color: #fff; font-size: 0.82rem; font-weight: 800; flex-shrink: 0;
+}
+.countdown-pill {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: var(--red-bg); color: var(--red); border: 1px solid var(--red-border);
+  padding: 3px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 700; white-space: nowrap;
+}
+.topbar-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+.tool-group {
+  display: inline-flex; align-items: center; background: var(--surface-alt);
+  border: 1px solid var(--border); border-radius: 9px; padding: 2px;
+}
+.tool-btn {
+  border: none; background: transparent; color: var(--ink-2);
+  padding: 4px 9px; border-radius: 7px; cursor: pointer; font-size: 0.8rem; font-weight: 600;
+  transition: all 0.15s ease;
+}
+.tool-btn:hover { color: var(--ink); background: var(--bg-soft); }
+.tool-btn.active { background: var(--surface); color: var(--red); box-shadow: var(--shadow-sm); }
+.icon-btn {
+  border: 1px solid var(--border); background: var(--surface); color: var(--ink);
+  border-radius: 9px; padding: 5px 10px; cursor: pointer; font-size: 0.82rem; font-weight: 600;
+  display: inline-flex; align-items: center; gap: 5px; transition: all 0.15s ease;
+}
+.icon-btn:hover { border-color: var(--border-strong); background: var(--surface-alt); }
+
+/* Layout */
+.layout {
+  display: flex; padding-top: var(--topbar-h); min-height: 100vh;
+}
+.sidebar {
+  position: fixed; top: var(--topbar-h); left: 0; bottom: 0; width: var(--sidebar-w);
+  background: var(--surface); border-right: 1px solid var(--border);
+  overflow-y: auto; padding: 16px 14px 36px; z-index: 90;
+  transition: transform 0.24s ease;
+}
+.sidebar-overlay {
+  display: none; position: fixed; inset: 0; background: rgba(10, 14, 22, 0.45); z-index: 85;
+}
+.search-box { position: relative; margin-bottom: 14px; }
+.search-input {
+  width: 100%; padding: 8px 30px 8px 11px; border-radius: 9px;
+  border: 1px solid var(--border); background: var(--surface-alt); color: var(--ink);
+  font-size: 0.84rem; outline: none; transition: border-color 0.15s;
+}
+.search-input:focus { border-color: var(--blue); background: var(--surface); }
+.search-clear {
+  position: absolute; right: 7px; top: 50%; transform: translateY(-50%);
+  border: none; background: transparent; color: var(--ink-3); cursor: pointer;
+  display: none; font-size: 0.85rem; padding: 2px 5px;
+}
+.search-results {
+  display: none; margin-top: 6px; max-height: 220px; overflow-y: auto;
+  background: var(--surface); border: 1px solid var(--border); border-radius: 9px;
+  box-shadow: var(--shadow-md);
+}
+.search-item {
+  display: block; padding: 7px 10px; text-decoration: none; color: var(--ink);
+  border-bottom: 1px solid var(--border); font-size: 0.8rem; line-height: 1.45;
+}
+.search-item:last-child { border-bottom: none; }
+.search-item:hover { background: var(--surface-alt); }
+.search-item small { display: block; color: var(--ink-3); font-size: 0.72rem; }
+
+.mastery-card {
+  background: var(--surface-alt); border: 1px solid var(--border);
+  border-radius: 10px; padding: 10px 12px; margin-bottom: 14px;
+}
+.mastery-top {
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 0.78rem; font-weight: 700; color: var(--ink-2); margin-bottom: 6px;
+}
+.mastery-track { height: 7px; background: var(--border); border-radius: 99px; overflow: hidden; }
+.mastery-fill {
+  height: 100%; width: 0%; background: linear-gradient(90deg, var(--blue), var(--green));
+  border-radius: 99px; transition: width 0.3s ease;
+}
+
+.nav-label {
+  font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em;
+  color: var(--ink-3); text-transform: uppercase; margin: 12px 6px 6px;
+}
+.nav-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 3px; }
+.nav-link {
+  display: flex; align-items: center; gap: 8px; padding: 7px 9px; border-radius: 8px;
+  text-decoration: none; color: var(--ink-2); font-size: 0.84rem; font-weight: 500;
+  transition: all 0.15s ease; border: 1px solid transparent;
+}
+.nav-link:hover { background: var(--surface-alt); color: var(--ink); }
+.nav-link.active {
+  background: var(--red-bg); color: var(--red); border-color: var(--red-border); font-weight: 700;
+}
+.nav-badge {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 22px; height: 20px; border-radius: 6px; font-size: 0.72rem; font-weight: 800;
+  background: var(--bg-soft); color: var(--ink-2); padding: 0 5px;
+}
+.nav-link.active .nav-badge { background: var(--red); color: #fff; }
+.nav-check { margin-left: auto; font-size: 0.76rem; color: var(--green); opacity: 0; transition: opacity 0.2s; }
+.nav-link.done .nav-check { opacity: 1; }
+
+/* Main Content */
+.main {
+  margin-left: var(--sidebar-w); flex: 1; min-width: 0;
+  padding: 28px clamp(16px, 4vw, 46px) 90px;
+}
+.container { max-width: 900px; margin: 0 auto; }
+
+/* Hero */
+.hero {
+  background: linear-gradient(135deg, var(--surface) 0%, var(--surface-alt) 100%);
+  border: 1px solid var(--border); border-radius: 18px;
+  padding: 28px 28px 24px; box-shadow: var(--shadow-sm); margin-bottom: 26px;
+  position: relative; overflow: hidden;
+}
+.hero::before {
+  content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+  background: linear-gradient(90deg, var(--red), var(--amber), var(--blue), var(--green));
+}
+.hero-tags { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; }
+.tag {
+  display: inline-flex; align-items: center; gap: 4px; font-size: 0.75rem; font-weight: 700;
+  padding: 3px 9px; border-radius: 999px; border: 1px solid var(--border);
+  background: var(--surface); color: var(--ink-2);
+}
+.tag.red { background: var(--red-bg); color: var(--red); border-color: var(--red-border); }
+.tag.blue { background: var(--blue-bg); color: var(--blue); border-color: var(--blue-border); }
+.tag.green { background: var(--green-bg); color: var(--green); border-color: var(--green-border); }
+.tag.amber { background: var(--amber-bg); color: var(--amber); border-color: var(--amber-border); }
+.tag.purple { background: var(--purple-bg); color: var(--purple); border-color: var(--purple-border); }
+
+.hero h1 {
+  margin: 0 0 10px; font-size: clamp(1.45rem, 2.8vw, 2.05rem); line-height: 1.3;
+  letter-spacing: -0.01em; color: var(--ink);
+}
+.hero-sub { margin: 0 0 18px; color: var(--ink-2); font-size: 0.94rem; }
+.kpi-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 18px;
+}
+.kpi {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+  padding: 12px 13px;
+}
+.kpi-val { font-size: 1.18rem; font-weight: 800; color: var(--red); line-height: 1.25; }
+.kpi-val.blue { color: var(--blue); }
+.kpi-val.green { color: var(--green); }
+.kpi-val.amber { color: var(--amber); }
+.kpi-lbl { font-size: 0.76rem; color: var(--ink-3); margin-top: 3px; }
+
+.sources-details {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 11px;
+  padding: 10px 14px; font-size: 0.85rem; color: var(--ink-2);
+}
+.sources-details summary { cursor: pointer; font-weight: 700; color: var(--ink); }
+.sources-details ul { margin: 8px 0 2px; padding-left: 18px; }
+.sources-details li { margin-bottom: 5px; }
+
+/* Stage Section */
+.stage {
+  margin-top: 34px; scroll-margin-top: calc(var(--topbar-h) + 18px);
+}
+.stage-head {
+  display: flex; align-items: flex-start; gap: 14px; margin-bottom: 16px;
+  padding-bottom: 12px; border-bottom: 2px solid var(--border);
+}
+.stage-num {
+  flex-shrink: 0; width: 46px; height: 46px; border-radius: 13px;
+  background: var(--solid-red); color: #fff; font-weight: 900; font-size: 1.05rem;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  line-height: 1; box-shadow: var(--shadow-sm);
+}
+.stage-num span { font-size: 0.62rem; font-weight: 700; opacity: 0.88; margin-bottom: 2px; }
+.stage-num.blue { background: var(--solid-blue); }
+.stage-num.green { background: var(--solid-green); }
+.stage-num.amber { background: var(--solid-amber); }
+.stage-num.purple { background: var(--solid-purple); }
+.stage-title { margin: 0; font-size: 1.36rem; line-height: 1.32; color: var(--ink); }
+.stage-goal {
+  margin: 5px 0 0; font-size: 0.88rem; color: var(--ink-2);
+}
+
+/* Cards & Callouts */
+.card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 18px 20px; margin-bottom: 16px;
+  box-shadow: var(--shadow-sm);
+}
+.card h3 {
+  margin: 0 0 11px; font-size: 1.08rem; color: var(--ink);
+  display: flex; align-items: center; gap: 7px; flex-wrap: wrap;
+}
+.card h4 { margin: 14px 0 7px; font-size: 0.96rem; color: var(--ink); }
+.card p { margin: 0 0 10px; color: var(--ink); }
+.card p:last-child { margin-bottom: 0; }
+
+.callout {
+  border-radius: var(--radius-sm); padding: 13px 15px; margin: 12px 0;
+  border-left: 4px solid var(--blue); background: var(--blue-bg); font-size: 0.9rem;
+}
+.callout.red { border-left-color: var(--red); background: var(--red-bg); }
+.callout.green { border-left-color: var(--green); background: var(--green-bg); }
+.callout.amber { border-left-color: var(--amber); background: var(--amber-bg); }
+.callout.purple { border-left-color: var(--purple); background: var(--purple-bg); }
+.callout strong.c-title { display: block; margin-bottom: 4px; color: var(--ink); }
+
+.grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 13px; margin: 12px 0; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 12px 0; }
+.mini-card {
+  background: var(--surface-alt); border: 1px solid var(--border);
+  border-radius: 11px; padding: 13px 14px;
+}
+.mini-card h4 { margin: 0 0 6px; font-size: 0.93rem; color: var(--ink); }
+.mini-card p { margin: 0; font-size: 0.86rem; color: var(--ink-2); }
+
+/* SVG Figure Box */
+.figure-box {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: var(--radius); padding: 16px 16px 12px; margin: 16px 0;
+  box-shadow: var(--shadow-sm);
+}
+.figure-head {
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;
+  gap: 8px; margin-bottom: 10px;
+}
+.figure-title { font-size: 0.92rem; font-weight: 800; color: var(--ink); }
+.figure-cap {
+  font-size: 0.78rem; color: var(--ink-3); text-align: center; margin-top: 8px;
+}
+.svg-wrap { width: 100%; overflow-x: auto; }
+.svg-wrap svg { display: block; margin: 0 auto; max-width: 100%; height: auto; }
+
+/* Tables */
+.table-wrap { width: 100%; overflow-x: auto; margin: 12px 0; border-radius: 10px; border: 1px solid var(--border); }
+table { width: 100%; border-collapse: collapse; font-size: 0.87rem; background: var(--surface); }
+th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
+th { background: var(--surface-alt); font-weight: 700; color: var(--ink); white-space: nowrap; }
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: color-mix(in srgb, var(--surface-alt) 55%, transparent); }
+
+/* Interactive Controls & Buttons */
+.btn {
+  display: inline-flex; align-items: center; gap: 5px;
+  border: 1px solid var(--border-strong); background: var(--surface); color: var(--ink);
+  border-radius: 8px; padding: 6px 12px; font-size: 0.82rem; font-weight: 700;
+  cursor: pointer; transition: all 0.15s ease;
+}
+.btn:hover { background: var(--surface-alt); border-color: var(--ink-3); }
+.btn.primary { background: var(--solid-red); color: #fff; border-color: var(--solid-red); }
+.btn.primary:hover { filter: brightness(1.08); }
+.btn.blue { background: var(--solid-blue); color: #fff; border-color: var(--solid-blue); }
+.btn.green { background: var(--solid-green); color: #fff; border-color: var(--solid-green); }
+.btn.amber { background: var(--solid-amber); color: #fff; border-color: var(--solid-amber); }
+.btn.sm { padding: 4px 9px; font-size: 0.76rem; }
+
+.chip-row { display: flex; flex-wrap: wrap; gap: 7px; margin: 8px 0 12px; }
+.chip {
+  border: 1px solid var(--border); background: var(--surface-alt); color: var(--ink-2);
+  border-radius: 999px; padding: 4px 11px; font-size: 0.79rem; font-weight: 600;
+  cursor: pointer; transition: all 0.15s;
+}
+.chip:hover { border-color: var(--blue); color: var(--blue); }
+.chip.active { background: var(--solid-blue); color: #fff; border-color: var(--solid-blue); }
+
+/* Formula & Copyable Block */
+.formula-box {
+  position: relative; background: var(--surface-alt); border: 1px solid var(--border);
+  border-left: 4px solid var(--green); border-radius: 10px;
+  padding: 13px 15px 13px 15px; margin: 10px 0; font-size: 0.9rem;
+}
+.formula-box.red { border-left-color: var(--red); }
+.formula-box.amber { border-left-color: var(--amber); }
+.formula-box.blue { border-left-color: var(--blue); }
+.formula-top {
+  display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  margin-bottom: 6px;
+}
+.formula-label { font-size: 0.8rem; font-weight: 800; color: var(--ink-2); }
+.copy-btn {
+  border: 1px solid var(--border); background: var(--surface); color: var(--ink-2);
+  border-radius: 7px; padding: 3px 9px; font-size: 0.74rem; font-weight: 700; cursor: pointer;
+}
+.copy-btn:hover { color: var(--green); border-color: var(--green); }
+
+/* Sandbox Inputs */
+.sandbox-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 10px; }
+.text-input {
+  flex: 1; min-width: 150px; padding: 8px 11px; border-radius: 8px;
+  border: 1px solid var(--border-strong); background: var(--surface); color: var(--ink);
+  font-size: 0.88rem; outline: none;
+}
+.text-input:focus { border-color: var(--blue); }
+.generated-out {
+  background: var(--surface-alt); border: 1px dashed var(--border-strong);
+  border-radius: 10px; padding: 14px 16px; font-size: 0.9rem; line-height: 1.85;
+}
+
+/* Compass Interactive Layout */
+.compass-grid { display: grid; grid-template-columns: 340px 1fr; gap: 16px; align-items: start; }
+.compass-node { cursor: pointer; transition: opacity 0.15s; }
+.compass-node:hover { opacity: 0.86; }
+.compass-node.active rect, .compass-node.active circle { stroke-width: 2.8 !important; }
+
+/* Tabs */
+.tab-bar {
+  display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px;
+  border-bottom: 1px solid var(--border); padding-bottom: 10px;
+}
+.tab-btn {
+  border: 1px solid var(--border); background: var(--surface-alt); color: var(--ink-2);
+  border-radius: 9px; padding: 7px 13px; font-size: 0.84rem; font-weight: 700;
+  cursor: pointer; transition: all 0.15s;
+}
+.tab-btn:hover { color: var(--ink); border-color: var(--border-strong); }
+.tab-btn.active { background: var(--solid-red); color: #fff; border-color: var(--solid-red); }
+.tab-panel { display: none; }
+.tab-panel.active { display: block; animation: fadeIn 0.2s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(3px); } to { opacity: 1; transform: translateY(0); } }
+
+/* Exam Sheet X-Ray vs 10s Black & White Simulator */
+.exam-sheet {
+  background: var(--surface); border: 1.5px solid var(--border-strong);
+  border-radius: 12px; padding: 16px 18px; margin: 12px 0;
+  font-family: "KaiTi", "STKaiti", "PingFang SC", "Microsoft YaHei UI", serif;
+  font-size: 0.96rem; line-height: 1.95; position: relative;
+}
+.exam-sheet p { margin: 0 0 11px; text-indent: 2em; }
+.exam-sheet p:last-child { margin-bottom: 0; }
+.exam-sheet-bar {
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;
+  gap: 8px; margin-bottom: 10px; padding-bottom: 9px; border-bottom: 1px dashed var(--border);
+  font-family: system-ui, sans-serif;
+}
+.legend-row { display: flex; flex-wrap: wrap; gap: 6px; font-size: 0.74rem; font-family: system-ui, sans-serif; margin-bottom: 10px; }
+.hl-stem { background: var(--blue-bg); border-bottom: 2px solid var(--blue); padding: 1px 2px; border-radius: 3px; }
+.hl-mat { background: var(--green-bg); border-bottom: 2px solid var(--green); padding: 1px 2px; border-radius: 3px; }
+.hl-cross { background: var(--purple-bg); border-bottom: 2px solid var(--purple); padding: 1px 2px; border-radius: 3px; }
+.hl-func { background: var(--amber-bg); border-bottom: 2px solid var(--amber); padding: 1px 2px; border-radius: 3px; }
+.hl-patch { background: var(--red-bg); border-bottom: 2px solid var(--red); padding: 1px 2px; border-radius: 3px; }
+.exam-sheet.bw-mode .hl-stem,
+.exam-sheet.bw-mode .hl-mat,
+.exam-sheet.bw-mode .hl-cross,
+.exam-sheet.bw-mode .hl-func,
+.exam-sheet.bw-mode .hl-patch {
+  background: transparent !important; border-bottom: none !important; padding: 0 !important;
+  color: var(--ink) !important;
+}
+.exam-sheet.bw-mode .xray-note { display: none !important; }
+.xray-note {
+  font-family: system-ui, sans-serif; font-size: 0.73rem; font-weight: 700;
+  color: var(--ink-2); background: var(--bg-soft); padding: 1px 6px; border-radius: 5px;
+  margin-left: 3px; white-space: nowrap;
+}
+.scan-banner {
+  display: none; align-items: center; justify-content: space-between;
+  background: var(--red-bg); color: var(--red); border: 1px solid var(--red-border);
+  border-radius: 8px; padding: 6px 12px; margin-bottom: 10px;
+  font-family: system-ui, sans-serif; font-size: 0.82rem; font-weight: 800;
+}
+.scan-banner.active { display: flex; }
+
+/* Act 1: Raw Exam Paper & Interactive Pencil Markup */
+.raw-paper {
+  background: var(--surface-alt); border: 1.5px solid var(--border-strong);
+  border-radius: 12px; padding: 15px 17px; margin: 12px 0 14px;
+  font-size: 0.91rem; line-height: 1.88;
+}
+.raw-paper-bar {
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;
+  gap: 8px; margin-bottom: 10px; padding-bottom: 9px; border-bottom: 1px dashed var(--border-strong);
+}
+.raw-paper-title { font-weight: 800; font-size: 0.92rem; color: var(--ink); }
+.mark-legend {
+  display: none; flex-wrap: wrap; gap: 6px; font-size: 0.73rem;
+  margin-bottom: 10px; padding: 6px 9px; border-radius: 8px;
+  background: var(--surface); border: 1px solid var(--border);
+}
+.raw-paper.marked .mark-legend { display: flex; }
+.raw-mat p { margin: 0 0 9px; color: var(--ink); }
+.raw-mat p:last-child { margin-bottom: 0; }
+.raw-ammo {
+  margin-top: 10px; padding: 10px 12px; border-radius: 9px;
+  background: var(--purple-bg); border: 1px dashed var(--purple-border);
+  font-size: 0.87rem; line-height: 1.78;
+}
+.raw-ammo p { margin: 5px 0 0; }
+.raw-q {
+  margin-top: 11px; padding: 10px 13px; border-radius: 9px;
+  background: var(--surface); border: 1px solid var(--border);
+  border-left: 4px solid var(--red); font-size: 0.89rem; line-height: 1.75;
+}
+.raw-q p { margin: 4px 0 0; font-weight: 700; color: var(--ink); }
+.raw-q p:first-child { margin-top: 0; }
+
+.mk-tip { display: none; }
+.raw-paper.marked .mk-del {
+  background: var(--red-bg); color: var(--red);
+  text-decoration: line-through; text-decoration-thickness: 1.5px;
+  padding: 0 2px; border-radius: 3px;
+}
+.raw-paper.marked .mk-keep {
+  background: var(--green-bg); border-bottom: 2px solid var(--green);
+  padding: 0 2px; border-radius: 3px;
+}
+.raw-paper.marked .mk-edit {
+  background: var(--amber-bg); text-decoration: underline wavy var(--amber);
+  text-underline-offset: 3px; padding: 0 2px; border-radius: 3px;
+}
+.raw-paper.marked .mk-move {
+  background: var(--purple-bg); border-bottom: 2px dashed var(--purple);
+  padding: 0 2px; border-radius: 3px;
+}
+.raw-paper.marked .mk-tip {
+  display: inline-block; font-family: system-ui, sans-serif;
+  font-size: 0.72rem; font-weight: 700; line-height: 1.35;
+  color: var(--ink-2); background: var(--surface); border: 1px solid var(--border);
+  padding: 1px 6px; border-radius: 5px; margin: 0 3px; white-space: nowrap;
+  vertical-align: baseline; text-decoration: none !important;
+}
+
+/* Act 2: Step-by-Step Walkthrough Guide */
+.guide-box {
+  background: var(--surface); border: 1px solid var(--blue-border);
+  border-radius: 12px; padding: 14px 16px; margin: 12px 0 14px;
+}
+.guide-head {
+  font-size: 0.92rem; font-weight: 800; color: var(--blue);
+  margin-bottom: 10px; display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
+}
+.guide-steps { display: flex; flex-direction: column; gap: 9px; }
+.g-step {
+  display: flex; align-items: flex-start; gap: 10px;
+  background: var(--surface-alt); border: 1px solid var(--border);
+  border-radius: 9px; padding: 10px 12px; font-size: 0.87rem; line-height: 1.72;
+}
+.g-num {
+  flex-shrink: 0; width: 22px; height: 22px; border-radius: 7px;
+  background: var(--solid-blue); color: #fff; font-size: 0.75rem; font-weight: 800;
+  display: inline-flex; align-items: center; justify-content: center; margin-top: 2px;
+}
+.g-body { flex: 1; min-width: 0; color: var(--ink); }
+.g-body strong.g-title { color: var(--ink); }
+.g-body ul { margin: 5px 0 0; padding-left: 18px; }
+.g-body li { margin-bottom: 4px; }
+.g-body li:last-child { margin-bottom: 0; }
+
+/* Self-Check Quiz Box */
+.quiz-box {
+  background: linear-gradient(135deg, var(--green-bg), var(--surface));
+  border: 1px solid var(--green-border); border-radius: 12px;
+  padding: 14px 16px; margin-top: 14px;
+}
+.quiz-head {
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+}
+.quiz-q { font-size: 0.9rem; font-weight: 700; color: var(--ink); margin: 6px 0 10px; }
+.quiz-ans {
+  display: none; background: var(--surface); border: 1px solid var(--border);
+  border-radius: 8px; padding: 10px 12px; margin-top: 10px; font-size: 0.86rem; color: var(--ink-2);
+}
+.quiz-ans.open { display: block; }
+
+/* Timer Widget */
+.timer-card {
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px;
+  background: linear-gradient(135deg, var(--blue-bg), var(--surface));
+  border: 1px solid var(--blue-border); border-radius: 14px; padding: 16px 20px; margin: 14px 0;
+}
+.timer-digits {
+  font-size: 2.2rem; font-weight: 900; font-variant-numeric: tabular-nums;
+  color: var(--blue); letter-spacing: 0.04em; line-height: 1;
+}
+.timer-digits.warn { color: var(--amber); }
+.timer-digits.danger { color: var(--red); }
+
+/* Sprint Checklist */
+.check-item {
+  display: flex; align-items: flex-start; gap: 11px; padding: 11px 13px;
+  border: 1px solid var(--border); border-radius: 10px; margin-bottom: 8px;
+  background: var(--surface); cursor: pointer; transition: all 0.15s;
+}
+.check-item:hover { border-color: var(--blue); }
+.check-item input[type="checkbox"] {
+  width: 18px; height: 18px; margin-top: 3px; accent-color: var(--green); flex-shrink: 0; cursor: pointer;
+}
+.check-item.checked { opacity: 0.72; background: var(--green-bg); border-color: var(--green-border); }
+.check-item.checked .check-title { text-decoration: line-through; }
+
+/* Pocket Cheat Sheet */
+.pocket-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.pocket-item {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+  padding: 11px 13px; font-size: 0.84rem; line-height: 1.65;
+}
+.pocket-item strong.p-num {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 21px; height: 21px; border-radius: 6px; background: var(--red); color: #fff;
+  font-size: 0.72rem; margin-right: 6px;
+}
+
+/* Toast */
+.toast {
+  position: fixed; bottom: 22px; right: 22px; background: var(--ink); color: var(--bg);
+  padding: 9px 15px; border-radius: 10px; font-size: 0.84rem; font-weight: 600;
+  box-shadow: var(--shadow-md); opacity: 0; transform: translateY(10px);
+  pointer-events: none; transition: all 0.22s ease; z-index: 200;
+}
+.toast.show { opacity: 1; transform: translateY(0); }
+
+/* Responsive */
+@media (max-width: 980px) {
+  .menu-btn { display: inline-flex; }
+  .sidebar { transform: translateX(-100%); box-shadow: var(--shadow-md); }
+  .sidebar.open { transform: translateX(0); }
+  .sidebar-overlay.open { display: block; }
+  .main { margin-left: 0; }
+  .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+  .compass-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 680px) {
+  .grid-2, .grid-3, .pocket-grid { grid-template-columns: 1fr; }
+  .countdown-pill, #printPocketTop { display: none; }
+  .topbar { padding: 0 12px; gap: 8px; }
+  .brand { font-size: 0.88rem; }
+  .hero { padding: 20px 16px; }
+  .card { padding: 15px 14px; }
+  .xray-note { white-space: normal; }
+  .raw-paper.marked .mk-tip { white-space: normal; }
+}
+
+/* Print Only Pocket Card Mode */
+@media print {
+  .topbar, .sidebar, .read-progress, .toast, .no-print { display: none !important; }
+  .main { margin-left: 0 !important; padding: 0 !important; }
+  body.print-pocket-only .stage:not(#stage-7),
+  body.print-pocket-only .hero,
+  body.print-pocket-only #sprint-section,
+  body.print-pocket-only #timer-section { display: none !important; }
+  .card, .pocket-item { box-shadow: none !important; break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+
+<div class="read-progress"><div class="read-progress-fill" id="progressFill"></div></div>
+
+<header class="topbar">
+  <div class="topbar-left">
+    <button class="menu-btn" id="mobileMenuBtn" aria-label="打开目录">☰ 目录</button>
+    <a class="brand" href="#top">
+      <span class="brand-seal">政</span>
+      <span>2027 考研政治大题 · 抄材料写满通关</span>
+    </a>
+    <span class="countdown-pill" id="countdownBadge">⏳ 距初试计算中…</span>
+  </div>
+  <div class="topbar-right">
+    <div class="tool-group" id="fontControls" role="group" aria-label="字号切换">
+      <button class="tool-btn" data-font-set="sm">小</button>
+      <button class="tool-btn active" data-font-set="md">标</button>
+      <button class="tool-btn" data-font-set="lg">大</button>
+    </div>
+    <button class="icon-btn" id="themeToggle" title="切换明暗主题">🌙 夜间</button>
+    <button class="icon-btn" id="printPocketTop" title="仅打印最后 1 页速查卡">🖨️ 速查卡</button>
+  </div>
+</header>
+
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<div class="layout" id="top">
+  <aside class="sidebar" id="sidebar" aria-label="章节导航">
+    <div class="search-box">
+      <input class="search-input" id="searchInput" type="text" placeholder="🔍 搜技法/热点（如 37题、政经）">
+      <button class="search-clear" id="searchClear" aria-label="清空搜索">✕</button>
+      <div class="search-results" id="searchResults"></div>
+    </div>
+
+    <div class="mastery-card">
+      <div class="mastery-top">
+        <span>🎯 通关进度</span>
+        <span id="masteryCount">0 / 8 阶</span>
+      </div>
+      <div class="mastery-track"><div class="mastery-fill" id="masteryBar"></div></div>
+    </div>
+
+    <div class="nav-label">由浅入深 · 八级台阶</div>
+    <ul class="nav-list" id="tocList">
+      <li><a class="nav-link active" href="#stage-0" data-stage="0"><span class="nav-badge">0</span>底层物理规则<span class="nav-check">✓</span></a></li>
+      <li><a class="nav-link" href="#stage-1" data-stage="1"><span class="nav-badge">1</span>小学级 · 找弹药<span class="nav-check">✓</span></a></li>
+      <li><a class="nav-link" href="#stage-2" data-stage="2"><span class="nav-badge">2</span>初中级 · 洗与缝<span class="nav-check">✓</span></a></li>
+      <li><a class="nav-link" href="#stage-3" data-stage="3"><span class="nav-badge">3</span>无中生有 · 水字数<span class="nav-check">✓</span></a></li>
+      <li><a class="nav-link" href="#stage-4" data-stage="4"><span class="nav-badge">4</span>高中级 · 9 大骨架<span class="nav-check">✓</span></a></li>
+      <li><a class="nav-link" href="#stage-5" data-stage="5"><span class="nav-badge">5</span>分题型 · 34~38 补丁<span class="nav-check">✓</span></a></li>
+      <li><a class="nav-link" href="#stage-6" data-stage="6"><span class="nav-badge">6</span>慢动作 · 七战全科演练<span class="nav-check">✓</span></a></li>
+      <li><a class="nav-link" href="#stage-7" data-stage="7"><span class="nav-badge">7</span>临考打卡 · 口袋卡<span class="nav-check">✓</span></a></li>
+    </ul>
+
+    <div class="nav-label">高频工具直达</div>
+    <ul class="nav-list">
+      <li><a class="nav-link" href="#sandbox-ab"><span class="nav-badge">⚡</span>双主体 A×B 生成器</a></li>
+      <li><a class="nav-link" href="#compass-tool"><span class="nav-badge">🧭</span>13 角度交互罗盘</a></li>
+      <li><a class="nav-link" href="#timer-section"><span class="nav-badge">⏱</span>25 分钟手写秒表</a></li>
+      <li><a class="nav-link" href="#pocket-card"><span class="nav-badge">📇</span>1 页终极口袋速查卡</a></li>
+    </ul>
+  </aside>
+
+  <main class="main">
+    <div class="container">
+
+      <!-- HERO -->
+      <section class="hero">
+        <div class="hero-tags">
+          <span class="tag red">2027 考研初试 · 满血通关版</span>
+          <span class="tag blue">澄潇宇 × 大牙 双名师已融通</span>
+          <span class="tag green">严判区校准 26~32+</span>
+          <span class="tag amber">34~38 全五科满贯 · 离线互动</span>
+        </div>
+        <h1>2027 考研政治大题「抄材料 + 写满」终极实战教程</h1>
+        <p class="hero-sub">专为考前最后冲刺还要死守专业课/数学、不想再啃几万字押题全文的工科考生打造：按 <strong>第 0 阶 → 第 7 阶</strong> 由浅入深走一遍，配齐 SVG 图解、交互式水字数罗盘、<strong>三幕原卷画笔批注 + 分步施工图</strong>、10 秒黑白阅卷模拟器和 25 分钟卡表秒表。</p>
+
+        <div class="kpi-grid">
+          <div class="kpi">
+            <div class="kpi-val">500~600 字</div>
+            <div class="kpi-lbl">每题黄金篇幅（占框 4/5）</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-val blue">&lt; 10 秒</div>
+            <div class="kpi-lbl">阅卷老师每题平均扫视时长</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-val amber">180 分 = 6 块</div>
+            <div class="kpi-lbl">选择 35m + 5 题各 25m</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-val green">26~32+ 分</div>
+            <div class="kpi-lbl">严判区目标（水区 37~40+）</div>
+          </div>
+        </div>
+
+        <details class="sources-details">
+          <summary>📚 本网页已 100% 融通双名师课程与政治文件夹全部核心底料（点击展开明细）</summary>
+          <ul>
+            <li><strong>澄潇宇全五节《BV1EUCfzoEmC》（174 分钟无损版）</strong>：P1 方法论（5,000 人调查、考场四规矩、十秒阅卷、180 分钟切六块、37 题空间陷阱）＋ <strong>P2 马原</strong>（模糊化、原著照挪、去行政味、抽中段互文、首尾缝合）＋ <strong>P3 新思想</strong>（宽题三段论、题干分身术、跨题白嫖 38 题/单选第 1 题、三星级“稳中向好”功能句、截断留尾、必踩党的领导）＋ <strong>P4 思修</strong>（错位相抄、部分/其余洗数字、删法条号、段尾提炼拎首、6 分三段论、啰嗦三遍排比、思修万能精神升华段）＋ <strong>P5 史纲</strong>（反押题“前半抄材料+后半踩核心点”、结合啥切三段、代词还原实词、白嫖二十大报告文件名、重要度重排、十二大三星金句）。</li>
+            <li><strong>🔥 大牙考研《BV1R9mSzKET1》（68 分钟无损版 · 本次新增融通！）</strong>：<strong>“无抄胜有抄，抄了像没抄”</strong> 严判区精抄体系——<strong>六可抄×五不抄筛选雷达、单段二次切片、背抄互补四象限、“事关…大局”与文学词转政治术语公式、马原五步三段法、段首严格空两格、肖四全面从严治党三点+“执导质变”、科技绕道新质生产力、长征 90 因果链、以及补齐最后一块拼图的 38 题 2026 深圳 APEC 时态排雷（砍“即将/将”）与“会议→举措→意义”统一顺序！</strong></li>
+            <li><strong>2027 官方风向与考前补丁</strong>：教育部《2027 试题分析》政经大题新考法、27 肖四 4 套精简锚点、2026 五大逢五逢十周年、2026 末深圳 APEC / 中俄美元首会晤 / AI 开源治理 / 全球治理倡议。</li>
+          </ul>
+        </details>
+      </section>
+
+      <!-- ================= 第 0 阶 ================= -->
+      <section class="stage" id="stage-0" data-stage-section="0">
+        <div class="stage-head">
+          <div class="stage-num"><span>STAGE</span>0</div>
+          <div>
+            <h2 class="stage-title">先立军令状：考场物理真相与工程学底线</h2>
+            <p class="stage-goal"><strong>一句人话直觉</strong>：政治大题不是闭卷默写大赛，而是“3 小时内，给只看不满 10 秒的阅卷老师交出 5 份每份 500~600 字、分段清晰、首尾扣题的整齐答卷”。</p>
+          </div>
+        </div>
+
+        <div class="figure-box">
+          <div class="figure-head">
+            <span class="figure-title">📊 图 0-1｜5,000 人实测分数对比：瞎抄 vs 学会本教程手法（满分 50）</span>
+            <div class="chip-row" style="margin:0" id="regionFilter">
+              <button class="chip active" data-region="all">全区对比</button>
+              <button class="chip" data-region="dry">重点看旱区（上海/北京/山东）</button>
+              <button class="chip" data-region="wet">水区参考</button>
+            </div>
+          </div>
+          <div class="svg-wrap">
+            <svg id="scoreChartSvg" viewBox="0 0 780 235" width="780" height="235" role="img" aria-label="水普旱区主观题得分对比图">
+              <!-- Grid lines -->
+              <g stroke="var(--border)" stroke-dasharray="4 4" stroke-width="1">
+                <line x1="170" y1="26" x2="170" y2="195"/>
+                <line x1="286" y1="26" x2="286" y2="195"/>
+                <line x1="402" y1="26" x2="402" y2="195"/>
+                <line x1="518" y1="26" x2="518" y2="195"/>
+                <line x1="634" y1="26" x2="634" y2="195"/>
+                <line x1="750" y1="26" x2="750" y2="195"/>
+              </g>
+              <g fill="var(--ink-3)" font-size="11" text-anchor="middle">
+                <text x="170" y="214">0分</text>
+                <text x="286" y="214">10分</text>
+                <text x="402" y="214">20分</text>
+                <text x="518" y="214">30分</text>
+                <text x="634" y="214">40分</text>
+                <text x="750" y="214">50分</text>
+              </g>
+              <!-- Water Region -->
+              <g class="bar-row" data-r="wet">
+                <text x="158" y="54" text-anchor="end" fill="var(--ink)" font-size="13" font-weight="700">水区（琼/黑/粤/渝）</text>
+                <rect x="170" y="34" width="348" height="16" rx="5" fill="var(--border-strong)"/>
+                <text x="526" y="46" fill="var(--ink-2)" font-size="11.5" font-weight="600">乱抄 ~30分</text>
+                <rect x="170" y="54" width="464" height="18" rx="5" fill="var(--green)"/>
+                <text x="642" y="67" fill="var(--green)" font-size="12" font-weight="800">手法后 均37 / 冲40+</text>
+              </g>
+              <!-- Normal Region -->
+              <g class="bar-row" data-r="mid">
+                <text x="158" y="114" text-anchor="end" fill="var(--ink)" font-size="13" font-weight="700">普通区（苏/浙等）</text>
+                <rect x="170" y="94" width="244" height="16" rx="5" fill="var(--border-strong)"/>
+                <text x="422" y="106" fill="var(--ink-2)" font-size="11.5" font-weight="600">纯誊抄 20+分</text>
+                <rect x="170" y="114" width="371" height="18" rx="5" fill="var(--blue)"/>
+                <text x="549" y="127" fill="var(--blue)" font-size="12" font-weight="800">手法后 28~34分</text>
+              </g>
+              <!-- Dry Region -->
+              <g class="bar-row" data-r="dry">
+                <text x="158" y="174" text-anchor="end" fill="var(--red)" font-size="13" font-weight="800">★ 旱区（沪/京/鲁）</text>
+                <rect x="170" y="154" width="209" height="16" rx="5" fill="var(--amber)"/>
+                <text x="387" y="166" fill="var(--amber)" font-size="11.5" font-weight="700">乱抄 15~20分（危险！）</text>
+                <rect x="170" y="174" width="348" height="18" rx="5" fill="var(--red)"/>
+                <text x="526" y="187" fill="var(--red)" font-size="12" font-weight="800">手法+补丁 稳冲 26~32分</text>
+              </g>
+            </svg>
+          </div>
+          <div class="figure-cap">每道大题靠手法稳提 1~2 分，5 题合计稳提 5~10 分；严判区配合 38~42+ 选择题，总分稳破 70+！</div>
+        </div>
+
+        <div class="grid-2">
+          <div class="callout green">
+            <strong class="c-title">✅ 官方真相一：没原理绝非零分，抄题干就算采分点！</strong>
+            2026 马原考《资本论》政经、2025 考恩格斯《反杜林论》，全员没押住。哪怕在旱区，纯硬抄给 3~4 分，用本教程手法稳拿 <strong>5~6 分</strong>，段首再精准匹配 1~2 个原理词直冲 <strong>7.5~8.5 分</strong>！且 2024/2025 官方答案要点直接把“抄/改题干”计入采分点。
+          </div>
+          <div class="callout purple">
+            <strong class="c-title">✅ 官方真相二：新思想标答自己都在反复编排题干！</strong>
+            对照 2025 第 35 题官方答案，第 (1)(2) 问把“全面深化改革、中国之制、推动高质量发展、注入强劲动力”来回编排了两三遍。命题组自己都在编排题干和材料，你千万别有心理负担，大胆严肃地编排！
+          </div>
+        </div>
+
+        <!-- 10s Eye Tracking & Paragraph vs Bullet SVG -->
+        <div class="figure-box">
+          <div class="figure-head">
+            <span class="figure-title">👁️ 图 0-2｜阅卷老师“10 秒眼动轨迹” × 反常识铁律「分段不分点」</span>
+          </div>
+          <div class="svg-wrap">
+            <svg viewBox="0 0 780 250" width="780" height="250" role="img" aria-label="分段不分点对比与10秒眼动轨迹图">
+              <!-- Bad Card -->
+              <rect x="14" y="16" width="352" height="218" rx="12" fill="var(--red-bg)" stroke="var(--red-border)" stroke-width="1.6"/>
+              <text x="32" y="42" fill="var(--red)" font-size="14" font-weight="800">❌ 常见天坑：强行标 ①②③④⑤</text>
+              <rect x="30" y="54" width="320" height="164" rx="8" fill="var(--surface)" stroke="var(--border)"/>
+              <text x="44" y="78" fill="var(--ink)" font-size="12" font-weight="700">1. 我们要坚持发展，努力推进……</text>
+              <text x="270" y="78" fill="var(--red)" font-size="11" font-weight="700">← 一眼废话!</text>
+              <text x="44" y="106" fill="var(--ink)" font-size="12" font-weight="700">2. 这个东西很重要，我们要重视……</text>
+              <text x="270" y="106" fill="var(--red)" font-size="11" font-weight="700">← 暴露车轱辘!</text>
+              <text x="44" y="134" fill="var(--ink)" font-size="12" font-weight="700">3. 它还非常关键，我们必须……</text>
+              <text x="270" y="134" fill="var(--red)" font-size="11" font-weight="700">← 弱点全亮出!</text>
+              <line x1="44" y1="158" x2="210" y2="158" stroke="var(--ink-3)" stroke-width="5" stroke-linecap="round"/>
+              <path d="M225 152 L245 164 M245 152 L225 164" stroke="var(--red)" stroke-width="2.5"/>
+              <text x="255" y="162" fill="var(--red)" font-size="11">大叉黑团极掉档</text>
+              <text x="44" y="196" fill="var(--ink-2)" font-size="11.5">标小点会逼着老师逐条读每点第一句，没背标答直接穿帮！</text>
+
+              <!-- Good Card -->
+              <rect x="394" y="16" width="372" height="218" rx="12" fill="var(--green-bg)" stroke="var(--green-border)" stroke-width="1.6"/>
+              <text x="412" y="42" fill="var(--green)" font-size="14" font-weight="800">✅ 高分正解：按设问切 2~3 自然段 · 首尾双扣题</text>
+              <rect x="410" y="54" width="340" height="164" rx="8" fill="var(--surface)" stroke="var(--border)"/>
+              <!-- Highlighted Paragraph 1 -->
+              <rect x="424" y="64" width="230" height="17" rx="4" fill="var(--blue-bg)" stroke="var(--blue-border)"/>
+              <text x="430" y="76" fill="var(--blue)" font-size="11.5" font-weight="800">① 段首抄改题干（10秒第1眼：切题!）</text>
+              <line x1="426" y1="92" x2="730" y2="92" stroke="var(--ink-3)" stroke-width="4" stroke-linecap="round" opacity="0.55"/>
+              <line x1="426" y1="104" x2="710" y2="104" stroke="var(--ink-3)" stroke-width="4" stroke-linecap="round" opacity="0.55"/>
+              <rect x="520" y="112" width="214" height="16" rx="4" fill="var(--green-bg)" stroke="var(--green-border)"/>
+              <text x="526" y="124" fill="var(--green)" font-size="11" font-weight="700">② 段尾再扣题干（首尾呼应）</text>
+              <!-- Highlighted Paragraph 2 -->
+              <rect x="424" y="138" width="246" height="17" rx="4" fill="var(--blue-bg)" stroke="var(--blue-border)"/>
+              <text x="430" y="150" fill="var(--blue)" font-size="11.5" font-weight="800">③ 另起一段答第二层设问（层次极清!）</text>
+              <line x1="426" y1="166" x2="725" y2="166" stroke="var(--ink-3)" stroke-width="4" stroke-linecap="round" opacity="0.55"/>
+              <line x1="426" y1="178" x2="660" y2="178" stroke="var(--ink-3)" stroke-width="4" stroke-linecap="round" opacity="0.55"/>
+              <rect x="424" y="190" width="310" height="18" rx="4" fill="var(--amber-bg)"/>
+              <text x="432" y="203" fill="var(--amber)" font-size="11" font-weight="700">④ 500~600字占框4/5 · 错字只划单斜线 · 10秒直接高分</text>
+            </svg>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>🧱 六条考场工程铁律（缺一不可）</h3>
+          <div class="grid-3">
+            <div class="mini-card"><h4>1. 字数铁律</h4><p>每题 <strong>500~600 字</strong>（占答题框 4/5）。切忌前面抄嗨冲到 900 字，导致后面写不完！</p></div>
+            <div class="mini-card"><h4>2. 卷面底线</h4><p>字丑不怕，只求<strong>能看懂、不写歪</strong>。别用尺子打格线，写错字<strong>只划一条单斜线</strong>。</p></div>
+            <div class="mini-card"><h4>3. 速度第一（最值钱）</h4><p><strong>笔绝不能停！</strong>像 AI 一样深度思考 2 秒立刻动笔，宁可略糙写满，绝不精致留白。</p></div>
+            <div class="mini-card"><h4>4. 分段不分点（务必空两格）</h4><p>标清 <code>(1)</code> <code>(2)</code> 换行，每小问写 <strong>2~3 个自然段</strong>；<strong>🚨 大牙提醒：不标序号时每段首句务必明确空两格</strong>，否则左对齐糊成一片看不出分段！</p></div>
+            <div class="mini-card"><h4>5. 按设问硬切段</h4><p>问“关系 + 趋势”切 2 段；问“形势 + 态势 + 意义”切 3 段，10 秒扫视一眼看清没漏问！</p></div>
+            <div class="mini-card"><h4>6. 5 题 5 组分开判</h4><p>答题卡被切成 5 张互不相连的图，发给 5 个阅卷组，万能结尾段五题共用绝不会穿帮！</p></div>
+          </div>
+        </div>
+
+        <!-- 180 min clock + Q37 Trap SVG -->
+        <div class="figure-box">
+          <div class="figure-head">
+            <span class="figure-title">⏰ 图 0-3｜180 分钟“六块切割”时钟 × 第 37 题答题卡「空间缩水 6:4」陷阱</span>
+          </div>
+          <div class="svg-wrap">
+            <svg viewBox="0 0 780 265" width="780" height="265" role="img" aria-label="180分钟时间切块与37题答题卡空间陷阱图">
+              <!-- Timeline Bar -->
+              <text x="16" y="24" fill="var(--ink)" font-size="13" font-weight="800">上午 08:30 ~ 11:30 死命令时间块（无表考场每块多磨 10 分钟 = 4 小时必写不完！）</text>
+              <g font-size="11" font-weight="700" text-anchor="middle">
+                <rect x="16" y="36" width="142" height="44" rx="7" fill="var(--blue)"/>
+                <text x="87" y="54" fill="#fff">选择33题+涂卡</text>
+                <text x="87" y="71" fill="#e2effa">35m (红线40m)</text>
+
+                <rect x="163" y="36" width="106" height="44" rx="7" fill="var(--red)"/>
+                <text x="216" y="54" fill="#fff">34 马原</text>
+                <text x="216" y="71" fill="#fde3e0">25~27m</text>
+
+                <rect x="274" y="36" width="106" height="44" rx="7" fill="var(--green)"/>
+                <text x="327" y="54" fill="#fff">35 新思想</text>
+                <text x="327" y="71" fill="#dcf5e9">25~27m</text>
+
+                <rect x="385" y="36" width="106" height="44" rx="7" fill="var(--purple)"/>
+                <text x="438" y="54" fill="#fff">36 史纲</text>
+                <text x="438" y="71" fill="#efe4fb">25~27m</text>
+
+                <rect x="496" y="36" width="100" height="44" rx="7" fill="var(--amber)"/>
+                <text x="546" y="54" fill="#fff">37 思修⚠</text>
+                <text x="546" y="71" fill="#fff3dc">25m (6:4!)</text>
+
+                <rect x="601" y="36" width="100" height="44" rx="7" fill="var(--blue)"/>
+                <text x="651" y="54" fill="#fff">38 当代</text>
+                <text x="651" y="71" fill="#e2effa">25m</text>
+
+                <rect x="706" y="36" width="58" height="44" rx="7" fill="var(--surface-alt)" stroke="var(--border-strong)"/>
+                <text x="735" y="54" fill="var(--ink)">机动</text>
+                <text x="735" y="71" fill="var(--ink-2)">10m</text>
+              </g>
+              <g fill="var(--ink-3)" font-size="10.5">
+                <text x="16" y="96">08:30</text>
+                <text x="155" y="96">09:05</text>
+                <text x="268" y="96">09:32</text>
+                <text x="379" y="96">09:59</text>
+                <text x="490" y="96">10:26</text>
+                <text x="595" y="96">10:52</text>
+                <text x="700" y="96">11:18</text>
+                <text x="736" y="96">11:30</text>
+              </g>
+
+              <!-- Q34 vs Q37 Space Comparison -->
+              <rect x="16" y="114" width="350" height="140" rx="10" fill="var(--surface-alt)" stroke="var(--border)"/>
+              <text x="32" y="136" fill="var(--ink)" font-size="12.5" font-weight="800">常规题框（34 / 35 / 36 / 38）：空间宽敞</text>
+              <rect x="32" y="146" width="318" height="96" rx="6" fill="var(--surface)" stroke="var(--border-strong)"/>
+              <line x1="42" y1="194" x2="340" y2="194" stroke="var(--blue)" stroke-dasharray="5 4"/>
+              <text x="191" y="176" text-anchor="middle" fill="var(--ink-2)" font-size="11.5">(1) 约占上半 50%（250~300字）</text>
+              <text x="191" y="222" text-anchor="middle" fill="var(--ink-2)" font-size="11.5">(2) 约占下半 50%（250~300字）</text>
+
+              <rect x="394" y="114" width="370" height="140" rx="10" fill="var(--red-bg)" stroke="var(--red-border)" stroke-width="1.5"/>
+              <text x="410" y="136" fill="var(--red)" font-size="12.5" font-weight="800">🚨 第 37 题专属陷阱：上方被吃掉 + 分值 6:4！</text>
+              <rect x="410" y="146" width="338" height="24" rx="4" fill="var(--border)"/>
+              <text x="579" y="162" text-anchor="middle" fill="var(--ink-2)" font-size="11" font-weight="700">【报考单位 / 考生姓名 / 考号条形码区】占掉上方空间！</text>
+              <rect x="410" y="172" width="338" height="72" rx="4" fill="var(--surface)" stroke="var(--red)"/>
+              <line x1="414" y1="213" x2="744" y2="213" stroke="var(--red)" stroke-width="1.8" stroke-dasharray="6 3"/>
+              <text x="579" y="196" text-anchor="middle" fill="var(--ink)" font-size="11.5" font-weight="700">第(1)问（6分）➔ 写到 55%~60% 红线必须强制刹车！</text>
+              <text x="579" y="233" text-anchor="middle" fill="var(--green)" font-size="11.5" font-weight="700">第(2)问（4分）➔ 稳留下方 40% 空间（绝不五五开！）</text>
+            </svg>
+          </div>
+        </div>
+
+        <div class="quiz-box">
+          <div class="quiz-head">
+            <span class="tag green">✅ 第 0 阶 · 10 秒自检</span>
+            <div style="display:flex;gap:7px">
+              <button class="btn sm quiz-toggle">查看答案</button>
+              <button class="btn sm green mark-done-btn" data-done-stage="0">标记本阶通关</button>
+            </div>
+          </div>
+          <div class="quiz-q">选择题绝对红线是几分钟？问“原因 + 意义”应该分几个自然段、要不要标 ①②③？第 37 题第 (1) 问写到框体多少必须强制刹车？</div>
+          <div class="quiz-ans"><strong>参考答复</strong>：选择题上限 <strong>40 分钟</strong>（力争 30~35 分钟含涂卡）；按设问硬切 <strong>2 个自然段</strong>，<strong>分段不分点</strong>（不硬标 ①②③）；第 37 题框体上方被姓名栏吃掉，第 (1) 问（6 分）写到 <strong>55%~60%</strong> 停笔线必须刹车留给第 (2) 问（4 分）。</div>
+        </div>
+      </section>
+
+      <!-- ================= 第 1 阶 ================= -->
+      <section class="stage" id="stage-1" data-stage-section="1">
+        <div class="stage-head">
+          <div class="stage-num blue"><span>STAGE</span>1</div>
+          <div>
+            <h2 class="stage-title">小学级入门：面对空白卷，去哪找字抄？（4 座弹药库 × 4 类黑名单）</h2>
+            <p class="stage-goal"><strong>一句人话直觉</strong>：整张考研政治试卷（题干 + 本题材料 + 别题材料 + 33 道选择题）全是 100% 政治正确的开卷参考书，按顺序搬进去就赢了一半。</p>
+          </div>
+        </div>
+
+        <!-- Full Exam Cross-Borrowing Map SVG -->
+        <div class="figure-box">
+          <div class="figure-head">
+            <span class="figure-title">🗺️ 图 1-1｜全卷“四座弹药库 × 跨题大盗”弹药流向图（含 2026 真题双铁证）</span>
+          </div>
+          <div class="svg-wrap">
+            <svg viewBox="0 0 780 230" width="780" height="230" role="img" aria-label="全卷四座弹药库跨题白嫖流向图">
+              <defs>
+                <marker id="arrB" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 z" fill="var(--blue)"/></marker>
+                <marker id="arrG" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 z" fill="var(--green)"/></marker>
+                <marker id="arrP" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 z" fill="var(--purple)"/></marker>
+                <marker id="arrA" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 z" fill="var(--amber)"/></marker>
+              </defs>
+              <!-- 4 Sources on Left -->
+              <rect x="16" y="14" width="275" height="44" rx="9" fill="var(--blue-bg)" stroke="var(--blue-border)" stroke-width="1.5"/>
+              <text x="30" y="33" fill="var(--blue)" font-size="12.5" font-weight="800">① 题干本身（最值钱！题干分身术）</text>
+              <text x="30" y="49" fill="var(--ink-2)" font-size="10.8">首尾改陈述句抄 · 窄题干“半句+整句”切两段</text>
+
+              <rect x="16" y="68" width="275" height="44" rx="9" fill="var(--green-bg)" stroke="var(--green-border)" stroke-width="1.5"/>
+              <text x="30" y="87" fill="var(--green)" font-size="12.5" font-weight="800">② 本题材料（第一主力 · 辐射定位）</text>
+              <text x="30" y="103" fill="var(--ink-2)" font-size="10.8">挨题干越近越先抄 · 打破材料1/2边界换主语互文</text>
+
+              <rect x="16" y="122" width="275" height="44" rx="9" fill="var(--purple-bg)" stroke="var(--purple-border)" stroke-width="1.5"/>
+              <text x="30" y="141" fill="var(--purple)" font-size="12.5" font-weight="800">③ 隔壁大题材料（跨题白嫖铁证！）</text>
+              <text x="30" y="157" fill="var(--ink-2)" font-size="10.8">2026实证：35题国际形势 ➔ 整段抄38题当代材料</text>
+
+              <rect x="16" y="176" width="275" height="44" rx="9" fill="var(--amber-bg)" stroke="var(--amber-border)" stroke-width="1.5"/>
+              <text x="30" y="195" fill="var(--amber)" font-size="12.5" font-weight="800">④ 前面 33 道选择题（同科偷词！）</text>
+              <text x="30" y="211" fill="var(--ink-2)" font-size="10.8">2026实证：35题共同富裕 ➔ 抄单选第1题换主语</text>
+
+              <!-- Arrows -->
+              <path d="M292 36 C360 36, 370 76, 442 82" fill="none" stroke="var(--blue)" stroke-width="2.2" marker-end="url(#arrB)"/>
+              <path d="M292 90 C360 90, 370 105, 442 108" fill="none" stroke="var(--green)" stroke-width="2.2" marker-end="url(#arrG)"/>
+              <path d="M292 144 C360 144, 370 135, 442 135" fill="none" stroke="var(--purple)" stroke-width="2.2" marker-end="url(#arrP)"/>
+              <path d="M292 198 C360 198, 370 162, 442 162" fill="none" stroke="var(--amber)" stroke-width="2.2" marker-end="url(#arrA)"/>
+
+              <!-- Target Answer Sheet on Right -->
+              <rect x="450" y="24" width="314" height="184" rx="12" fill="var(--surface-alt)" stroke="var(--border-strong)" stroke-width="1.8"/>
+              <text x="607" y="48" text-anchor="middle" fill="var(--ink)" font-size="13.5" font-weight="800">📝 你的 500~600 字高分答题卡</text>
+              <rect x="468" y="62" width="278" height="26" rx="6" fill="var(--blue-bg)" stroke="var(--blue-border)"/>
+              <text x="478" y="79" fill="var(--blue)" font-size="11.5" font-weight="700">段首：题干分身术（白赚 60~80 字 + 绝不跑题）</text>
+              <rect x="468" y="94" width="278" height="26" rx="6" fill="var(--green-bg)" stroke="var(--green-border)"/>
+              <text x="478" y="111" fill="var(--green)" font-size="11.5" font-weight="700">中前：本题最贴题核心矿区（抢前 3 秒眼球）</text>
+              <rect x="468" y="126" width="278" height="26" rx="6" fill="var(--purple-bg)" stroke="var(--purple-border)"/>
+              <text x="478" y="143" fill="var(--purple)" font-size="11.5" font-weight="700">中后：跨题白嫖 / 选择题偷词 / 互文补足</text>
+              <rect x="468" y="158" width="278" height="26" rx="6" fill="var(--amber-bg)" stroke="var(--amber-border)"/>
+              <text x="478" y="175" fill="var(--amber)" font-size="11.5" font-weight="700">段尾：再扣一遍题干 / 截断留尾完美收口</text>
+            </svg>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>🎯 四座弹药库实操细则</h3>
+          <div class="grid-2">
+            <div class="mini-card">
+              <h4>① 题干分身术（含 P3“半句+整句”升级！）</h4>
+              <p>每段首尾各抄改一遍题干。遇窄题干（如 2025 第 35 题）：<strong>第 1 段首只抄前半题干</strong>（“新时代全面深化改革取得了重大制度成果”），<strong>第 2 段首抄完整题干</strong>（“…书写了‘中国之制’新篇章”），一秒切出双段层次！</p>
+            </div>
+            <div class="mini-card">
+              <h4>② 本题材料：定位重排 ＋ 打破边界 ＋ 报告名白嫖（P5 升级！）</h4>
+              <p>挨题干越近越先抄，或按<strong>重要度重排</strong>（最切题拎最前、关联弱押段末）；打破材料 1/2 死边界换主语互文！<strong>🔥 隐藏弹药（P5）</strong>：连材料开头引用的官方报告/文献标题（如二十大报告标题）也能加主语<strong>“中国共产党人”</strong>直接白嫖成满分金句！</p>
+            </div>
+            <div class="mini-card">
+              <h4>③ 隔壁大题材料（2022 &amp; 2026 双铁证）</h4>
+              <p>2022 第 35 题缺四大成就去抄 36 题；<strong>2026 第 35 题</strong>考国内国际形势变化，直接翻到 <strong>第 38 题当代材料</strong>整段搬运“百年变局向纵深推进…强权霸凌行径…立足国际格局变化”，前面加个主语“我国”即可！</p>
+            </div>
+            <div class="mini-card">
+              <h4>④ 前 33 道选择题（同科偷词 · 2026 铁证）</h4>
+              <p>34 翻 1~4/17~21；35/36/38 翻同科单多选。<strong>2026 第 35 题(2)</strong> 写共同富裕词穷，翻回<strong>单选第 1 题</strong>“实现社会主义现代化是一个阶梯式递进的历史过程，需要不懈努力、持续奋斗”，把主语换成“全体人民共同富裕”秒成满分金句！</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>🚫 “六可抄 × 五不抄”筛选雷达 ＋ 致命时态雷区 ＋ 四项分科特例</h3>
+          <p><strong>双名师筛句口诀</strong>：✅ <strong>六可抄</strong>（背景 / 原因 / 举措 / 成就 / 作用意义 / 论点，及“指出：”冒号后内容）；❌ <strong>五不抄＋两红线</strong>（时间、地点、人名、微观举例、具体数据不抄；与题干无关的整段全砍；<strong>🚨 已开完的会议务必砍掉“即将 / 将”！</strong>）。</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>禁抄毒药</th><th>真题 / 押题反例</th><th>为什么不抄？</th><th>考场 1 秒处理动作（澄潇宇 × 大牙合体洗法！）</th></tr></thead>
+              <tbody>
+                <tr><td><strong>1. 文学修辞与社论抒情词</strong></td><td>“像毛细血管一样渗透”“<strong>嘱托化为行动</strong>”“<strong>拔节生长 / 脱胎换骨</strong>”</td><td>散文抒情不是政治采分语言</td><td>直接跳过，或 1 秒转政治术语（<code>融入各领域</code> / <code>推动未来产业发展</code> / <code>传统产业升级改造</code>）</td></tr>
+                <tr><td><strong>2. 具体数字 / 日期 / 法条号 / 引号</strong></td><td>“50%变80%”“光伏电池增长 <strong>54.5%</strong>”“<strong>据统计、2025年7月21日</strong>”“60个(8名和2个)”“<strong>民法典第183条</strong>”“00后”</td><td>抄日期/数据/第183条像硬背法典；傻改“几个/几名”让人绷不住</td><td>① 百分比 ➔ <code>比重提高/遥遥领先</code>；<br>② 绝不抄 <code>据统计</code>、年月日、<strong>法条条号</strong>、双引号（分号改句号）；<br>③ <strong>P4 精准洗白</strong>：大数➔<code>大量/众多</code>，伤亡数➔<code>其中不乏…</code>，分组数➔<strong>省总数+<code>部分</code>+<code>其余</code></strong>，<code>00后</code>➔<code>有青年，也有退休人员</code></td></tr>
+                <tr><td><strong>3. 人名 / 微观举例 / 长清单</strong></td><td>“<strong>马克思说：</strong>……”“Leader 赴科创园区调研”“<strong>信创企业、大模型生态、传统钢铁厂</strong>”“退巴黎协定/教科文…”</td><td>抄“某某说”等于不是你分析的；没人背得下“传统钢铁厂”，写了立刻穿帮！</td><td>① <strong>砍掉“某某指出：”只抄冒号后面内容</strong>；② 删“企业”变“中国”、<strong>微观社论举例整句砍掉</strong>；③ 长清单打包成“多个重要国际组织”</td></tr>
+                <tr><td><strong>4. 疑问句 / 时态词 / 无关整段</strong></td><td>“调查研究从何而来？”“<strong>即将在深圳举办 / 本届会议将…</strong>”（已开完！）；长征题里的“伟大建党精神”</td><td>反问老师、写错已发生会议时态、抄无关段直接拉低印象分</td><td>① 去问号改肯定陈述句；② <strong>砍掉“即将 / 将”还原既成事实</strong>；③ 凡与设问无关的整段一律跳过</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="callout amber">
+            <strong class="c-title">⚠️ 四项分科专属特例（P2 / P4 / P5 全量汇总！）</strong>
+            1. <strong>【34 马原】马恩经典原著（《资本论》《反杜林论》）正文千万别乱改！</strong> 砍掉“马克思说：”之后，正文原封不动搬下来——你改不明白还会改错，<strong>用马克思/恩格斯的话论证马原题，绝不可能出错！</strong><br>
+            2. <strong>【34 马原】顺手做“马原去行政味”微调</strong>：砍掉党建公文尾巴（如“成为领导干部提高工作能力的基本功”截断不抄），把“做好创新这篇大文章”➔“持续推进创新”、“改进工作的实际举措”➔“优化实践的具体举措”。<br>
+            3. <strong>【37 思修 · P4 特例】行业具体职业例子千万别删，好总结金句直搬不抠改！</strong> <code>工程师、保安、电工、军人、渔民</code> 是绝佳举例论证且撑字数，字少还能补 <code>外卖员、网约车司机</code>；像“选择吃苦也就选择了收获”这种顶级总结句<strong>一字不费劲抠改直接搬</strong>！<br>
+            4. <strong>【36 史纲 · P5 特例】代词 1 秒还原实词 ＋ 权威排比可乱序绝不改原词 ＋ 放心写历史专名！</strong> 旧讲话里的 <code>这个中心/它/这个伟大胜利</code> 秒换实词（<code>经济建设/抗日战争的伟大胜利</code>），删口语“不能单打一”；中国式现代化五个特征去引号可倒序/乱序抄但绝不改原词；放心写<strong>“拥护德先生和赛先生”</strong>（官答原词！）。
+          </div>
+        </div>
+
+        <div class="quiz-box">
+          <div class="quiz-head">
+            <span class="tag green">✅ 第 1 阶 · 10 秒自检</span>
+            <div style="display:flex;gap:7px">
+              <button class="btn sm quiz-toggle">查看答案</button>
+              <button class="btn sm green mark-done-btn" data-done-stage="1">标记本阶通关</button>
+            </div>
+          </div>
+          <div class="quiz-q">材料写“表彰 60 个，其中 8 名个人和 2 个群体获 A 称号，40 名个人和 10 个群体获 B 称号”及“民法典第 183 条”，怎么 1 秒洗白？写 35 题缺国际形势去哪白嫖？</div>
+          <div class="quiz-ans"><strong>参考答复</strong>：绝不傻改成“几名/几个”！<strong>省略总数 60，用“部分 + 其余”</strong>（“其中部分个人和部分群体获 A 称号，其余个人和群体获 B 称号”），并直接<strong>删掉“第 183 条”法条编号</strong>；35 题缺国际形势直接翻去 <strong>第 38 题（当代）材料</strong> 抄并加主语“我国”！</div>
+        </div>
+      </section>
+
+      <!-- ================= 第 2 阶 ================= -->
+      <section class="stage" id="stage-2" data-stage-section="2">
+        <div class="stage-head">
+          <div class="stage-num green"><span>STAGE</span>2</div>
+          <div>
+            <h2 class="stage-title">初中级加工：拿到材料怎么“洗”进答案？（直抄主力 ＋ 降重五法 ＋ 6 大封神微操）</h2>
+            <p class="stage-goal"><strong>一句人话直觉</strong>：别把考研大题当本科毕业论文逐字查重！本科论文 10 年后要抽查，考研卷只需应付不到 10 秒过目——<strong>70% 删枝叶直接猛抄 + 30% 在首尾、顺序与衔接处精准微操！</strong></p>
+          </div>
+        </div>
+
+        <div class="figure-box">
+          <div class="figure-head">
+            <span class="figure-title">⚙️ 图 2-1｜考场“洗句与缝合”高速流水线（升级六大封神微操）</span>
+          </div>
+          <div class="svg-wrap">
+            <svg viewBox="0 0 780 226" width="780" height="226" role="img" aria-label="70%直抄加30%微调与六大封神微操流程图">
+              <defs>
+                <marker id="arr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 z" fill="var(--ink-3)"/></marker>
+              </defs>
+              <rect x="14" y="84" width="132" height="58" rx="10" fill="var(--blue-bg)" stroke="var(--blue-border)" stroke-width="1.6"/>
+              <text x="80" y="108" text-anchor="middle" fill="var(--blue)" font-size="12.5" font-weight="800">锁定材料原句</text>
+              <text x="80" y="128" text-anchor="middle" fill="var(--ink-2)" font-size="10.8">剔除4类黑名单</text>
+
+              <path d="M146 102 L190 66" stroke="var(--ink-3)" stroke-width="1.8" marker-end="url(#arr2)"/>
+              <path d="M146 124 L190 158" stroke="var(--ink-3)" stroke-width="1.8" marker-end="url(#arr2)"/>
+
+              <rect x="196" y="32" width="212" height="68" rx="10" fill="var(--green-bg)" stroke="var(--green-border)" stroke-width="1.6"/>
+              <text x="302" y="60" text-anchor="middle" fill="var(--green)" font-size="12.5" font-weight="800">主力 70%｜直接删减猛抄</text>
+              <text x="302" y="81" text-anchor="middle" fill="var(--ink-2)" font-size="10.8">删修饰/数字/法条号，金句照搬最快</text>
+
+              <rect x="196" y="124" width="212" height="68" rx="10" fill="var(--amber-bg)" stroke="var(--amber-border)" stroke-width="1.6"/>
+              <text x="302" y="152" text-anchor="middle" fill="var(--amber)" font-size="12.5" font-weight="800">微调 30%｜论文降重五法</text>
+              <text x="302" y="173" text-anchor="middle" fill="var(--ink-2)" font-size="10.8">同义 / 倒装顺句 / 上位概括 / 扩充</text>
+
+              <path d="M408 66 L452 104" stroke="var(--ink-3)" stroke-width="1.8" marker-end="url(#arr2)"/>
+              <path d="M408 158 L452 122" stroke="var(--ink-3)" stroke-width="1.8" marker-end="url(#arr2)"/>
+
+              <rect x="458" y="12" width="308" height="202" rx="12" fill="var(--red-bg)" stroke="var(--red-border)" stroke-width="1.6"/>
+              <text x="612" y="34" text-anchor="middle" fill="var(--red)" font-size="13" font-weight="800">🔥 进阶提分：六大封神加工微操</text>
+              <rect x="474" y="44" width="134" height="48" rx="7" fill="var(--surface)" stroke="var(--border)"/>
+              <text x="541" y="64" text-anchor="middle" fill="var(--ink)" font-size="11.5" font-weight="800">① 换主语嫁接</text>
+              <text x="541" y="82" text-anchor="middle" fill="var(--ink-3)" font-size="10.2">借别题一秒对口</text>
+
+              <rect x="616" y="44" width="134" height="48" rx="7" fill="var(--surface)" stroke="var(--border)"/>
+              <text x="683" y="64" text-anchor="middle" fill="var(--ink)" font-size="11.5" font-weight="800">② 首尾有机缝合</text>
+              <text x="683" y="82" text-anchor="middle" fill="var(--ink-3)" font-size="10.2">材料尾直拼题干</text>
+
+              <rect x="474" y="99" width="134" height="48" rx="7" fill="var(--surface)" stroke="var(--border)"/>
+              <text x="541" y="119" text-anchor="middle" fill="var(--ink)" font-size="11.5" font-weight="800">③ 截断留尾回扣</text>
+              <text x="541" y="137" text-anchor="middle" fill="var(--ink-3)" font-size="10.2">重合句藏最末收口</text>
+
+              <rect x="616" y="99" width="134" height="48" rx="7" fill="var(--surface)" stroke="var(--border)"/>
+              <text x="683" y="119" text-anchor="middle" fill="var(--ink)" font-size="11.5" font-weight="800">④ 抽中段互文</text>
+              <text x="683" y="137" text-anchor="middle" fill="var(--ink-3)" font-size="10.2">中抽中贴绝不穿帮</text>
+
+              <rect x="474" y="154" width="134" height="48" rx="7" fill="var(--surface)" stroke="var(--red-border)"/>
+              <text x="541" y="174" text-anchor="middle" fill="var(--red)" font-size="11.5" font-weight="800">⑤ 错位相抄障眼</text>
+              <text x="541" y="192" text-anchor="middle" fill="var(--ink-3)" font-size="10.2">第二码事先放首段</text>
+
+              <rect x="616" y="154" width="134" height="48" rx="7" fill="var(--surface)" stroke="var(--red-border)"/>
+              <text x="683" y="174" text-anchor="middle" fill="var(--red)" font-size="11.5" font-weight="800">⑥ 段尾提炼拎首</text>
+              <text x="683" y="192" text-anchor="middle" fill="var(--ink-3)" font-size="10.2">尾句结论破冷门</text>
+            </svg>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>✂️ 2.1 基础论文降重“改写五法”（真题一句一对照）</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th style="width:125px">改写招式</th><th>材料原貌</th><th>考场洗句成品（对照即懂）</th></tr></thead>
+              <tbody>
+                <tr><td><strong>第 1 招<br>直接删减抄</strong><br><span class="tag green">主力最快</span></td><td>“人民群众获得感、幸福感、安全感更加充实、更有保障、更可持续”</td><td>中央文件核心结论句<strong>一字不用改直接搬</strong>，砍掉旁边的时间地名举例即可！</td></tr>
+                <tr><td><strong>第 2 招<br>同义词替换</strong></td><td>“拓展了发展中国家走向现代化的<strong>途径</strong>，给……<strong>既希望加快发展又希望保持自身独立性</strong>的国家和民族提供了<strong>全新选择</strong>”</td><td>“为发展中国家现代化建设提供了<strong>中国方案</strong>，为<strong>其他独立自主的国家</strong>提供了<strong>中国式选择</strong>。”</td></tr>
+                <tr><td><strong>第 3 招<br>句式变换</strong><br>（合一/倒装）</td><td>• 两句重复“十分重要”<br>• 《资本论》倒装：“……由商品价格比较分析所证实，<strong>不管我们比较的是</strong>同一国家的不同经济时代……”</td><td>• <strong>两句合一</strong>：“A 对治国理政和国泰民安都具有极其重要的意义。”<br>• <strong>倒装前移（2026 Q34）</strong>：“<strong>不管同一国家的不同经济时代，还是同一时代的不同国家</strong>，都存在着……的规律，这一规律通过商品价格比较分析得以证实。”</td></tr>
+                <tr><td><strong>第 4 招<br>抽象概括</strong><br>（杀数字/清单）</td><td>• 2026 Q34：“起初 50% 投生产资料、50% 投劳动力，后来 80% / 20%”<br>• “中国企业成为领军力量”<br>• “美国退出巴黎协定、教科文、世卫…”</td><td>• <strong>数字转定性</strong>：“资本一部分投生产资料、另一部分投劳动力；随生产率发展，生产资料比重提高、劳动力比重降低。”<br>• <strong>删小主语</strong>：“<strong>中国</strong>已成为世界新能源产业的领军力量。”<br>• <strong>长清单打包</strong>：“接连退出<strong>多个重要国际组织和机制</strong>，大搞单边霸权。”</td></tr>
+                <tr><td><strong>第 5 招<br>扩充填充</strong></td><td>2020 香山：“中共中央在香山是领导解放战争走向全国胜利的总指挥部”</td><td>摊开成段：“党中央在香山运筹帷幄，指挥渡江解放南京，<strong>领导解放战争走向全国性胜利，彻底结束近代战乱动荡，为新中国建立奠定坚实政治军事基础</strong>。”</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>🏆 2.2 本次重磅升级：考场“六大封神级加工微操”（P2 / P3 / P4 实战提分全精髓）</h3>
+          <div class="grid-2">
+            <div class="mini-card">
+              <h4>① 换主语无缝嫁接术（P3）</h4>
+              <p>借别题/选择题/跨材料时，1 秒把原主语换成当前设问主语：<br>
+              • 借 38 题 <code>立足国际格局变化…</code> ➔ 加主语<strong>“我国”</strong><br>
+              • 借单选第 1 题 <code>实现社会主义现代化…</code> ➔ 换<strong>“全体人民共同富裕”</strong><br>
+              • 借本题 <code>擘画了未来五年发展蓝图</code> ➔ 换<strong>“党”</strong><br>
+              • 借材料 2 <code>我们必须牢记…</code> ➔ 换<strong>“新时代/进一步全面深化改革”</strong></p>
+            </div>
+            <div class="mini-card">
+              <h4>② 首尾有机缝合术（抄材料最高境界 · P2）</h4>
+              <p>段落结尾把材料结论直接拼上题干后半句！<br>
+              • 2024 Q34(1) 材料写：<code>只有把调查和研究很好地统筹起来，调查研究才能成为获得真知灼见的源头活水</code><br>
+              • 直接缝合题干后半句：<code>……成为获得真知灼见的源头活水，</code><strong><code>才能产生科学观点、得出正确结论！</code></strong></p>
+            </div>
+            <div class="mini-card">
+              <h4>③ 截断留尾回扣术（P3 / P4）</h4>
+              <p>抄到材料末句发现后半句与题干高度重合（如 2025 Q35(2)）或开头总起句适合收尾（如 2025 Q37(1) <code>也谱写了许多动人的治沙故事</code>）：<strong>故意截断</strong>，把截下的句子藏到本段/本问最末尾收口，教科书级首尾呼应！</p>
+            </div>
+            <div class="mini-card">
+              <h4>④ 抽中段互文补字术（防重复黑科技 · P2/P3）</h4>
+              <p>材料全部抄完还差 3~5 行？从前段或第一问<strong>正中间</strong>抽一句核心材料，贴到后段或第二问<strong>正中间</strong>！<strong>铁律：必须“中抽中贴”！</strong> 10 秒阅卷只扫首尾，刷成黑白字连作者自己都找不见哪句重复了，绝不扣分！</p>
+            </div>
+            <div class="mini-card" style="border-color:var(--red-border);background:var(--red-bg)">
+              <h4>🔥 ⑤ “错位相抄”障眼法（P4 思修新增！）</h4>
+              <p>材料明显写了“两码事”（如 2026 Q37 前半写表彰大会、后半写二十大统计；或前半写民法典、后半写全国人大常委会）➔ <strong>故意倒序！把“第二码事”先放第 1 段，把“第一码事”留到第 2 段</strong>，瞬间与前面几十份顺序直抄卷拉开视觉差距，让老师眼前一亮！</p>
+            </div>
+            <div class="mini-card" style="border-color:var(--purple-border);background:var(--purple-bg)">
+              <h4>🔥 ⑥ “段尾提炼拎段首”破冷门法（P4 思修新增！）</h4>
+              <p>遇冷门没背过的设问（如 2026 Q37(2) 问“法治发挥了什么作用？”）立刻扫材料段首段尾！尾句写着 <code>为行义举的人们提供更全面系统的支持</code> ➔ 直接提炼拎到第 1 段首：<strong><code>法治发挥了全面系统的支持作用</code></strong>（比官答“制度支撑”还好！）再叠错位相抄，单段自带首尾呼应！</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>🎯 2.3 双名师补强：大牙“无抄胜有抄”四大转述公式 ＋ 背抄互补四象限</h3>
+          <p>澄潇宇帮你解决“快写满”，<strong>大牙考研</strong>这套严判区精修法帮你实现<strong>“无抄胜有抄，抄了像没抄”</strong>：</p>
+          <div class="grid-2">
+            <div class="mini-card">
+              <h4>① 单段二次切片 ＋ 逻辑调序</h4>
+              <p>哪怕只剩短短一段材料，也要在段内切清哪句是<strong>战略意义 / 举措 / 成就</strong>；原材料顺序混乱时（如 38 题三次 APEC 举措意义混排），答卷绝不混乱，一律统一成 <code>会议(+背景) ➔ 举措 ➔ 意义</code>！</p>
+            </div>
+            <div class="mini-card">
+              <h4>② 宏观句万能转述：套“事关……大局”</h4>
+              <p>• <code>从巩固长期执政地位、实现民族复兴的战略高度深刻认识…</code> ➔ <strong><code>事关党的长期执政地位，事关中华民族伟大复兴</code></strong>！<br>• <code>置于现代化产业体系、高质量发展大背景下统筹考量…</code> ➔ <strong><code>事关建设现代化产业体系，事关经济社会高质量发展大局</code></strong>！</p>
+            </div>
+            <div class="mini-card">
+              <h4>③ 文学成就词转政治术语 ＋ 合并重复</h4>
+              <p><code>未来产业拔节生长 / 传统产业脱胎换骨 / 成果转化加速奔跑</code> ➔ <strong><code>推动未来产业发展 / 实现传统产业升级改造 / 加速发展</code></strong>；材料连续两句重复“科技创新与产业创新”，合并成一句不啰嗦！</p>
+            </div>
+            <div class="mini-card" style="border-color:var(--green-border);background:var(--green-bg)">
+              <h4>④ 🏆 背抄互补四象限（严判口径区提分王炸）</h4>
+              <p>• <strong>背了意义</strong> ➔ 抄材料<strong>举措</strong>，用 <code>只有[抄举措]，才能[抄成就]+[接背的意义]</code> 焊死！<br>• <strong>背了举措</strong> ➔ 先写举措，再绕回<strong>意义</strong>（刷过肖八选择也能张口接出高质量发展/新发展格局/现代化产业体系/共同富裕！）。</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="quiz-box">
+          <div class="quiz-head">
+            <span class="tag green">✅ 第 2 阶 · 10 秒自检</span>
+            <div style="display:flex;gap:7px">
+              <button class="btn sm quiz-toggle">查看答案</button>
+              <button class="btn sm green mark-done-btn" data-done-stage="2">标记本阶通关</button>
+            </div>
+          </div>
+          <div class="quiz-q">材料抄完字数不够、不得不复用前文一句话时，应该从哪儿抽、贴到哪儿？如果材料最后一句和题干高度重合，应该一口气抄完还是截断留尾？</div>
+          <div class="quiz-ans"><strong>参考答复</strong>：必须遵守 <strong>“中抽中贴”</strong>——从前段或前问的<strong>正中间</strong>抽取，贴到后段/后问的<strong>正中间</strong>（避开老师 10 秒扫描的首尾焦点）；遇末句与题干重合，应<strong>故意截断</strong>，把重合的后半句留到整问最末尾回扣收口！</div>
+        </div>
+      </section>
+
+      <!-- ================= 第 3 阶 ================= -->
+      <section class="stage" id="stage-3" data-stage-section="3">
+        <div class="stage-head">
+          <div class="stage-num amber"><span>STAGE</span>3</div>
+          <div>
+            <h2 class="stage-title">无中生有外挂：材料太短或全不能抄，怎么硬写出 500 字？</h2>
+            <p class="stage-goal"><strong>一句人话直觉</strong>：别死背全文！下面给你装上<strong>两台在线可交互演练的“水字数发动机”</strong>（双主体 A×B + 单主体 13 角度罗盘）和 <strong>5 句考前必带免背功能句/升华段</strong>，亲自填个词试一遍，30 秒就变肌肉记忆！</p>
+          </div>
+        </div>
+
+        <!-- Interactive Sandbox 1: Dual Subject A x B -->
+        <div class="card" id="sandbox-ab">
+          <h3>⚙️ 3.1 发动机 A｜双主体【区 · 连 · 分 · 展 · 物】实时生成器（＋模糊化防错兜底）</h3>
+          <p><strong>适用信号</strong>：只要题干同时出现两个概念 A 和 B！先点下面预设真题词组，或自己输入任意 A、B，立刻生成 220+ 字官方规范论述：</p>
+          <div class="chip-row" id="abPresets">
+            <button class="chip active" data-a="高质量发展" data-b="高品质生态环境">高质量发展 × 高品质生态</button>
+            <button class="chip" data-a="顶层设计" data-b="摸着石头过河">顶层设计 × 摸着石头过河</button>
+            <button class="chip" data-a="资本的技术构成" data-b="资本的价值构成">技术构成 × 价值构成</button>
+            <button class="chip" data-a="高质量发展" data-b="高水平安全">发展 × 安全</button>
+            <button class="chip" data-a="个人理想" data-b="社会理想">个人理想 × 社会理想</button>
+          </div>
+          <div class="sandbox-row">
+            <input class="text-input" id="abInputA" value="高质量发展" placeholder="输入主体 A">
+            <span style="font-weight:800;color:var(--ink-3)">×</span>
+            <input class="text-input" id="abInputB" value="高品质生态环境" placeholder="输入主体 B">
+            <button class="btn blue sm" id="abCopyBtn">📋 复制生成段</button>
+          </div>
+          <div class="generated-out" id="abOutput"></div>
+          <div class="callout" style="margin-top:12px">
+            <strong class="c-title">🛡️ 0 秒防错兜底（P2 新增：实在不知道谁决定谁时怎么绝不写错？）</strong>
+            • <strong>模糊化兜底句</strong>：<code>A 与 B 有着紧密的联系，二者不可分割，A 的变化必然带动 B 的变化。</code>（不写死“谁决定谁”，永不犯方向硬伤！）<br>
+            • <strong>防错严谨关系句（2024 Q34 示范）</strong>：<code>A 与 B 的关系，是[个性与共性 / 认识与实践]的关系。</code>（不说死谁是谁，挑不出任何毛病！）
+          </div>
+        </div>
+
+        <!-- Interactive Sandbox 2: Single Subject + 13 Angle Compass -->
+        <div class="card" id="compass-tool">
+          <h3>🧭 3.2 发动机 B｜单主体【安全帽子 ＋ 13 角度十字方位罗盘】交互实战台</h3>
+          <p><strong>适用信号</strong>：问“为什么要坚持 X / 如何理解 X 的重大意义 / 怎样推动 X？” <strong>铁逻辑</strong>：只要 X 印在卷子上就 100% 是国家认定的大好事！先戴安全帽（<strong>🚨 只禁用“最根本的 / 首要的 / 唯一的”</strong>；大牙特别定心：<strong>“必然要求 / 迫切要求 / 必然选择 / 内在要求”分析题完全等价随便换！</strong>），再点击下方罗盘任意方位实时生成成品句！</p>
+
+          <div class="chip-row" id="xPresets">
+            <button class="chip active" data-x="“十五五”规划">“十五五”规划</button>
+            <button class="chip" data-x="做强国内大循环">做强国内大循环</button>
+            <button class="chip" data-x="新质生产力">新质生产力</button>
+            <button class="chip" data-x="全体人民共同富裕">全体人民共同富裕</button>
+            <button class="chip" data-x="全面从严治党">全面从严治党</button>
+          </div>
+          <div class="sandbox-row">
+            <input class="text-input" id="xInput" value="“十五五”规划" placeholder="输入任意题干关键词 X">
+            <div class="tool-group" role="group" aria-label="问法切换">
+              <button class="tool-btn active" id="xModeWhy">问“为什么重要”</button>
+              <button class="tool-btn" id="xModeHow">问“怎么做”（翻面术）</button>
+            </div>
+            <button class="btn green sm" id="xCopyAllBtn">📋 复制精选 4 角度段</button>
+          </div>
+
+          <div class="compass-grid">
+            <!-- Interactive Compass SVG -->
+            <div class="svg-wrap" style="background:var(--surface-alt);border:1px solid var(--border);border-radius:12px;padding:10px">
+              <svg id="compassSvg" viewBox="0 0 330 330" width="330" height="330" role="img" aria-label="13角度交互式方位罗盘">
+                <!-- Connector lines -->
+                <g stroke="var(--border-strong)" stroke-width="1.6" stroke-dasharray="4 3">
+                  <line x1="165" y1="68" x2="165" y2="128"/>
+                  <line x1="82" y1="162" x2="122" y2="162"/>
+                  <line x1="208" y1="162" x2="248" y2="162"/>
+                  <line x1="165" y1="196" x2="165" y2="238"/>
+                  <line x1="128" y1="192" x2="86" y2="236"/>
+                  <line x1="202" y1="192" x2="244" y2="236"/>
+                </g>
+
+                <!-- Center Star -->
+                <g class="compass-node active" data-angle="hat">
+                  <circle cx="165" cy="162" r="42" fill="var(--red-bg)" stroke="var(--red)" stroke-width="2.2"/>
+                  <text x="165" y="156" text-anchor="middle" fill="var(--red)" font-size="12" font-weight="900">★ 关键词 X</text>
+                  <text x="165" y="174" text-anchor="middle" fill="var(--ink-2)" font-size="10.2" font-weight="700">点看安全帽</text>
+                </g>
+
+                <!-- UP: 党 理 制 路 -->
+                <g class="compass-node" data-angle="up">
+                  <rect x="48" y="12" width="234" height="54" rx="10" fill="var(--red-bg)" stroke="var(--red-border)" stroke-width="1.8"/>
+                  <text x="165" y="34" text-anchor="middle" fill="var(--red)" font-size="12.5" font-weight="800">⬆ 上：党 · 理 · 制 · 路</text>
+                  <text x="165" y="53" text-anchor="middle" fill="var(--ink-2)" font-size="10.2">①党领导 ②理论 ③制度 ④道路</text>
+                </g>
+
+                <!-- LEFT: 历史 -->
+                <g class="compass-node" data-angle="front">
+                  <rect x="8" y="132" width="76" height="60" rx="10" fill="var(--blue-bg)" stroke="var(--blue-border)" stroke-width="1.6"/>
+                  <text x="46" y="156" text-anchor="middle" fill="var(--blue)" font-size="12" font-weight="800">⬅ 前</text>
+                  <text x="46" y="175" text-anchor="middle" fill="var(--ink-2)" font-size="10.5">⑤ 历史</text>
+                </g>
+
+                <!-- RIGHT: 未来 -->
+                <g class="compass-node" data-angle="back">
+                  <rect x="246" y="132" width="76" height="60" rx="10" fill="var(--blue-bg)" stroke="var(--blue-border)" stroke-width="1.6"/>
+                  <text x="284" y="156" text-anchor="middle" fill="var(--blue)" font-size="12" font-weight="800">➡ 后</text>
+                  <text x="284" y="175" text-anchor="middle" fill="var(--ink-2)" font-size="10.5">⑥ 未来</text>
+                </g>
+
+                <!-- DOWN-LEFT: 现实(内) -->
+                <g class="compass-node" data-angle="in">
+                  <rect x="10" y="218" width="92" height="46" rx="9" fill="var(--amber-bg)" stroke="var(--amber-border)" stroke-width="1.6"/>
+                  <text x="56" y="238" text-anchor="middle" fill="var(--amber)" font-size="11.5" font-weight="800">◎ 内：现实</text>
+                  <text x="56" y="254" text-anchor="middle" fill="var(--ink-2)" font-size="9.8">⑨ 基本国情</text>
+                </g>
+
+                <!-- DOWN-CENTER: 人民·文化 -->
+                <g class="compass-node" data-angle="down">
+                  <rect x="112" y="220" width="106" height="46" rx="9" fill="var(--green-bg)" stroke="var(--green-border)" stroke-width="1.6"/>
+                  <text x="165" y="240" text-anchor="middle" fill="var(--green)" font-size="11.5" font-weight="800">⬇ 下：人·文</text>
+                  <text x="165" y="256" text-anchor="middle" fill="var(--ink-2)" font-size="9.8">⑦人民 ⑧文化</text>
+                </g>
+
+                <!-- DOWN-RIGHT: 环境(外) -->
+                <g class="compass-node" data-angle="out">
+                  <rect x="228" y="218" width="92" height="46" rx="9" fill="var(--purple-bg)" stroke="var(--purple-border)" stroke-width="1.6"/>
+                  <text x="274" y="238" text-anchor="middle" fill="var(--purple)" font-size="11.5" font-weight="800">○ 外：环境</text>
+                  <text x="274" y="254" text-anchor="middle" fill="var(--ink-2)" font-size="9.8">⑩ 百年变局</text>
+                </g>
+
+                <!-- BOTTOM: 收尾三箭 -->
+                <g class="compass-node" data-angle="tail">
+                  <rect x="8" y="276" width="314" height="44" rx="10" fill="var(--surface)" stroke="var(--green)" stroke-width="1.8"/>
+                  <text x="165" y="295" text-anchor="middle" fill="var(--green)" font-size="11.2" font-weight="800">🎯 收尾三箭：⑪问题 · ⑫成就(两大奇迹) · ⑬需要</text>
+                  <text x="165" y="311" text-anchor="middle" fill="var(--ink-3)" font-size="9.8">点击任意方位查看完整成品句</text>
+                </g>
+              </svg>
+            </div>
+
+            <!-- Live Preview Panel -->
+            <div>
+              <div class="generated-out" id="angleDetail" style="min-height:175px;margin-bottom:10px"></div>
+              <div class="callout amber" style="margin:0;font-size:0.84rem">
+                <strong class="c-title">🔁 一词三变开关（把任意好词塞进任何设问）</strong>
+                • 问<strong>原因</strong>：<code>X 是实现……的必然要求 / 必然选择 / 应有之义。</code><br>
+                • 问<strong>意义</strong>：<code>X 有利于 / 有助于……，为……提供坚实基础和强大动力。</code><br>
+                • 问<strong>做法</strong>：<code>我们要坚持 / 深入贯彻 / 加快推进 X……</code>（点击上方“问怎么做”体验整套翻面术！）
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5 Must-Carry Function Sentences + Universal Ending -->
+        <div class="card">
+          <h3>🌟 3.3 考前必带“五句免背英语式功能句 / 升华段” ＋ 万能托底结尾段</h3>
+          <p>像英语作文功能句一样极短极顺口，从 <code>BV1EUCfzoEmC</code> 全四节提炼而出，几乎必在考场派上大用场：</p>
+
+          <div class="formula-box blue">
+            <div class="formula-top"><span class="formula-label">① 道路通用功能句（P1）</span><button class="copy-btn" data-copy-target="fn1">📋 复制</button></div>
+            <div id="fn1"><strong>[关键词 X]</strong> 是中国特色社会主义道路在新时代的具体实践和拓展。</div>
+          </div>
+
+          <div class="formula-box">
+            <div class="formula-top"><span class="formula-label">② 马原唯一免背万能句（P2 · 凡见“实践”或“真理”必写！）</span><button class="copy-btn" data-copy-target="fn2">📋 复制</button></div>
+            <div id="fn2">实践决定认识，认识反作用于实践；<strong>实践是检验真理的唯一标准。</strong></div>
+          </div>
+
+          <div class="formula-box red">
+            <div class="formula-top"><span class="formula-label">③ ⭐⭐⭐ Triple Star 经济态势功能句（P3 重磅推荐 · 考场必用！）</span><button class="copy-btn" data-copy-target="fn3">📋 复制</button></div>
+            <div id="fn3"><strong>我国经济发展态势稳中向好，这种发展态势不会变，也不可能变。这得益于党的领导，以及我们重视 [填入题干核心战略]。</strong></div>
+          </div>
+
+          <div class="formula-box amber">
+            <div class="formula-top"><span class="formula-label">④ 党建与制度点睛句（P3 · 今年新思想必踩“党的领导”！）</span><button class="copy-btn" data-copy-target="fn4">📋 复制</button></div>
+            <div id="fn4">彰显了中国特色社会主义制度的优越性；党的宗旨是全心全意为人民服务，我们党带领人民进行的一切奋斗，归根结底都是为了让人民过好日子。</div>
+          </div>
+
+          <div class="formula-box" style="border-left-color:var(--green)">
+            <div class="formula-top"><span class="formula-label">⑤ ⭐ 思修万能精神升华段（P4 强烈推荐 · 凡 37 题考任何精神直接贴文末！）</span><button class="copy-btn" data-copy-target="fn6">📋 复制</button></div>
+            <div id="fn6"><strong>新时代青年要将这种精神在自己的生活和未来的工作中发扬光大，我们要将这些精神融入我们的日常、落实到我们的行动中，成为这些精神更生动的实践者，让这些精神在我们的实践中不断展现出新的生命力。</strong>我们要做有理想、敢担当、能吃苦、肯奋斗、有信念的新时代青年。</div>
+          </div>
+
+          <div class="formula-box" style="border-left-color:var(--purple)">
+            <div class="formula-top"><span class="formula-label">🛡️ 终极兜底保险丝：五题通用“万能托底结尾段”（空超 3 行直接塞！）</span><button class="copy-btn" data-copy-target="fn5">📋 复制</button></div>
+            <div id="fn5">面向强国建设、民族复兴的新征程，我们要更加紧密地团结在以习近平同志为核心的党中央周围，深刻领悟“两个确立”的决定性意义，增强“四个意识”、坚定“四个自信”、做到“两个维护”，坚持以习近平新时代中国特色社会主义思想为指导，立足实际、守正创新、实干担当，不断把中国特色社会主义伟大事业推向前进，奋力谱写以中国式现代化全面推进中华民族伟大复兴的崭新篇章。</div>
+          </div>
+        </div>
+
+        <div class="quiz-box">
+          <div class="quiz-head">
+            <span class="tag green">✅ 第 3 阶 · 10 秒自检</span>
+            <div style="display:flex;gap:7px">
+              <button class="btn sm quiz-toggle">查看答案</button>
+              <button class="btn sm green mark-done-btn" data-done-stage="3">标记本阶通关</button>
+            </div>
+          </div>
+          <div class="quiz-q">默出 P3 那句标三星的“经济态势功能句”和 P4 的“思修万能精神升华段”！给关键词 X 戴重要性帽子时，必须避开哪三个排他词？</div>
+          <div class="quiz-ans"><strong>参考答复</strong>：三星句=“<strong>我国经济发展态势稳中向好，这种发展态势不会变，也不可能变。这得益于党的领导，以及我们重视 [题干核心战略]。</strong>”；思修升华段=“<strong>新时代青年要将这种精神在自己的生活和未来的工作中发扬光大，融入日常、落实到行动中，成为更生动的实践者，让它在实践中不断展现出新的生命力。</strong>” 戴帽子必须避开<strong>“最根本的、首要的、唯一的”</strong>！</div>
+        </div>
+      </section>
+
+      <!-- ================= 第 4 阶 ================= -->
+      <section class="stage" id="stage-4" data-stage-section="4">
+        <div class="stage-head">
+          <div class="stage-num purple"><span>STAGE</span>4</div>
+          <div>
+            <h2 class="stage-title">高中级骨架：让答案长得像官方标答（9 大跨年通用思维模型）</h2>
+            <p class="stage-goal"><strong>一句人话直觉</strong>：字数写满只是下限；靠下面 9 套跨年反复出现的答题骨架（含 P3/P4 新增的宽题三段论、窄题贫瘠急救与 6 分思修按标点三段论），10 秒内让老师觉得你逻辑严密、像内行标答！</p>
+          </div>
+        </div>
+
+        <div class="figure-box">
+          <div class="figure-head">
+            <span class="figure-title">🌍 图 4-1｜高频骨架示范：看到“世界”就想“西方”三拍结构</span>
+          </div>
+          <div class="svg-wrap">
+            <svg viewBox="0 0 780 124" width="780" height="124" role="img" aria-label="世界意义三拍结构流程图">
+              <defs><marker id="arr4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 1 L9 5 L0 9 z" fill="var(--ink-3)"/></marker></defs>
+              <rect x="12" y="20" width="128" height="84" rx="10" fill="var(--amber-bg)" stroke="var(--amber-border)" stroke-width="1.6"/>
+              <text x="76" y="48" text-anchor="middle" fill="var(--amber)" font-size="12.5" font-weight="800">设问信号</text>
+              <text x="76" y="68" text-anchor="middle" fill="var(--ink-2)" font-size="11">世界意义 / 国际影响</text>
+              <text x="76" y="86" text-anchor="middle" fill="var(--ink-2)" font-size="11">全球治理 / 对话世界</text>
+
+              <path d="M140 62 L164 62" stroke="var(--ink-3)" stroke-width="2" marker-end="url(#arr4)"/>
+
+              <rect x="170" y="16" width="182" height="92" rx="10" fill="var(--red-bg)" stroke="var(--red-border)" stroke-width="1.6"/>
+              <text x="261" y="40" text-anchor="middle" fill="var(--red)" font-size="12.5" font-weight="800">第 1 拍｜先骂西方</text>
+              <text x="261" y="61" text-anchor="middle" fill="var(--ink-2)" font-size="10.8">掠夺/污染/霸权单边主义</text>
+              <text x="261" y="79" text-anchor="middle" fill="var(--ink-2)" font-size="10.8">小院高墙 · 导致四大赤字</text>
+              <text x="261" y="96" text-anchor="middle" fill="var(--red)" font-size="10.2" font-weight="700">（反面衬托铺垫）</text>
+
+              <path d="M352 62 L376 62" stroke="var(--ink-3)" stroke-width="2" marker-end="url(#arr4)"/>
+
+              <rect x="382" y="16" width="182" height="92" rx="10" fill="var(--blue-bg)" stroke="var(--blue-border)" stroke-width="1.6"/>
+              <text x="473" y="40" text-anchor="middle" fill="var(--blue)" font-size="12.5" font-weight="800">第 2 拍｜再夸中国</text>
+              <text x="473" y="61" text-anchor="middle" fill="var(--ink-2)" font-size="10.8">和平发展 / 人与自然和谐</text>
+              <text x="473" y="79" text-anchor="middle" fill="var(--ink-2)" font-size="10.8">真正多边主义</text>
+              <text x="473" y="96" text-anchor="middle" fill="var(--blue)" font-size="10.2" font-weight="700">是对西方模式的重大超越!</text>
+
+              <path d="M564 62 L588 62" stroke="var(--ink-3)" stroke-width="2" marker-end="url(#arr4)"/>
+
+              <rect x="594" y="16" width="174" height="92" rx="10" fill="var(--green-bg)" stroke="var(--green-border)" stroke-width="1.6"/>
+              <text x="681" y="40" text-anchor="middle" fill="var(--green)" font-size="12.5" font-weight="800">第 3 拍｜落脚帮世界</text>
+              <text x="681" y="61" text-anchor="middle" fill="var(--ink-2)" font-size="10.8">为发展中国家/全球南方</text>
+              <text x="681" y="79" text-anchor="middle" fill="var(--ink-2)" font-size="10.8">提供借鉴示范与全新选择</text>
+              <text x="681" y="96" text-anchor="middle" fill="var(--green)" font-size="10.2" font-weight="700">中国方案 · 命运共同体</text>
+            </svg>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="figure-head">
+            <h3 style="margin:0">🧩 九大跨年通用骨架速查矩阵</h3>
+            <div class="chip-row" style="margin:0" id="modelFilter">
+              <button class="chip active" data-mcat="all">全部 9 套</button>
+              <button class="chip" data-mcat="struct">关系与宽窄结构</button>
+              <button class="chip" data-mcat="topic">世界/史纲/思修</button>
+            </div>
+          </div>
+          <div class="grid-2" id="modelGrid">
+            <div class="mini-card" data-mcat="topic">
+              <h4>模型 1｜世界意义“三拍结构”</h4>
+              <p><span class="tag amber">信号：世界意义/全球治理</span><br>① 骂西方（掠夺/污染/霸权四大赤字）➔ ② 夸中国（和平/绿色/多边主义，重大超越）➔ ③ 帮全球南方（借鉴示范/全新选择/中国智慧方案/人类命运共同体）。</p>
+            </div>
+            <div class="mini-card" data-mcat="struct">
+              <h4>模型 2｜关系题“名词解释 + 三句车轱辘”</h4>
+              <p><span class="tag blue">信号：A 与 B 关系 / A 支撑 B</span><br>① 先各自名词解释（不会就模糊化说紧密相连）➔ ② 正反倒腾三遍（A 支撑 B ➔ B 依靠 A ➔ A 为 B 注入潜力后劲）➔ ③ 坚持把 A 和 B 统一起来。</p>
+            </div>
+            <div class="mini-card" data-mcat="topic">
+              <h4>模型 3｜二元条件模型</h4>
+              <p><span class="tag green">信号：为什么现在更有条件做到…</span><br>永远一软一硬：① <strong>软件</strong>（党中央领航掌舵 + 新思想科学指引 + 显著制度优势）；② <strong>硬件</strong>（经济科技综合国力跃升提供前所未有的<strong>强大物质技术基础</strong>——绝不能漏！）。</p>
+            </div>
+            <div class="mini-card" data-mcat="topic">
+              <h4>模型 4｜Why + How 两段式</h4>
+              <p><span class="tag purple">信号：启示 / 青年如何做</span><br>绝不上来就喊“我们要奋斗”！① <strong>第 1 段 Why</strong>：先夸材料榜样做了啥、这种精神为何重要；② <strong>第 2 段 How</strong>：落到<strong>理·担·吃·奋·信</strong> ＋ 三个“与”。</p>
+            </div>
+            <div class="mini-card" data-mcat="struct">
+              <h4>模型 5｜一方面 ➔ 另一方面</h4>
+              <p><span class="tag blue">信号：材料明写“一方面…”</span><br>设问必考另一侧！材料若讲积极作用/条件，你另一半必指向其局限性/制约风险/统筹对策，二者辩证统一。</p>
+            </div>
+            <div class="mini-card" data-mcat="topic">
+              <h4>模型 6｜史纲“三段递进”（P5 升级！）</h4>
+              <p><span class="tag red">信号：材料 1/2/3 三阶段 或“结合 A 和 B 历程说明 C”</span><br>① <strong>结合啥切几段</strong>：两段历程+核心问 ➔ 硬切 3 段（1 段 A、2 段 B、3 段独立答核心问题 C）；② <strong>6 分三则材料固定段首</strong>：<code>[时期] + 以 [陈独秀/毛泽东/习近平总书记] 为代表的 [主体]</code>，顺材料总结即拿高分！</p>
+            </div>
+            <div class="mini-card" data-mcat="struct" style="border-color:var(--red-border);background:var(--red-bg)">
+              <h4>🔥 模型 7｜宽题干“逐项切段三段论”（P3 新增）</h4>
+              <p><span class="tag red">信号：国际形势+国内态势+重要意义</span><br>按设问硬切 3 段：① <strong>外</strong>（去 38 题白嫖国际形势 + 加“我国”接本题应对）；② <strong>内</strong>（套三星级“稳中向好”功能句）；③ <strong>意义</strong>（重排题干承上启下 + “有利于”五连排比 + 只有…才…收口）。</p>
+            </div>
+            <div class="mini-card" data-mcat="struct" style="border-color:var(--amber-border);background:var(--amber-bg)">
+              <h4>🔥 模型 8｜窄题干贫瘠题急救骨架（P3 新增）</h4>
+              <p><span class="tag amber">信号：设问极窄+材料极少难展开</span><br>① <strong>题干分身术切 2 段</strong>（第 1 段首抄半题干，第 2 段首抄整题干）；② 锁死 13 角度对应 1 句点睛（如制度优越性）；③ <strong>跨材料换主语互文 + 截断留尾回扣 + 中抽中贴</strong>稳拿一半分以上！</p>
+            </div>
+            <div class="mini-card" data-mcat="topic" style="grid-column:1/-1;border-color:var(--green-border);background:var(--green-bg)">
+              <h4>🔥 模型 9｜6 分思修“按标点三段论 ＋ 排比水字”（P4 新增！）</h4>
+              <p><span class="tag green">信号：思修 6 分长题干（如树/信念/精神）+ 满篇人物故事</span><br>① <strong>分值定段数</strong>：5 分切 2 段，<strong>6 分按标点咔咔切 3 段（每段 2 分，帮老师安排明白！）</strong>；② <strong>长故事概括</strong>：<strong>地名串联 + 坏词→好词押韵排比</strong>（将荒山秃岭变成绿色长城、将不毛之地变成塞上绿洲）；③ <strong>啰嗦三遍排比水字</strong>：三个精神故意拆成 <code>这是一种 A 的精神，这是一种 B 的精神，这是一种 C 的精神</code>（一排比、二字多！）；④ 段尾加 <strong>“这种”</strong> 首尾呼应 + 文末贴 <strong>思修万能精神升华段</strong>！</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="quiz-box">
+          <div class="quiz-head">
+            <span class="tag green">✅ 第 4 阶 · 10 秒自检</span>
+            <div style="display:flex;gap:7px">
+              <button class="btn sm quiz-toggle">查看答案</button>
+              <button class="btn sm green mark-done-btn" data-done-stage="4">标记本阶通关</button>
+            </div>
+          </div>
+          <div class="quiz-q">问“为什么我们比以往任何时代更有条件破解某历史课题”切哪个模型，必须写哪“一软一硬”两个条件？遇到设问极窄、材料极少时切哪个模型？</div>
+          <div class="quiz-ans"><strong>参考答复</strong>：切 <strong>模型 3（二元条件模型）</strong>——软件（党中央领航 + 新思想指引 + 制度优势）＋ 硬件（<strong>强大物质技术基础</strong>，绝不能漏！）；遇到窄题贫瘠题切 <strong>模型 8</strong>（半句+整句题干分身 + 换主语跨材料互文 + 截断留尾回扣）。</div>
+        </div>
+      </section>
+
+      <!-- ================= 第 5 阶 ================= -->
+      <section class="stage" id="stage-5" data-stage-section="5">
+        <div class="stage-head">
+          <div class="stage-num"><span>STAGE</span>5</div>
+          <div>
+            <h2 class="stage-title">分题型点杀：34~38 题极简背诵底线 ＆ 2027 严判区补丁</h2>
+            <p class="stage-goal"><strong>一句人话直觉</strong>：前 4 阶保你稳写满；为了在<strong>严判区稳冲 27~30+ 分</strong>，点击下方 5 个题号标签，只抓全卷不到 1,500 字的“最少硬骨头”（全量同步 2027 政经、27 肖四 4 套与 2026 末最新时政！）。</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="tab-bar" role="tablist" id="qTabs">
+            <button class="tab-btn active" data-qtab="q34">34 马原（必看政经）</button>
+            <button class="tab-btn" data-qtab="q35">35 新思想（必踩党）</button>
+            <button class="tab-btn" data-qtab="q36">36 史纲（P5新法+公式）</button>
+            <button class="tab-btn" data-qtab="q37">37 思修法治（P4新法+6:4）</button>
+            <button class="tab-btn" data-qtab="q38">38 当代（2026末热点）</button>
+          </div>
+
+          <!-- Q34 -->
+          <div class="tab-panel active" id="panel-q34">
+            <div class="callout red">
+              <strong class="c-title">🎯 双名师严判区双保险：首句亮原理（+1~2分）＋ 大牙“五步三段法”！</strong>
+              • <strong>严判区冲 7.5~8.5 分（严判区首选）</strong>：用拆词雷达 2 秒锁原理，按<strong>大牙五步三段</strong>展开：<code>① 第1段：抛出考点+解释考点(80字) ➔ ② 第2段：阐明辩证关系(60字) ➔ ③ 第3段：方法论+结合材料(140字)</code>！<br>
+              • <strong>彻底没背住保底线</strong>：按设问切段 + 模糊化处理 + 去掉“马克思说”照挪原著正文 + 百分比转定性 + 去行政味 + 抽中段互文 ➔ 旱区稳 5~6 分、水区 7~8 分！注意控字在 500~600 字防超量！
+            </div>
+
+            <h4>📡 语文拆词破题雷达（2 秒锁原理！）</h4>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>题干/材料信号</th><th>立刻亮出的马原原理词</th></tr></thead>
+                <tbody>
+                  <tr><td>调查但不自然产生结论 / 读有字书与无字书</td><td><strong>实践与认识</strong>（感性认识上升到理性认识的两次飞跃）</td></tr>
+                  <tr><td>解决一个问题推动一类问题 / 因地制宜 / 不照搬</td><td><strong>矛盾普遍性与特殊性</strong>（共性寓于个性之中、具体问题具体分析）</td></tr>
+                  <tr><td>顶层设计与摸着石头过河 / 知与行</td><td><strong>知=认识，行=实践</strong>（实践决定认识、认识反作用 + 实践检验真理唯一标准）</td></tr>
+                  <tr><td>需要与可能统一 / 只见人不见树 vs 只见树不见人</td><td><strong>规律客观性与主观能动性</strong> + <strong>人与自然生命共同体</strong></td></tr>
+                  <tr><td>全局谋划 / 人民首创 / 破常规闭环</td><td><strong>普遍联系与系统观念</strong> + <strong>群众史观</strong> + <strong>创新思维</strong></td></tr>
+                  <tr><td>AI / 科技利弊 / 新与旧相融</td><td><strong>科技双刃剑</strong> + <strong>真理尺度与价值尺度</strong> + <strong>对立统一（相反相成）</strong></td></tr>
+                  <tr><td>《资本论》/ 商品 / 资本构成 / 两大部类 / 资本循环</td><td><strong>🔥 2027 政治经济学原著版</strong>（原著正文照挪 + 补下方政经硬词！）</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <h4>🦴 五大极简必背板块（全覆盖 27 肖四哲学 4 套 ＋ 2027 政经官方风向）</h4>
+            <div class="formula-box blue">
+              <div class="formula-top"><span class="formula-label">1. 【唯物论】规律、能动性与人与自然</span><button class="copy-btn" data-copy-target="m34-1">📋 复制</button></div>
+              <div id="m34-1">物质决定意识，意识对物质具有能动反作用。<strong>尊重客观规律是正确发挥主观能动性的前提</strong>，只有充分发挥主观能动性才能认识、把握并利用客观规律（⚠️严禁写“创造/改变/消灭规律”）；实践是发挥主观能动性的根本途径。自然地理环境是人类社会生存发展的永恒必要条件，人与自然是生命共同体，必须尊重自然、顺应自然、保护自然。</div>
+            </div>
+            <div class="formula-box">
+              <div class="formula-top"><span class="formula-label">2. 【唯物辩证法 · 万能主战版】联系、系统、矛盾与创新</span><button class="copy-btn" data-copy-target="m34-2">📋 复制</button></div>
+              <div id="m34-2">唯物辩证法认为，世界是普遍联系和永恒发展的，联系具有客观性、普遍性和条件性，<strong>系统观念</strong>要求把握全局与局部统筹推进；事物发展是量变与质变、前进性与曲折性的统一（辩证否定“扬弃”）。<strong>对立统一规律</strong>是唯物辩证法的实质与核心，矛盾同一性与斗争性相互联结、矛盾双方相反相成并在一定条件下相互转化；矛盾具有普遍性与特殊性，<strong>共性寓于个性之中</strong>，任何事物都是共性与个性的有机统一。我们要坚持两点论与重点论相统一，做到<strong>具体问题具体分析</strong>（马克思主义活的灵魂），以创新思维突破常规。</div>
+            </div>
+            <div class="formula-box amber">
+              <div class="formula-top"><span class="formula-label">3. 【认识论】实践、认识、真理与价值</span><button class="copy-btn" data-copy-target="m34-3">📋 复制</button></div>
+              <div id="m34-3"><strong>实践决定认识</strong>（来源、动力、目的和<strong>检验真理的唯一标准</strong>），认识对实践具有能动指导作用。认识经历从感性认识到理性认识、再从理性认识到实践的两次飞跃，具有反复性、无限性和上升性。真理是客观的，是绝对性与相对性的统一，真理与谬误相比较而存在、在一定条件下相互转化。任何成功实践都是<strong>真理尺度（合规律性）与价值尺度（合目的性）</strong>的辩证统一。</div>
+            </div>
+            <div class="formula-box blue">
+              <div class="formula-top"><span class="formula-label">4. 【唯物史观】社会基本矛盾、科技与群众</span><button class="copy-btn" data-copy-target="m34-4">📋 复制</button></div>
+              <div id="m34-4">社会存在决定社会意识，社会意识具有相对独立性。生产力与生产关系、经济基础与上层建筑是社会基本矛盾；生产力由劳动者、劳动资料和劳动对象三要素构成，<strong>科学技术是第一生产力（也是“双刃剑”，首要的是有合理社会制度保障造福人类）</strong>。<strong>人民群众是社会历史的主体和创造者</strong>，要坚持群众观点和群众路线，通过深化改革解放和发展生产力。</div>
+            </div>
+            <div class="formula-box red">
+              <div class="formula-top"><span class="formula-label">5. 【🔥 2027 官方政经防盲区包】（《2027 试题分析》明牌破除不考政经误解！）</span><button class="copy-btn" data-copy-target="m34-5">📋 复制</button></div>
+              <div id="m34-5">商品具有使用价值与价值二因素，由具体劳动与抽象劳动的劳动二重性决定；商品价值量由社会必要劳动时间决定，与社会劳动生产率成反比。<strong>资本技术构成决定价值构成</strong>，由技术构成决定并反映其变化的价值构成称为<strong>资本的有机构成（c:v）</strong>；资本有机构成提高是一般趋势，必然造成<strong>相对过剩人口</strong>。<strong>生产自动化、机器人、AI 和“无人工厂”本质上依然是物化劳动（不变资本 c）</strong>，只是获取超额剩余价值的工具，雇佣工人（含研发管理在内的<strong>“总体工人”</strong>）的剩余劳动仍是剩余价值的唯一源泉。撇开私有制属性，产业资本循环的<strong>空间并存性与时间继起性</strong>、社会再生产<strong>第Ⅰ部类（生产资料）与第Ⅱ部类（消费资料）按比例协调（价值补偿+实物替换）</strong>、垄断不消除竞争反而更激烈，揭示了社会化大生产一般规律，为我国做强国内大循环、建设全国统一大市场、降低物流成本、整治“内卷式”竞争提供了科学指导。</div>
+            </div>
+          </div>
+
+          <!-- Q35 -->
+          <div class="tab-panel" id="panel-q35">
+            <div class="callout red">
+              <strong class="c-title">🚨 P3 实战铁律：今年答新思想必踩“党的领导”角度 ＋ 严防“押中擦边不扣题”！</strong>
+              • <strong>定海神针</strong>：<code>最根本的在于有以习近平同志为核心的党中央领航掌舵，有习近平新时代中国特色社会主义思想的科学指引。</code>顺手把材料里“擘画蓝图、指明方向”的主语直接换成<strong>“党”</strong>！<br>
+              • <strong>随时白嫖</strong>：缺国际形势 ➔ 翻 38 题；缺宏观进程 ➔ 翻前面时政选择题；写国内态势 ➔ 套 <strong>三星“稳中向好”功能句</strong>；高频口诀【科比】：<strong>高质量发展是首要任务，科技是必由之路</strong>！
+            </div>
+            <div class="grid-2">
+              <div class="mini-card"><h4>1. 全面从严治党 · 二十届五中全会（肖四卷一 · 大牙极简三点！）</h4><p>逻辑链：<code>世情/国情/党情(三更艰巨) ➔ 口诀“执导质变”(执政能力/领导水平/队伍素质/拒腐防变) ➔ 新要求</code>；<strong>勇于自我革命</strong>（周期率第二答案）+ <strong>正确政绩观</strong>。<br><strong>🔥 理工保底三点</strong>：① <strong>党自身</strong>（先进性纯洁性+巩固执政地位）；② <strong>国家民族</strong>（初心使命/民族复兴）；③ <strong>外部世界</strong>（主权安全发展利益）！问原因套<code>必然要求</code>，问意义套<code>只有…才能…</code>！</p></div>
+              <div class="mini-card"><h4>2. “十五五”规划开局（2026 开局 + 建党 105 周年）</h4><p><strong>“十五五”是基本实现社会主义现代化夯实基础、全面发力的关键时期</strong>；科学制定和接续实施五年规划是我们党治国理政的重要经验和显著制度优势。</p></div>
+              <div class="mini-card"><h4>3. 新质生产力 × 科技创新（肖四卷二 · 大牙三合一绕道法！）</h4><p><strong>🔥 考科技/自立自强统统绕道新质生产力</strong>（创新主导、<strong>高科技/高效能/高质量“三高”</strong>、<strong>全要素生产率大幅提升</strong>）：<br>• <strong>国内</strong>：先进制造业/现代化产业体系/全国统一大市场/整治内卷/新发展格局/高质量发展/美好生活需要；<br>• <strong>国外</strong>：提升国际竞争力、应对外部风险挑战；同步记住<strong>物质文明与精神文明相协调</strong>。</p></div>
+              <div class="mini-card"><h4>4. 全过程人民民主与党的全面领导（肖四卷三）</h4><p>全过程人民民主是<strong>全链条、全方位、全覆盖</strong>，<strong>最广泛、最真实、最管用</strong>的民主；党的领导是最本质特征、最大制度优势、最高政治原则，是<strong>全面的、系统的、整体的</strong>。</p></div>
+              <div class="mini-card" style="grid-column:1/-1"><h4>5. 民生、东西部协作与共同富裕（肖四卷四）</h4><p>东西部协作彰显<strong>“全国一盘棋、集中力量办大事”</strong>的显著制度优势；<strong>为民造福是最大政绩</strong>，坚持人民至上、“投资于人”，让人民生活越过越好是出发点和落脚点、<strong>让群众满意</strong>是根本标准。</p></div>
+            </div>
+          </div>
+
+          <!-- Q36 -->
+          <div class="tab-panel" id="panel-q36">
+            <div class="callout red">
+              <strong class="c-title">🔥 P5 最新实战五铁律：连续三年反押题，吃透“前半抄材料 ＋ 后半答核心点”稳保旱区 5 / 水区 6~7 分！</strong>
+              1. <strong>前半抄材料，后半必答核心点</strong>：问“为什么以经济建设为中心” ➔ 回扣<strong>党的宗旨全心全意为人民服务 + 社会主义不是穷的社会主义</strong>；问“现在为何更有条件破解 XX” ➔ 必亮<strong>最根本的在于有习近平总书记领航掌舵、有习近平新时代中国特色社会主义思想科学指引</strong>！<br>
+              2. <strong>结合啥切几段</strong>：让结合两历程答问题切 3 段（留材料 3 给第 2 问）；6 分对应三则材料用 <code>[时期]+以[人物]为代表的[主体]</code> 切 3 段，放心写<strong>“拥护德先生和赛先生”</strong>！<br>
+              3. <strong>代词还原 + 重要度重排 + 报告文件名白嫖</strong>：<code>这个中心/它/这个伟大胜利</code> 1 秒还原实词；五个中国特色可乱序抄绝不改原词；缺字直接把<strong>二十大报告文件名</strong>加主语<strong>“中国共产党人”</strong>抄进答案！<br>
+              4. <strong>⭐ P5 附赠十二大三星金句（兼多选避坑）</strong>：<strong>“走自己的路，建设有中国特色的社会主义”</strong>（口诀“十二大上中特体”——邓小平十二大提出，多选考南方谈话直接排除！）；材料没提的历史偏差分该不要就大方不要！
+            </div>
+            <p>遇满篇历史文献引号（如 2025 抗战）抄两行没词时，立刻叠加下面<strong>救命双公式</strong>撑满 500 字：</p>
+            <div class="formula-box blue">
+              <div class="formula-top"><span class="formula-label">⭐ 王牌公式 A｜旧民主主义失败 ➔ 中共诞生（近代救国/辛亥/建党/抗战通吃）</span><button class="copy-btn" data-copy-target="m36-a">📋 复制</button></div>
+              <div id="m36-a">鸦片战争后，中国逐步沦为半殖民地半封建社会，帝国主义和中华民族的矛盾、封建主义和人民大众的矛盾成为主要矛盾，争取民族独立人民解放、实现国家富强人民幸福成为两大历史任务。为此，农民阶级、地主阶级洋务派、资产阶级改良派和革命派轮番探索，均因自身阶级局限、未能彻底反帝反封建和脱离人民群众而失败。十月革命给中国送来马克思列宁主义，1921 年中国共产党应运而生，这是开天辟地的大事变，彻底改变了中国人民的前途命运。</div>
+            </div>
+            <div class="formula-box red">
+              <div class="formula-top"><span class="formula-label">⭐ 王牌公式 B｜百年“四大伟大成就”排比句（全系列含金量最高必背 4 句！）</span><button class="copy-btn" data-copy-target="m36-b">📋 复制</button></div>
+              <div id="m36-b">一百多年来，中国共产党团结带领中国人民接续奋斗：在新民主主义革命时期，推翻“三座大山”，建立新中国，创造了新民主主义革命的伟大成就；在社会主义革命和建设时期，确立社会主义基本制度，建立独立完整的工业和国民经济体系，创造了社会主义革命和建设的伟大成就；在改革开放和社会主义现代化建设新时期，实行改革开放，开辟中国特色社会主义道路，创造了改革开放和社会主义现代化建设的伟大成就；党的十八大以来，中国特色社会主义进入新时代，党领导人民全面建成小康社会、迈上中国式现代化新征程，创造了新时代中国特色社会主义的伟大成就。这四个伟大成就一脉相承，充分证明没有中国共产党就没有新中国，就没有中华民族伟大复兴。</div>
+            </div>
+
+            <!-- 2026 Five Anniversaries SVG Timeline -->
+            <div class="figure-box" style="margin:12px 0">
+              <div class="figure-head"><span class="figure-title">📅 图 5-1｜2026“逢五逢十周年超级大年”五大词眼时间轴（融合肖四 4 套）</span></div>
+              <div class="svg-wrap">
+                <svg viewBox="0 0 740 160" width="740" height="160" role="img" aria-label="2026五大周年时间轴">
+                  <line x1="40" y1="54" x2="700" y2="54" stroke="var(--red)" stroke-width="3" stroke-linecap="round"/>
+                  <g text-anchor="middle">
+                    <circle cx="84" cy="54" r="9" fill="var(--red)"/><text x="84" y="34" fill="var(--red)" font-size="11.5" font-weight="800">1866→2026</text>
+                    <text x="84" y="80" fill="var(--ink)" font-size="12" font-weight="800">孙中山 160 周年</text>
+                    <text x="84" y="98" fill="var(--ink-2)" font-size="10.2">首倡振兴中华</text>
+                    <text x="84" y="114" fill="var(--ink-2)" font-size="10.2">中共是最忠实继承者</text>
+                    <text x="84" y="130" fill="var(--ink-2)" font-size="10.2">中国式现代化作答</text>
+
+                    <circle cx="226" cy="54" r="9" fill="var(--red)"/><text x="226" y="34" fill="var(--red)" font-size="11.5" font-weight="800">1921→2026</text>
+                    <text x="226" y="80" fill="var(--ink)" font-size="12" font-weight="800">建党 105 周年</text>
+                    <text x="226" y="98" fill="var(--ink-2)" font-size="10.2">开天辟地/建党精神</text>
+                    <text x="226" y="114" fill="var(--ink-2)" font-size="10.2">周期率“两个答案”</text>
+                    <text x="226" y="130" fill="var(--ink-2)" font-size="10.2">人民监督+自我革命</text>
+
+                    <circle cx="370" cy="54" r="9" fill="var(--red)"/><text x="370" y="34" fill="var(--red)" font-size="11.5" font-weight="800">1936→2026</text>
+                    <text x="370" y="80" fill="var(--ink)" font-size="12" font-weight="800">长征胜利 90 周年</text>
+                    <text x="370" y="98" fill="var(--ink-2)" font-size="10.2">遵义会议/思想突围</text>
+                    <text x="370" y="114" fill="var(--ink-2)" font-size="10.2">独立自主/实事求是</text>
+                    <text x="370" y="130" fill="var(--ink-2)" font-size="10.2">保存火种/北上抗日</text>
+
+                    <circle cx="514" cy="54" r="9" fill="var(--red)"/><text x="514" y="34" fill="var(--red)" font-size="11.5" font-weight="800">1956→2026</text>
+                    <text x="514" y="80" fill="var(--ink)" font-size="12" font-weight="800">基本制度 70 周年</text>
+                    <text x="514" y="98" fill="var(--ink-2)" font-size="10.2">三大改造完成</text>
+                    <text x="514" y="114" fill="var(--ink-2)" font-size="10.2">最深刻伟大变革</text>
+                    <text x="514" y="130" fill="var(--ink-2)" font-size="10.2">社会主要矛盾演变</text>
+
+                    <circle cx="656" cy="54" r="9" fill="var(--red)"/><text x="656" y="34" fill="var(--red)" font-size="11.5" font-weight="800">1976→2026</text>
+                    <text x="656" y="80" fill="var(--ink)" font-size="12" font-weight="800">毛泽东 50 周年</text>
+                    <text x="656" y="98" fill="var(--ink-2)" font-size="10.2">缔造新中国/立制度</text>
+                    <text x="656" y="114" fill="var(--ink-2)" font-size="10.2">毛泽东思想活的灵魂</text>
+                    <text x="656" y="130" fill="var(--ink-2)" font-size="10.2">实事求是/群众/独立</text>
+                  </g>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <!-- Q37 -->
+          <div class="tab-panel" id="panel-q37">
+            <div class="callout red">
+              <strong class="c-title">🔥 P4 最新实战五铁律：劝退纯脱稿作文 ＋ 错位相抄 ＋ 删法条号 ＋ 6 分切 3 段 ＋ 6:4 停笔线！</strong>
+              1. <strong>大题叫“材料分析题”</strong>：90% 考生既没文采又没时间，脱稿写反而不如按手法抄分高（乱抄数字不分段 3~4 分，按手法抄稳 <strong>7+ 分</strong>）！<br>
+              2. <strong>分值定段数 + 限定词必现段首</strong>：5 分切 2 段（两段首换语序防雷同），<strong>6 分按标点切 3 段（每段 2 分）</strong>；设问带“从 XX 角度”必现原词，不会展开就代入自己考研考名校（软微/科软）循环论证！<br>
+              3. <strong>错位相抄 + 段尾提炼拎段首 + 精准洗白</strong>：材料两码事故意倒序；冷门法治设问直接从材料尾句拎出结论词放首句；删 <code>据统计</code>/日期/<code>第183/20条</code>/引号，数字改 <strong>大量/众多/不乏/部分+其余</strong>，但<strong>行业具体职业例子别删且可补外卖员/网约车司机，好总结金句直搬不抠改</strong>！<br>
+              4. <strong>双警戒</strong>：第 (1) 问绝不把青年做法全泄光；第 (2) 问跳过不合逻辑精神（如创业不学“薪火相传”）、段尾加<strong>“这种”</strong>回扣；<strong>37 题框最小，6:4 写到 55%~60% 必须刹车！</strong>
+            </div>
+            <div class="grid-2">
+              <div class="mini-card"><h4>理想信念</h4><p>精神世界核心、“精神上的‘钙’”，<strong>信仰</strong>是最高层次信念；理想实现具有<strong>长期性、艰巨性、曲折性</strong>，艰苦奋斗、“自找苦吃”是根本途径。</p></div>
+              <div class="mini-card"><h4>人生价值与个人社会</h4><p>社会价值与自我价值辩证统一，<strong>社会价值是评价人生价值的根本尺度</strong>；树立正确择业观创业观，在服务人民奉献社会中实现价值。</p></div>
+              <div class="mini-card"><h4>爱国、革命道德与精神</h4><p>开宗明义金句：<strong>“人无精神则不立，国无精神则不强”</strong>（大牙点题首句！）；中国精神 = <strong>爱国主义民族精神 + 改革创新时代精神</strong>；当代爱国主义本质是<strong>爱党、爱国、爱社会主义高度统一</strong>；<strong>中国革命道德</strong>是红色基因；诚信是基本规范、友善是基本准则。</p></div>
+              <div class="mini-card" style="border-color:var(--red-border);background:var(--red-bg)"><h4>⚠️ 法治防盲区（2026 已考 ＋ 肖四卷四！）</h4><p>有序公共生活是重要基础，<strong>权利行使有法律限度</strong>；<strong>法治是中国式现代化重要保障</strong>；<strong>良法是善治之前提，科学立法是全面依法治国的前提</strong>；公民做到<strong>尊法、学法、守法、用法</strong>。</p></div>
+            </div>
+            <div class="formula-box" style="border-left-color:var(--green)">
+              <div class="formula-top"><span class="formula-label">⭐ P4 思修万能精神升华段（凡考任何精神，直接贴文末冲高分！）</span><button class="copy-btn" data-copy-target="m37-3">📋 复制</button></div>
+              <div id="m37-3">新时代青年要将这种精神在自己的生活和未来的工作中发扬光大，我们要将这些精神融入我们的日常、落实到我们的行动中，成为这些精神更生动的实践者，让这些精神在我们的实践中不断展现出新的生命力。</div>
+            </div>
+            <div class="formula-box">
+              <div class="formula-top"><span class="formula-label">🚀 第 (2) 问核弹口诀【理·担·吃·奋·信】＋ 三个“与”</span><button class="copy-btn" data-copy-target="m37-2">📋 复制</button></div>
+              <div id="m37-2">新时代中国青年要坚定理想信念，立志做有理想、敢担当、能吃苦、肯奋斗、有信念的新时代好青年：把个人“小我”融入强国建设、民族复兴的“大我”，与历史同向、与祖国同行、与人民同在；胸怀“国之大者”，主动扛起时代使命敢于担当；摒弃“骄”“娇”二气，发扬“自找苦吃”精神，在实干中锤炼过硬本领；拒绝躺平、爱国奉献，用实干书写无愧于时代的青春篇章。</div>
+            </div>
+          </div>
+
+          <!-- Q38 -->
+          <div class="tab-panel" id="panel-q38">
+            <div class="callout red">
+              <strong class="c-title">🔥 大牙 38 题实战抄材三大排雷（全卷最好抄，但最容易栽在这三点！）</strong>
+              1. <strong>🚨 致命时态排雷</strong>：材料写于会议召开前，常含 <code>即将在深圳举办 / 本届会议将… / 将进入新阶段</code>——<strong>12 月考试时会议早已开完！务必砍掉“即将 / 将”</strong>，否则一眼暴露无脑抄材料！<br>
+              2. <strong>称谓与顺序强行统一</strong>：原材料举措/意义混排、称谓不一（如“上海会议/北京会议/APEC中国年”）➔ 统一成 <code>上海/北京/深圳会议</code>，顺序全调成 <strong><code>会议(+背景) ➔ 举措 ➔ 意义</code></strong>！<br>
+              3. <strong>材料太丰厚必须学会省略</strong>：只抓核心主干举措与标志性意义，结尾搬材料总结段点出共同意义，绝不抄爆超时！
+            </div>
+            <div class="formula-box blue">
+              <div class="formula-top"><span class="formula-label">🌍 万能三拍底座（四大赤字 ➔ 骂西方 ➔ 夸中国与三个一/四大倡议）</span><button class="copy-btn" data-copy-target="m38-base">📋 复制</button></div>
+              <div id="m38-base">当前世界百年未有之大变局加速演进，和平、发展、安全、治理四大赤字突出。个别霸权国家固守冷战思维、零和博弈，大搞霸权主义、单边主义、保护主义、“小院高墙”、脱钩断链，严重冲击国际秩序。尽管逆流涌动，和平、发展、合作、共赢的历史潮流不可阻挡。中国坚定维护以联合国为核心的国际体系、以国际法为基础的国际秩序、以联合国宪章宗旨和原则为基础的国际关系基本准则，构建人类命运共同体，弘扬和平、发展、公平、正义、民主、自由的全人类共同价值，倡导平等有序的世界多极化与普惠包容的经济全球化，提出全球发展、全球安全、全球文明和全球治理（主权平等、国际法治、多边主义、以人为本、行动导向）四大全球倡议，携手全球南方共克时艰。</div>
+            </div>
+            <h4>🔥 2027 最新四大外交换皮词库（同步 2026 年 11 月末最新时政与肖四 4 套！）</h4>
+            <div class="grid-2">
+              <div class="mini-card"><h4>换皮 A｜2026.11 深圳 APEC ＋ 中俄美会晤（卷一）</h4><p>• <strong>三次 APEC</strong>：2001 上海（融入）➔ 2014 北京（FTAAP/引领）➔ <strong>2026 深圳</strong>（亚太共同体<strong>“四梁八柱”</strong>：经贸/联通/创新/发展），实现参与者➔贡献者➔引领者跃迁。<br>• <strong>深圳《和平宣言》</strong>：构建<strong>建设性战略稳定关系</strong>，明确<strong>非“大国共治/雅尔塔 2.0”</strong>，对话谈判促和平。</p></div>
+              <div class="mini-card"><h4>换皮 B｜中美新定位 ＋ 元首/民间外交（卷三）</h4><p>• <strong>中美新定位</strong>：“<strong>你中有我、我中有你，合则两利、斗则俱伤</strong>”，合作为主、竞争有度、分歧可控、和平可期，秉持相互尊重、和平共处、合作共赢三原则。<br>• <strong>元首外交是“定盘星”</strong>，民间外交促民心相通。</p></div>
+              <div class="mini-card"><h4>换皮 C｜AI 开源开放 / 外空治理（卷四极热！）</h4><p>开源开放体现<strong>协作共生</strong>理念；AI 是<strong>造福全人类的国际公共产品与创新沃土</strong>（非零和赛场），坚持<strong>智能向善</strong>、尊重数字主权、反对技术垄断与算力霸权、弥合<strong>数字鸿沟</strong>，展现<strong>“赋能型大国”</strong>担当。</p></div>
+              <div class="mini-card"><h4>换皮 D｜制度型开放 / 一带一路 / 文明观（卷二&amp;四）</h4><p>推进<strong>制度型开放</strong>，以超大规模市场共享机遇；“一带一路”秉持共商共建共享深化<strong>硬联通、软联通、心联通</strong>；文明是多彩、平等、包容、发展的，<strong>交流超越隔阂、互鉴超越冲突、共存超越优越</strong>。</p></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="quiz-box">
+          <div class="quiz-head">
+            <span class="tag green">✅ 第 5 阶 · 10 秒自检</span>
+            <div style="display:flex;gap:7px">
+              <button class="btn sm quiz-toggle">查看答案</button>
+              <button class="btn sm green mark-done-btn" data-done-stage="5">标记本阶通关</button>
+            </div>
+          </div>
+          <div class="quiz-q">今年答 35 题新思想绝不能漏踩哪个角度？2026 是哪五大逢五逢十周年？38 题“全球治理倡议”五大原则是什么？</div>
+          <div class="quiz-ans"><strong>参考答复</strong>：35 题必踩<strong>“党的领导”</strong>；五大周年 = <strong>建党 105 / 长征胜利 90 / 社会主义基本制度确立 70 / 孙中山诞辰 160 / 毛泽东逝世 50</strong>；全球治理倡议五大原则 = <strong>主权平等、国际法治、多边主义、以人为本、行动导向</strong>。</div>
+        </div>
+      </section>
+
+      <!-- ================= 第 6 阶 ================= -->
+      <section class="stage" id="stage-6" data-stage-section="6">
+        <div class="stage-head">
+          <div class="stage-num red"><span>STAGE</span>6</div>
+          <div>
+            <h2 class="stage-title">慢动作实战：七大极端真题全景演练（原卷画笔 ➔ 分步施工 ➔ 10 秒黑白阅卷！）</h2>
+            <p class="stage-goal"><strong>三幕手把手互动</strong>：光看成品容易“看会了但上场不会动手”！现在 <strong>34~38 全五科 7 大战例</strong> 已全部搬出 <strong>100% 核验原卷题面材料</strong>，每战支持 <strong>「📄 纯原卷自测 ⇄ 🖍️ 考场画笔批注」</strong>、<strong>「🧭 分步施工图」</strong> 与 <strong>「🎨 招式透视 ⇄ 🖤 10 秒黑白阅卷」</strong> 三幕联动！</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="tab-bar" id="drillTabs" style="justify-content:space-between;align-items:center">
+            <div style="display:flex;flex-wrap:wrap;gap:6px">
+              <button class="tab-btn active" data-dtab="d1">战例一：2026 政经原著 (34)</button>
+              <button class="tab-btn" data-dtab="d2">战例二：24调查研究×25少材 (34)</button>
+              <button class="tab-btn" data-dtab="d3">战例三：2026 跨题白嫖王 (35)</button>
+              <button class="tab-btn" data-dtab="d4">战例四：25贫瘠×24世界三拍 (35)</button>
+              <button class="tab-btn" data-dtab="d5">🔥 战例五：26现代化×25抗战 (36)</button>
+              <button class="tab-btn" data-dtab="d6">🔥 战例六：26法治×25治沙 (37)</button>
+              <button class="tab-btn" data-dtab="d7">🔥 战例七：26深圳APEC×排雷 (38)</button>
+            </div>
+            <button class="btn sm" id="expandAllDrills">📖 展开全部战例</button>
+          </div>
+
+          <div class="legend-row">
+            <span><strong>🎨 第三幕成品透视图例：</strong></span>
+            <span class="hl-stem">🔵 题干分身/扣题</span>
+            <span class="hl-mat">🟢 本题材料抄改</span>
+            <span class="hl-cross">🟣 跨题白嫖/中段互文</span>
+            <span class="hl-func">🟠 功能句/水字数</span>
+            <span class="hl-patch">🔴 严判区加分补丁</span>
+          </div>
+
+          <!-- Drill 1: 2026 Q34 -->
+          <div class="tab-panel active drill-panel" id="panel-d1">
+            <h3>⚔️ 战例一｜2026 真题第 34 题：《资本论》政经 ＋ 新质生产力（20 年首次全员懵圈题）</h3>
+
+            <!-- Act 1 -->
+            <div class="raw-paper marked" data-raw="d1">
+              <div class="raw-paper-bar">
+                <span class="raw-paper-title">📄 第一幕｜原题题面与完整材料（核验自教育部《2027 年版试题分析》第 182 页）</span>
+                <button class="btn sm amber paper-mark-toggle">📄 切换纯原卷自测</button>
+              </div>
+              <div class="mark-legend">
+                <span><strong>🖍️ 原卷画笔图例：</strong></span>
+                <span class="mk-del">红笔划删（禁抄/比喻/具体数字）</span>
+                <span class="mk-keep">绿笔直抄（原著/核心定义）</span>
+                <span class="mk-edit">橙笔改洗（转定性/去行政味）</span>
+                <span class="mk-move">紫笔调序（倒装前移）</span>
+              </div>
+              <div class="raw-mat">
+                <p><strong>材料 1：</strong><span class="mk-keep">资本技术构成的这一变化，即生产资料的量比推动它的劳动力的量相对增长，又反映在资本的价值构成上，即资本价值的不变组成部分靠减少它的可变组成部分而增加。</span><span class="mk-tip">绿：原著一字不改直挪</span>例如，有一笔资本，<span class="mk-del">按百分比计算，起初 50%</span><span class="mk-edit">投在生产资料上，</span><span class="mk-del">50%</span><span class="mk-edit">投在劳动力上。后来随着劳动生产率的发展，</span><span class="mk-del">80%</span><span class="mk-edit">投在生产资料上，</span><span class="mk-del">20%</span><span class="mk-edit">投在劳动力上</span><span class="mk-tip">橙：百分比秒转比重提高/降低</span>，等等。<span class="mk-keep">资本的不变部分比可变部分日益相对增长的这一规律，在每一步上都由商品价格的比较分析所证实，</span><span class="mk-move">不管我们比较的是同一国家的不同经济时代，还是同一时代的不同国家。</span><span class="mk-tip">紫：倒装前移顺句</span></p>
+                <p><strong>材料 2：</strong><span class="mk-keep">生产力是结构复杂的系统，其基本要素包括劳动资料、劳动对象和劳动者。科学技术是生产力的重要因素。</span><span class="mk-keep">以数字技术为核心的新兴技术和先进生产力，</span>已经<span class="mk-del">像毛细血管一样渗透</span><span class="mk-tip">红：删比喻➔改融入各领域</span>到我们生产生活的方方面面。<span class="mk-del">2024 年，</span>我国<span class="mk-edit">人工智能专利在全球的占比达到 60%，已经成为全球人工智能专利的最大拥有国；我国数字经济核心产业增加值占 GDP 比重达到 10% 左右，数字经济规模连续多年位居全球第二，</span><span class="mk-tip">橙：洗数据➔遥遥领先、位居前列</span><span class="mk-keep">数字经济已经成为我国经济增长的主要引擎之一。新质生产力是创新起主导作用，摆脱传统经济增长方式、生产力发展路径，符合新发展理念的先进生产力质态。创新是新质生产力的显著特点。</span>必须继续<span class="mk-edit">做好创新这篇大文章，</span><span class="mk-tip">橙：去行政味➔持续推进创新</span><span class="mk-keep">推动新质生产力加快发展。</span></p>
+              </div>
+              <div class="raw-q">
+                <p>(1) 说明资本的技术构成与资本的价值构成的内在关系及其发展趋势。（5 分）</p>
+                <p>(2) 运用科学技术是第一生产力的观点，说明以数字技术为核心的新兴技术如何推动生产力发展。（5 分）</p>
+              </div>
+            </div>
+
+            <!-- Act 2 -->
+            <div class="guide-box">
+              <div class="guide-head">🧭 第二幕｜一步一步教你完成答案（考场慢动作施工图）</div>
+              <div class="guide-steps">
+                <div class="g-step"><span class="g-num">1</span><div class="g-body"><strong class="g-title">审题切段（3 秒定格局）</strong>：第 (1) 问问“内在关系 + 发展趋势”➔ 硬切 <strong>2 段</strong>（第 1 段关系、第 2 段趋势）；第 (2) 问含“科学技术是第一生产力 + 数字技术如何推动发展”两层 ➔ 同样硬切 <strong>2 段</strong>！</div></div>
+                <div class="g-step"><span class="g-num">2</span><div class="g-body"><strong class="g-title">铅笔在材料上划“删 / 抄 / 改”三刀</strong>：
+                  <ul>
+                    <li><strong>材料 1</strong>：第 1 句马克思原著<strong>一字别乱改直接抄</strong>；划掉 <code>50%/50%/80%/20%</code> 改成定性描述（投在生产资料比重提高、劳动力比重降低）；把末尾 <code>不管我们比较的是……</code> 倒装挪到句首顺句！</li>
+                    <li><strong>材料 2</strong>：划掉比喻 <code>像毛细血管一样渗透</code> ➔ 改 <strong><code>融入生产生活各个领域</code></strong>；划掉 <code>2024 年 / 60% / 10% / 全球第二</code> ➔ 概括成 <strong><code>在全球遥遥领先、位居前列</code></strong>；顺手去行政味把 <code>做好创新这篇大文章</code> 改成 <strong><code>持续推进创新</code></strong>！</li>
+                  </ul>
+                </div></div>
+                <div class="g-step"><span class="g-num">3</span><div class="g-body"><strong class="g-title">段首严判加分点睛（有基础冲 8.5，没背住也能兜底！）</strong>：第 (1) 问首句亮 <strong><code>资本的技术构成决定价值构成，价值构成反映技术构成的变化，称为资本的有机构成（c:v）</code></strong>（忘了就用模糊化兜底），第 2 段首句推 <strong><code>不断提高的一般趋势</code></strong> + 必考后果 <strong><code>不可避免地形成相对过剩人口</code></strong>；第 (2) 问首句抄 <strong><code>科学技术是第一生产力</code></strong> + 与三要素结合转化，第 2 段补 <strong><code>推动生产力三要素及其优化组合跃升、提升组织管理效率</code></strong>！</div></div>
+                <div class="g-step"><span class="g-num">4</span><div class="g-body"><strong class="g-title">字数兜底（中段互文）</strong>：若第 (1) 问第 2 段偏短，直接从第 1 段<strong>正中间</strong>抽一句马克思原话贴进第 2 段后半，10 秒黑白扫视绝不穿帮！</div></div>
+              </div>
+            </div>
+
+            <!-- Act 3 -->
+            <div class="exam-sheet" data-sheet="d1">
+              <div class="exam-sheet-bar">
+                <strong>📝 第三幕｜最终拼装高分成品（两档融合 · 约 600 字，全中官方 8 采分点！）</strong>
+                <div style="display:flex;gap:7px">
+                  <button class="btn sm blue xray-toggle">🖤 一键刷成黑白阅卷视图</button>
+                  <button class="btn sm primary scan10-btn">⏱️ 10 秒阅卷倒计时</button>
+                </div>
+              </div>
+              <div class="scan-banner"><span>👁️ 模拟阅卷老师扫视中… 只看分段 + 段首 + 段尾！</span><span class="scan-sec">10.0s</span></div>
+              <p><strong>(1)</strong> <span class="hl-patch">资本的技术构成决定资本的价值构成，价值构成反映技术构成的变化，这种由技术构成决定并反映其变化的价值构成称为资本的有机构成（c:v）。</span><span class="xray-note">严判加分；零基础模糊写成“紧密联系、一个变动带动另一个”</span> <span class="hl-mat">资本技术构成的这一变化，即生产资料的量比推动它的劳动力的量相对增长，又反映在资本的价值构成上，即资本价值的不变组成部分靠减少它的可变组成部分而增加。</span><span class="xray-note">原著照挪不乱改</span> <span class="hl-mat">比如，资本的一部分投在生产资料上，另一部分投在劳动力上；随着劳动生产率的发展，投在生产资料上的比重提高了，投在劳动力上的比重降低了。</span><span class="xray-note">百分比1秒转定性</span></p>
+              <p><span class="hl-stem">资本的技术构成与价值构成呈现不断提高的一般趋势</span><span class="hl-patch">，在资本主义生产中不可避免地形成相对过剩人口。</span><span class="xray-note">补必考后果</span> <span class="hl-mat">不管同一国家的不同经济时代，还是同一时代的不同国家，都存在着资本的不变部分比可变部分日益相对增长的规律，这一规律可以通过商品价格的比较分析得以证实。</span><span class="xray-note">倒装前移顺句</span> <span class="hl-cross">资本技术构成的这一变化，即生产资料的量比推动它的劳动力的量相对增长，又反映在资本的价值构成上，即资本价值的不变组成部分靠减少它的可变组成部分而增加。</span><span class="xray-note">抽中段复写补字</span></p>
+              <p><strong>(2)</strong> <span class="hl-stem">科学技术是第一生产力。</span><span class="hl-patch">科学技术应用于生产过程，与劳动资料、劳动对象和劳动者相结合转化为实际生产能力。</span><span class="hl-mat">生产力是结构复杂的系统，其基本要素包括劳动资料、劳动对象和劳动者。科学技术是生产力的重要因素。新质生产力是创新起主导作用，摆脱传统经济增长方式、生产力发展路径，符合新发展理念的先进生产力质态。创新是新质生产力的显著特点，要持续推进创新，推动新质生产力加快发展。</span><span class="xray-note">去行政味改词</span></p>
+              <p><span class="hl-stem">以数字技术为核心的新兴技术有力推动了生产力的发展。</span><span class="hl-patch">数字技术、人工智能与生产力三要素相结合，推动劳动者、劳动资料、劳动对象及其优化组合的跃升，应用于组织管理大幅提升全要素管理效率。</span><span class="hl-mat">以数字技术为核心的新兴技术和先进生产力，已经融入到了我们生产生活的各个领域。</span><span class="xray-note">删毛细血管比喻</span> <span class="hl-mat">我国的人工智能专利与数字经济规模在全球遥遥领先、位居前列，数字经济已经成为我国经济增长的主要引擎之一。</span><span class="xray-note">删60%/10%概括</span></p>
+            </div>
+          </div>
+
+          <!-- Drill 2: 2024 Q34 + 2025 Q34 -->
+          <div class="tab-panel drill-panel" id="panel-d2">
+            <h3>⚔️ 战例二｜2024 充裕材料最高境界（大兴调查研究）× 2025 地狱最少材料（《反杜林论》）</h3>
+
+            <!-- Act 1 -->
+            <div class="raw-paper marked" data-raw="d2">
+              <div class="raw-paper-bar">
+                <span class="raw-paper-title">📄 第一幕｜2024 真题第 34 题完整原卷材料（核验自 2024 真题）</span>
+                <button class="btn sm amber paper-mark-toggle">📄 切换纯原卷自测</button>
+              </div>
+              <div class="mark-legend">
+                <span><strong>🖍️ 原卷画笔图例：</strong></span>
+                <span class="mk-del">红笔划删（人名/无关民生清单/行政味尾巴）</span>
+                <span class="mk-keep">绿笔直抄（题干定位辐射近句）</span>
+                <span class="mk-edit">橙笔改洗（去行政味）</span>
+                <span class="mk-move">紫笔调序/中段互文</span>
+              </div>
+              <div class="raw-mat">
+                <p><strong>第 1 段：</strong><span class="mk-del">为全面贯彻落实党的二十大精神，党中央决定，把大兴调查研究作为在全党开展主题教育的重要内容。习近平总书记就“深入调查研究”提出明确要求，强调</span><span class="mk-move">既要学会调查，也要擅长研究，“在调查的基础上深化研究，提高调研成果质量，切实把调研成果转化为解决问题、</span><span class="mk-edit">改进工作的实际举措</span><span class="mk-tip">橙：改优化实践的具体举措＋第(2)问中段复用</span>”。<span class="mk-del">这为全党大兴调查研究提供了重要遵循。</span></p>
+                <p><strong>第 2 段：</strong><span class="mk-move">调查研究要善于抓问题、求答案。</span><span class="mk-tip">紫：关联稍弱放第1段后半</span><span class="mk-keep">调查是全面、客观、准确掌握情况的过程，并不自然产生科学观点、得出正确结论。</span><span class="mk-tip">绿：题干锚点放首句</span><span class="mk-keep">开展调查研究，要做好真实情况和各种问题的调查，也要在调查的基础上进行深入细致的研究。</span><span class="mk-tip">绿：挨得最近第2句抄</span><span class="mk-move">调查研究要敢于发现问题、正视问题、解决问题，“直奔问题去”。</span><span class="mk-del">调查研究的问题从哪里来？人民群众最关心的就业、教育、医疗、托育、养老、住房等现实问题，维护社会稳定、防灾减灾救灾和重大突发公共事件处置保障短板等重点难点问题，贯彻新发展理念、构建新发展格局、推动高质量发展等重大问题，都是调查研究的题目；工作中易忽视的细节、易梗阻的程序，都可以成为调查研究的问题切入点。</span><span class="mk-tip">红：整段无关清单跳过！</span></p>
+                <p><strong>第 3 段：</strong><span class="mk-keep">只调查不研究，就提不出解决问题的有效对策；只研究不调查，决策难免成为无源之水、无本之木。只有把调查和研究很好统筹起来，调查研究才能成为获得真知灼见的源头活水，</span><span class="mk-del">成为领导干部提高认识能力、判断能力和工作能力的基本功。</span><span class="mk-tip">红：一刀斩断尾巴➔直拼题干“才能产生科学观点、得出正确结论”！</span></p>
+                <p><strong>第 4 段：</strong><span class="mk-keep">调查研究的关键在实效，</span><span class="mk-del">衡量调查研究搞得好不好，不是看调查研究的规模有多大、时间有多长，也不是光看调查报告写得怎么样，关键要看调查研究的实效，看调查成果的运用，看能不能把问题解决好。</span><span class="mk-keep">实践告诉我们，深入一线，“进行解剖麻雀式的调研”，发现问题，举一反三，从“解决一个问题”到“解决一类问题”，这样调查研究的系统性、预见性、创造性、实效性就会大大增强。</span><span class="mk-tip">绿：第(2)问定位锚点</span></p>
+              </div>
+              <div class="raw-q">
+                <p>(1) 如何理解“调查是全面、客观、准确掌握情况的过程，并不自然产生科学观点、得出正确结论”？（5 分）</p>
+                <p>(2) 为什么说“解决一个问题”能推动“解决一类问题”？（5 分）</p>
+              </div>
+            </div>
+
+            <!-- Act 2 -->
+            <div class="guide-box">
+              <div class="guide-head">🧭 第二幕｜一步一步教你完成答案（原文定位辐射 ＋ 首尾缝合 ＋ 跨问中段互文！）</div>
+              <div class="guide-steps">
+                <div class="g-step"><span class="g-num">1</span><div class="g-body"><strong class="g-title">用“原文定位辐射法”切第 (1) 问第 1 段</strong>：先在第 2 段锚定题干原话直接放段首；<strong>挨得越紧越先抄</strong>（紧随其后的 <code>开展调查研究…</code> 放第 2 句）；去第 1 段抓 <code>既要学会调查…</code>（砍“习近平总书记强调”，把 <code>改进工作的实际举措</code> 洗成 <strong><code>优化实践的具体举措</code></strong>）；稍弱的 <code>抓问题/直奔问题去</code> 垫后，<strong>红笔整块跳过“就业医疗养老”无关长清单</strong>！</div></div>
+                <div class="g-step"><span class="g-num">2</span><div class="g-body"><strong class="g-title">第 (1) 问第 2 段：截断尾巴 ＋ 首尾有机缝合（抄材料最高境界！）</strong>：抄第 3 段到 <code>获得真知灼见的源头活水</code> <strong>立刻停笔</strong>，一刀斩断行政味尾巴（<code>成为领导干部…基本功</code>），直接把题干后半句改成肯定式无缝拼上：<strong><code>，才能产生科学观点、得出正确结论！</code></strong></div></div>
+                <div class="g-step"><span class="g-num">3</span><div class="g-body"><strong class="g-title">第 (2) 问：严谨关系神句 ＋ 刷题常识 ＋ 跨问中段互文</strong>：段首陈述句点题 ➔ 写防错神句 <strong><code>一个问题和一类问题的关系，是个性与共性的关系；共性寓于个性之中，并通过个性表现出来</code></strong>（零基础用数学分类刷题常识展开）➔ 搬第 4 段 <code>解剖麻雀</code> 锚点句；第 2 段以 <code>调查研究的关键在实效</code> 起头，<strong>从第 (1) 问正中间抽一句贴到第 (2) 问正中间</strong>，尾句回扣题干！</div></div>
+              </div>
+            </div>
+
+            <!-- Act 3 -->
+            <div class="exam-sheet" data-sheet="d2">
+              <div class="exam-sheet-bar">
+                <strong>📝 第三幕｜最终拼装高分成品（2024 Q34 · 含跨问中段互文 &amp; 首尾缝合！）</strong>
+                <div style="display:flex;gap:7px">
+                  <button class="btn sm blue xray-toggle">🖤 一键刷成黑白阅卷视图</button>
+                  <button class="btn sm primary scan10-btn">⏱️ 10 秒阅卷倒计时</button>
+                </div>
+              </div>
+              <div class="scan-banner"><span>👁️ 10 秒扫视检验：你能看出第(2)问中段复用自第(1)问吗？</span><span class="scan-sec">10.0s</span></div>
+              <p><strong>(1)</strong> <span class="hl-stem">调查是全面、客观、准确掌握情况的过程，并不自然产生科学观点、得出正确结论。</span><span class="hl-mat">开展调查研究，要做好真实情况和各种问题的调查，也要在调查的基础上进行深入细致的研究。</span><span class="xray-note">挨题干最近最先抄</span> <span class="hl-mat">既要学会调查，也要擅长研究，在调查的基础上深化研究，提高调研成果质量，切实把调研成果转化为解决问题、优化实践的具体举措。</span><span class="xray-note">去行政味</span> <span class="hl-mat">调查研究要善于抓问题、求答案，要敢于发现问题、正视问题、解决问题，“直奔问题去”。</span><span class="xray-note">关联稍弱放后半段，跳过“就业医疗”长清单</span></p>
+              <p><span class="hl-mat">只调查不研究，就提不出切实有效的对策；只研究不调查，决策难免成为无源之水、无本之木。只有把调查和研究很好地统筹起来，调查研究才能成为获得真知灼见的源头活水</span><span class="xray-note">截断“领导干部工作能力”尾巴!</span>，<span class="hl-stem">才能产生科学观点、得出正确结论。</span><span class="xray-note">🏆 首尾有机缝合最高境界!</span></p>
+              <p><strong>(2)</strong> <span class="hl-stem">解决一个问题可以推动解决一类问题。</span><span class="hl-patch">一个问题和一类问题的关系，是个性与共性的关系；共性寓于个性之中，并通过个性表现出来。</span><span class="xray-note">防错严谨写法</span> <span class="hl-func">我们可以把同类问题总结归纳升华，发现其背后存在的共性规律，从而真正实现从解决一个问题到解决一类问题。</span><span class="xray-note">数学刷题分类常识</span> <span class="hl-mat">实践告诉我们，深入一线，“进行解剖麻雀式的调研”，发现问题，举一反三，从“解决一个问题”到“解决一类问题”，这样调查研究的系统性、预见性、创造性、实效性就会大大增强。</span></p>
+              <p><span class="hl-mat">调查研究的关键在实效。</span><span class="hl-cross">我们要既学会调查，也擅长研究，在调查的基础上深化研究，提高调研成果质量，切实把调研成果转化为解决问题、优化实践的具体举措</span><span class="xray-note">从第(1)问正中间抽句贴到此处!</span>，不断把握同类问题的共性规律、举一反三。<span class="hl-stem">这就是为什么解决一个问题能推动解决一类问题。</span></p>
+            </div>
+            <div class="callout blue">
+              <strong>📌 同步速记｜2025 Q34 地狱少材料破局三招</strong>：① 看不懂恩格斯原著 ➔ 段首抄题干 + 完整抄材料 1（含天体演化学举例），剩最后一句“真理和谬误……”另起第 2 段补大白话概括；② 第 (2) 问“知与行”秒拆成<strong>“认识与实践的辩证关系：实践决定认识、认识反作用于实践、实践是检验真理的唯一标准”</strong>；③ 材料 2 全抄会冲 900 字，考场删减控字至 600 字！
+            </div>
+          </div>
+
+          <!-- Drill 3: 2026 Q35 -->
+          <div class="tab-panel drill-panel" id="panel-d3">
+            <h3>⚔️ 战例三｜2026 真题第 35 题：“十五五”双循环 ＋ 全体人民共同富裕（跨题白嫖天花板！）</h3>
+
+            <!-- Act 1 -->
+            <div class="raw-paper marked" data-raw="d3">
+              <div class="raw-paper-bar">
+                <span class="raw-paper-title">📄 第一幕｜原题题面、本题材料 ＆ 同卷现成跨题弹药（核验自 2026 真题）</span>
+                <button class="btn sm amber paper-mark-toggle">📄 切换纯原卷自测</button>
+              </div>
+              <div class="mark-legend">
+                <span><strong>🖍️ 原卷画笔图例：</strong></span>
+                <span class="mk-del">红笔划删（日期/过长套话）</span>
+                <span class="mk-keep">绿笔直抄（精准切段拆着用）</span>
+                <span class="mk-edit">橙笔改洗（换主语/戴“有利于”）</span>
+                <span class="mk-move">紫笔跨题白嫖（隔壁 38 题 &amp; 单选第 1 题！）</span>
+              </div>
+              <div class="raw-mat">
+                <p><strong>本题材料第 1 段：</strong><span class="mk-del">2025 年 10 月，党的二十届四中全会审议通过《中共中央关于制定国民经济和社会发展第十五个五年规划的建议》，</span><span class="mk-edit">擘画了未来五年中国式现代化的发展蓝图，为今后我国的发展指明了方向和道路。</span><span class="mk-tip">橙：第(2)问第2段换主语成“党”！</span></p>
+                <p><strong>本题材料第 2 段：</strong><span class="mk-del">全会强调，“十五五”时期经济社会发展，必须坚持马克思列宁主义、毛泽东思想、邓小平理论、“三个代表”重要思想、科学发展观，全面贯彻习近平新时代中国特色社会主义思想，深入贯彻党的二十大和二十届历次全会精神，围绕全面建成社会主义现代化强国、实现第二个百年奋斗目标，</span><span class="mk-keep">以中国式现代化全面推进中华民族伟大复兴，</span><span class="mk-del">统筹推进“五位一体”总体布局，</span><span class="mk-keep">协调推进“四个全面”战略布局，统筹国内国际两个大局，完整准确全面贯彻新发展理念，</span><span class="mk-tip">绿：第(1)问第1段到此刹车！</span><span class="mk-edit">加快构建新发展格局，</span><span class="mk-del">坚持稳中求进工作总基调，</span><span class="mk-edit">坚持以经济建设为中心，以推动高质量发展为主题，</span><span class="mk-del">以改革创新为根本动力，</span><span class="mk-edit">以满足人民日益增长的美好生活需要为根本目的，</span><span class="mk-del">以全面从严治党为根本保障，</span><span class="mk-edit">推动经济实现质的有效提升和量的合理增长，</span><span class="mk-tip">橙：第(1)问第3段全部戴“有利于”五连排比！</span><span class="mk-keep">推动人的全面发展、全体人民共同富裕迈出坚实步伐，确保基本实现社会主义现代化取得决定性进展。</span><span class="mk-tip">绿：留给第(2)问压轴！</span></p>
+              </div>
+              <div class="raw-ammo">
+                <strong>🔥 本卷两处直接可抄的“隔壁弹药”（原卷白送，千万别漏！）：</strong>
+                <p>① <strong>2026 第 38 题（当代）材料原话：</strong><span class="mk-move">当前百年变局向纵深推进，新兴市场国家和发展中国家群体性崛起，国际力量对比发生革命性变化。与此同时，国际形势变乱交织，强权霸凌行径危害加重，严重冲击联合国等多边机制，国际社会面临的问题挑战更趋复杂多元……立足国际格局变化，着眼应对全球性挑战需要……</span><span class="mk-tip">紫：加主语“我国”整段白嫖进第(1)问第1段！</span></p>
+                <p>② <strong>2026 单选第 1 题题干原话：</strong><span class="mk-move">实现社会主义现代化是一个阶梯式递进、不断发展进步的历史过程，需要不懈努力、持续奋斗。</span><span class="mk-tip">紫：主语换“全体人民共同富裕”白嫖进第(2)问！</span></p>
+              </div>
+              <div class="raw-q">
+                <p>(1) 《建议》强调，“十五五”时期要以新发展理念引领发展，做强国内大循环，畅通国内国际双循环。请结合国内国际形势变化和我国经济社会发展态势，论述强调“做强国内大循环、畅通国内国际双循环”的重要意义。（5 分）</p>
+                <p>(2) 《建议》突出强调“全体人民共同富裕迈出坚实步伐”是指导“十五五”时期经济社会发展的一个总体性要求，如何理解把“全体人民共同富裕迈出坚实步伐”作为指导“十五五”时期经济社会发展的总体性要求？（5 分）</p>
+              </div>
+            </div>
+
+            <!-- Act 2 -->
+            <div class="guide-box">
+              <div class="guide-head">🧭 第二幕｜一步一步教你完成答案（宽题三段论 ＋ 全卷跨题偷字施工图！）</div>
+              <div class="guide-steps">
+                <div class="g-step"><span class="g-num">1</span><div class="g-body"><strong class="g-title">第 (1) 问硬切 3 段：第 1 段“国际形势”直接翻去抄 38 题！</strong>：段首定调 <code>“十五五”时期，国际形势错综复杂</code> ➔ <strong>直接把 38 题当代材料整段搬来</strong>，在 <code>立足国际格局变化…</code> 前加主语 <strong>“我国”</strong> ➔ 切回本题材料第 2 段抄到 <code>完整、准确、全面贯彻新发展理念</code> <strong>立刻刹车</strong>，把后半截留给第 3 段和第 (2) 问！</div></div>
+                <div class="g-step"><span class="g-num">2</span><div class="g-body"><strong class="g-title">第 (1) 问第 2 段“国内态势”➔ 默写三星万能经济句；第 3 段“意义”➔ 五连“有利于”！</strong>：第 2 段直接默出 <strong>⭐⭐⭐ <code>我国经济发展态势稳中向好，这种发展态势不会变，也不可能变。这得益于党的领导，以及我们重视…</code></strong>；第 3 段把材料第 2 段剩下的 5 句全部戴上 <strong><code>有利于……</code></strong> 做排比，尾句用 <code>只有……才……</code> 收口！</div></div>
+                <div class="g-step"><span class="g-num">3</span><div class="g-body"><strong class="g-title">第 (2) 问硬切 2 段：跨题白嫖单选第 1 题 ＋ 今年必踩“党的领导”！</strong>：第 1 段用“是因为……”直连材料里唯一含“人民”的句子（<code>以满足人民日益增长的美好生活需要为根本目的</code>）➔ <strong>翻回单选第 1 题把主语换成 <code>全体人民共同富裕</code></strong> ➔ 复写材料举措扣“惠及人民”；第 2 段必亮 <strong>“党的宗旨全心全意为人民服务”</strong> ➔ 把本题材料第 1 段 <code>擘画了…</code> 主语换成 <strong>“党”</strong> ➔ 接材料第 2 段末尾三句收口！</div></div>
+              </div>
+            </div>
+
+            <!-- Act 3 -->
+            <div class="exam-sheet" data-sheet="d3">
+              <div class="exam-sheet-bar">
+                <strong>📝 第三幕｜最终拼装高分成品（旱区稳 7 分、水区冲 8.5+ · 一字未背全靠拆题 + 跨题白嫖！）</strong>
+                <div style="display:flex;gap:7px">
+                  <button class="btn sm blue xray-toggle">🖤 一键刷成黑白阅卷视图</button>
+                  <button class="btn sm primary scan10-btn">⏱️ 10 秒阅卷倒计时</button>
+                </div>
+              </div>
+              <div class="scan-banner"><span>👁️ 10 秒阅卷扫视：三段结构 + 国际国内全齐 + 必踩党的领导！</span><span class="scan-sec">10.0s</span></div>
+              <p><strong>(1)</strong> <span class="hl-stem">“十五五”时期，国际形势错综复杂。</span><span class="hl-cross">当前百年变局向纵深推进，新兴市场国家和发展中国家群体性崛起，国际力量对比发生革命性变化。与此同时，国际形势变乱交织，强权霸凌行径危害加重，严重冲击联合国等多边机制，国际社会面临的问题挑战更趋复杂多元。我国立足国际格局变化，着眼应对全球性挑战需要</span><span class="xray-note">🟣 跨题白嫖38题当代材料+加“我国”</span>，<span class="hl-mat">以中国式现代化全面推进强国建设、民族复兴伟业，协调推进“四个全面”战略布局，统筹国内国际两个大局，完整、准确、全面贯彻新发展理念。</span><span class="xray-note">留后半材料给下文</span></p>
+              <p><span class="hl-func">我国经济发展态势稳中向好，这种发展态势不会变，也不可能变。这得益于党的领导，以及我们重视做强国内大循环、畅通国内国际双循环这一战略。</span><span class="xray-note">⭐ 三星万能经济功能句!</span></p>
+              <p><span class="hl-stem">做强国内大循环、畅通国内国际双循环，是我们基于国内国际形势变化和我国经济社会发展态势作出的重要战略部署。</span><span class="xray-note">承上启下重排题干</span> <span class="hl-mat">这一战略有利于加快构建新发展格局，有利于推进经济建设，有利于推动高质量发展，有利于满足人民日益增长的美好生活需要，有利于推动经济实现质的有效提升和量的合理增长。</span><span class="xray-note">“有利于”五连排比</span> <span class="hl-stem">只有坚持做强国内大循环、畅通国内国际双循环这一战略，我国才可以在复杂多变的国际环境中牢牢掌握发展主动权。</span></p>
+              <p><strong>(2)</strong> <span class="hl-stem">我们把全体人民共同富裕迈出坚实步伐作为指导“十五五”时期经济社会发展的一个总体性要求，是因为</span><span class="hl-mat">“十五五”时期经济社会发展是以满足人民日益增长的美好生活需要为根本目的的。</span><span class="xray-note">高阶直答段首</span> <span class="hl-cross">全体人民共同富裕是一个阶梯式递进、不断发展进步的历史过程，需要不懈努力、持续奋斗。</span><span class="xray-note">🟣 跨题白嫖单选第1题+换主语</span> <span class="hl-mat">我们要推动高质量发展，全面贯彻新发展理念，加快构建新发展格局，推动经济实现质的有效提升和量的合理增长</span>，<span class="hl-func">让发展的成果惠及人民。我们的一切发展都是为了人民，都是为了让全体人民共同富裕。</span></p>
+              <p><span class="hl-patch">党的宗旨是全心全意为人民服务，我们党带领人民进行的一切奋斗，归根结底都是为了让人民过好日子。</span><span class="xray-note">🔴 今年必踩“党的领导”</span> <span class="hl-mat">党擘画了未来五年中国式现代化的发展蓝图，为今后我国的发展指明了方向和道路。</span><span class="xray-note">换主语成“党”</span> <span class="hl-mat">在党的领导下，我们朝着全体人民共同富裕迈出坚实步伐，推动人的全面发展，确保基本实现社会主义现代化取得决定性进展。</span><span class="hl-stem">这就是为什么我们要把全体人民共同富裕迈出坚实步伐作为指导“十五五”时期经济社会发展的总体性要求。</span></p>
+            </div>
+          </div>
+
+          <!-- Drill 4: 2025 + 2024 Q35 -->
+          <div class="tab-panel drill-panel" id="panel-d4">
+            <h3>⚔️ 战例四｜2025 极端贫瘠窄设问（“中国之制”）× 2024 关系三变与世界三拍（生态高质量发展）</h3>
+
+            <!-- Act 1 -->
+            <div class="raw-paper marked" data-raw="d4">
+              <div class="raw-paper-bar">
+                <span class="raw-paper-title">📄 第一幕｜2025 真题第 35 题完整原卷材料（核验自 2025 真题）</span>
+                <button class="btn sm amber paper-mark-toggle">📄 切换纯原卷自测</button>
+              </div>
+              <div class="mark-legend">
+                <span><strong>🖍️ 原卷画笔图例：</strong></span>
+                <span class="mk-keep">绿笔直抄（精准劈半留用）</span>
+                <span class="mk-edit">橙笔改洗（换主语嫁接）</span>
+                <span class="mk-move">紫笔跨材料互文 / 截断留尾</span>
+              </div>
+              <div class="raw-mat">
+                <p><strong>材料 1：</strong><span class="mk-keep">制度稳则国家稳，制度强则国家强，制度优势是一个政党、一个国家的最大优势。一个国家的现代化，不仅是经济、科技、国防等的现代化，更是制度和治理的现代化。</span><span class="mk-tip">绿：第(1)问第1段到此停，后半留给第2段！</span><span class="mk-keep">党的十八大以来，以习近平同志为核心的党中央深刻把握改革规律，坚持以制度建设为主线，强化守正这个基础，抓牢创新这个关键，根据时与势不断完善和发展我国国家制度和国家治理体系，推动新时代全面深化改革取得重大制度成果，书写了“中国之制”新篇章。</span><span class="mk-tip">绿：第(1)问第2段＋末尾补“制度优越性”</span></p>
+                <p><strong>材料 2：</strong><span class="mk-edit">我们</span><span class="mk-tip">橙：换主语成“新时代/进一步全面深化改革”</span><span class="mk-move">必须牢记高质量发展是新时代的硬道理，完整、准确、全面贯彻新发展理念，把加快建设现代化经济体系、推进高水平科技自立自强、加快构建新发展格局、</span><span class="mk-tip">紫：前半先借给第(1)问凑字！</span><span class="mk-keep">统筹推进深层次改革和高水平开放、统筹高质量发展和高水平安全等战略任务落实到位，为推动高质量发展打牢基础。全面深化改革开放，持续增强发展的内生动力和活力，要谋划进一步全面深化改革重大举措，</span><span class="mk-move">为推动高质量发展、推进中国式现代化持续注入强劲动力。</span><span class="mk-tip">紫：在此截断！藏到第(2)问最末尾回扣！</span></p>
+              </div>
+              <div class="raw-q">
+                <p>(1) 如何理解“新时代全面深化改革取得重大制度成果，书写了‘中国之制’的新篇章”？（5 分）</p>
+                <p>(2) 进一步全面深化改革为什么能够为推动高质量发展、推进中国式现代化持续注入强劲动力？（5 分）</p>
+              </div>
+            </div>
+
+            <!-- Act 2 -->
+            <div class="guide-box">
+              <div class="guide-head">🧭 第二幕｜一步一步教你完成答案（模型 8 贫瘠窄题急救四连招！）</div>
+              <div class="guide-steps">
+                <div class="g-step"><span class="g-num">1</span><div class="g-body"><strong class="g-title">第 (1) 问锁【制度】角 ＋ 启动“题干分身术”切 2 段</strong>：第 1 段首只抄<strong>前半题干</strong>（<code>新时代全面深化改革取得了重大制度成果。</code>）；第 2 段首抄<strong>完整题干</strong>（<code>…书写了“中国之制”的新篇章。</code>），自然劈开两段不雷同！</div></div>
+                <div class="g-step"><span class="g-num">2</span><div class="g-body"><strong class="g-title">打破材料 1/2 边界：借材料 2 换主语互文，但留主菜给第 2 问！</strong>：第 1 段搬完材料 1 前两句就刹车，去借材料 2 前半截并把主语“我们”换成 <strong><code>新时代全面深化改革</code></strong>；第 2 段把材料 1 剩下的整段搬下，段尾点睛 <strong><code>彰显了中国特色社会主义制度的优越性！</code></strong></div></div>
+                <div class="g-step"><span class="g-num">3</span><div class="g-body"><strong class="g-title">第 (2) 问：题干分身 ＋ 🏆 截断留尾回扣术</strong>：第 1 段半题干 + 材料 2 换主语搬到 <code>打牢基础</code>；第 2 段抄完整题干 + 搬材料 2 末句到 <code>重大举措</code> <strong>立刻截断</strong>（把重合的 <code>为推动高质量发展…注入强劲动力</code> 藏到最后！）➔ 中间从前文丝滑抽两句垫厚 ➔ <strong>最末尾放回截断句完美闭环！</strong></div></div>
+              </div>
+            </div>
+
+            <!-- Act 3 -->
+            <div class="exam-sheet" data-sheet="d4">
+              <div class="exam-sheet-bar">
+                <strong>📝 第三幕｜最终拼装高分成品（2025 Q35 · 题干分身 + 换主语互文 + 截断留尾！）</strong>
+                <div style="display:flex;gap:7px">
+                  <button class="btn sm blue xray-toggle">🖤 一键刷成黑白阅卷视图</button>
+                  <button class="btn sm primary scan10-btn">⏱️ 10 秒阅卷倒计时</button>
+                </div>
+              </div>
+              <div class="scan-banner"><span>👁️ 10 秒扫视：作者本人刷成黑白都找不见哪句重复了！</span><span class="scan-sec">10.0s</span></div>
+              <p><strong>(1)</strong> <span class="hl-stem">新时代全面深化改革取得了重大制度成果。</span><span class="xray-note">半题干分身首段</span> <span class="hl-mat">制度稳则国家稳，制度强则国家强，制度优势是一个政党、一个国家的最大优势。一个国家的现代化，不仅是经济、科技、国防等的现代化，更是制度和治理的现代化。</span><span class="hl-cross">新时代全面深化改革必须牢记高质量发展是新时代的硬道理，完整、准确、全面贯彻新发展理念，把加快建设现代化经济体系、推进高水平科技自立自强、加快构建新发展格局等战略任务落实到位。</span><span class="xray-note">材料2换主语互文，留主菜给第2问</span></p>
+              <p><span class="hl-stem">新时代全面深化改革取得了重大制度成果，书写了“中国之制”的新篇章。</span><span class="xray-note">完整题干分身二段</span> <span class="hl-mat">党的十八大以来，以习近平同志为核心的党中央深刻把握改革规律，坚持以制度建设为主线，强化守正这个基础，抓牢创新这个关键，不断完善和发展我国国家制度和国家治理体系，推动新时代全面深化改革取得重大制度成果，书写了“中国之制”的新篇章，</span><span class="hl-func">彰显了中国特色社会主义制度的优越性。</span><span class="xray-note">锁死【制度】角点睛</span></p>
+              <p><strong>(2)</strong> <span class="hl-stem">进一步全面深化改革能够为推动高质量发展注入强劲动力。</span><span class="hl-mat">进一步全面深化改革必须牢记高质量发展是新时代的硬道理，完整、准确、全面贯彻新发展理念，把加快建设现代化经济体系、推进高水平科技自立自强、加快构建新发展格局、统筹推进深层次改革和高水平开放、统筹高质量发展和高水平安全等战略任务落实到位，为推动高质量发展打牢基础。</span></p>
+              <p><span class="hl-stem">进一步全面深化改革能够为推动高质量发展、推进中国式现代化持续注入强劲动力。</span><span class="hl-mat">全面深化改革开放，持续增强发展的内生动力和活力，要谋划进一步全面深化改革重大举措，</span><span class="xray-note">故意截断重合后半句!</span> <span class="hl-cross">坚持以制度建设为主线，推进高水平科技自立自强，不断完善和发展我国国家制度和国家治理体系，</span><span class="xray-note">前文丝滑补字</span> <span class="hl-stem">为推动高质量发展打牢基础，为推动高质量发展、推进中国式现代化持续注入强劲动力。</span><span class="xray-note">放回截断句回扣!</span></p>
+            </div>
+            <div class="callout purple">
+              <strong>📌 同步对照｜2024 Q35（高品质生态 × 世界意义）</strong>：① 第 (1) 问关系题：先亮“高质量发展首要任务 + 人与自然和谐共生现代化”，再把题干正反倒腾三遍（高质量发展是以高品质生态为支撑的发展 ➔ 只有依靠高品质生态才能行稳致远 ➔ 高品质生态为高质量发展注入潜力后劲）；② 第 (2) 问世界意义启动三拍法（骂西方污染老路 ➔ 夸中国绿色超越 ➔ 删“企业”变“中国成新能源领军力量”帮发展中国家）。
+            </div>
+          </div>
+
+          <!-- Drill 5: 2026 Q36 + 2025 Q36 + 2024 Q36 -->
+          <div class="tab-panel drill-panel" id="panel-d5">
+            <h3>⚔️ 战例五｜2026 经济建设+中国式现代化 × 2025 抗战救场（P5 史纲双绝境全景！）</h3>
+
+            <!-- Act 1 -->
+            <div class="raw-paper marked" data-raw="d5">
+              <div class="raw-paper-bar">
+                <span class="raw-paper-title">📄 第一幕｜2026 真题第 36 题完整原卷材料（核验自 2026 真题）</span>
+                <button class="btn sm amber paper-mark-toggle">📄 切换纯原卷自测</button>
+              </div>
+              <div class="mark-legend">
+                <span><strong>🖍️ 原卷画笔图例：</strong></span>
+                <span class="mk-del">红笔划删（时间/书名/口语“不能单打一”）</span>
+                <span class="mk-keep">绿笔直抄（对应历史时期正文）</span>
+                <span class="mk-edit">橙笔改洗（代词秒还原实词/换短语扣题）</span>
+                <span class="mk-move">紫笔调序/乱序排比/白嫖报告文件名！</span>
+              </div>
+              <div class="raw-mat">
+                <p><strong>材料 1：</strong><span class="mk-del">1945 年 4 月，毛泽东在《论联合政府》中指出：</span>“<span class="mk-keep">在新民主主义的政治条件获得之后，中国人民及其政府必须采取切实的步骤，在若干年内逐步地建立重工业和轻工业，使中国由农业国家变为工业国</span>”“<span class="mk-edit">中国工人阶级</span><span class="mk-tip">橙：顺口改中国人民</span><span class="mk-keep">的任务，不但是为着建立新民主主义的国家而斗争，而是为着中国的工业化和农业近代化而斗争</span>”。<span class="mk-del">——摘自《毛泽东选集》第三卷</span></p>
+                <p><strong>材料 2：</strong><span class="mk-del">1980 年 1 月，邓小平在中共中央召集的干部会议上题为《目前的形势和任务》的讲话中指出：</span>“<span class="mk-move">我们要在本世纪实现四个现代化，</span><span class="mk-tip">紫：挪到段尾收口！</span><span class="mk-keep">现代化建设的任务是多方面的，各个方面需要综合平衡、</span><span class="mk-del">不能单打一。</span><span class="mk-tip">红：删口语词</span>但是说到最后，还要<span class="mk-keep">把经济建设当作中心，离开了经济建设</span><span class="mk-edit">这个中心</span>，就有丧失物质基础的危险，其他<span class="mk-keep">一切任务都要服从</span><span class="mk-edit">这个中心</span>，围绕<span class="mk-edit">这个中心</span>，绝不能干扰<span class="mk-edit">它</span>、冲击<span class="mk-edit">它</span><span class="mk-tip">橙：代词全还原成“经济建设”！</span>。”<span class="mk-del">——摘自《邓小平文选》第二卷</span></p>
+                <p><strong>材料 3：</strong><span class="mk-del">习近平总书记在党的二十大报告</span>《<span class="mk-move">高举中国特色社会主义伟大旗帜，为全面建设社会主义现代化国家而团结奋斗</span>》<span class="mk-tip">紫：白嫖报告文件名＋补主语“中国共产党人”！</span><span class="mk-del">中指出：</span><span class="mk-keep">中国人民和中华民族从近代以后深重苦难走向伟大复兴的光明前景，</span><span class="mk-del">从来就没有教科书，更</span><span class="mk-keep">没有现成答案……</span><span class="mk-edit">马克思主义的中国篇章</span><span class="mk-tip">橙：换题干词“马克思主义中国化时代化”</span><span class="mk-keep">是中国共产党人依靠自身力量实践出来的。</span>“<span class="mk-keep">中国式现代化，是中国共产党领导的社会主义现代化，既有各国现代化的共同特征，更有基于自己国情的中国特色。</span><span class="mk-move">中国式现代化是人口规模巨大的现代化、全体人民共同富裕的现代化、物质文明和精神文明相协调的现代化、人与自然和谐共生的现代化、走和平发展道路的现代化。</span><span class="mk-tip">紫：倒序/乱序抄，绝不改规范原词！</span>”<span class="mk-del">——摘自《习近平著作选读》</span></p>
+              </div>
+              <div class="raw-q">
+                <p>(1) 结合新民主主义革命和社会主义建设道路的探索历程，说明中国共产党为什么强调以经济建设为中心的现代化建设。（5 分）</p>
+                <p>(2) 中国式现代化的丰富内涵如何推进了马克思主义中国化时代化？（5 分）</p>
+              </div>
+            </div>
+
+            <!-- Act 2 -->
+            <div class="guide-box">
+              <div class="guide-head">🧭 第二幕｜一步一步教你完成答案（结合啥切三段 ＋ 代词还原 ＋ 白嫖报告文件名！）</div>
+              <div class="guide-steps">
+                <div class="g-step"><span class="g-num">1</span><div class="g-body"><strong class="g-title">第 (1) 问“结合啥切几段”硬切 3 段（材料 3 留给第 2 问！）</strong>：
+                  <ul>
+                    <li><strong>第 1 段（对应材料 1 新民主主义革命）</strong>：砍日期/书名/人名，段首标 <code>新民主主义革命时期，我们获得…</code> 顺手抄正文，保速度不慢磨；</li>
+                    <li><strong>第 2 段（对应材料 2 邓小平改革开放新时期）</strong>：把 <code>这个中心 / 它 / 它</code> <strong>全部还原成实词 <code>经济建设</code></strong>，红笔砍口语 <code>不能单打一</code>，把第一句 <code>实现四个现代化</code> 挪到段尾收口！</li>
+                    <li><strong>第 3 段（独立答后半问：为什么以经济建设为中心？）</strong>：灵魂发问“发展经济为了谁？为了人民！”➔ 亮 <strong><code>党的宗旨是全心全意为人民服务…社会主义不是穷的社会主义</code></strong> + 解放发展生产力 + 尾句强扣题干！</li>
+                  </ul>
+                </div></div>
+                <div class="g-step"><span class="g-num">2</span><div class="g-body"><strong class="g-title">第 (2) 问切 2 段：乱序抄五特征 ＋ 换短语扣题 ＋ 白嫖二十大报告文件名！</strong>：第 1 段半题干起头 + 把五个中国特色去引号<strong>倒序/乱序抄（绝不改规范原词！）</strong>；第 2 段把 <code>马克思主义的中国篇章</code> 1 秒换成题干词 <strong><code>马克思主义中国化时代化</code></strong>，顺手拓展 <strong>十二大“走自己的路”</strong>，再盯住材料 3 开头报告标题《高举…团结奋斗》前面补主语 <strong><code>中国共产党人</code></strong> 白嫖进段尾收口！</div></div>
+              </div>
+            </div>
+
+            <!-- Act 3 -->
+            <div class="exam-sheet" data-sheet="d5">
+              <div class="exam-sheet-bar">
+                <strong>📝 第三幕｜最终拼装高分成品（2026 Q36 · 三段论 ＋ 代词还原 ＋ 白嫖报告文件名 ＋ 十二大金句！）</strong>
+                <div style="display:flex;gap:7px">
+                  <button class="btn sm blue xray-toggle">🖤 一键刷成黑白阅卷视图</button>
+                  <button class="btn sm primary scan10-btn">⏱️ 10 秒阅卷倒计时</button>
+                </div>
+              </div>
+              <div class="scan-banner"><span>👁️ 10 秒阅卷扫视：三段历史脉络清晰 + 尾段人民落脚 + 全覆盖官方采分点！</span><span class="scan-sec">10.0s</span></div>
+              <p><strong>(1)</strong> <span class="hl-stem">新民主主义革命时期，</span><span class="hl-mat">我们获得新民主主义的政治条件之后，中国人民及其政府必须采取切实的步骤，在若干年内逐步建立重工业和轻工业，使中国由农业国家变为工业国。中国人民不但为了建立新民主主义国家而奋斗，还为了中国的工业化和农业近代化而奋斗。</span><span class="xray-note">结合啥切第1段对应材料1，保速微调不慢磨</span></p>
+              <p><span class="hl-stem">改革开放新时期，我们对社会主义建设道路进行了探索。</span><span class="hl-mat">我们把经济建设当作中心，经济建设是为了打造良好的物质基础。在这个时期，我们要大力发展经济，</span><span class="hl-patch">一切任务都要服务于经济建设、围绕经济建设，绝不能干扰冲击经济建设。</span><span class="xray-note">🔴 代词还原：“这个中心/它”全换成“经济建设”</span> <span class="hl-mat">我们综合平衡了现代化建设的多方面任务，向实现四个现代化的目标迈进。</span><span class="xray-note">删“不能单打一”，首句挪尾收口</span></p>
+              <p><span class="hl-func">党的宗旨是全心全意为人民服务，我们党带领人民进行的一切奋斗，归根结底都是为了让人民过好日子。社会主义不是穷的社会主义，我们要专心搞经济建设、解放和发展生产力，让发展的成果惠及人民。</span><span class="xray-note">🟠 后半问灵魂发问回扣党与人民，留材料3给第2问</span> <span class="hl-stem">这就是为什么中国共产党强调以经济建设为中心的现代化建设。</span></p>
+              <p><strong>(2)</strong> <span class="hl-stem">中国式现代化具有丰富的内涵。</span><span class="hl-mat">中国式现代化是中国共产党领导的社会主义现代化，既有各国现代化的共同特征，更有基于自己国情的中国特色。</span><span class="hl-cross">它是走和平发展道路的现代化，是人与自然和谐共生的现代化，是物质文明和精神文明相协调的现代化，是全体人民共同富裕的现代化，也是人口规模巨大的现代化。</span><span class="xray-note">🟣 权威排比去引号倒序/乱序抄，绝不改规范原词!</span></p>
+              <p><span class="hl-stem">中国式现代化的丰富内涵推进了马克思主义中国化时代化。</span><span class="hl-mat">中国人民和中华民族从近代以后深重苦难走向伟大复兴的光明前景，从来就没有现成答案。</span><span class="hl-patch">马克思主义中国化时代化是中国共产党人依靠自身力量实践出来的。</span><span class="xray-note">🔴 “中国篇章”1秒换题干词扣题</span> <span class="hl-func">中国共产党人坚持独立自主，走自己的路，建设有中国特色的社会主义，坚持把马克思主义基本原理同中国具体实际相结合。</span><span class="xray-note">⭐ 十二大三星金句拓展，不会可跳过</span> <span class="hl-cross">中国共产党人高举中国特色社会主义伟大旗帜，为全面建设社会主义现代化国家而团结奋斗，</span><span class="xray-note">🟣 隐藏神技：白嫖二十大报告文件名+补主语!</span> <span class="hl-stem">不断利用中国式现代化的丰富内涵推进马克思主义中国化时代化。</span></p>
+            </div>
+            <div class="callout blue">
+              <strong>📌 同步急救｜2025 Q36 抗日战争（提前一年反押题 · 双公式 + 重要度重排 ➔ 旱区 4~5 / 水区 6~7 分）</strong>：① 第 (1) 问抄材料 1 战争性质与三个条件（补“民族”成“抗日民族统一战线”），第 2 段启动<strong>【公式 A 旧方案失败➔1921 建党】</strong>或<strong>跨材料 2 互文</strong>（中共高举抗日民族统一战线旗帜 + 14 年艰苦抗战）；② 第 (2) 问用<strong>重要度重排法</strong>把材料 2 最切题的“历史转折点”（还原代词为<code>抗日战争的伟大胜利</code>）拎最前、关联弱的“世界反法西斯”押段末，中间铺开<strong>【公式 B 百年四大伟大成就】</strong>撑满格局！
+            </div>
+            <div class="callout amber">
+              <strong>📌 同步速攻｜2024 Q36 新文化运动 × 古今中西之争（6 分三段 + 4 分必答核心点）</strong>：① 第 (1) 问 6 分对应三则材料切 3 段，固定段首 <code>[新文化运动时期以陈独秀 / 新民主主义革命时期以毛泽东 / 新时代以习近平总书记] 为代表的 [主体]</code>，<strong>放心写“拥护德先生和赛先生”</strong>（官答原词！）；② 第 (2) 问 4 分必亮核心定海神针（<strong>习近平总书记领航掌舵 + 新思想科学指引</strong>）再抄上下两三句收口！
+            </div>
+          </div>
+
+          <!-- Drill 6: 2026 Q37 + 2025 Q37 + 2024 Q37 -->
+          <div class="tab-panel drill-panel" id="panel-d6">
+            <h3>⚔️ 战例六｜2026 见义勇为+冷门法治 × 2025 治沙人 6:4 三段论（P4 思修巅峰实战！）</h3>
+
+            <!-- Act 1 -->
+            <div class="raw-paper marked" data-raw="d6">
+              <div class="raw-paper-bar">
+                <span class="raw-paper-title">📄 第一幕｜2026 真题第 37 题完整原卷材料（核验自 2026 真题）</span>
+                <button class="btn sm amber paper-mark-toggle">📄 切换纯原卷自测</button>
+              </div>
+              <div class="mark-legend">
+                <span><strong>🖍️ 原卷画笔图例：</strong></span>
+                <span class="mk-del">红笔划删（日期/据统计/民法典刑法条号）</span>
+                <span class="mk-keep">绿笔直抄（卷首金句/职业例子别删！）</span>
+                <span class="mk-edit">橙笔改洗（大量·众多·不乏 / 部分+其余）</span>
+                <span class="mk-move">紫笔错位相抄 ＋ 段尾提炼拎段首！</span>
+              </div>
+              <div class="raw-mat">
+                <p><strong>卷首引言：</strong><span class="mk-del">习近平总书记强调：</span>“<span class="mk-keep">一个有希望的民族不能没有英雄，一个有前途的国家不能没有先锋。</span>”<span class="mk-tip">绿：金句原样搬！</span></p>
+                <p><strong>材料 1：</strong><span class="mk-del">2025年7月21日，</span><span class="mk-keep">第十五届全国见义勇为英雄模范表彰大会，隆重表彰了</span><span class="mk-del">60个</span><span class="mk-keep">见义勇为英雄模范个人和群体。其中，</span><span class="mk-edit">8名个人和2个群体</span>获“全国见义勇为英雄”称号，<span class="mk-edit">40名个人和10个群体</span><span class="mk-tip">橙：省总数➔改“部分+其余”！</span>获“全国见义勇为模范”称号。<span class="mk-keep">被表彰的英雄模范来自各行各业，有工程师、保安、电工、军人、渔民，</span><span class="mk-tip">绿：职业例不删还能补外卖员！</span><span class="mk-edit">有人是00后，</span><span class="mk-tip">橙：改“有青年”</span><span class="mk-keep">有人已经退休。</span><span class="mk-del">据统计，</span><span class="mk-move">党的二十大以来，全国依法依规确认见义勇为行为</span><span class="mk-edit">超过3万例</span>，<span class="mk-move">见义勇为人员</span><span class="mk-edit">近4万人</span>，<span class="mk-move">其中因见义勇为牺牲人员</span><span class="mk-edit">近500人</span>、致伤致残人员<span class="mk-edit">近700人</span><span class="mk-tip">紫+橙：第二码事错位放第1段！洗成大量/众多/不乏</span>。<span class="mk-keep">一人兴善，万人可激，</span><span class="mk-del">我们看到</span><span class="mk-keep">向善之光、浩然正气在不断汇聚。</span></p>
+                <p><strong>材料 2：</strong><span class="mk-keep">为弘扬正气、让善行无惧、使见义勇为者在不必蒙受损失的同时拥有足够的正反馈，需要发挥法治的力量。为此，民法典</span><span class="mk-del">第一百八十三条、第一百八十四条</span><span class="mk-tip">红：绝不抄条号！</span><span class="mk-keep">除了规定见义勇为者自身权益受侵害时的保障措施外，还规定“因自愿实施紧急救助行为造成受助人损害的，救助人不承担民事责任”；刑法为善行义举“兜底”，其中</span><span class="mk-del">第二十条</span><span class="mk-tip">红：删条号！</span><span class="mk-keep">关于正当防卫的规定在法律实践中持续落到实处，为见义勇为者撑腰，让施救者有底气；</span><span class="mk-move">全国人大常委会</span><span class="mk-del">2025年度</span><span class="mk-move">立法工作计划将见义勇为人员奖励和保障法纳入预备审议项目，多地各部门也不断修订完善见义勇为的行为认定、奖励和保障制度，</span><span class="mk-move">为行义举的人们提供更全面系统的支持。</span><span class="mk-tip">紫：二次错位放首段＋段尾提炼拎段首！</span></p>
+              </div>
+              <div class="raw-q">
+                <p>(1) 营造良好的社会风尚，为什么要弘扬见义勇为精神？（5 分）</p>
+                <p>(2) 弘扬见义勇为精神，法治发挥了什么作用？（5 分）</p>
+              </div>
+            </div>
+
+            <!-- Act 2 -->
+            <div class="guide-box">
+              <div class="guide-head">🧭 第二幕｜一步一步教你完成答案（错位相抄 ＋ 精准洗数字法条 ＋ 段尾拎首！）</div>
+              <div class="guide-steps">
+                <div class="g-step"><span class="g-num">1</span><div class="g-body"><strong class="g-title">把材料 1 劈成两码事，启动“错位相抄”拆第 (1) 问（2 段）</strong>：材料 1 前半写“第十五届表彰大会”，后半写“二十大以来统计”➔ <strong>故意倒序，把第二码事拎到第 1 段</strong>甩开雷同卷！第 1 段搬卷首金句 + 删“据统计”并将 <code>3万/4万/500/700</code> 洗成 <strong><code>大量/众多/不乏</code></strong>；第 2 段<strong>换语序点题</strong> + 删日期 <code>2025年7月21日</code> + 省总数 60 改 <strong><code>部分+其余</code></strong> + 保留职业例子顺手补 <code>外卖员、网约车司机</code> + <code>00后</code> 改 <strong><code>有青年</code></strong>！</div></div>
+                <div class="g-step"><span class="g-num">2</span><div class="g-body"><strong class="g-title">破冷门第 (2) 问：“段尾提炼拎段首” ＋ 二次错位 ＋ 砍光法条号！</strong>：没背过“法治作用”？<strong>立刻扫材料 2 末句</strong> <code>提供更全面系统的支持</code> ➔ 提炼拎到第 1 段首句 <strong><code>法治发挥了全面系统的支持作用</code></strong>（超越官答“制度支撑”！）+ 顺手二次错位先抄人大常委会后半段（砍 <code>2025年度</code>）；第 2 段搬民法典/刑法前半段，<strong>红笔砍光 <code>第183/184/20条</code></strong>、去引号改句号，段尾强扣收口！</div></div>
+              </div>
+            </div>
+
+            <!-- Act 3 -->
+            <div class="exam-sheet" data-sheet="d6">
+              <div class="exam-sheet-bar">
+                <strong>📝 第三幕｜最终拼装高分成品（2026 Q37 · 错位相抄 ＋ 部分/其余洗数字 ＋ 删法条号 ＋ 段尾提炼拎首！）</strong>
+                <div style="display:flex;gap:7px">
+                  <button class="btn sm blue xray-toggle">🖤 一键刷成黑白阅卷视图</button>
+                  <button class="btn sm primary scan10-btn">⏱️ 10 秒阅卷倒计时</button>
+                </div>
+              </div>
+              <div class="scan-banner"><span>👁️ 10 秒阅卷扫视：第一段即见新顺序 + 零数字杂音 + 首句直答法治作用！</span><span class="scan-sec">10.0s</span></div>
+              <p><strong>(1)</strong> <span class="hl-stem">营造良好的社会风尚，要弘扬见义勇为精神。</span><span class="hl-mat">一个有希望的民族不能没有英雄，一个有前途的国家不能没有先锋。</span><span class="hl-cross">党的二十大以来，全国依法依规确认了大量的见义勇为行为，涌现了众多的见义勇为人员，其中不乏因见义勇为牺牲、致伤致残的人员。</span><span class="xray-note">🟣 错位相抄：第二码事放首段! 删据统计/3万/500改大量·众多·不乏</span> <span class="hl-mat">一人兴善，万人可激，向善之光、浩然正气正在不断汇聚。</span><span class="xray-note">删拗口“我们看到”</span></p>
+              <p><span class="hl-stem">弘扬见义勇为精神对营造良好的社会风尚起着至关重要的作用。</span><span class="xray-note">换语序防与首段雷同</span> <span class="hl-patch">第十五届全国见义勇为英雄模范表彰大会，隆重表彰了见义勇为英雄模范个人和群体，其中部分个人和部分群体获得全国见义勇为英雄称号，其余个人和群体获得全国见义勇为模范称号。</span><span class="xray-note">🔴 删具体日期，省总数用“部分+其余”</span> <span class="hl-func">被表彰的英雄模范来自各行各业，有工程师、保安、电工、军人、渔民、外卖员、网约车司机等，有青年，也有已经退休的人员。</span><span class="xray-note">🟠 职业例子绝不删且可补写，“00后”洗成“有青年”</span> <span class="hl-stem">由此可见，营造良好的社会风尚要弘扬见义勇为精神。</span></p>
+              <p><strong>(2)</strong> <span class="hl-cross">弘扬见义勇为精神，法治发挥了全面系统的支持作用。</span><span class="xray-note">🟣 段尾提炼拎段首! 超越官答“制度支撑”</span> <span class="hl-mat">全国人大常委会立法工作计划将见义勇为人员奖励和保障法纳入预备审议项目，多地各部门也不断修订完善见义勇为的行为认定、奖励和保障制度，为行义举的人们提供更全面系统的支持。</span><span class="xray-note">二次错位相抄+删“2025年度”，单段首尾呼应</span></p>
+              <p><span class="hl-mat">为弘扬正气、让善行无惧、使见义勇为者在不必蒙受损失的同时拥有足够的正反馈，需要发挥法治的力量。</span><span class="hl-patch">为此，民法典除了规定见义勇为者自身权益受侵害时的保障措施外，还规定了因自愿实施紧急救助行为造成受助人损害的，救助人不承担民事责任。刑法为善行义举兜底，其中关于正当防卫的规定在法律实践中持续落到实处，为见义勇为者撑腰，让施救者有底气。</span><span class="xray-note">🔴 绝不抄“第183/184/20条”，去引号、分号改句号</span> <span class="hl-stem">由此可见，法治为弘扬见义勇为精神发挥了全面系统的支持作用。</span></p>
+            </div>
+            <div class="callout green">
+              <strong>📌 同步拆解｜2025 Q37 治沙人（6 分 + 4 分 · 模型 9 三段论 ➔ 稳 7+ 分）</strong>：① 第 (1) 问 6 分按标点咔咔切 3 段（每段 2 分：<code>是一棵棵树 / 更是一种信念 / 更是一种精神</code>）；② 长故事用<strong>地名串联</strong>（塞罕坝→八步沙→东山县→右玉县）+ <strong>坏词→好词押韵排比</strong>（荒山秃岭变绿色长城、不毛之地变塞上绿洲），并截断开头“谱写动人治沙故事”留作第 1 段尾总结；③ 第 3 段故意<strong>啰嗦三遍排比</strong>（<code>这是一种薪火相传的精神，这是一种艰苦创业的精神，这是一种不断探索的精神</code>——一排比、二字多！）；④ 第 (2) 问跳过不合逻辑的“薪火相传”，只取<strong>艰苦奋斗 / 不断探索</strong>切 2 段 + 段尾加<strong>“这种”</strong>回扣 + 文末贴 <strong>P4 思修万能精神升华段 + 理·担·吃·奋·信</strong>！（官答“筚路蓝缕攻坚克难”咱们高频写了三遍全中！）
+            </div>
+            <div class="callout blue">
+              <strong>📌 同步速攻｜2024 Q37 自找苦吃</strong>：① 问“从实现理想角度”开头<strong>必现“实现理想”四字</strong>防跑题，不会展开概念就代入自己考研考名校（软微/科软）循环论证；② 材料里优秀的总结金句（<code>选择吃苦也就选择了收获</code>、<code>青春因磨砺而出彩</code>、<code>摒弃“骄”“娇”二气</code>）<strong>一字不费劲抠改直接搬</strong>（“摒弃骄娇二气”一字不差就在官答里！）。
+            </div>
+          </div>
+
+          <!-- Drill 7: 2026 Shenzhen APEC (Q38) + China-Russia-US Summit -->
+          <div class="tab-panel drill-panel" id="panel-d7">
+            <h3>⚔️ 战例七｜2026 深圳 APEC 三次跃迁 × 中俄美元首会晤（大牙 38 题三排雷全景补齐全五科！）</h3>
+
+            <!-- Act 1 -->
+            <div class="raw-paper marked" data-raw="d7">
+              <div class="raw-paper-bar">
+                <span class="raw-paper-title">📄 第一幕｜2027 肖四卷一第 38 题完整原卷材料（核验自本地《四套卷》第 10 页）</span>
+                <button class="btn sm amber paper-mark-toggle">📄 切换纯原卷自测</button>
+              </div>
+              <div class="mark-legend">
+                <span><strong>🖍️ 原卷画笔图例：</strong></span>
+                <span class="mk-del">红笔排雷（致命未开时态“即将/将”＋繁琐细节＋时间人名）</span>
+                <span class="mk-keep">绿笔直抄（举措＋标志意义＋会晤金句）</span>
+                <span class="mk-edit">橙笔统一称谓（统一成“2026年APEC深圳会议”）</span>
+                <span class="mk-move">紫笔调序（2014段翻转为 举措➔意义！）</span>
+              </div>
+              <div class="raw-mat">
+                <p><strong>材料 1：</strong><span class="mk-keep">2001年上海会议，恰逢中国即将加入世界贸易组织，那是深度融入亚太、拥抱经济全球化的历史起点。彼时的中国，主动打开对外开放大门，积极对接亚太经贸规则，在亚太的广阔舞台上拥抱世界，</span><span class="mk-del">依托亚太产业链、供应链实现自身发展跃迁，</span><span class="mk-keep">象征着新世纪亚太合作的再出发。</span></p>
+                <p><span class="mk-keep">2014年北京会议，</span><span class="mk-move">正式启动亚太自由贸易区（FTAAP）进程，标志着中国从主动融入区域合作，转向积极推动亚太一体化向前迈进。中方以东道主身份凝聚各方共识，为亚太贸易投资自由化便利化擘画发展蓝图，为“亚太奇迹”注入制度动力。</span><span class="mk-tip">紫：原材先意义后举措➔强行翻转为 举措➔意义！</span></p>
+                <p><span class="mk-edit">2026年APEC“中国年”</span><span class="mk-tip">橙：称谓统一成“2026年APEC深圳会议”</span>，<span class="mk-del">即将在深圳举行的主场外交不只是多边盛会，更是向动荡变革的世界传递开放合作信心的重要契机。本届会议将</span><span class="mk-tip">红：致命时态排雷！12月已开完必删“即将/将”！</span><span class="mk-keep">围绕“建设亚太共同体，促进共同繁荣”主题，着眼APEC未来发展，探讨今后一个时期亚太共同体建设的阶段性目标和实施路线图，</span><span class="mk-del">探索亚太自贸区和互联互通网络建设路径，</span><span class="mk-keep">聚焦数字化、智能化、绿色转型等现实议题深化“多元合作”，这标志着中国扎根亚太</span><span class="mk-del">将</span><span class="mk-keep">进入创新引领、共创未来的新阶段。</span></p>
+                <p><span class="mk-keep">从上海到北京再到深圳，三座主办城市的时代变迁，正是中国扎根亚太不断走深走实的生动缩影。从中可见，中国既是亚太发展的受益者，更是亚太合作的推动者。</span><span class="mk-del">——摘编自《光明日报》（2026年11月15日）</span></p>
+                <p><span class="mk-del">今年是“十五五”开局之年。中国共产党已走过105年奋斗历程，中国迎来加入世界贸易组织25周年，并将第三次担任亚太经合组织东道主。从开放市场，到融入世界，再到赋能全球，中国与世界的互动格局实现了历史性重塑。——摘编自《人民日报》（2026年11月4日）</span><span class="mk-tip">红：材料过长，此段适度省略防超时！</span></p>
+                <p><strong>材料 2：</strong><span class="mk-del">11月19日下午，国家主席习近平在深圳同俄罗斯总统普京、美国总统特朗普举行中俄美元首会晤。</span><span class="mk-keep">三国元首围绕“维护世界和平，促进大国关系战略稳定”主题进行深入讨论。</span><span class="mk-del">习近平在总结讲话中指出，今天的中俄美元首会晤是积极的、建设性的，也是富有成果的，三国在维护世界和平上看法是一致的。三国都记得二战期间并肩作战的历史，强调要</span><span class="mk-keep">珍惜来之不易的和平，大国应该重视各国合理安全关切；对话谈判是化解分歧的正确选择，</span><span class="mk-del">只要对话不停止、大门不关上，和平就有希望；</span><span class="mk-keep">合作是应对挑战的必由之路，要基于共同利益加强合作，以合作促和平、谋共赢。</span><span class="mk-del">习近平强调，今天三国元首会晤播下的种子，必将生根发芽、开花结果。三国要落实好会晤共识，继续加强沟通，</span><span class="mk-keep">以对话聚共识，以担当迎挑战，以合作促和平，共同推动建设一个更加美好的世界。</span><span class="mk-del">会后，三国发表《中俄美元首和平宣言》。——摘编自《人民日报》（2026年11月20日）</span></p>
+              </div>
+              <div class="raw-q">
+                <p>(1) 结合三次主办 APEC 会议中国角色的变化，说明中国为推动亚太共同体建设以及世界经贸合作作出的贡献。（5 分）</p>
+                <p>(2) 在深圳 APEC 会议期间，中国作为东道主促成中俄美三国元首实现开创性的会晤。从大国关系的重要性的角度，分析此次会晤不是“大国共治”“雅尔塔体系2.0”，以及中国在维护世界和平、促进大国关系战略稳定上起到的作用。（5 分）</p>
+              </div>
+            </div>
+
+            <!-- Act 2 -->
+            <div class="guide-box">
+              <div class="guide-head">🧭 第二幕｜一步一步教你完成答案（大牙三排雷 ＋ 顺序称谓统一施工图！）</div>
+              <div class="guide-steps">
+                <div class="g-step"><span class="g-num">1</span><div class="g-body"><strong class="g-title">第 (1) 问三排雷：砍致命时态 ＋ 统一称谓与顺序 ＋ 适度省略控字！</strong>：
+                  <ul>
+                    <li><strong>🚨 时态排雷</strong>：11 月 15 日成稿的 <code>即将在深圳举行的 / 本届会议将 / 将进入</code> 必须全删（12 月考试已开完！）；</li>
+                    <li><strong>🔧 称谓与顺序齐平</strong>：把 <code>2026年APEC“中国年”</code> 统一改成 <strong><code>2026年APEC深圳会议</code></strong>；把 2014 段倒置的“先意义后举措”<strong>强行翻转为 <code>中方凝聚共识、启动FTAAP进程（举措）➔ 标志着从融入转向推动一体化（意义）</code></strong>；</li>
+                    <li><strong>✂️ 省略控字</strong>：跳过《人民日报》重复段，第 4 段抄总结句 <code>既是受益者，更是推动者</code> + 补“参与者→贡献者→引领者”扣题收口！</li>
+                  </ul>
+                </div></div>
+                <div class="g-step"><span class="g-num">2</span><div class="g-body"><strong class="g-title">第 (2) 问（中俄美元首会晤 ➔ 硬切 2 段：1 驳斥雅尔塔 2.0，2 中国作用！）</strong>：第 1 段砍时间人名（<code>11月19日/普京/特朗普</code>），亮 38 题补丁 <strong><code>旨在构建建设性战略稳定关系，绝不是排他性的“大国共治”或划分势力范围的“雅尔塔体系2.0”</code></strong> + 抄材料 2 核心金句（合理安全关切 / 对话谈判 / 合作必由之路）；第 2 段搬 <strong><code>以对话聚共识、以担当迎挑战、以合作促和平</code></strong> + 接第 5 阶万能底座（以联合国为核心的国际体系、人类命运共同体）收口！</div></div>
+              </div>
+            </div>
+
+            <!-- Act 3 -->
+            <div class="exam-sheet" data-sheet="d7">
+              <div class="exam-sheet-bar">
+                <strong>📝 第三幕｜最终拼装高分成品（2027 肖四卷一 Q38 全两问 · 时态排雷 ＋ 顺序统一 ＋ 底座收口！）</strong>
+                <div style="display:flex;gap:7px">
+                  <button class="btn sm blue xray-toggle">🖤 一键刷成黑白阅卷视图</button>
+                  <button class="btn sm primary scan10-btn">⏱️ 10 秒阅卷倒计时</button>
+                </div>
+              </div>
+              <div class="scan-banner"><span>👁️ 10 秒阅卷扫视：上海→北京→深圳三拍整齐 + 零时态硬伤 + 驳斥雅尔塔2.0与中国作用全齐！</span><span class="scan-sec">10.0s</span></div>
+              <p><strong>(1)</strong> <span class="hl-stem">2001 年上海会议</span><span class="hl-mat">恰逢中国即将加入世界贸易组织，是中国深度融入亚太、拥抱经济全球化的历史起点。中国主动打开对外开放大门，积极对接亚太经贸规则，在亚太广阔舞台上拥抱世界，象征着新世纪亚太合作的再出发。</span><span class="xray-note">统一结构①：会议+背景➔举措➔意义</span></p>
+              <p><span class="hl-stem">2014 年北京会议，</span><span class="hl-cross">中方以东道主身份凝聚各方共识，正式启动亚太自由贸易区（FTAAP）进程，为亚太贸易投资自由化便利化擘画发展蓝图、注入制度动力；这标志着中国从主动融入区域合作转向积极推动亚太一体化向前迈进。</span><span class="xray-note">🟣 调序重排：原材先意义后举措，强行翻转为举措➔意义!</span></p>
+              <p><span class="hl-patch">2026 年 APEC 深圳会议</span><span class="xray-note">🔴 称谓统一：由“APEC中国年”改为“深圳会议”</span><span class="hl-mat">围绕“建设亚太共同体，促进共同繁荣”主题，着眼 APEC 未来发展，探讨今后一个时期亚太共同体建设的阶段性目标和实施路线图</span><span class="hl-patch">，搭建经贸、联通、创新、发展“四梁八柱”，聚焦数字化、智能化、绿色转型深化多元合作；这标志着中国扎根亚太进入创新引领、共创未来的新阶段。</span><span class="xray-note">🔴 致命时态排雷：彻底砍掉原材“即将举办/本届会议将/将进入”!</span></p>
+              <p><span class="hl-func">总之，从上海到北京再到深圳，三次主办 APEC 会议中国角色从参与者、贡献者向引领者的跃迁，充分说明中国既是亚太发展的受益者，更是亚太合作的推动者，</span><span class="hl-stem">为亚太共同体建设和世界经贸合作贡献了中国智慧与中国方案。</span><span class="xray-note">抄材料共同意义总结+扣题</span></p>
+              <p><strong>(2)</strong> <span class="hl-patch">大国关系事关世界和平与稳定，但深圳中俄美元首会晤旨在促进大国关系战略稳定、构建建设性战略稳定关系，绝不是少数国家垄断国际事务的“大国共治”或划分势力范围的“雅尔塔体系2.0”。</span><span class="xray-note">🔴 38题必背补丁精准驳斥！砍时间与人名</span> <span class="hl-mat">大国应该珍惜来之不易的和平、重视各国合理安全关切；对话谈判是化解分歧的正确选择，合作是应对挑战的必由之路，要基于共同利益以合作促和平、谋共赢。</span><span class="xray-note">抄材料2核心金句</span></p>
+              <p><span class="hl-func">中国作为负责任大国和东道主，始终坚定捍卫以联合国为核心的国际体系和以国际法为基础的国际秩序，</span><span class="xray-note">🟠 第5阶38题万能底座</span><span class="hl-mat">积极促成大国对话沟通，倡导以对话聚共识、以担当迎挑战、以合作促和平，</span><span class="hl-stem">为动荡变革的世界注入宝贵的稳定性与确定性，为维护世界和平、推动构建人类命运共同体发挥了建设性引领作用。</span></p>
+            </div>
+            <div class="callout green">
+              <strong>📌 同步精修｜大牙 2027 肖四 35 题“无抄胜有抄”转述双例</strong>：<br>
+              ① <strong>全面从严治党（单段切片 + 事关大局 + 背抄嫁接）</strong>：<code>持之以恒推进全面从严治党，事关党的长期执政地位，事关中华民族伟大复兴。我们党只有坚定信心、保持定力，坚持好运用好宝贵经验、整治好解决好突出问题（抄举措），才能巩固发展良好政治局面（抄成就），才能保持党的先进性纯洁性、实现民族复兴、维护国家主权安全发展利益（接极简三点背诵）</code>；<br>
+              ② <strong>新质生产力（砍微观举例 + 文学词转政治术语）</strong>：砍掉<code>信创企业/大模型生态/传统钢铁厂</code>微观例与<code>嘱托化为行动</code>，把<code>未来产业拔节生长、传统产业脱胎换骨</code>转述成<strong><code>发展新质生产力既有利于推动未来产业发展，也有利于实现对传统产业的升级改造</code></strong>！
+            </div>
+          </div>
+
+          <div style="margin-top:12px;display:flex;justify-content:flex-end">
+            <button class="btn sm green mark-done-btn" data-done-stage="6">✅ 已走通全五科七大战例三幕实战，标记第 6 阶通关</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= 第 7 阶 ================= -->
+      <section class="stage" id="stage-7" data-stage-section="7">
+        <div class="stage-head">
+          <div class="stage-num green"><span>STAGE</span>7</div>
+          <div>
+            <h2 class="stage-title">考前最后一晚轻装收官（2026-12-18）＆ 1 页终极口袋速查卡</h2>
+            <p class="stage-goal"><strong>一句人话直觉</strong>：今天是 <strong>2026-12-18</strong>，明天上午 08:30 开考！全科模考主任务已 100% 圆满收官，今晚绝不搞焦虑题海，<strong>只花 15~20 分钟轻装走一遍原卷画笔手感 + 口袋卡</strong>，养足精力稳赢明晨第一仗！</p>
+          </div>
+        </div>
+
+        <!-- Exam-Eve Interactive Checklist -->
+        <div class="card" id="sprint-section">
+          <h3>📅 7.1 考前今夜极简轻装打卡清单（2026-12-18 晚 · 20 分钟收口，勾选自动保存在本机）</h3>
+          <label class="check-item" data-chk="day1">
+            <input type="checkbox" id="chk-day1">
+            <div>
+              <div class="check-title"><strong>动作 ①（10 min）任选第 6 阶 2 个战例，切「纯原卷自测 ⇄ 画笔批注」练 2 遍找刀感</strong></div>
+              <p style="margin:3px 0 0;font-size:0.84rem;color:var(--ink-2)">强烈推荐点开 <strong>战例六（2026 思修法治洗数字/法条）</strong> 与 <strong>战例七（2026 深圳 APEC 时态排雷与顺序统一）</strong>，先切纯原卷心算 30 秒该划哪刀、切几段，再开启画笔批注核对施工图——一秒找回明天上午拿笔不停的考场肌肉反射！</p>
+            </div>
+          </label>
+          <label class="check-item" data-chk="day2">
+            <input type="checkbox" id="chk-day2">
+            <div>
+              <div class="check-title"><strong>动作 ②（10 min）彻底合上所有厚书！只扫下方 1 页口袋卡，核对证件文具早睡</strong></div>
+              <p style="margin:3px 0 0;font-size:0.84rem;color:var(--ink-2)">彻底告别焦虑，只过一遍下面 12 条浓缩口诀、核对身份证/准考证/0.5mm 黑笔与指针手表（若考场允许），带着 <strong>180 分钟六块表</strong>、“分段不分点＋空两格”与“笔不能停”肌肉记忆轻松入睡！</p>
+            </div>
+          </label>
+        </div>
+
+        <!-- 25-Min Exam Handwriting Stopwatch -->
+        <div class="timer-card no-print" id="timer-section">
+          <div>
+            <div style="font-size:0.82rem;font-weight:800;color:var(--blue);margin-bottom:4px">⏱️ 考场单题 25 分钟手写模拟秒表（超 25 分钟立刻一刀斩断切下题！）</div>
+            <div class="timer-digits" id="timerDisplay">25:00</div>
+            <div id="timerStatus" style="font-size:0.78rem;color:var(--ink-2);margin-top:4px">就绪：点击开始，体验考场“深思 2 秒立刻不停笔”的真实手速！</div>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:7px">
+            <button class="btn primary" id="timerStart">▶ 开始</button>
+            <button class="btn" id="timerPause">⏸ 暂停</button>
+            <button class="btn" id="timerReset">↺ 重置 25m</button>
+            <button class="btn sm" id="timerSet20">20m 冲刺</button>
+          </div>
+        </div>
+
+        <!-- Emergency Plans -->
+        <div class="grid-2">
+          <div class="callout red">
+            <strong class="c-title">🚑 突发急救 ①｜某题写到第 25 分钟还没写完？</strong>
+            <strong>立刻一刀斩断！</strong> 不管当前写到第几个角度，马上补一句 <code>“因此，我们必须坚持……（抄一遍题干收口）”</code> 直接翻去下一题！绝不在 1 道题上多耗 15 分钟卷 1 分，害最后一道题空白丢 7 分！
+          </div>
+          <div class="callout amber">
+            <strong class="c-title">🚑 突发急救 ②｜碰到彻底看不懂的冷门怪题 / 贫瘠题？</strong>
+            立刻启动四阶兜底：① <strong>题干分身术（半句+整句切两段）</strong> + 双主体区连分展物/模糊化，单主体安全帽+13角度挑3个；② 全卷跨题白嫖+换主语；③ <strong>前文正中间抽句贴后段中间</strong>；④ 空超 3 行塞<strong>万能托底结尾段</strong>！
+          </div>
+        </div>
+
+        <!-- 1-Page Ultimate Pocket Cheat Sheet -->
+        <div class="card" id="pocket-card" style="border:2px solid var(--red-border)">
+          <div class="figure-head">
+            <h3 style="margin:0;color:var(--red)">📇 7.2 进考场前最后扫一眼：1 页终极口袋速查卡（12 条全册浓缩）</h3>
+            <div style="display:flex;gap:7px" class="no-print">
+              <button class="btn sm primary" id="printPocketBtn">🖨️ 仅打印本页速查卡</button>
+              <button class="btn sm green mark-done-btn" data-done-stage="7">🎉 标记全册通关</button>
+            </div>
+          </div>
+          <div class="pocket-grid">
+            <div class="pocket-item"><strong class="p-num">1</strong><strong>180 分钟六块表</strong>：选择+涂卡 <code>35m</code>（红线 <code>40m</code>）➔ <code>34/35/36/37/38</code> 每题死卡 <code>25m</code>（留 10~12m 查题号框 + 塞万能结尾段）。</div>
+            <div class="pocket-item"><strong class="p-num">2</strong><strong>10 秒阅卷五铁律</strong>：笔不能停（深思 2 秒就写）｜每题 500~600 字（4/5 框）｜<strong>分段不分点（不标序号时段首务必空两格！）</strong>｜段首段尾双扣题｜错字单斜线｜<strong>37 题框最小，6:4 先画 55%~60% 线</strong>。</div>
+            <div class="pocket-item"><strong class="p-num">3</strong><strong>全卷 4 座弹药库 ＋ 六可抄雷达</strong>：题干分身术（半句+整句）&gt; 本题材料（<strong>六可抄：背景/原因/举措/成就/意义/论点</strong>；重要度重排 + 跨材料互文 + <strong>报告文件名加主语白嫖</strong>）&gt; 别题材料（35 借 38）&gt; 选择题（35 借单选第 1 题）。</div>
+            <div class="pocket-item"><strong class="p-num">4</strong><strong>五不抄 ＋ 时态红线 ＋ 分科特例</strong>：<strong>时间/地点/人名/微观举例(如钢铁厂)/数据法条引号</strong>不抄（计数改<strong>大量/众多/不乏/部分+其余</strong>），无关整段跳过，<strong>🚨 已开会议务必砍“即将/将”！</strong> 马恩原著照挪；思修职业例别删、金句直搬；史纲代词秒还原、排比乱序不改词、放心写德赛先生！</div>
+            <div class="pocket-item"><strong class="p-num">5</strong><strong>6 大微操 ＋ 大牙转述与背抄互补</strong>：换主语嫁接｜首尾有机缝合｜截断留尾｜抽中段互文｜错位相抄｜段尾拎首；<strong>大牙精修</strong>：单段二次切片、宏观套<code>事关…大局</code>、文学词转政治术语（<code>拔节生长→快速发展/脱胎换骨→升级改造</code>）、<strong>背意义抄举措 / 背举措抄意义</strong>！</div>
+            <div class="pocket-item"><strong class="p-num">6</strong><strong>双主体引擎</strong>：<strong>区·连·分·展·物</strong>（区别/联系/不可分割/发展/反对教条经验）；不会关系直接模糊化：<code>紧密相连、不可分割，一个的变化带动另一个的变化</code>。</div>
+            <div class="pocket-item"><strong class="p-num">7</strong><strong>单主体 13 角度</strong>：戴安全帽（<strong>禁用根本/首要/唯一</strong>）➔ <strong>上：党理制路｜前：历史｜后：未来｜下：人文｜内：现实｜外：环境｜收：问题·成就(两大奇迹)·需要</strong>；怎么做全翻“我们必须…”。</div>
+            <div class="pocket-item"><strong class="p-num">8</strong><strong>5 句必带免背功能句 / 升华段</strong>：① <code>[X]</code> 是中国特色社会主义道路在新时代的具体实践和拓展；② 遇实践/真理必写<strong>实践是检验真理的唯一标准</strong>；③ <strong>⭐我国经济发展态势稳中向好，这种发展态势不会变也不可能变，得益于党的领导及我们重视[X]</strong>；④ 彰显制度优越性 + 党的宗旨全心全意为人民服务；⑤ <strong>⭐思修精神升华：将这种精神发扬光大、融入日常、落实行动，成为更生动的实践者，展现新的生命力！</strong></div>
+            <div class="pocket-item"><strong class="p-num">9</strong><strong>34 马原（匹配原理放首句 ＞＞ 死背大段）</strong>：语文拆词（知行/一个一类/有字无字书/需要可能/AI双尺度）+ 哲学 4 块 + <strong>2027 政经</strong>（原著照挪；技术决定价值、有机构成 c:v 与相对过剩人口、AI 仍是不变资本 c 与总体工人、两大部类与循环并存继起）。</div>
+            <div class="pocket-item"><strong class="p-num">10</strong><strong>35 新思想</strong>：<strong>今年必踩“党的领导”</strong> + <strong>大牙两大极简骨</strong>：① <strong>从严治党</strong>（“执导质变” + 党自身/国家民族/外部世界三点，原因套必然要求、意义套只有…才能…）；② <strong>科技/自立自强绕道新质生产力</strong>（国内五连 + 国外竞争力）+ 科比/十五五/正确政绩观/全过程人民民主。</div>
+            <div class="pocket-item"><strong class="p-num">11</strong><strong>36 史纲（连续三年反押题，前半抄+后半踩点！）</strong>：结合啥切几段（6 分用<code>[时期]+以[人物]为代表的[主体]</code>）+ 代词还原 + 重要度重排 + 报告名白嫖 + 十二大“走自己的路” + <strong>公式 A / B（四大伟大成就）</strong> + <strong>长征因果链（左倾→反围剿失败→遵义会议→转危为安）</strong> + 2026 五周年。</div>
+            <div class="pocket-item"><strong class="p-num">12</strong><strong>37 思修 &amp; 38 当代</strong>：37 题<strong>严禁纯脱稿</strong>，首句<code>人无精神则不立，国无精神则不强</code>，6 分切 3 段+守 6:4 线；法治段尾拎首+错位+删条号；文末贴<strong>万能升华段+理担吃奋信+三个“与”</strong>。38 题<strong>大牙三排雷：砍“即将/将”+称谓与<code>会议→举措→意义</code>统一+太长省略</strong>，接<strong>四大赤字→骂西方→夸中国→帮南方</strong>+深圳 APEC/中俄美/AI 公共产品。</div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* Safe localStorage helper for file:// contexts */
+  const store = {
+    get(k, fallback) {
+      try { const v = localStorage.getItem("ky27_pol_" + k); return v !== null ? JSON.parse(v) : fallback; }
+      catch (e) { return fallback; }
+    },
+    set(k, v) {
+      try { localStorage.setItem("ky27_pol_" + k, JSON.stringify(v)); } catch (e) {}
+    }
+  };
+
+  /* Toast */
+  const toastEl = document.getElementById("toast");
+  let toastTimer = null;
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2200);
+  }
+
+  /* 1. Live Countdown to 2026-12-19 08:30 (+08:00) */
+  function updateCountdown() {
+    const el = document.getElementById("countdownBadge");
+    if (!el) return;
+    const examDate = new Date("2026-12-19T08:30:00+08:00");
+    const now = new Date();
+    const diffMs = examDate.getTime() - now.getTime();
+    const days = Math.ceil(diffMs / (1000 * 60 * 60 * 24));
+    if (days > 0) {
+      el.textContent = "⏳ 距 2027 初试仅剩 " + days + " 天";
+    } else if (days === 0) {
+      el.textContent = "🔥 今日开考！稳住必胜";
+    } else {
+      el.textContent = "🎓 2027 考研政治通关手册";
+    }
+  }
+  updateCountdown();
+
+  /* 2. Theme & Font Size */
+  const root = document.documentElement;
+  const themeBtn = document.getElementById("themeToggle");
+  function applyTheme(t) {
+    root.setAttribute("data-theme", t);
+    themeBtn.textContent = t === "dark" ? "☀️ 日间" : "🌙 夜间";
+    store.set("theme", t);
+  }
+  applyTheme(store.get("theme", "light"));
+  themeBtn.addEventListener("click", () => {
+    const cur = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    applyTheme(cur);
+    showToast(cur === "dark" ? "已切换夜间护眼模式" : "已切换纸质日间模式");
+  });
+
+  const fontBtns = document.querySelectorAll("[data-font-set]");
+  function applyFont(sz) {
+    root.setAttribute("data-font", sz);
+    fontBtns.forEach(b => b.classList.toggle("active", b.dataset.fontSet === sz));
+    store.set("font", sz);
+  }
+  applyFont(store.get("font", "md"));
+  fontBtns.forEach(btn => btn.addEventListener("click", () => applyFont(btn.dataset.fontSet)));
+
+  /* 3. Mobile Sidebar Drawer */
+  const sidebar = document.getElementById("sidebar");
+  const overlay = document.getElementById("sidebarOverlay");
+  const menuBtn = document.getElementById("mobileMenuBtn");
+  function closeDrawer() {
+    sidebar.classList.remove("open");
+    overlay.classList.remove("open");
+  }
+  menuBtn.addEventListener("click", () => {
+    sidebar.classList.toggle("open");
+    overlay.classList.toggle("open");
+  });
+  overlay.addEventListener("click", closeDrawer);
+  sidebar.querySelectorAll("a.nav-link").forEach(a => a.addEventListener("click", closeDrawer));
+
+  /* 4. Reading Progress + ScrollSpy */
+  const progressFill = document.getElementById("progressFill");
+  const stageSections = Array.from(document.querySelectorAll("[data-stage-section]"));
+  const tocLinks = Array.from(document.querySelectorAll("#tocList .nav-link"));
+  function onScroll() {
+    const doc = document.documentElement;
+    const maxScroll = Math.max(1, doc.scrollHeight - window.innerHeight);
+    const pct = Math.min(100, Math.max(0, (window.scrollY / maxScroll) * 100));
+    progressFill.style.width = pct.toFixed(1) + "%";
+
+    let current = "0";
+    const offset = window.scrollY + 170;
+    for (const sec of stageSections) {
+      if (sec.offsetTop <= offset) current = sec.dataset.stageSection;
+    }
+    tocLinks.forEach(a => a.classList.toggle("active", a.dataset.stage === current));
+  }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  /* 5. Mastery Progress & Stage Self-Checks */
+  let doneStages = new Set(store.get("doneStages", []));
+  const masteryCountEl = document.getElementById("masteryCount");
+  const masteryBarEl = document.getElementById("masteryBar");
+  function syncMasteryUI() {
+    const n = doneStages.size;
+    masteryCountEl.textContent = n + " / 8 阶";
+    masteryBarEl.style.width = ((n / 8) * 100) + "%";
+    tocLinks.forEach(a => a.classList.toggle("done", doneStages.has(a.dataset.stage)));
+    document.querySelectorAll(".mark-done-btn").forEach(btn => {
+      const id = btn.dataset.doneStage;
+      const done = doneStages.has(id);
+      btn.textContent = done ? "✓ 本阶已通关（点击取消）" : (id === "7" ? "🎉 标记全册通关" : "标记本阶通关");
+    });
+  }
+  syncMasteryUI();
+
+  document.querySelectorAll(".mark-done-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const id = btn.dataset.doneStage;
+      if (doneStages.has(id)) {
+        doneStages.delete(id);
+        showToast("已取消第 " + id + " 阶通关标记");
+      } else {
+        doneStages.add(id);
+        showToast("🎉 第 " + id + " 阶已标记通关！");
+      }
+      store.set("doneStages", Array.from(doneStages));
+      syncMasteryUI();
+    });
+  });
+
+  document.querySelectorAll(".quiz-toggle").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const ans = btn.closest(".quiz-box").querySelector(".quiz-ans");
+      const open = ans.classList.toggle("open");
+      btn.textContent = open ? "收起答案" : "查看答案";
+    });
+  });
+
+  /* 6. Stage 0 Region Chart Filter */
+  const regionBtns = document.querySelectorAll("#regionFilter .chip");
+  const barRows = document.querySelectorAll("#scoreChartSvg .bar-row");
+  regionBtns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      const r = btn.dataset.region;
+      regionBtns.forEach(b => b.classList.toggle("active", b === btn));
+      barRows.forEach(row => {
+        row.style.opacity = (r === "all" || row.dataset.r === r) ? "1" : "0.22";
+      });
+    });
+  });
+
+  /* 7. Stage 3 Dual-Subject A x B Live Generator */
+  const abA = document.getElementById("abInputA");
+  const abB = document.getElementById("abInputB");
+  const abOut = document.getElementById("abOutput");
+  function renderAB() {
+    const A = (abA.value || "A").trim();
+    const B = (abB.value || "B").trim();
+    abOut.innerHTML =
+      "<p style='margin:0 0 8px'><strong>【区】</strong>" + escapeHtml(A) + "与" + escapeHtml(B) + "既相互区别，又相互联系，是辩证统一的有机整体。二者在内涵、地位和作用上各有侧重。</p>" +
+      "<p style='margin:0 0 8px'><strong>【连】</strong>联系是普遍存在的，" + escapeHtml(A) + "与" + escapeHtml(B) + "相互依存、相互促进、相互作用。一方面，" + escapeHtml(A) + "为" + escapeHtml(B) + "提供了坚实基础和前提保障；另一方面，" + escapeHtml(B) + "反作用于" + escapeHtml(A) + "、注入强大动力，在一定条件下二者可以相互促进转化。</p>" +
+      "<p style='margin:0 0 8px'><strong>【分】</strong>" + escapeHtml(A) + "与" + escapeHtml(B) + "密不可分、不可分割。没有离开" + escapeHtml(B) + "的" + escapeHtml(A) + "，也没有离开" + escapeHtml(A) + "的" + escapeHtml(B) + "；离开" + escapeHtml(B) + "谈" + escapeHtml(A) + "会流于空谈，离开" + escapeHtml(A) + "谈" + escapeHtml(B) + "也会失去根基。</p>" +
+      "<p style='margin:0 0 8px'><strong>【展】</strong>要用发展的眼光看待" + escapeHtml(A) + "与" + escapeHtml(B) + "。二者的协调推进是一个长期动态演进的过程，前进道路虽有曲折挑战，但充分发挥主观能动性就能不断迈上新台阶。</p>" +
+      "<p style='margin:0'><strong>【物/不能】</strong>因此，我们必须统筹兼顾" + escapeHtml(A) + "与" + escapeHtml(B) + "，坚持两点论与重点论相统一，既不能把二者割裂对立、顾此失彼，也要反对教条主义、经验主义及片面绝对化倾向，把握适度原则，实现二者的协调发展。</p>";
+  }
+  function escapeHtml(s) {
+    return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+  }
+  abA.addEventListener("input", renderAB);
+  abB.addEventListener("input", renderAB);
+  document.querySelectorAll("#abPresets .chip").forEach(ch => {
+    ch.addEventListener("click", () => {
+      document.querySelectorAll("#abPresets .chip").forEach(c => c.classList.toggle("active", c === ch));
+      abA.value = ch.dataset.a;
+      abB.value = ch.dataset.b;
+      renderAB();
+    });
+  });
+  document.getElementById("abCopyBtn").addEventListener("click", () => {
+    copyText(abOut.innerText.replace(/【[^】]+】/g, ""), "已复制双主体 A×B 成品段落！");
+  });
+  renderAB();
+
+  /* 8. Stage 3 Interactive 13-Angle Compass */
+  const xInput = document.getElementById("xInput");
+  const angleDetail = document.getElementById("angleDetail");
+  const xModeWhy = document.getElementById("xModeWhy");
+  const xModeHow = document.getElementById("xModeHow");
+  let currentAngle = "hat";
+  let xMode = "why";
+
+  function getAngleData(X, mode) {
+    const x = escapeHtml(X);
+    if (mode === "how") {
+      return {
+        hat: { title: "★ 关键词翻面起手（怎么做总领）", html: "推进<strong>" + x + "</strong>是推进中国式现代化的必然要求和重要支撑。面对新时代新征程，我们必须统筹谋划、系统推进<strong>" + x + "</strong>，把各项战略部署落到实处。" },
+        up: { title: "⬆ 上：党 · 理 · 制 · 路（翻成“必须坚持”）", html: "① <strong>党</strong>：我们必须坚持党中央集中统一领导，为<strong>" + x + "</strong>把准政治方向、制定长远规划。<br>② <strong>理</strong>：坚持以马克思主义和习近平新时代中国特色社会主义思想为科学指引。<br>③ <strong>制</strong>：坚持和完善中国特色社会主义制度，把制度优势转化为推进<strong>" + x + "</strong>的治理效能。<br>④ <strong>路</strong>：坚定走中国特色社会主义道路，不断拓展<strong>" + x + "</strong>在新时代的具体实践。" },
+        front: { title: "⬅ 前：历史（传承经验）", html: "⑤ <strong>历史</strong>：我们必须以史为鉴、传承党百年奋斗积累的宝贵历史经验与优良传统，在守正创新中把<strong>" + x + "</strong>不断推向前进。" },
+        back: { title: "➡ 后：未来（开辟境界）", html: "⑥ <strong>未来</strong>：我们要着眼 2035 年基本实现社会主义现代化远景目标，科学谋划、久久为功，以<strong>" + x + "</strong>开辟强国建设民族复兴新境界。" },
+        down: { title: "⬇ 下：人民 · 文化（惠民扎根）", html: "⑦ <strong>人民</strong>：坚持以人民为中心的发展思想，确保<strong>" + x + "</strong>的成果更好惠及全体人民，不断增强获得感、幸福感、安全感。<br>⑧ <strong>文化</strong>：深度扎根中华优秀传统文化沃土，将传统文化精华与<strong>" + x + "</strong>有机结合。" },
+        in: { title: "◎ 内：现实（立足国情）", html: "⑨ <strong>现实</strong>：必须立足我国仍处于社会主义初级阶段的基本国情与现实物质条件，一切从实际出发、实事求是推进<strong>" + x + "</strong>。" },
+        out: { title: "○ 外：环境（应对变局）", html: "⑩ <strong>环境</strong>：面对复杂严峻的国际环境与单边霸权冲击，我们要坚定战略定力，统筹国内国际两个大局，以<strong>" + x + "</strong>牢牢掌握发展主动权。" },
+        tail: { title: "🎯 收尾三箭：问题 · 成就 · 需要", html: "⑪ <strong>问题</strong>：敢于直面发展不平衡不充分矛盾，以深化改革破除制约<strong>" + x + "</strong>的体制机制障碍。<br>⑫ <strong>成就</strong>：巩固扩大已有历史性成就，续写经济快速发展和社会长期稳定两大奇迹。<br>⑬ <strong>需要</strong>：紧紧围绕满足人民美好生活需要，统筹经济、社会、精神与理论创新协同推进<strong>" + x + "</strong>。" }
+      };
+    }
+    return {
+      hat: { title: "★ 安全重要性帽子（⚠️ 禁用“最根本/首要/唯一”）", html: "<strong>" + x + "</strong>是推进中国式现代化的<strong>重要基础、重要保障、关键抓手、必然要求和应有之义</strong>；它顺应了时代发展潮流，符合我国发展客观规律，反映了人民群众的迫切愿望和根本利益。<em>（点击左侧罗盘任意方位展开 13 角度！）</em>" },
+      up: { title: "⬆ 上：党 · 理 · 制 · 路（四大核心高分角）", html: "① <strong>党（必踩！）</strong>：中国共产党领导是中国特色社会主义最本质特征和最大制度优势，在党中央坚强领导下，<strong>" + x + "</strong>始终沿着正确政治方向推进。<br>② <strong>理</strong>：<strong>" + x + "</strong>体现了马克思主义立场观点方法和全心全意为人民服务宗旨，是新思想的生动实践。<br>③ <strong>制</strong>：<strong>" + x + "</strong>彰显了中国特色社会主义制度集中力量办大事的显著优势。<br>④ <strong>路</strong>：<strong>" + x + "</strong>是中国特色社会主义道路在新时代的具体实践和拓展。" },
+      front: { title: "⬅ 前：历史（来源与必然选择）", html: "⑤ <strong>历史</strong>：没有什么大事是凭空出现的。<strong>" + x + "</strong>并非一时之举，而是党在漫长历史实践中付出巨大代价总结升华出的宝贵经验与历史必然选择，赓续了红色血脉。" },
+      back: { title: "➡ 后：未来（开辟新境界）", html: "⑥ <strong>未来</strong>：面向未来，<strong>" + x + "</strong>回答了时代之问、人民之问、世界之问，为基本实现社会主义现代化和建成强国开辟了崭新境界、提供了强大动力。" },
+      down: { title: "⬇ 下：人民 · 文化（受益者与扎根处）", html: "⑦ <strong>人民</strong>：人民立场是根本政治立场，<strong>" + x + "</strong>顺应人民期待、是人民的共同选择，坚持发展为了人民、成果由人民共享，切实增进民生福祉。<br>⑧ <strong>文化</strong>：<strong>" + x + "</strong>深度契合中华优秀传统文化沃土，唯有与之充分结合才能绽放更强生命力。" },
+      in: { title: "◎ 内：现实（符合基本国情）", html: "⑨ <strong>现实</strong>：<strong>" + x + "</strong>立足我国仍处于并将长期处于社会主义初级阶段的基本国情与现实物质条件，一切从实际出发、实事求是，为民族复兴奠定坚实现实基础。" },
+      out: { title: "○ 外：环境（对冲国际变局）", html: "⑩ <strong>环境</strong>：当前世界百年未有之大变局加速演进，单边主义、霸权主义抬头。牢牢把握<strong>" + x + "</strong>，是我们有效对冲外部不确定性、赢得战略主动的坚实底气。" },
+      tail: { title: "🎯 收尾三箭：问题 · 成就(两大奇迹) · 需要", html: "⑪ <strong>问题</strong>：无论是破解发展不平衡不充分矛盾，还是应对外部风险挑战，都迫切需要以<strong>" + x + "</strong>破解发展难题。<br>⑫ <strong>成就</strong>：在<strong>" + x + "</strong>推动下，党和国家取得历史性成就，续写<strong>经济快速发展和社会长期稳定两大奇迹</strong>。<br>⑬ <strong>需要</strong>：<strong>" + x + "</strong>顺应人民日益增长的美好生活需要，统筹满足经济、社会、精神和理论创新需要。" }
+    };
+  }
+
+  function renderCompass() {
+    const X = (xInput.value || "十五五规划").trim();
+    const data = getAngleData(X, xMode);
+    const cur = data[currentAngle] || data.hat;
+    angleDetail.innerHTML = "<div style='font-weight:800;color:var(--red);margin-bottom:6px'>" + cur.title + "</div><div>" + cur.html + "</div>";
+    document.querySelectorAll("#compassSvg .compass-node").forEach(n => {
+      n.classList.toggle("active", n.dataset.angle === currentAngle);
+    });
+  }
+  document.querySelectorAll("#compassSvg .compass-node").forEach(node => {
+    node.addEventListener("click", () => {
+      currentAngle = node.dataset.angle;
+      renderCompass();
+    });
+  });
+  xInput.addEventListener("input", renderCompass);
+  xModeWhy.addEventListener("click", () => {
+    xMode = "why"; xModeWhy.classList.add("active"); xModeHow.classList.remove("active"); renderCompass();
+  });
+  xModeHow.addEventListener("click", () => {
+    xMode = "how"; xModeHow.classList.add("active"); xModeWhy.classList.remove("active"); renderCompass();
+  });
+  document.querySelectorAll("#xPresets .chip").forEach(ch => {
+    ch.addEventListener("click", () => {
+      document.querySelectorAll("#xPresets .chip").forEach(c => c.classList.toggle("active", c === ch));
+      xInput.value = ch.dataset.x;
+      renderCompass();
+    });
+  });
+  document.getElementById("xCopyAllBtn").addEventListener("click", () => {
+    const X = (xInput.value || "十五五规划").trim();
+    const d = getAngleData(X, xMode);
+    const tmp = document.createElement("div");
+    tmp.innerHTML = [d.hat.html, d.up.html, d.down.html, d.tail.html].join("\n");
+    const clean = tmp.innerText.replace(/（点击左侧罗盘任意方位展开 13 角度！）/g, "").replace(/[①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬]\s*/g, "");
+    copyText(clean, "已复制「" + X + "」精选 4 角度高分范段！");
+  });
+  renderCompass();
+
+  /* 9. Stage 4 Model Filter */
+  const mBtns = document.querySelectorAll("#modelFilter .chip");
+  const mCards = document.querySelectorAll("#modelGrid .mini-card");
+  mBtns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      const c = btn.dataset.mcat;
+      mBtns.forEach(b => b.classList.toggle("active", b === btn));
+      mCards.forEach(card => {
+        card.style.display = (c === "all" || card.dataset.mcat === c) ? "" : "none";
+      });
+    });
+  });
+
+  /* 10. Stage 5 Q34-Q38 Tabs */
+  const qBtns = document.querySelectorAll("#qTabs .tab-btn");
+  function activateQTab(id) {
+    qBtns.forEach(b => b.classList.toggle("active", b.dataset.qtab === id));
+    ["q34","q35","q36","q37","q38"].forEach(k => {
+      const p = document.getElementById("panel-" + k);
+      if (p) p.classList.toggle("active", k === id);
+    });
+  }
+  qBtns.forEach(btn => btn.addEventListener("click", () => activateQTab(btn.dataset.qtab)));
+
+  /* 11. Stage 6 Drills Tabs + Expand All + X-Ray / 10s B&W Simulator */
+  const dBtns = document.querySelectorAll("#drillTabs .tab-btn");
+  const dPanels = document.querySelectorAll(".drill-panel");
+  const expandBtn = document.getElementById("expandAllDrills");
+  let allExpanded = false;
+  function activateDTab(id) {
+    allExpanded = false;
+    expandBtn.textContent = "📖 展开全部战例";
+    dBtns.forEach(b => b.classList.toggle("active", b.dataset.dtab === id));
+    dPanels.forEach(p => p.classList.toggle("active", p.id === "panel-" + id));
+  }
+  dBtns.forEach(btn => btn.addEventListener("click", () => activateDTab(btn.dataset.dtab)));
+  expandBtn.addEventListener("click", () => {
+    allExpanded = !allExpanded;
+    if (allExpanded) {
+      dPanels.forEach(p => p.classList.add("active"));
+      dBtns.forEach(b => b.classList.remove("active"));
+      expandBtn.textContent = "📑 收起为标签页";
+    } else {
+      activateDTab("d1");
+    }
+  });
+
+  document.querySelectorAll(".paper-mark-toggle").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const paper = btn.closest(".raw-paper");
+      if (!paper) return;
+      const isMarked = paper.classList.toggle("marked");
+      btn.textContent = isMarked ? "📄 切换纯原卷自测" : "🖍️ 开启考场画笔批注";
+      showToast(isMarked ? "已开启考场画笔批注：红删 / 绿抄 / 橙改 / 紫搬一目了然" : "已还原纯原卷题面：先自己划一划该删哪句、抄哪句！");
+    });
+  });
+
+  document.querySelectorAll(".xray-toggle").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const sheet = btn.closest(".exam-sheet");
+      const bw = sheet.classList.toggle("bw-mode");
+      btn.textContent = bw ? "🎨 恢复彩色招式透视" : "🖤 一键刷成黑白阅卷视图";
+      if (!bw) {
+        if (scanTimers.has(sheet)) { clearInterval(scanTimers.get(sheet)); scanTimers.delete(sheet); }
+        const banner = sheet.querySelector(".scan-banner");
+        if (banner) banner.classList.remove("active");
+      }
+      showToast(bw ? "已刷成考场黑白视图：10 秒扫视根本看不出重复！" : "已恢复彩色招式来源透视");
+    });
+  });
+
+  const scanTimers = new WeakMap();
+  document.querySelectorAll(".scan10-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const sheet = btn.closest(".exam-sheet");
+      const banner = sheet.querySelector(".scan-banner");
+      const secEl = sheet.querySelector(".scan-sec");
+      const toggleBtn = sheet.querySelector(".xray-toggle");
+      if (scanTimers.has(sheet)) {
+        clearInterval(scanTimers.get(sheet));
+        scanTimers.delete(sheet);
+      }
+      sheet.classList.add("bw-mode");
+      if (toggleBtn) toggleBtn.textContent = "🎨 恢复彩色招式透视";
+      banner.classList.add("active");
+      let remain = 100; // tenths of a second
+      secEl.textContent = "10.0s";
+      const tid = setInterval(() => {
+        remain -= 1;
+        if (remain <= 0) {
+          clearInterval(tid);
+          scanTimers.delete(sheet);
+          secEl.textContent = "⏰ 时间到！";
+          showToast("10 秒阅卷结束！是不是只扫了分段、段首和段尾？");
+        } else {
+          secEl.textContent = (remain / 10).toFixed(1) + "s";
+        }
+      }, 100);
+      scanTimers.set(sheet, tid);
+    });
+  });
+
+  /* 12. Copy Buttons */
+  function copyText(text, okMsg) {
+    const clean = text.trim();
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(clean).then(() => showToast(okMsg || "已复制到剪贴板")).catch(() => fallbackCopy(clean, okMsg));
+    } else {
+      fallbackCopy(clean, okMsg);
+    }
+  }
+  function fallbackCopy(text, okMsg) {
+    const ta = document.createElement("textarea");
+    ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); showToast(okMsg || "已复制到剪贴板"); }
+    catch (e) { showToast("复制失败，请手动选中复制"); }
+    document.body.removeChild(ta);
+  }
+  document.querySelectorAll(".copy-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const target = document.getElementById(btn.dataset.copyTarget);
+      if (target) copyText(target.innerText, "✅ 模板已复制！");
+    });
+  });
+
+  /* 13. Stage 7 4-Day Sprint Checklist */
+  const savedChecks = store.get("sprintChecks", {});
+  document.querySelectorAll(".check-item").forEach(item => {
+    const key = item.dataset.chk;
+    const cb = item.querySelector("input[type='checkbox']");
+    if (savedChecks[key]) { cb.checked = true; item.classList.add("checked"); }
+    cb.addEventListener("change", () => {
+      savedChecks[key] = cb.checked;
+      item.classList.toggle("checked", cb.checked);
+      store.set("sprintChecks", savedChecks);
+      showToast(cb.checked ? "✅ 已完成今日政治大题打卡！" : "已取消打卡");
+    });
+  });
+
+  /* 14. 25-Minute Exam Handwriting Timer */
+  let timerSec = 25 * 60;
+  let timerId = null;
+  const tDisp = document.getElementById("timerDisplay");
+  const tStat = document.getElementById("timerStatus");
+  function renderTimer() {
+    const m = String(Math.floor(timerSec / 60)).padStart(2, "0");
+    const s = String(timerSec % 60).padStart(2, "0");
+    tDisp.textContent = m + ":" + s;
+    tDisp.classList.remove("warn", "danger");
+    if (timerSec <= 60) tDisp.classList.add("danger");
+    else if (timerSec <= 5 * 60) tDisp.classList.add("warn");
+  }
+  document.getElementById("timerStart").addEventListener("click", () => {
+    if (timerId) return;
+    tStat.textContent = "🔥 计时中：笔绝不能停！深思 2 秒直接写满 4/5 框！";
+    timerId = setInterval(() => {
+      if (timerSec > 0) {
+        timerSec--;
+        renderTimer();
+        if (timerSec === 5 * 60) showToast("⚠️ 还剩 5 分钟！准备段尾扣题收口！");
+      } else {
+        clearInterval(timerId); timerId = null;
+        tStat.textContent = "⏰ 25 分钟到！立刻补一句扣题收口，切下一题！";
+        showToast("⏰ 25 分钟到！立刻一刀斩断切下一题！");
+      }
+    }, 1000);
+  });
+  document.getElementById("timerPause").addEventListener("click", () => {
+    if (timerId) { clearInterval(timerId); timerId = null; tStat.textContent = "已暂停"; }
+  });
+  document.getElementById("timerReset").addEventListener("click", () => {
+    if (timerId) { clearInterval(timerId); timerId = null; }
+    timerSec = 25 * 60; renderTimer();
+    tStat.textContent = "已重置为 25:00（单题标准时长）";
+  });
+  document.getElementById("timerSet20").addEventListener("click", () => {
+    if (timerId) { clearInterval(timerId); timerId = null; }
+    timerSec = 20 * 60; renderTimer();
+    tStat.textContent = "已切换为 20:00 极限提速模式";
+  });
+  renderTimer();
+
+  /* 15. Print Pocket Card Only */
+  function triggerPocketPrint() {
+    document.body.classList.add("print-pocket-only");
+    window.print();
+    setTimeout(() => document.body.classList.remove("print-pocket-only"), 500);
+  }
+  document.getElementById("printPocketTop").addEventListener("click", triggerPocketPrint);
+  document.getElementById("printPocketBtn").addEventListener("click", triggerPocketPrint);
+
+  /* 16. Instant Full-Text Search (with auto tab activation!) */
+  const searchInput = document.getElementById("searchInput");
+  const searchClear = document.getElementById("searchClear");
+  const searchResults = document.getElementById("searchResults");
+  const searchTargets = [];
+  document.querySelectorAll(".stage, .card, .tab-panel, .pocket-item").forEach((el, idx) => {
+    const heading = el.querySelector("h2, h3, h4, .p-num");
+    const label = heading ? (el.classList.contains("pocket-item") ? "口袋卡 " + el.innerText.slice(0, 26) : heading.innerText.trim()) : "";
+    if (!label) return;
+    if (!el.id) el.id = "sr-" + idx;
+    const stageEl = el.closest(".stage");
+    const stageName = stageEl ? stageEl.querySelector(".stage-title").innerText.slice(0, 14) : "总览";
+    searchTargets.push({ el, id: el.id, label, stageName, text: el.innerText.toLowerCase() });
+  });
+
+  function doSearch() {
+    const q = searchInput.value.trim().toLowerCase();
+    searchClear.style.display = q ? "block" : "none";
+    if (!q) { searchResults.style.display = "none"; searchResults.innerHTML = ""; return; }
+    const hits = searchTargets.filter(t => t.text.includes(q)).slice(0, 10);
+    if (!hits.length) {
+      searchResults.innerHTML = "<div class='search-item'>未找到匹配内容，换个关键词试试</div>";
+    } else {
+      searchResults.innerHTML = hits.map(h =>
+        "<a class='search-item' href='#" + h.id + "' data-target-id='" + h.id + "'>" +
+        escapeHtml(h.label) + "<small>" + escapeHtml(h.stageName) + "</small></a>"
+      ).join("");
+    }
+    searchResults.style.display = "block";
+    searchResults.querySelectorAll("a.search-item").forEach(a => {
+      a.addEventListener("click", e => {
+        e.preventDefault();
+        const target = document.getElementById(a.dataset.targetId);
+        if (!target) return;
+        const qPanel = target.closest("#panel-q34,#panel-q35,#panel-q36,#panel-q37,#panel-q38");
+        if (qPanel) activateQTab(qPanel.id.replace("panel-", ""));
+        const dPanel = target.closest(".drill-panel");
+        if (dPanel) activateDTab(dPanel.id.replace("panel-", ""));
+        searchResults.style.display = "none";
+        closeDrawer();
+        target.scrollIntoView({ behavior: "smooth", block: "start" });
+        showToast("已定位至：" + a.childNodes[0].textContent.trim());
+      });
+    });
+  }
+  searchInput.addEventListener("input", doSearch);
+  searchClear.addEventListener("click", () => { searchInput.value = ""; doSearch(); searchInput.focus(); });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>L01-P2 栈与队列 · 408 大纲系统贯通</title>
+<script>
+try {
+  const p = JSON.parse(localStorage.getItem('kaoyan408_prefs_v1') || '{}');
+  if (p.theme) document.documentElement.setAttribute('data-theme', p.theme);
+  if (p.fontSize) document.documentElement.style.setProperty('--reader-font-size', p.fontSize);
+  if (p.maxWidth) document.documentElement.style.setProperty('--reader-max-width', p.maxWidth);
+} catch(e) {}
+</script>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-slug="L01-P2" data-badge="L01-P2">
+<div class="read-progress" id="read-progress"></div>
+<div class="app-shell">
+  
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-brand">
+    <div class="brand-row">
+      <a class="brand-title" href="index.html">
+        <span class="brand-logo">408</span>
+        <span>系统贯通 · 冲刺台</span>
+      </a>
+    </div>
+    <div class="sidebar-status">
+      <div class="countdown-row">
+        <span class="countdown-badge js-countdown">距初试 17 天</span>
+        <span>已掌握 <strong class="js-mastery-count">0 / 29</strong></span>
+      </div>
+      <div class="mastery-bar-track"><div class="mastery-bar-fill"></div></div>
+    </div>
+  </div>
+  <nav class="sidebar-scroll" aria-label="课程目录">
+    <a class="nav-home-link " href="index.html">🏠 考前冲刺总控台 (主页)</a>
+    <div class="nav-group"><div class="nav-group-title"><span>考前防爆四件套 &amp; 序章</span></div><a class="nav-item " href="00-master.html" data-slug="00-master"><span class="nav-code">00</span><span class="nav-label">总控手册 · 16讲总纲与覆盖矩阵</span><span class="nav-badges"><span class="nav-done-dot">✓</span></span></a><a class="nav-item " href="01-blindspots.html" data-slug="01-blindspots"><span class="nav-code">01</span><span class="nav-label">零考与极少考防爆红宝书</span><span class="nav-badges"><span title="3项零考警报">🚨</span><span class="nav-done-dot">✓</span></span></a><a class="nav-item " href="02-pitfalls.html" data-slug="02-pitfalls"><span class="nav-code">02</span><span class="nav-label">官方口径·勘误·个人避坑</span><span class="nav-badges"><span class="nav-done-dot">✓</span></span></a><a class="nav-item " href="03-cheatsheet.html" data-slug="03-cheatsheet"><span class="nav-code">03</span><span class="nav-label">48h公式·端口·大题模板</span><span class="nav-badges"><span class="nav-done-dot">✓</span></span></a><a class="nav-item " href="L00.html" data-slug="L00"><span class="nav-code">L00</span><span class="nav-label">序章 · 系统全景与八大母题</span><span class="nav-badges"><span class="nav-done-dot">✓</span></span></a></div><div class="nav-group"><div class="nav-group-title"><span>横向语言 · 数据结构 (45分)</span></div><a class="nav-item " href="L01-P1.html" data-slug="L01-P1"><span class="nav-code">L01-P1</span><span class="nav-label">内存模型·顺序表·链表</span><span class="nav-badges"><span title="1项零考警报">🚨</span><span class="nav-done-dot">✓</span></span></a><a class="nav-item active" href="L01-P2.html" data-slug="L01-P2"><span class="nav-code">L01-P2</span><span class="nav-label">栈与队列</span><span class="nav-badges"><span title="1项零考警报">🚨</span><span class="nav-done-dot">✓</span></span></a><a class="nav-item " href="L01-P3.html" data-slug="L01-P3"><span class="nav-code">L01-P3</span><span class="nav-label">栈的应用与卡特兰数</span><span class="nav-badges"><span class="nav-done-dot">✓</span></span></a><a class="nav-item " href="L01-P4.html" data-slug="L01-P4"><span class="nav-code">L01-P4</span><span class="nav-label">数组·特殊矩阵·KMP</span><span class="nav-badges"><span title="1项极少考预警">⚠️</span><span class="nav-done-dot">✓</span></span></a><a class="nav-item " href="L02-P1.html" data-slug="L02-P1"><span class="nav-code">L02-P1</span><span class="nav-label">二叉树性质与线索化</span><span class="nav-badges"><span title="1项零考警报">🚨</span><span class="nav-done-dot">✓</span></span></a><a class="nav-item " href="L02-P2.html" data-slug="L02-P2"><span class="nav-code">L02-P2</span><span class="nav-label">树森林·哈夫曼·并查集·堆</span><span class="nav-badges"><span title="1项零考警报">🚨</span><span class="nav-done-dot">✓</span></span></a><a class="nav-item " href="L02-P3.html" data-slug="L02-P3"><span class="nav-code">L02-P3</span><span class="nav-label">图存储·BFS/DFS·拓扑</span><span class="nav-badges"><span title="1项零考警报">🚨</span><span class="nav-done-dot">✓</span></span></a><a class="nav-item " href="L02-P4.html" data-slug="L02-P4"><span class="nav-code">L02-P4</span><span class="nav-label">MST·最短路·拓扑·关键路径</span><span class="nav-badges"><span title="2项极少考预警">⚠️</span><span class="nav-done-dot">✓</span></span></a><a class="nav-item " href="L03-P1.html" data-slug="L03-P1"><span class="nav-code">L03-P1</span><span class="nav-label">折半·BST·AVL·红黑树</span><span class="nav-badges"><span title="1项零考警报">🚨</span><span class="nav-done-dot">✓</span></span></a><a class="nav-item " href="L03-P2.html" data-slug="L03-P2"><span class="nav-code">L03-P2</span><span class="nav-label">B/B+树与散列表</span><span class="nav-badges"><span title="1项零考警报">🚨</span><span class="nav-done-dot">✓</span></span></a><a class="nav-item " href="L03-P3.html" data-slug="L03-P3"><span class="nav-code">L03-P3</span><span class="nav-label">九大内部排序与堆应用</span><span class="nav-badges"><span title="1项极少考预警">⚠️</span><span class="nav-done-dot">✓</span></span></a><a class="nav-item " href="L03-P4.html" data-slug="L03-P4"><span class="nav-code">L03-P4</span><span class="nav-label">败者树与外部排序</span><span class="nav-badges"><span title="1项零考警报">🚨</span><span class="nav-done-dot">✓</span></span></a></div><div class="nav-group"><div class="nav-group-title"><span>计算层 · 组成原理 (45分)</span></div><a class="nav-item " href="L04.html" data-slug="L04"><span class="nav-code">L04</span><span class="nav-label">数制·补码·乘除·IEEE754</span><span class="nav-badges"><span title="1项零考警报">🚨</span><span class="nav-done-dot">✓</span></span></a><a class="nav-item " href="L05.html" data-slug="L05"><span class="nav-code">L05</span><span class="nav-label">指令系统与机器级代码</span><span class="nav-badges"><span title="2项极少考预警">⚠️</span><span class="nav-done-dot">✓</span></span></a><a class="nav-item " href="L06.html" data-slug="L06"><span class="nav-code">L06</span><span class="nav-label">CPU数据通路与指令流水线</span><span class="nav-badges"><span title="2项极少考预警">⚠️</span><span class="nav-done-dot">✓</span></span></a></div><div class="nav-group"><div class="nav-group-title"><span>存储层 · 计组×OS交界</span></div><a class="nav-item " href="L07.html" data-slug="L07"><span class="nav-code">L07</span><span class="nav-label">存储层次·Cache·TLB</span><span class="nav-badges"><span title="1项零考警报">🚨</span><span class="nav-done-dot">✓</span></span></a><a class="nav-item " href="L08.html" data-slug="L08"><span class="nav-code">L08</span><span class="nav-label">虚存·多级页表·页面置换</span><span class="nav-badges"><span title="1项零考警报">🚨</span><span class="nav-done-dot">✓</span></span></a></div><div class="nav-group"><div class="nav-group-title"><span>资源层 · 操作系统 (35分)</span></div><a class="nav-item " href="L09.html" data-slug="L09"><span class="nav-code">L09</span><span class="nav-label">进程·线程·CPU调度</span><span class="nav-badges"><span title="4项零考警报">🚨</span><span class="nav-done-dot">✓</span></span></a><a class="nav-item " href="L10.html" data-slug="L10"><span class="nav-code">L10</span><span class="nav-label">PV同步互斥与死锁</span><span class="nav-badges"><span title="3项极少考预警">⚠️</span><span class="nav-done-dot">✓</span></span></a><a class="nav-item " href="L11.html" data-slug="L11"><span class="nav-code">L11</span><span class="nav-label">文件·磁盘·IO与计组总线</span><span class="nav-badges"><span title="3项零考警报">🚨</span><span class="nav-done-dot">✓</span></span></a></div><div class="nav-group"><div class="nav-group-title"><span>通信层 · 计算机网络 (25分)</span></div><a class="nav-item " href="L12.html" data-slug="L12"><span class="nav-code">L12</span><span class="nav-label">体系结构·物理层·链路层</span><span class="nav-badges"><span title="1项零考警报">🚨</span><span class="nav-done-dot">✓</span></span></a><a class="nav-item " href="L13.html" data-slug="L13"><span class="nav-code">L13</span><span class="nav-label">网络层·IP·路由·组播移动IP</span><span class="nav-badges"><span title="2项零考警报">🚨</span><span class="nav-done-dot">✓</span></span></a><a class="nav-item " href="L14.html" data-slug="L14"><span class="nav-code">L14</span><span class="nav-label">传输层·UDP·TCP与拥塞控制</span><span class="nav-badges"><span title="1项零考警报">🚨</span><span class="nav-done-dot">✓</span></span></a><a class="nav-item " href="L15.html" data-slug="L15"><span class="nav-code">L15</span><span class="nav-label">应用层与408全科统合</span><span class="nav-badges"><span title="1项零考警报">🚨</span><span class="nav-done-dot">✓</span></span></a></div>
+  </nav>
+</aside>
+<div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+  <div class="main-wrap">
+    
+<header class="topbar">
+  <div class="topbar-left">
+    <button type="button" class="icon-btn" id="btn-sidebar-toggle" title="折叠/展开目录">☰ 目录</button>
+    <span class="topbar-crumb">L01-P2 · 栈与队列</span>
+  </div>
+  <div class="topbar-right">
+    <button type="button" class="search-trigger" id="btn-open-search">
+      <span>🔍 全库/真题检索</span>
+      <span class="kbd">Ctrl+K</span>
+    </button>
+    
+      <button type="button" class="pill-btn" id="btn-toggle-blindspots" title="仅显示零考/极少考盲区与个人踩坑">🚨 只看盲区/踩坑</button>
+      <button type="button" class="pill-btn" id="btn-toggle-recall" title="遮盖答案与结论进行主动回忆">🧠 自测遮罩</button>
+      <button type="button" class="pill-btn" id="btn-toggle-mastery">○ 标记已掌握</button>
+
+    <div class="theme-seg" role="group" aria-label="阅读主题">
+      <button type="button" data-set-theme="light" title="晴空纸墨 (日间)">☀️ 日间</button>
+      <button type="button" data-set-theme="sepia" title="护眼羊皮 (暖纸)">📜 护眼</button>
+      <button type="button" data-set-theme="dark" title="深夜暗夜">🌙 暗夜</button>
+    </div>
+    <div class="popover-wrap">
+      <button type="button" class="icon-btn" id="btn-bookmarks">★ 收藏 (<span class="js-bm-count">0</span>)</button>
+      <div class="popover-panel" id="popover-bookmarks" style="width:330px;max-height:420px;overflow-y:auto;">
+        <div class="pop-label">重点收藏书签</div>
+        <div id="bookmarks-list"></div>
+      </div>
+    </div>
+    <div class="popover-wrap">
+      <button type="button" class="icon-btn" id="btn-settings" title="阅读排版设置">Aa 设置</button>
+      <div class="popover-panel" id="popover-settings">
+        <div class="pop-row">
+          <span class="pop-label">正文字号</span>
+          <div class="pop-btn-row">
+            <button type="button" class="pill-btn" data-set-font="15px">紧凑</button>
+            <button type="button" class="pill-btn" data-set-font="16px">标准</button>
+            <button type="button" class="pill-btn" data-set-font="17.5px">大字</button>
+          </div>
+        </div>
+        <div class="pop-row">
+          <span class="pop-label">阅读栏宽度</span>
+          <div class="pop-btn-row">
+            <button type="button" class="pill-btn" data-set-width="880px">标准专注</button>
+            <button type="button" class="pill-btn" data-set-width="1140px">宽屏表格</button>
+          </div>
+        </div>
+        <div class="pop-row">
+          <span class="pop-label">复习进度备份</span>
+          <div class="pop-btn-row">
+            <button type="button" class="pill-btn" id="btn-export-progress">⬇ 导出 JSON</button>
+            <button type="button" class="pill-btn" id="btn-import-progress">⬆ 导入恢复</button>
+            <input type="file" id="input-import-progress" accept=".json" hidden>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+    <div class="content-body">
+      <main class="article-wrap">
+        <article class="article-card">
+          <div class="doc-hero">
+            <div class="doc-badges"><span class="doc-badge primary">L01-P2 · DS</span><span class="doc-badge">约 12,689 字 · 预计 28 分钟</span><span class="doc-badge caution">🚨 1 处零考盲区警报</span><span class="doc-badge warning">⚠️ 1 处极少考预警</span><span class="doc-badge mistake">🔥 2 处个人踩坑锚点</span></div>
+          </div>
+          <div class="mode-banner blindspot-banner">
+            <span>🚨 当前处于【只看盲区 / 踩坑】视图：已过滤常规内容，仅保留零考警报、极少考预警与个人实考踩坑。</span>
+            <div class="mode-banner-actions">
+              <button type="button" class="pill-btn" id="btn-reset-filter">恢复完整讲义</button>
+            </div>
+          </div>
+          <div class="mode-banner recall-banner">
+            <span>🧠 当前处于【主动回忆自测】模式：真题结论、口径对撞与老师自问自答已遮盖，先思考再点击揭晓。</span>
+            <div class="mode-banner-actions">
+              <button type="button" class="pill-btn" id="btn-recall-reveal-all">👁️ 全部揭晓</button>
+              <button type="button" class="pill-btn" id="btn-recall-hide-all">🙈 全部遮盖</button>
+            </div>
+          </div>
+          <div class="md-body" id="doc-md-body">
+            <h1 id="top">L01-P2 · 数据的组织语言（上之二）：栈与队列——为什么要「限制」一个线性表</h1>
+<blockquote>
+<p data-study-tag="mistake" id="pitfall-L01-P2-10"><strong>版本定位</strong>：<code>v2.0 考前不看教材·真题全挂载终极版</code>（完全覆盖 2027 考纲，无需翻教材）<br/>
+<strong>覆盖 2027 考纲</strong>：DS 三(一) 栈和队列的基本概念、三(二) 顺序存储结构（含共享栈、循环队列判空判满）、三(三) 链式存储结构（链栈、链队列、空间复用循环链队列）及双端队列<br/>
+<strong>本讲承载真题</strong>：2009–2025 共 <strong>14 题</strong>（<code>pack_L01-P2</code> 全量 14 题：单选 13 + 综合设计大题 1［<strong><span class="q-pill" data-qid="2019-Q42">2019·Q42</span></strong>］）<br/>
+<strong>🚨 本讲零考/极少考高危清单</strong>：<code>🚨 0次</code> 共享栈｜<code>⚠️ 极少考</code> 双端队列（输入/输出受限与双端循环：<span class="q-pill" data-qid="2010-Q02">2010·Q02</span>、<span class="q-pill" data-qid="2014-Q03">2014·Q03</span>、<span class="q-pill" data-qid="2021-Q02">2021·Q02</span>）<br/>
+<span class="mistake-badge">🔥 个人实考踩坑</span>：<strong><span class="q-pill" data-qid="2019-Q42">2019·Q42</span></strong>（空间复用队列结构选型与循环链式队列设计）</p>
+</blockquote>
+<hr/>
+<h2 id="一-本讲坐标-母题归位与-2027-考纲频次热力表"><span class="heading-text">一、本讲坐标、母题归位与 2027 考纲频次热力表</span><span class="heading-tools"><button class="bm-btn" data-bm-doc="L01-P2 · 栈与队列" data-bm-title="一、本讲坐标、母题归位与 2027 考纲频次热力表" data-bm-url="L01-P2.html#一-本讲坐标-母题归位与-2027-考纲频次热力表" type="button">☆ 收藏</button></span></h2>
+<div class="code-card"><div class="code-card-head"><span>TEXT</span><button class="copy-btn" type="button">复制</button></div><pre><code>向上：L01-P1 顺序存储 / 链式存储 —— 这一讲底层依然是数组和链表，只是把允许操作的端口砍掉一大半
+向下：L01-P3 栈与队列的应用（括号匹配、表达式转换、递归栈帧、卡特兰数、打印缓冲与车轨调度）
+向外：CO 函数调用栈与流水线段间缓冲、OS 就绪队列/MLFQ、CN 环形发送接收缓冲与滑动窗口
+</code></pre></div><p><strong>单一因果推导主线</strong>：</p>
+<blockquote>
+<p><strong>起点</strong>：函数嵌套与任务排队天生带有严格的次序约束（LIFO / FIFO），把操作限制在表端不仅把约束写死在类型里，还让实现极致简化。<br/>
+<strong>终点</strong>：顺序队列往前单向推进会立刻撞上<strong>假溢出</strong> <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>→</mo></mrow><annotation encoding="application/x-tex">\to</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.3669em;"></span><span class="mrel">→</span></span></span></span></span> 掰弯成环变成<strong>循环队列</strong> <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>→</mo></mrow><annotation encoding="application/x-tex">\to</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.3669em;"></span><span class="mrel">→</span></span></span></span></span> 鸽巢原理导致 <code>front == rear</code> <strong>空满二义性</strong> <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>→</mo></mrow><annotation encoding="application/x-tex">\to</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.3669em;"></span><span class="mrel">→</span></span></span></span></span> 用「牺牲 1 单元 / <code>count</code> / <code>tag</code>」补齐 1 bit 信息消除歧义；若进一步要求「动态扩容 + 出队空间复用 + 全 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(1)</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.02778em;">O</span><span class="mopen">(</span><span class="mord">1</span><span class="mclose">)</span></span></span></span></span>」，便自然演进出 <strong><span class="q-pill" data-qid="2019-Q42">2019·Q42</span></strong> 的循环链式内存池队列。</p>
+</blockquote>
+<h3 id="母题归位"><span class="heading-text">母题归位</span><span class="heading-tools"><button class="bm-btn" data-bm-doc="L01-P2 · 栈与队列" data-bm-title="母题归位" data-bm-url="L01-P2.html#母题归位" type="button">☆ 收藏</button></span></h3>
+<ul>
+<li><strong>M1 抽象与分层</strong>：栈和队列不是独立于线性表的全新结构，而是<strong>操作受限的线性表</strong>；契约越强，实现越自由。</li>
+<li><strong>M2 命名与间接</strong>：<code>top</code>、<code>front</code>、<code>rear</code> 的指向约定（指向元素本身 vs 指向下一空位）直接决定全部判空/判满公式。</li>
+<li><strong>M5 容量有限与替换</strong>：上溢、下溢、假溢出、循环取模复用与共享栈动态借空间，全是对固定容量的应对。</li>
+<li><strong>M8 量化与守恒</strong>：环长 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi></mrow><annotation encoding="application/x-tex">M</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.10903em;">M</span></span></span></span></span> 有 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">M+1</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal" style="margin-right:0.10903em;">M</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span></span> 种元素个数状态，仅凭双指针相对偏移只有 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi></mrow><annotation encoding="application/x-tex">M</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.10903em;">M</span></span></span></span></span> 种组合，由鸽巢原理必撞车。</li>
+</ul>
+<h3 id="2027-考纲逐条覆盖-2009-2025-实证频次热力表"><span class="heading-text">2027 考纲逐条覆盖 × 2009–2025 实证频次热力表</span><span class="heading-tools"><button class="bm-btn" data-bm-doc="L01-P2 · 栈与队列" data-bm-title="2027 考纲逐条覆盖 × 2009–2025 实证频次热力表" data-bm-url="L01-P2.html#2027-考纲逐条覆盖-2009-2025-实证频次热力表" type="button">☆ 收藏</button></span></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align:left">2027 官方考纲条目</th>
+<th style="text-align:center">频次热度</th>
+<th style="text-align:left">2009–2025 实证真题全索引</th>
+<th style="text-align:left">本讲处置</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left">三(一) 栈的基本概念与出栈序列特性</td>
+<td style="text-align:center">🔴 高频 (8次)</td>
+<td style="text-align:left"><span class="q-pill" data-qid="2009-Q02">2009·Q02</span>, <span class="q-pill" data-qid="2010-Q01">2010·Q01</span>, <span class="q-pill" data-qid="2011-Q02">2011·Q02</span>, <span class="q-pill" data-qid="2013-Q02">2013·Q02</span>, <span class="q-pill" data-qid="2017-Q02">2017·Q02</span>, <span class="q-pill" data-qid="2018-Q01">2018·Q01</span>, <span class="q-pill" data-qid="2020-Q02">2020·Q02</span>, <span class="q-pill" data-qid="2022-Q02">2022·Q02</span></td>
+<td style="text-align:left">LIFO 本质＋出栈模拟与计数全穿透</td>
+</tr>
+<tr>
+<td style="text-align:left">三(二) 顺序栈与 <strong><code>top</code> 双约定</strong></td>
+<td style="text-align:center">🔴 高频基础</td>
+<td style="text-align:left">渗透于全部顺序栈与表达式题</td>
+<td style="text-align:left"><code>top=-1</code> vs <code>top=0</code> 全锁死对照表</td>
+</tr>
+<tr>
+<td style="text-align:left">三(二) <strong>共享栈（Shared Stack）</strong></td>
+<td style="text-align:center"><strong>🚨 零考 (0次!)</strong></td>
+<td style="text-align:left"><strong>2009–2025 考查 0 次！</strong></td>
+<td style="text-align:left"><code>CAUTION</code> 告警框零基础讲透＋2 道预判题</td>
+</tr>
+<tr>
+<td style="text-align:left">三(二) 顺序队列、假溢出与循环队列</td>
+<td style="text-align:center">🔴 高频 (3次)</td>
+<td style="text-align:left"><span class="q-pill" data-qid="2011-Q03">2011·Q03</span>, <span class="q-pill" data-qid="2014-Q03">2014·Q03</span>, <span class="q-pill" data-qid="2018-Q02">2018·Q02</span></td>
+<td style="text-align:left">鸽巢原理＋三套判空满方案＋初值变体</td>
+</tr>
+<tr>
+<td style="text-align:left">三(三) 链栈与链队列（含空间复用设计）</td>
+<td style="text-align:center">🟡 中高频 (1大题)</td>
+<td style="text-align:left"><strong><span class="q-pill" data-qid="2019-Q42">2019·Q42</span></strong>（压轴设计大题）</td>
+<td style="text-align:left">头结点勘误＋链队列防野指针＋2019·Q42 精讲</td>
+</tr>
+<tr>
+<td style="text-align:left">三(一)~(二) <strong>双端队列（输入/输出受限）</strong></td>
+<td style="text-align:center"><strong>⚠️ 极少考 (2~3次)</strong></td>
+<td style="text-align:left"><span class="q-pill" data-qid="2010-Q02">2010·Q02</span>, <span class="q-pill" data-qid="2014-Q03">2014·Q03</span>, <span class="q-pill" data-qid="2021-Q02">2021·Q02</span></td>
+<td style="text-align:left"><code>WARNING</code> 警醒框讲透双受限判据＋未考切面</td>
+</tr>
+</tbody>
+</table></div>
+<hr/>
+<h2 id="二-全景架构图"><span class="heading-text">二、全景架构图</span><span class="heading-tools"><button class="bm-btn" data-bm-doc="L01-P2 · 栈与队列" data-bm-title="二、全景架构图" data-bm-url="L01-P2.html#二-全景架构图" type="button">☆ 收藏</button></span></h2>
+<figure class="diagram-figure"><div class="diagram-bar"><span class="diagram-bar-title">🖼️ 循环队列判空判满的二义性与三套方案</span><div class="diagram-actions"><button class="icon-btn js-zoom-fig" type="button">🔍 放大 / 拖拽缩放</button></div></div><div class="diagram-stage svg-light-bg"><img alt="循环队列判空判满的二义性与三套方案" src="assets/images/L01P2_circular_queue.svg"/></div><figcaption class="diagram-caption">
+<p>图注：<strong>按 408 考纲口径自绘</strong>，非教材原图。上半区揭示 <code>front == rear</code> 为何在空、满两种相反状态下撞车；下半区对比三套补信息方案的核心代价——那里正是选择题与设计题的命题眼。</p>
+</figcaption></figure>
+
+<hr/>
+<h2 id="三-核心机理深度穿透-因果主线-就地真题全谱系-盲区警报"><span class="heading-text">三、核心机理深度穿透（因果主线 + 就地真题全谱系 + 盲区警报）</span><span class="heading-tools"><button class="bm-btn" data-bm-doc="L01-P2 · 栈与队列" data-bm-title="三、核心机理深度穿透（因果主线 + 就地真题全谱系 + 盲区警报）" data-bm-url="L01-P2.html#三-核心机理深度穿透-因果主线-就地真题全谱系-盲区警报" type="button">☆ 收藏</button></span></h2>
+<h3 id="3-1-栈-stack-lifo-嵌套的线性表达"><span class="heading-text">3.1 栈（Stack）：LIFO 嵌套的线性表达</span><span class="heading-tools"><button class="bm-btn" data-bm-doc="L01-P2 · 栈与队列" data-bm-title="3.1 栈（Stack）：LIFO 嵌套的线性表达" data-bm-url="L01-P2.html#3-1-栈-stack-lifo-嵌套的线性表达" type="button">☆ 收藏</button></span></h3>
+<h4 id="3-1-1-逻辑定义与核心辨析">3.1.1 逻辑定义与核心辨析</h4>
+<ul>
+<li><strong>定义</strong>：只允许在<strong>一端（栈顶 <code>top</code>）</strong>进行插入（<code>Push</code>）和删除（<code>Pop</code>）的受限线性表；另一端为固定不动的<strong>栈底（<code>bottom</code>）</strong>。</li>
+<li><strong>核心特征</strong>：<strong>后进先出（LIFO）</strong>，对应一切「嵌套」场景（函数调用、括号闭合、撤销、DFS）。</li>
+<li><strong>容易栽跟头的三个概念判断题（直接对应 <span class="q-pill" data-qid="2017-Q02">2017·Q02</span>、<span class="q-pill" data-qid="2022-Q02">2022·Q02</span>）</strong>：
+<ol>
+<li><code>GetTop(S, &amp;x)</code> <strong>只读不删</strong>，不改变栈顶指针；<code>Pop(S, &amp;x)</code> 读取并弹出；</li>
+<li><strong>采用非递归方式重写递归程序时，不一定必须使用栈！</strong>（反例：斐波那契数列、阶乘等线性/尾递归，用一个普通 <code>for</code> 循环就能迭代改写，根本不需要栈！）；</li>
+<li>确定入栈序列 <code>in</code> 后，出栈序列 <code>out</code> <strong>并不唯一</strong>（因为进出可交替，共有卡特兰数 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">C_n</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.07153em;">C</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0715em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span> 种）；反之，给定任意 <code>in</code> 和 <code>out</code> 均可唯一判定是否合法，且 <code>in</code> 与 <code>out</code> <strong>可以完全相同</strong>（进一个出一个），也<strong>可以互为倒序</strong>（全进完再全出）。</li>
+</ol>
+</li>
+</ul>
+<h4 id="3-1-2-顺序栈-top-的两种约定一表锁死">3.1.2 顺序栈：<code>top</code> 的两种约定一表锁死</h4>
+<p>408 考题绝不固定使用哪一种 <code>top</code> 约定，<strong>一切以题干给出的初始值为准</strong>，严禁混用：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align:left">操作 / 状态</th>
+<th style="text-align:left">约定 A：<code>top</code> 指向<strong>栈顶元素本身</strong>（王道默认）</th>
+<th style="text-align:left">约定 B：<code>top</code> 指向<strong>栈顶下一个空位</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>空栈初始值</strong></td>
+<td style="text-align:left"><code>top = -1</code></td>
+<td style="text-align:left"><code>top = 0</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>判空条件</strong></td>
+<td style="text-align:left"><code>top == -1</code></td>
+<td style="text-align:left"><code>top == 0</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>判满条件</strong></td>
+<td style="text-align:left"><code>top == MaxSize - 1</code></td>
+<td style="text-align:left"><code>top == MaxSize</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>入栈 <code>Push(x)</code></strong></td>
+<td style="text-align:left"><code>S.data[++S.top] = x;</code>（<strong>先加后存</strong>）</td>
+<td style="text-align:left"><code>S.data[S.top++] = x;</code>（<strong>先存后加</strong>）</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>出栈 <code>Pop(&amp;x)</code></strong></td>
+<td style="text-align:left"><code>x = S.data[S.top--];</code>（<strong>先取后减</strong>）</td>
+<td style="text-align:left"><code>x = S.data[--S.top];</code>（<strong>先减后取</strong>）</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>栈中元素个数</strong></td>
+<td style="text-align:left"><code>top + 1</code></td>
+<td style="text-align:left"><code>top</code></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>上溢（Overflow）</strong>：栈满时再执行 <code>Push</code>；<strong>下溢（Underflow）</strong>：栈空时再执行 <code>Pop</code>（正常控制流中常把下溢视作终止信号）。</li>
+</ul>
+<hr/>
+<div class="callout callout-caution" data-study-tag="blindspot"><div class="callout-header">🚨 考纲零考高危警报 · 盲区必防</div>
+<p><strong>🚨 考纲零考高危警报（2009–2025 考查 0 次｜只刷真题必然陌生！）</strong></p>
+<p><strong>盲区考点：共享栈（Shared Stack / 两栈共享存储空间，2027 考纲三(二)）</strong></p>
+<h4>① 原理与设计动机</h4>
+<p>若程序同时需要两个同类型顺序栈，分别开数组可能出现「栈 1 已满上溢，栈 2 却还空着 80%」的空间浪费。<strong>共享栈</strong>将两个顺序栈放入<strong>同一个一维数组 <code>data[0 .. MaxSize-1]</code></strong>，让两个栈底分居数组两端，<strong>栈顶相向生长</strong>：</p>
+<div class="code-card"><div class="code-card-head"><span>TEXT</span><button class="copy-btn" type="button">复制</button></div><pre><code>下标:    0    1    2    3    4    5    6    7
+        [A0] [A1] [A2] [  ] [  ] [B2] [B1] [B0]
+                  ↑top1          ↑top2
+</code></pre></div><p>当两栈需求此消彼长时，仅当两栈元素总数之和超过 <code>MaxSize</code> 才会上溢，<strong>极大提高空间利用率且不损失任何 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(1)</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.02778em;">O</span><span class="mopen">(</span><span class="mord">1</span><span class="mclose">)</span></span></span></span></span> 存取效率</strong>。</p>
+<h4>② 必背核心判据（两种 <code>top</code> 约定对照，考场严防变体！）</h4>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align:left">状态 / 操作</th>
+<th style="text-align:left">常规约定（指向<strong>栈顶元素</strong>）</th>
+<th style="text-align:left">变体约定（指向<strong>下一个空位</strong>）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>初始化</strong></td>
+<td style="text-align:left"><code>top1 = -1; top2 = MaxSize;</code></td>
+<td style="text-align:left"><code>top1 = 0; top2 = MaxSize - 1;</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>栈 1 判空 / 栈 2 判空</strong></td>
+<td style="text-align:left"><code>top1 == -1</code> / <code>top2 == MaxSize</code></td>
+<td style="text-align:left"><code>top1 == 0</code> / <code>top2 == MaxSize - 1</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>共享栈判满（核心！）</strong></td>
+<td style="text-align:left"><strong><code>top1 + 1 == top2</code></strong>（或 <code>top2 - top1 == 1</code>）</td>
+<td style="text-align:left"><strong><code>top1 &gt; top2</code></strong>（注意 <code>top1==top2</code> 时该格尚空！）</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>栈 1 入栈 / 出栈</strong></td>
+<td style="text-align:left"><code>data[++top1] = x;</code> / <code>x = data[top1--];</code></td>
+<td style="text-align:left"><code>data[top1++] = x;</code> / <code>x = data[--top1];</code></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>栈 2 入栈 / 出栈</strong></td>
+<td style="text-align:left"><code>data[--top2] = x;</code> / <code>x = data[top2++];</code></td>
+<td style="text-align:left"><code>data[top2--] = x;</code> / <code>x = data[++top2];</code></td>
+</tr>
+</tbody>
+</table></div>
+<h4>③ 2027 考场命题预判（老师自问自答）</h4>
+<ul>
+<li><strong>【预判题 1】</strong> 利用大小为 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi></mrow><annotation encoding="application/x-tex">n</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span></span> 的数组 <code>S[0..n-1]</code> 实现两个共享栈，初始状态 <code>top1 = -1, top2 = n</code>。当两栈共存入 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>k</mi></mrow><annotation encoding="application/x-tex">k</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal" style="margin-right:0.03148em;">k</span></span></span></span></span> 个元素且恰满时，下列等式一定成立的是（ ）。<br/>
+A. <code>top1 == top2</code>　B. <code>top1 + 1 == top2</code>　C. <code>top1 + top2 == n</code>　D. <code>top2 - top1 == 0</code><br/>
+<strong>【老师自答】</strong>：<span class="recall-cloak" data-recall-cell="true"><span class="recall-content">选 <strong>B</strong>！满栈时栈 1 占 <code>0 .. top1</code> 共 <code>top1 + 1</code> 个，栈 2 占 <code>top2 .. n-1</code> 共 <code>n - top2</code> 个，总和 <code>(top1 + 1) + (n - top2) = n</code>，化简得 <strong><code>top1 + 1 == top2</code></strong>！<em>(反例排 C：若全由栈 1 占满则 <code>top1=n-1, top2=n</code>，和为 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>n</mi><mo>−</mo><mn>1</mn><mo mathvariant="normal">≠</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">2n-1 \ne n</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">2</span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel"><span class="mrel"><span class="mord vbox"><span class="thinbox"><span class="rlap"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="inner"><span class="mord"><span class="mrel"></span></span></span><span class="fix"></span></span></span></span></span><span class="mrel">=</span></span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal">n</span></span></span></span></span>！)</em></span><button class="recall-peek-btn" type="button">👁️ 点击揭晓</button></span>：选 </li>
+<li><strong>【预判题 2】</strong> 下列关于共享栈的叙述中，错误的是（ ）。<br/>
+A. 共享栈存取数据的时间复杂度仍为 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(1)</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.02778em;">O</span><span class="mopen">(</span><span class="mord">1</span><span class="mclose">)</span></span></span></span></span><br/>
+B. 共享栈可以有效降低单个栈发生上溢的概率<br/>
+C. 两个栈共享空间要求两个栈中存放的元素数据类型必须相同<br/>
+D. 当 <code>top1 == MaxSize/2</code> 时，栈 1 一定发生上溢<br/>
+<strong>【老师自答】</strong>：<span class="recall-cloak" data-recall-cell="true"><span class="recall-content">选 <strong>D</strong>！共享栈的精髓就是<strong>分界线动态浮动</strong>，只要栈 2 还没长到中间，栈 1 完全可以越过 <code>MaxSize/2</code> 继续向右生长，甚至独占全部 <code>MaxSize</code> 个单元！</span><button class="recall-peek-btn" type="button">👁️ 点击揭晓</button></span>：选 </li>
+</ul>
+</div>
+<hr/>
+<h4 id="3-1-3-链栈-linked-stack">3.1.3 链栈（Linked Stack）</h4>
+<p>用单链表实现栈，规定<strong>所有操作都在单链表表头进行</strong>（表头即栈顶）：</p>
+<ul>
+<li><strong>为何通常不带头结点？</strong> 因为链栈只操作表头，永远只改头指针 <code>S</code>，不存在「删首元 vs 删中间结点」的分支差异，加头结点纯属画蛇添足。</li>
+<li><strong>优点</strong>：<strong>不存在栈满上溢</strong>（除非系统堆内存耗尽），且便于多个栈共享系统动态内存；<strong>缺点</strong>：每结点多一个指针域，存储密度低于顺序栈，且每次 <code>Push/Pop</code> 涉及 <code>malloc/free</code>。</li>
+</ul>
+<h4 id="历年真题全谱系-2009-2025-栈的基本概念与出入栈操作-共-8-题">📌 历年真题全谱系（2009–2025 · 栈的基本概念与出入栈操作，共 8 题）</h4>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align:left">年份·题号</th>
+<th style="text-align:center">题型</th>
+<th style="text-align:left">核心设问锚点</th>
+<th style="text-align:left">答案与极速推导 / 易错点</th>
+</tr>
+</thead>
+<tbody>
+<tr id="q-L01-P2-2009-Q02-1">
+<td style="text-align:left"><span class="q-pill" data-qid="2009-Q02">2009·Q02</span></td>
+<td style="text-align:center">单选</td>
+<td style="text-align:left"><code>a~g</code> 依次入栈 <code>S</code>，出栈即入队 <code>Q</code>，出队序 <code>b,d,c,f,e,a,g</code>，求 <code>S</code> 最小容量</td>
+<td style="text-align:left"><div class="recall-cloak" data-recall-cell="true"><div class="recall-content"><strong>C. 3</strong>。队列 FIFO 不改顺序，即栈出栈序为 <code>b,d,c,f,e,a,g</code>。模拟栈深：<code>a,b(2)-&gt;pop b(1)-&gt;c,d(3)-&gt;pop d,c(1)-&gt;e,f(3)-&gt;pop f,e,a(0)-&gt;g(1)</code>，峰值深度 = <strong>3</strong>。</div><button class="recall-peek-btn" type="button">👁️ 点击揭晓</button></div></td>
+</tr>
+<tr id="q-L01-P2-2010-Q01-2">
+<td style="text-align:left"><span class="q-pill" data-qid="2010-Q01">2010·Q01</span></td>
+<td style="text-align:center">单选</td>
+<td style="text-align:left"><code>a~f</code> 依次进栈，<strong>不允许连续 3 次退栈</strong>，不可能得到的出栈序列</td>
+<td style="text-align:left"><div class="recall-cloak" data-recall-cell="true"><div class="recall-content"><strong>D. <code>afedcb</code></strong>。<code>a</code> 进出后 <code>b~f</code> 全进栈再连续 5 次出栈违背约束！<em>(秒杀法：出现长度 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>≥</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">\ge 3</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.7719em;vertical-align:-0.136em;"></span><span class="mrel">≥</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">3</span></span></span></span></span> 的连续逆序子串即违背，注意 <code>dcebfa</code> 中 <code>d,c</code> 仅连续 2 次，之后 <code>e</code> 进栈再出！)</em></div><button class="recall-peek-btn" type="button">👁️ 点击揭晓</button></div></td>
+</tr>
+<tr id="q-L01-P2-2011-Q02-3">
+<td style="text-align:left"><span class="q-pill" data-qid="2011-Q02">2011·Q02</span></td>
+<td style="text-align:center">单选</td>
+<td style="text-align:left"><code>a,b,c,d,e</code> 依次进栈，所有以 <strong><code>d</code> 开头</strong>的合法出栈序列个数</td>
+<td style="text-align:left"><div class="recall-cloak" data-recall-cell="true"><div class="recall-content"><strong>B. 4</strong>。<code>d</code> 先出说明 <code>a,b,c</code> 已在栈中，剩余出栈相对顺序必为 <code>c,b,a</code>；最后元素 <code>e</code> 可插在 <code>d _ c _ b _ a _</code> 的任意 1 个空位，共 <strong>4</strong> 种（<code>decba/dceba/dcbea/dcbae</code>）。</div><button class="recall-peek-btn" type="button">👁️ 点击揭晓</button></div></td>
+</tr>
+<tr id="q-L01-P2-2013-Q02-4">
+<td style="text-align:left"><span class="q-pill" data-qid="2013-Q02">2013·Q02</span></td>
+<td style="text-align:center">单选</td>
+<td style="text-align:left">入栈 <code>1..n</code>，出栈 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mn>1</mn></msub><mi mathvariant="normal">.</mi><mi mathvariant="normal">.</mi><msub><mi>p</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">p_1..p_n</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal">p</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mord">..</span><span class="mord"><span class="mord mathnormal">p</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span>，若 <strong><span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mn>2</mn></msub><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">p_2 = 3</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal">p</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">3</span></span></span></span></span></strong>，求 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mn>3</mn></msub></mrow><annotation encoding="application/x-tex">p_3</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal">p</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">3</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span> 可能取值个数</td>
+<td style="text-align:left"><div class="recall-cloak" data-recall-cell="true"><div class="recall-content"><strong>C. <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n - 1</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span></span></strong>。<span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>4..</mn><mi>n</mi></mrow><annotation encoding="application/x-tex">4..n</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">4..</span><span class="mord mathnormal">n</span></span></span></span></span> 均可连续进栈后立即作为 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mn>3</mn></msub></mrow><annotation encoding="application/x-tex">p_3</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal">p</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">3</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span> 出栈；<span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">p_1</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal">p</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span> 若为 1 则 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mn>3</mn></msub></mrow><annotation encoding="application/x-tex">p_3</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal">p</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">3</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span> 可取 2，<span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">p_1</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal">p</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">1</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span> 若为 2 则 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>p</mi><mn>3</mn></msub></mrow><annotation encoding="application/x-tex">p_3</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord"><span class="mord mathnormal">p</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.3011em;"><span style="top:-2.55em;margin-left:0em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">3</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span> 可取 1；唯独 3 已出不可重取，故共 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">n-1</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal">n</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span></span> 种！</div><button class="recall-peek-btn" type="button">👁️ 点击揭晓</button></div></td>
+</tr>
+<tr id="q-L01-P2-2017-Q02-5">
+<td style="text-align:left"><span class="q-pill" data-qid="2017-Q02">2017·Q02</span></td>
+<td style="text-align:center">单选</td>
+<td style="text-align:left">栈的叙述错误的是：I.非递归改递归必用栈 II.函数调用用栈 III.定入栈序即定出栈序 IV.栈两端操作</td>
+<td style="text-align:left"><div class="recall-cloak" data-recall-cell="true"><div class="recall-content"><strong>C. 仅 I、III、IV</strong>。仅 II 正确！<strong>高频记忆点</strong>：I 错在迭代（如斐波那契/阶乘）不用栈；III 错在出栈序有 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>C</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">C_n</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.8333em;vertical-align:-0.15em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.07153em;">C</span><span class="msupsub"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.1514em;"><span style="top:-2.55em;margin-left:-0.0715em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mathnormal mtight">n</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.15em;"><span></span></span></span></span></span></span></span></span></span></span> 种；IV 错在栈仅限一端操作。</div><button class="recall-peek-btn" type="button">👁️ 点击揭晓</button></div></td>
+</tr>
+<tr id="q-L01-P2-2018-Q01-6">
+<td style="text-align:left"><span class="q-pill" data-qid="2018-Q01">2018·Q01</span></td>
+<td style="text-align:center">单选</td>
+<td style="text-align:left"><code>S1</code> 存数 <code>5,8,3,2</code>(2在顶)，<code>S2</code> 存符 <code>*,-,+</code>(+在顶)，<code>F()</code> 弹 <code>a,b</code> 与 <code>op</code> 算 <strong><code>b op a</code></strong> 压回，调 3 次后 <code>S1</code> 栈顶</td>
+<td style="text-align:left"><div class="recall-cloak" data-recall-cell="true"><div class="recall-content"><strong>B. 15</strong>。第 1 次：<code>a=2,b=3,+</code> <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>→</mo><mn>3</mn><mo>+</mo><mn>2</mn><mo>=</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">\to 3+2=5</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.3669em;"></span><span class="mrel">→</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">3</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">2</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">5</span></span></span></span></span>（栈 <code>5,8,5</code>）；第 2 次：<code>a=5,b=8,-</code> <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>→</mo><mn>8</mn><mo>−</mo><mn>5</mn><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">\to 8-5=3</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.3669em;"></span><span class="mrel">→</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">8</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">5</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">3</span></span></span></span></span>（栈 <code>5,3</code>）；第 3 次：<code>a=3,b=5,*</code> <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>→</mo><mn>5</mn><mo>×</mo><mn>3</mn><mo>=</mo><mn mathvariant="bold">15</mn></mrow><annotation encoding="application/x-tex">\to 5\times 3=\mathbf{15}</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.3669em;"></span><span class="mrel">→</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">5</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">3</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord"><span class="mord mathbf">15</span></span></span></span></span></span>！<em>(切忌算成 <code>a-b</code>!)</em></div><button class="recall-peek-btn" type="button">👁️ 点击揭晓</button></div></td>
+</tr>
+<tr id="q-L01-P2-2020-Q02-7">
+<td style="text-align:left"><span class="q-pill" data-qid="2020-Q02">2020·Q02</span></td>
+<td style="text-align:center">单选</td>
+<td style="text-align:left">入栈序 <code>a~e</code>，执行 <code>Push,Push,Pop,Push,Pop,Push,Push,Pop</code> 的出栈序列</td>
+<td style="text-align:left"><div class="recall-cloak" data-recall-cell="true"><div class="recall-content"><strong>D. <code>b, c, e</code></strong>。送分模拟题：进 <code>a,b</code> 出 <code>b</code> <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>→</mo></mrow><annotation encoding="application/x-tex">\to</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.3669em;"></span><span class="mrel">→</span></span></span></span></span> 进 <code>c</code> 出 <code>c</code> <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>→</mo></mrow><annotation encoding="application/x-tex">\to</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.3669em;"></span><span class="mrel">→</span></span></span></span></span> 进 <code>d,e</code> 出 <code>e</code>。</div><button class="recall-peek-btn" type="button">👁️ 点击揭晓</button></div></td>
+</tr>
+<tr id="q-L01-P2-2022-Q02-8">
+<td style="text-align:left"><span class="q-pill" data-qid="2022-Q02">2022·Q02</span></td>
+<td style="text-align:center">单选</td>
+<td style="text-align:left">给定有限集排列 <code>in</code> 与 <code>out</code>，初始空栈 <code>ST</code>，正确叙述是</td>
+<td style="text-align:left"><div class="recall-cloak" data-recall-cell="true"><div class="recall-content"><strong>D. <code>in</code> 与 <code>out</code> 可能互为倒序</strong>。A/B 错因无论知 <code>in</code> 判 <code>out</code> 还是知 <code>out</code> 判 <code>in</code>（反向模拟）都可判定；C 错因每进必出则 <code>in == out</code>。</div><button class="recall-peek-btn" type="button">👁️ 点击揭晓</button></div></td>
+</tr>
+</tbody>
+</table></div>
+<hr/>
+<h3 id="3-2-队列-queue-fifo-循环队列与链式队列"><span class="heading-text">3.2 队列（Queue）：FIFO、循环队列与链式队列</span><span class="heading-tools"><button class="bm-btn" data-bm-doc="L01-P2 · 栈与队列" data-bm-title="3.2 队列（Queue）：FIFO、循环队列与链式队列" data-bm-url="L01-P2.html#3-2-队列-queue-fifo-循环队列与链式队列" type="button">☆ 收藏</button></span></h3>
+<h4 id="3-2-1-假溢出与循环队列-鸽巢原理-三套方案">3.2.1 假溢出与循环队列（鸽巢原理 + 三套方案）</h4>
+<p>普通顺序队列中，<code>front</code> 和 <code>rear</code> 只增不减；当 <code>rear == MaxSize</code> 时，即使前端已有大量元素出队腾出空槽，也无法继续入队——称为<strong>假溢出（False Overflow）</strong>。</p>
+<p>将数组首尾逻辑相接（对 <code>MaxSize</code> 取模）构成<strong>循环队列</strong>：
+<div class="math-display"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mtext>front</mtext><mo>=</mo><mo stretchy="false">(</mo><mtext>front</mtext><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo><mtext> </mtext><mo lspace="0.22em" rspace="0.22em"><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">d</mi></mrow></mo><mtext> </mtext><mi>M</mi><mo separator="true">,</mo><mspace width="2em"></mspace><mtext>rear</mtext><mo>=</mo><mo stretchy="false">(</mo><mtext>rear</mtext><mo>+</mo><mn>1</mn><mo stretchy="false">)</mo><mtext> </mtext><mo lspace="0.22em" rspace="0.22em"><mrow><mi mathvariant="normal">m</mi><mi mathvariant="normal">o</mi><mi mathvariant="normal">d</mi></mrow></mo><mtext> </mtext><mi>M</mi></mrow><annotation encoding="application/x-tex">\text{front} = (\text{front} + 1) \bmod M, \qquad \text{rear} = (\text{rear} + 1) \bmod M</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord text"><span class="mord">front</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord text"><span class="mord">front</span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.0556em;"></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin"><span class="mord"><span class="mord mathrm">mod</span></span></span><span class="mspace" style="margin-right:0.0556em;"></span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.10903em;">M</span><span class="mpunct">,</span><span class="mspace" style="margin-right:2em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord text"><span class="mord">rear</span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord text"><span class="mord">rear</span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">1</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.0556em;"></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin"><span class="mord"><span class="mord mathrm">mod</span></span></span><span class="mspace" style="margin-right:0.0556em;"></span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.10903em;">M</span></span></span></span></span></div>
+此时立即撞上<strong>信息量硬约束（鸽巢原理）</strong>：长度为 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi></mrow><annotation encoding="application/x-tex">M</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.10903em;">M</span></span></span></span></span> 的环上有 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0</mn><mo separator="true">,</mo><mn>1</mn><mo separator="true">,</mo><mo>…</mo><mo separator="true">,</mo><mi>M</mi></mrow><annotation encoding="application/x-tex">0, 1, \dots, M</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.8778em;vertical-align:-0.1944em;"></span><span class="mord">0</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">1</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="minner">…</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord mathnormal" style="margin-right:0.10903em;">M</span></span></span></span></span> 共 <strong><span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">M+1</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal" style="margin-right:0.10903em;">M</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span></span> 种</strong>元素个数状态，但 <code>(rear - front + M) % M</code> 只能产生 <strong><span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi></mrow><annotation encoding="application/x-tex">M</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.10903em;">M</span></span></span></span></span> 种</strong>差值（<code>0 .. M-1</code>），因此<strong>空（0 个）和满（<span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi></mrow><annotation encoding="application/x-tex">M</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.10903em;">M</span></span></span></span></span> 个）必然撞在同一个条件 <code>front == rear</code> 上</strong>！</p>
+<p><strong>消除歧义的三套标准方案（常规口径：<code>front</code> 指队头元素，<code>rear</code> 指队尾下一空位）</strong>：</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align:left">方案</th>
+<th style="text-align:left">补充的信息</th>
+<th style="text-align:left">队空条件</th>
+<th style="text-align:left">队满条件</th>
+<th style="text-align:left">元素个数</th>
+<th style="text-align:center">最大容量</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>方案一：牺牲 1 单元</strong>（408 最常用）</td>
+<td style="text-align:left">留 1 空格防相撞</td>
+<td style="text-align:left"><code>front == rear</code></td>
+<td style="text-align:left"><strong><code>(rear + 1) % M == front</code></strong></td>
+<td style="text-align:left"><strong><code>(rear - front + M) % M</code></strong></td>
+<td style="text-align:center"><strong><span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">M - 1</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal" style="margin-right:0.10903em;">M</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span></span></strong></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>方案二：增设 <code>size/count</code></strong></td>
+<td style="text-align:left">直接记录长度</td>
+<td style="text-align:left"><code>size == 0</code></td>
+<td style="text-align:left"><code>size == M</code></td>
+<td style="text-align:left"><code>size</code></td>
+<td style="text-align:center"><strong><span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi></mrow><annotation encoding="application/x-tex">M</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.10903em;">M</span></span></span></span></span></strong></td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>方案三：增设 <code>tag</code> 标志位</strong></td>
+<td style="text-align:left">1 bit 记最后操作（入置 1 / 出置 0）</td>
+<td style="text-align:left"><code>front == rear &amp;&amp; tag == 0</code></td>
+<td style="text-align:left"><code>front == rear &amp;&amp; tag == 1</code></td>
+<td style="text-align:left">空为 0，满为 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi></mrow><annotation encoding="application/x-tex">M</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.10903em;">M</span></span></span></span></span>，其余 <code>(rear-front+M)%M</code></td>
+<td style="text-align:center"><strong><span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>M</mi></mrow><annotation encoding="application/x-tex">M</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.10903em;">M</span></span></span></span></span></strong></td>
+</tr>
+</tbody>
+</table></div>
+<div class="callout callout-important"><div class="callout-header">📌 考场核心铁律</div>
+<p><strong>变体排雷（直接对应 <span class="q-pill" data-qid="2011-Q03">2011·Q03</span>！）：如果题干规定 <code>rear</code> 指向「队尾元素本身」（而不是下一个空位）怎么办？</strong></p>
+<ul>
+<li>若要求第 1 个入队元素存入 <code>A[0]</code>，且入队执行 <code>rear = (rear + 1) % n; A[rear] = x;</code>（先加后存），则初始空队列必须满足：<strong><code>front = 0, rear = n - 1</code></strong>！（入第一个元素后 <code>rear</code> 变为 <code>(n-1+1)%n = 0</code>，恰好与 <code>front</code> 指向同一处 <code>A[0]</code>）。</li>
+<li>此时队列状态公式全变：
+<ul>
+<li>队空（若牺牲 1 单元）：<code>(rear + 1) % n == front</code>；</li>
+<li>队满（牺牲 1 单元）：<code>(rear + 2) % n == front</code>；</li>
+<li>元素个数：<code>(rear - front + 1 + n) % n</code>！</li>
+</ul>
+</li>
+<li><strong>考场绝招</strong>：绝不死背，拿 <code>n = 4</code> 画 4 个格子，分别把「0 个元素」「1 个元素」「满队列」代入一验，10 秒百分百准确！</li>
+</ul>
+</div>
+<h4 id="3-2-2-链队列-linked-queue-与王道-2027-勘误">3.2.2 链队列（Linked Queue）与王道 2027 勘误</h4>
+<p>单链表实现队列必须同时维护<strong>队头指针 <code>front</code></strong>（用于 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(1)</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.02778em;">O</span><span class="mopen">(</span><span class="mord">1</span><span class="mclose">)</span></span></span></span></span> 删除）和<strong>队尾指针 <code>rear</code></strong>（用于 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(1)</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.02778em;">O</span><span class="mopen">(</span><span class="mord">1</span><span class="mclose">)</span></span></span></span></span> 插入）：</p>
+<ul>
+<li><strong>带头结点的链式队列</strong>：
+<ul>
+<li>初始化：<code>front = rear = (LinkNode*)malloc(sizeof(LinkNode)); front-&gt;next = NULL;</code></li>
+<li>判空：<code>front == rear</code>（或 <code>front-&gt;next == NULL</code>）；</li>
+<li><strong>出队最经典 Bug 防线</strong>：若队列仅剩最后一个元素被出队，必须把 <code>rear</code> 拉回头结点，否则 <code>rear</code> 变野指针！<div class="code-card"><div class="code-card-head"><span>C</span><button class="copy-btn" type="button">复制</button></div><pre><code><span class="tok-n">p</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-n">Q</span><span class="tok-p">.</span><span class="tok-n">front</span><span class="tok-o">-&gt;</span><span class="tok-n">next</span><span class="tok-p">;</span>
+<span class="tok-n">x</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-n">p</span><span class="tok-o">-&gt;</span><span class="tok-n">data</span><span class="tok-p">;</span>
+<span class="tok-n">Q</span><span class="tok-p">.</span><span class="tok-n">front</span><span class="tok-o">-&gt;</span><span class="tok-n">next</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-n">p</span><span class="tok-o">-&gt;</span><span class="tok-n">next</span><span class="tok-p">;</span>
+<span class="tok-k">if</span><span class="tok-w"> </span><span class="tok-p">(</span><span class="tok-n">Q</span><span class="tok-p">.</span><span class="tok-n">rear</span><span class="tok-w"> </span><span class="tok-o">==</span><span class="tok-w"> </span><span class="tok-n">p</span><span class="tok-p">)</span><span class="tok-w"> </span><span class="tok-n">Q</span><span class="tok-p">.</span><span class="tok-n">rear</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-n">Q</span><span class="tok-p">.</span><span class="tok-n">front</span><span class="tok-p">;</span><span class="tok-w"> </span><span class="tok-c1">// ★ 删掉最后一个元素时必须重置 rear！</span>
+<span class="tok-n">free</span><span class="tok-p">(</span><span class="tok-n">p</span><span class="tok-p">);</span>
+</code></pre></div></li>
+</ul>
+</li>
+<li><strong>不带头结点的链式队列</strong>：
+<ul>
+<li>判空：<code>front == NULL</code>（且 <code>rear == NULL</code>）；</li>
+<li>入队第一个元素时需特判 <code>if (front == NULL) front = rear = s;</code>；出队删最后一个元素时需同时置 <code>front = rear = NULL;</code>。</li>
+</ul>
+</li>
+<li><strong>仅设尾指针的循环单链表实现队列</strong>：<code>rear-&gt;next</code> 即头结点（或首元），头删尾插全部 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(1)</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.02778em;">O</span><span class="mopen">(</span><span class="mord">1</span><span class="mclose">)</span></span></span></span></span>，仅需 1 个指针！</li>
+</ul>
+<hr/>
+<div class="callout callout-warning" data-study-tag="blindspot"><div class="callout-header">⚠️ 极少考 / 高危切面预警</div>
+<p><strong>⚠️ 极少考警醒（2009–2025 仅考 3 次：<span class="q-pill" data-qid="2010-Q02">2010·Q02</span>、<span class="q-pill" data-qid="2014-Q03">2014·Q03</span>、<span class="q-pill" data-qid="2021-Q02">2021·Q02</span>｜警惕未考切面！）</strong></p>
+<p><strong>盲区考点：双端队列（Deque：输入受限 / 输出受限 / 双端循环队列）</strong></p>
+<h4>① 三种形态与物理直觉</h4>
+<ul>
+<li><strong>全功能双端队列</strong>：两端均可入队、两端均可出队；</li>
+<li><strong>输入受限的双端队列（至今 408 尚未直接单考出队序列！高危未考切面！）</strong>：<strong>只允许一端入队，两端都允许出队</strong>——直觉上是一个<strong>「两头漏的栈」</strong>（新元素只能从右端压入，取时可像栈一样从右端弹，也可像队列一样从左端偷！）；</li>
+<li><strong>输出受限的双端队列（已考 2 次：<span class="q-pill" data-qid="2010-Q02">2010·Q02</span>、<span class="q-pill" data-qid="2021-Q02">2021·Q02</span>）</strong>：<strong>两端都允许入队，只允许一端出队</strong>——直觉上是一个<strong>「两头进、单头出的管道」</strong>。</li>
+</ul>
+<h4>② 408 秒杀判据与已考切面</h4>
+<ol>
+<li><strong>输出受限双端队列（入队全完后再出队，或边进边出）</strong>：
+<ul>
+<li>若要求<strong>全部依次入队后再出队</strong>（<span class="q-pill" data-qid="2010-Q02">2010·Q02</span>、<span class="q-pill" data-qid="2021-Q02">2021·Q02</span>）：从左端入队的子序列按入队顺序排在左半侧，出队时呈<strong>降序</strong>；从右端入队的子序列排在右半侧，出队时呈<strong>升序</strong>；且<strong>第 1 个入队元素 <code>a</code> 和第 2 个入队元素 <code>b</code> 在最终出队序列中必然相邻</strong>！（<span class="q-pill" data-qid="2010-Q02">2010·Q02</span> 秒杀 <code>dbcae</code> 因 <code>a,b</code> 被 <code>c</code> 隔开；<span class="q-pill" data-qid="2021-Q02">2021·Q02</span> 秒杀 <code>4,1,3,2,5</code> 因若 4 在最左、5 在最右，中间 <code>1,3,2</code> 无法拆成左侧降序 + 右侧升序且不破坏相邻性！）。</li>
+</ul>
+</li>
+<li><strong>双端循环队列判空与判满（已考 1 次：<span class="q-pill" data-qid="2014-Q03">2014·Q03</span>）</strong>：
+<ul>
+<li>无论两端是否都能进出，只要满足 <code>end1</code> 指队头元素、<code>end2</code> 指队尾后一空位、最多存 <code>M-1</code> 个元素，则<strong>空满判据与普通循环队列完全相同</strong>：队空 <code>end1 == end2</code>，队满 <code>end1 == (end2 + 1) % M</code>！</li>
+</ul>
+</li>
+</ol>
+<h4>③ 警惕 2 个尚未考过的命题切面（老师自问自答）</h4>
+<ul>
+<li><strong>未考切面 1（输入受限双端队列出队序列判定）</strong>：<br/>
+<em>问</em>：入队序列  通过一个<strong>输入受限</strong>的双端队列（只能从右端入，左右均可出），能否得到 <code>4, 2, 1, 3</code>？能否得到 <code>4, 2, 3, 1</code>？<br/>
+<em>答</em>：<span class="recall-cloak" data-recall-cell="true"><span class="recall-content">两个都<strong>不能</strong>！因为 <code>4</code> 第一个出队，说明 <code>1, 2, 3, 4</code> 已全部按序从右端入队，队列状态为 <code>[1, 2, 3, 4]</code>；右端弹 <code>4</code> 后剩余 <code>[1, 2, 3]</code>，此时两端暴露的只有 <code>1</code> 和 <code>3</code>，<strong><code>2</code> 被死死夹在正中间根本摸不到</strong>！所以只要 <code>4</code> 先出，第二位绝不可能是 <code>2</code>！（记住规律：输入受限双端队列不能出现类似「先出最大、再出中间夹心」的序列，而普通栈不允许的 <code>3, 1, 4, 2</code> 在输入受限双端队列中是<strong>可以</strong>得到的：<code>1,2,3</code> 进 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>→</mo></mrow><annotation encoding="application/x-tex">\to</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.3669em;"></span><span class="mrel">→</span></span></span></span></span> 右出 <code>3</code> <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>→</mo></mrow><annotation encoding="application/x-tex">\to</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.3669em;"></span><span class="mrel">→</span></span></span></span></span> 左出 <code>1</code> <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>→</mo></mrow><annotation encoding="application/x-tex">\to</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.3669em;"></span><span class="mrel">→</span></span></span></span></span> <code>4</code> 进 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>→</mo></mrow><annotation encoding="application/x-tex">\to</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.3669em;"></span><span class="mrel">→</span></span></span></span></span> 右出 <code>4</code> <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>→</mo></mrow><annotation encoding="application/x-tex">\to</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.3669em;"></span><span class="mrel">→</span></span></span></span></span> 出 <code>2</code>！）</span><button class="recall-peek-btn" type="button">👁️ 点击揭晓</button></span>：两个都</li>
+<li><strong>未考切面 2（双端循环队列「前端入队 / 后端出队」逆向指针更新公式）</strong>：<br/>
+<em>问</em>：在 <span class="q-pill" data-qid="2014-Q03">2014·Q03</span> 的数组 <code>A[0..M-1]</code>（<code>end1</code> 指队头元素，<code>end2</code> 指队尾下一空位）中，若要从 <code>end1</code> 端<strong>入队</strong>一个元素 <code>x</code>，语句怎么写？为何不能写 <code>(end1 - 1) % M</code>？<br/>
+<em>答</em>：<span class="recall-cloak" data-recall-cell="true"><span class="recall-content">必须写 <strong><code>end1 = (end1 - 1 + M) % M; A[end1] = x;</code></strong>！因为在 C/C++ 中当 <code>end1 == 0</code> 时 <code>(-1) % M</code> 结果为 <strong><code>-1</code></strong> 而非 <code>M - 1</code>，会直接数组越界崩溃！<strong>循环队列任何减法取模必须加 <code>M</code> 防负！</strong></span><button class="recall-peek-btn" type="button">👁️ 点击揭晓</button></span>：必须写 </li>
+</ul>
+</div>
+<hr/>
+<h4 id="历年真题全谱系-2009-2025-队列-循环队列与双端队列-共-5-单选-1-大题">📌 历年真题全谱系（2009–2025 · 队列、循环队列与双端队列，共 5 单选 + 1 大题）</h4>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align:left">年份·题号</th>
+<th style="text-align:center">题型</th>
+<th style="text-align:left">核心设问锚点</th>
+<th style="text-align:left">答案与极速推导 / 个人踩坑</th>
+</tr>
+</thead>
+<tbody>
+<tr id="q-L01-P2-2010-Q02-9">
+<td style="text-align:left"><span class="q-pill" data-qid="2010-Q02">2010·Q02</span></td>
+<td style="text-align:center">单选</td>
+<td style="text-align:left">输出受限双端队列（两端入、一端出），<code>a~e</code> 依次入队后再出队，不可能得到的序列</td>
+<td style="text-align:left"><div class="recall-cloak" data-recall-cell="true"><div class="recall-content"><strong>C. <code>dbcae</code></strong>。前两个入队的 <code>a, b</code> 无论怎么从两端进必然紧挨在一起，<code>c</code> 绝不可能挤进 <code>b</code> 和 <code>a</code> 中间！</div><button class="recall-peek-btn" type="button">👁️ 点击揭晓</button></div></td>
+</tr>
+<tr id="q-L01-P2-2011-Q03-10">
+<td style="text-align:left"><span class="q-pill" data-qid="2011-Q03">2011·Q03</span></td>
+<td style="text-align:center">单选</td>
+<td style="text-align:left">循环队列存 <code>A[0..n-1]</code>，非空时 <code>front</code> 指队头、<code>rear</code> 指<strong>队尾元素</strong>，首元存 <code>A[0]</code>，求空队初值</td>
+<td style="text-align:left"><div class="recall-cloak" data-recall-cell="true"><div class="recall-content"><strong>B. <code>front = 0, rear = n - 1</code></strong>。首次入队 <code>rear=(rear+1)%n</code> 需落到 0 且 <code>front</code> 不动，故 <code>front=0, rear=n-1</code>。<em>(重要概念：循环队列专指顺序存储，循环链表不叫循环队列！)</em></div><button class="recall-peek-btn" type="button">👁️ 点击揭晓</button></div></td>
+</tr>
+<tr id="q-L01-P2-2014-Q03-11">
+<td style="text-align:left"><span class="q-pill" data-qid="2014-Q03">2014·Q03</span></td>
+<td style="text-align:center">单选</td>
+<td style="text-align:left">循环队列存 <code>A[0..M-1]</code>，<code>end1</code> 指队头、<code>end2</code> 指队尾后一位，两端均可进出，最多存 <code>M-1</code> 个，求空满条件</td>
+<td style="text-align:left"><div class="recall-cloak" data-recall-cell="true"><div class="recall-content"><strong>A. 队空 <code>end1 == end2</code>；队满 <code>end1 == (end2 + 1) mod M</code></strong>。两端进出不改变牺牲一格的拓扑本质，套满队列特例 <code>[0..M-2]</code> 即秒选 A。</div><button class="recall-peek-btn" type="button">👁️ 点击揭晓</button></div></td>
+</tr>
+<tr id="q-L01-P2-2018-Q02-12">
+<td style="text-align:left"><span class="q-pill" data-qid="2018-Q02">2018·Q02</span></td>
+<td style="text-align:center">单选</td>
+<td style="text-align:left">队列 <code>Q</code> 初始 <code>1~6</code>、空栈 <code>S</code>，允许①出队输出②出队入栈③出栈输出，不能得到的输出序列</td>
+<td style="text-align:left"><div class="recall-cloak" data-recall-cell="true"><div class="recall-content"><strong>C. <code>3, 4, 5, 6, 1, 2</code></strong>。①②③ 等价于元素依次过一个可直通的栈：输出 <code>3</code> 前 <code>1, 2</code> 必已依次入栈（2 在 1 上方），后面绝不可能先出 <code>1</code> 后出 <code>2</code>！</div><button class="recall-peek-btn" type="button">👁️ 点击揭晓</button></div></td>
+</tr>
+<tr data-has-mistake="true" id="q-L01-P2-2019-Q42-13">
+<td style="text-align:left"><strong><span class="q-pill" data-qid="2019-Q42">2019·Q42</span></strong></td>
+<td style="text-align:center"><strong>大题</strong></td>
+<td style="text-align:left"><strong>设计空间复用队列</strong>：①初始空；②入队允许增空间；③出队空间不释放可复用（只增不减）；④入队出队始终 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(1)</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.02778em;">O</span><span class="mopen">(</span><span class="mord">1</span><span class="mclose">)</span></span></span></span></span>。</td>
+<td style="text-align:left"><div class="recall-cloak" data-recall-cell="true"><div class="recall-content"><strong>带 <code>front/rear</code> 指针的单向循环链表</strong>（牺牲 1 结点判满：<code>front==rear</code> 空，<code>rear-&gt;next==front</code> 满）。<span class="mistake-badge">🔥 个人实考踩坑</span> 曾纠结顺序动态数组为何不行——数组 <code>realloc</code> 搬移会打破④的始终 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(1)</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.02778em;">O</span><span class="mopen">(</span><span class="mord">1</span><span class="mclose">)</span></span></span></span></span>！见§五满分剖析。</div><button class="recall-peek-btn" type="button">👁️ 点击揭晓</button></div></td>
+</tr>
+<tr id="q-L01-P2-2021-Q02-14">
+<td style="text-align:left"><span class="q-pill" data-qid="2021-Q02">2021·Q02</span></td>
+<td style="text-align:center">单选</td>
+<td style="text-align:left">一端仅入、另一端既入又出（输出受限双端队列），入队 <code>1,2,3,4,5</code>，不能得到的出队序列</td>
+<td style="text-align:left"><div class="recall-cloak" data-recall-cell="true"><div class="recall-content"><strong>D. <code>4, 1, 3, 2, 5</code></strong>。A(<code>54312</code>), B(<code>53124</code>), C(<code>42135</code>) 均可构造；D 中 <code>4</code> 后紧跟 <code>1</code> 需 <code>1,2,3</code> 处于特定相对位置，但 <code>3</code> 又跑到 <code>2</code> 前面导致矛盾，无法构造。</div><button class="recall-peek-btn" type="button">👁️ 点击揭晓</button></div></td>
+</tr>
+</tbody>
+</table></div>
+<hr/>
+<h2 id="四-408-官方特殊口径-王道-2027-勘误与考场必背红黑榜"><span class="heading-text">四、🎯 408 官方特殊口径、王道 2027 勘误与考场必背红黑榜</span><span class="heading-tools"><button class="bm-btn" data-bm-doc="L01-P2 · 栈与队列" data-bm-title="四、🎯 408 官方特殊口径、王道 2027 勘误与考场必背红黑榜" data-bm-url="L01-P2.html#四-408-官方特殊口径-王道-2027-勘误与考场必背红黑榜" type="button">☆ 收藏</button></span></h2>
+<ol>
+<li><strong>【王道 2027 官方勘误 · 第 3 章图 3.8 与 17 题】术语与头结点前提排雷</strong>：
+<ul>
+<li>王道原书图 3.8 误写成「不带队头节点」，官方已订正为规范术语：<strong>「不带头结点的链式队列」</strong>！务必分清三个概念：<strong>头结点</strong>（不存数据的哑结点）、<strong>队头指针 <code>front</code></strong>（指向队头或头结点的指针变量）、<strong>队头元素</strong>（队列第一个有效数据）。</li>
+<li>第 3 章 17 题勘误补充前提：<strong>「若只设头指针，且不带头结点」</strong>。考场审链表/链队列题，第一眼先圈出两个前提：<strong>① 带不带头结点？② 只设头指针、只设尾指针还是双指针？</strong></li>
+</ul>
+</li>
+<li><strong>【408 官口径概念红线 · <span class="q-pill" data-qid="2011-Q03">2011·Q03</span>】</strong>：
+<ul>
+<li><strong>「循环队列」专指采用顺序存储（一维数组）实现的循环队列</strong>；用循环链表实现的队列叫「链式队列」或「循环链式队列」，选择题里不能混称。</li>
+<li><strong>「出栈序列与入栈序列」</strong>：<span class="q-pill" data-qid="2017-Q02">2017·Q02</span> 明确了「递归改非递归<strong>不一定</strong>用栈」（迭代可解线性/尾递归）。</li>
+</ul>
+</li>
+<li><strong>【循环队列避坑口诀】</strong>：
+<ul>
+<li>加一取模 <code>(p + 1) % M</code>，减一取模必加 <code>M</code>：<code>(p - 1 + M) % M</code>；</li>
+<li>长度公式必加 <code>M</code>：<code>(rear - front + M) % M</code>；</li>
+<li>问最大容量先看方案：牺牲 1 单元 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><mi>M</mi><mo>−</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">= M - 1</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.3669em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal" style="margin-right:0.10903em;">M</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span></span>，<code>count</code> / <code>tag</code> <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>=</mo><mi>M</mi></mrow><annotation encoding="application/x-tex">= M</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.3669em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.10903em;">M</span></span></span></span></span>。</li>
+</ul>
+</li>
+<li><strong>【跨科接缝一眼看穿】</strong>：
+<ul>
+<li><strong>→ CO 过程调用栈</strong>：<code>call</code> 压 <code>PC</code>、<code>push %ebp</code> 建帧、<code>ret</code> 弹 <code>PC</code>（L05 核心）；</li>
+<li><strong>→ OS 就绪/阻塞队列 &amp; 多级反馈队列 MLFQ</strong>：每级就绪队列是 FIFO，级间抢占降级构成复合队列（L09 核心）；</li>
+<li><strong>→ CN 滑动窗口与环形收发缓冲</strong>：发送/接收缓冲区底层正是循环队列，保证 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(1)</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.02778em;">O</span><span class="mopen">(</span><span class="mord">1</span><span class="mclose">)</span></span></span></span></span> 入出与零动态分配开销（L14 核心）。</li>
+</ul>
+</li>
+</ol>
+<hr/>
+<h2 id="五-真实-408-压轴大题穿透-反过拟合迁移-老师自问自答"><span class="heading-text">五、⚔️ 真实 408 压轴大题穿透 &amp; 反过拟合迁移（老师自问自答）</span><span class="heading-tools"><button class="bm-btn" data-bm-doc="L01-P2 · 栈与队列" data-bm-title="五、⚔️ 真实 408 压轴大题穿透 &amp; 反过拟合迁移（老师自问自答）" data-bm-url="L01-P2.html#五-真实-408-压轴大题穿透-反过拟合迁移-老师自问自答" type="button">☆ 收藏</button></span></h2>
+<h3 id="压轴大题-2019-q42-空间复用动态扩容队列设计-个人复盘擂台终极版"><span class="heading-text">压轴大题：<span class="q-pill" data-qid="2019-Q42">2019·Q42</span> 空间复用动态扩容队列设计（🔥 个人复盘擂台终极版）</span><span class="heading-tools"><button class="bm-btn" data-bm-doc="L01-P2 · 栈与队列" data-bm-title="压轴大题： 2019·Q42 空间复用动态扩容队列设计（🔥 个人复盘擂台终极版）" data-bm-url="L01-P2.html#压轴大题-2019-q42-空间复用动态扩容队列设计-个人复盘擂台终极版" type="button">☆ 收藏</button></span></h3>
+<p><strong>题目四大约束</strong>：① 初始为空；② 入队时无空闲空间可动态申请新空间；③ 出队后空间不释放，供后续入队复用（总占用空间只增不减）；④ 入队与出队时间复杂度始终保持 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(1)</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.02778em;">O</span><span class="mopen">(</span><span class="mord">1</span><span class="mclose">)</span></span></span></span></span>。</p>
+<h4 id="为什么考纲里只有-循环链式存储结构-能通关-考纲数据结构擂台淘汰表">为什么考纲里只有「循环链式存储结构」能通关？（考纲数据结构擂台淘汰表）</h4>
+<ul>
+<li><strong>静态数组</strong>：容量固定，无法满足②动态扩容 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>→</mo></mrow><annotation encoding="application/x-tex">\to</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.3669em;"></span><span class="mrel">→</span></span></span></span></span> 淘汰！</li>
+<li><strong>动态扩容顺序表（<code>realloc</code> 倍增）</strong>：扩容拷贝耗 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(n)</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.02778em;">O</span><span class="mopen">(</span><span class="mord mathnormal">n</span><span class="mclose">)</span></span></span></span></span>，直接违背④「始终保持 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(1)</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.02778em;">O</span><span class="mopen">(</span><span class="mord">1</span><span class="mclose">)</span></span></span></span></span>」 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>→</mo></mrow><annotation encoding="application/x-tex">\to</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.3669em;"></span><span class="mrel">→</span></span></span></span></span> 淘汰！</li>
+<li><strong>普通单链表（出队 <code>free</code>）</strong>：出队释放空间，违背③「空间复用、只增不减」；若出队不 <code>free</code> 又不连成环，则前端废结点再也找不回来复用 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>→</mo></mrow><annotation encoding="application/x-tex">\to</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.3669em;"></span><span class="mrel">→</span></span></span></span></span> 淘汰！</li>
+<li><strong>唯一满分胜出者</strong>：<strong>带 <code>front</code> 和 <code>rear</code> 指针的单向循环链表</strong>（牺牲 1 个空闲结点区分空满，使出队留下的空闲结点自然流转到 <code>rear</code> 之后等待复用！）。</li>
+</ul>
+<h4 id="官方四问满分标准答案">官方四问满分标准答案</h4>
+<ol>
+<li><strong>存储结构选择（2 分）</strong>：应选择<strong>链式存储结构</strong>（具体为<strong>带队头指针 <code>front</code> 和队尾指针 <code>rear</code> 的循环单链表</strong>）。</li>
+<li><strong>初始状态 + 队空与队满条件（4 分）</strong>：
+<ul>
+<li><strong>初始状态</strong>：建立一个<strong>仅含 1 个空闲结点</strong>的循环单链表，令 <code>front = rear</code> 均指向该结点，且该结点 <code>next</code> 指向自身（<code>front-&gt;next = front</code>）。</li>
+<li><strong>队空条件</strong>：<strong><code>front == rear</code></strong>；</li>
+<li><strong>队满条件</strong>：<strong><code>rear-&gt;next == front</code></strong>（此时环内除 <code>rear</code> 所指的那 1 个保留空结点外全部装满，必须申请新结点插入！）。
+<em>(注：也可令 <code>front</code> 指向队头结点、<code>rear</code> 指向队尾元素的下一个空闲结点——按此约定，初始 1 结点环时，<code>front == rear</code> 为空，入队存 <code>rear-&gt;data</code> 后 <code>rear</code> 后移，满时 <code>rear-&gt;next == front</code>，语义与顺序循环队列牺牲 1 单元完全同构！)</em></li>
+</ul>
+</li>
+</ol>
+<div class="mermaid-card"><div class="diagram-bar"><span class="diagram-bar-title">📊 逻辑流程图 (Mermaid)</span><div class="diagram-actions"><button class="icon-btn js-toggle-mmd-src" type="button">&lt;/&gt; 源码</button><button class="icon-btn js-zoom-mmd" type="button">🔍 全屏缩放</button></div></div><div class="mermaid-render"><div class="mmd-svg-light"><svg aria-roledescription="flowchart-v2" class="flowchart" id="mmd-l-0" role="graphics-document document" style="max-width: 358.90625px;" viewbox="0 0 358.90625 603.2000122070312" width="100%" xmlns="http://www.w3.org/2000/svg"><style>#mmd-l-0{font-family:"trebuchet ms",verdana,arial,sans-serif;font-size:16px;fill:#333;}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#mmd-l-0 .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#mmd-l-0 .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#mmd-l-0 .error-icon{fill:#552222;}#mmd-l-0 .error-text{fill:#552222;stroke:#552222;}#mmd-l-0 .edge-thickness-normal{stroke-width:1px;}#mmd-l-0 .edge-thickness-thick{stroke-width:3.5px;}#mmd-l-0 .edge-pattern-solid{stroke-dasharray:0;}#mmd-l-0 .edge-thickness-invisible{stroke-width:0;fill:none;}#mmd-l-0 .edge-pattern-dashed{stroke-dasharray:3;}#mmd-l-0 .edge-pattern-dotted{stroke-dasharray:2;}#mmd-l-0 .marker{fill:#333333;stroke:#333333;}#mmd-l-0 .marker.cross{stroke:#333333;}#mmd-l-0 svg{font-family:"trebuchet ms",verdana,arial,sans-serif;font-size:16px;}#mmd-l-0 p{margin:0;}#mmd-l-0 .label{font-family:"trebuchet ms",verdana,arial,sans-serif;color:#333;}#mmd-l-0 .cluster-label text{fill:#333;}#mmd-l-0 .cluster-label span{color:#333;}#mmd-l-0 .cluster-label span p{background-color:transparent;}#mmd-l-0 .label text,#mmd-l-0 span{fill:#333;color:#333;}#mmd-l-0 .node rect,#mmd-l-0 .node circle,#mmd-l-0 .node ellipse,#mmd-l-0 .node polygon,#mmd-l-0 .node path{fill:#ECECFF;stroke:#9370DB;stroke-width:1px;}#mmd-l-0 .rough-node .label text,#mmd-l-0 .node .label text,#mmd-l-0 .image-shape .label,#mmd-l-0 .icon-shape .label{text-anchor:middle;}#mmd-l-0 .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#mmd-l-0 .rough-node .label,#mmd-l-0 .node .label,#mmd-l-0 .image-shape .label,#mmd-l-0 .icon-shape .label{text-align:center;}#mmd-l-0 .node.clickable{cursor:pointer;}#mmd-l-0 .root .anchor path{fill:#333333!important;stroke-width:0;stroke:#333333;}#mmd-l-0 .arrowheadPath{fill:#333333;}#mmd-l-0 .edgePath .path{stroke:#333333;stroke-width:1px;}#mmd-l-0 .flowchart-link{stroke:#333333;fill:none;}#mmd-l-0 .edgeLabel{background-color:rgba(232,232,232, 0.8);text-align:center;}#mmd-l-0 .edgeLabel p{background-color:rgba(232,232,232, 0.8);}#mmd-l-0 .edgeLabel rect{opacity:0.5;background-color:rgba(232,232,232, 0.8);fill:rgba(232,232,232, 0.8);}#mmd-l-0 .labelBkg{background-color:rgba(232, 232, 232, 0.5);}#mmd-l-0 .cluster rect{fill:#ffffde;stroke:#aaaa33;stroke-width:1px;}#mmd-l-0 .cluster text{fill:#333;}#mmd-l-0 .cluster span{color:#333;}#mmd-l-0 .node .collapsed-indicator{fill:#aaaa33;stroke:none;opacity:0.6;}#mmd-l-0 .node .collapsed-separator{stroke:#aaaa33;stroke-width:0.75px;}#mmd-l-0 div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:"trebuchet ms",verdana,arial,sans-serif;font-size:12px;background:hsl(80, 100%, 96.2745098039%);border:1px solid #aaaa33;border-radius:2px;pointer-events:none;z-index:100;}#mmd-l-0 .flowchartTitleText{text-anchor:middle;font-size:18px;fill:#333;}#mmd-l-0 rect.text{fill:none;stroke-width:0;}#mmd-l-0 .icon-shape,#mmd-l-0 .image-shape{background-color:rgba(232,232,232, 0.8);text-align:center;}#mmd-l-0 .icon-shape p,#mmd-l-0 .image-shape p{background-color:rgba(232,232,232, 0.8);padding:2px;}#mmd-l-0 .icon-shape .label rect,#mmd-l-0 .image-shape .label rect{opacity:0.5;background-color:rgba(232,232,232, 0.8);fill:rgba(232,232,232, 0.8);}#mmd-l-0 .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#mmd-l-0 .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#mmd-l-0 .node .neo-node{stroke:#9370DB;}#mmd-l-0 [data-look="neo"].node rect,#mmd-l-0 [data-look="neo"].cluster rect,#mmd-l-0 [data-look="neo"].node polygon{stroke:#9370DB;filter:drop-shadow(1px 2px 2px rgba(185, 185, 185, 1));}#mmd-l-0 [data-look="neo"].swimlane.cluster rect{filter:none;}#mmd-l-0 [data-look="neo"].node path{stroke:#9370DB;stroke-width:1px;}#mmd-l-0 [data-look="neo"].node .outer-path{filter:drop-shadow(1px 2px 2px rgba(185, 185, 185, 1));}#mmd-l-0 [data-look="neo"].node .neo-line path{stroke:#9370DB;filter:none;}#mmd-l-0 [data-look="neo"].node circle{stroke:#9370DB;filter:drop-shadow(1px 2px 2px rgba(185, 185, 185, 1));}#mmd-l-0 [data-look="neo"].node circle .state-start{fill:#000000;}#mmd-l-0 [data-look="neo"].icon-shape .icon{fill:#9370DB;filter:drop-shadow(1px 2px 2px rgba(185, 185, 185, 1));}#mmd-l-0 [data-look="neo"].icon-shape .icon-neo path{stroke:#9370DB;filter:drop-shadow(1px 2px 2px rgba(185, 185, 185, 1));}#mmd-l-0 :root{--mermaid-font-family:"trebuchet ms",verdana,arial,sans-serif;}</style><g><marker class="marker flowchart-v2" id="mmd-l-0_flowchart-v2-pointEnd" markerheight="8" markerunits="userSpaceOnUse" markerwidth="8" orient="auto" refx="5" refy="5" viewbox="0 0 10 10"><path class="arrowMarkerPath" d="M 0 0 L 10 5 L 0 10 z" style="stroke-width: 1; stroke-dasharray: 1, 0;"></path></marker><marker class="marker flowchart-v2" id="mmd-l-0_flowchart-v2-pointStart" markerheight="8" markerunits="userSpaceOnUse" markerwidth="8" orient="auto" refx="4.5" refy="5" viewbox="0 0 10 10"><path class="arrowMarkerPath" d="M 0 5 L 10 10 L 10 0 z" style="stroke-width: 1; stroke-dasharray: 1, 0;"></path></marker><marker class="marker flowchart-v2" id="mmd-l-0_flowchart-v2-pointEnd-margin" markerheight="14" markerunits="userSpaceOnUse" markerwidth="10.5" orient="auto" refx="11.5" refy="7" viewbox="0 0 11.5 14"><path class="arrowMarkerPath" d="M 0 0 L 11.5 7 L 0 14 z" style="stroke-width: 0; stroke-dasharray: 1, 0;"></path></marker><marker class="marker flowchart-v2" id="mmd-l-0_flowchart-v2-pointStart-margin" markerheight="14" markerunits="userSpaceOnUse" markerwidth="11.5" orient="auto" refx="1" refy="7" viewbox="0 0 11.5 14"><polygon class="arrowMarkerPath" points="0,7 11.5,14 11.5,0" style="stroke-width: 0; stroke-dasharray: 1, 0;"></polygon></marker><marker class="marker flowchart-v2" id="mmd-l-0_flowchart-v2-circleEnd" markerheight="11" markerunits="userSpaceOnUse" markerwidth="11" orient="auto" refx="11" refy="5" viewbox="0 0 10 10"><circle class="arrowMarkerPath" cx="5" cy="5" r="5" style="stroke-width: 1; stroke-dasharray: 1, 0;"></circle></marker><marker class="marker flowchart-v2" id="mmd-l-0_flowchart-v2-circleStart" markerheight="11" markerunits="userSpaceOnUse" markerwidth="11" orient="auto" refx="-1" refy="5" viewbox="0 0 10 10"><circle class="arrowMarkerPath" cx="5" cy="5" r="5" style="stroke-width: 1; stroke-dasharray: 1, 0;"></circle></marker><marker class="marker flowchart-v2" id="mmd-l-0_flowchart-v2-circleEnd-margin" markerheight="14" markerunits="userSpaceOnUse" markerwidth="14" orient="auto" refx="12.25" refy="5" viewbox="0 0 10 10"><circle class="arrowMarkerPath" cx="5" cy="5" r="5" style="stroke-width: 0; stroke-dasharray: 1, 0;"></circle></marker><marker class="marker flowchart-v2" id="mmd-l-0_flowchart-v2-circleStart-margin" markerheight="14" markerunits="userSpaceOnUse" markerwidth="14" orient="auto" refx="-2" refy="5" viewbox="0 0 10 10"><circle class="arrowMarkerPath" cx="5" cy="5" r="5" style="stroke-width: 0; stroke-dasharray: 1, 0;"></circle></marker><marker class="marker cross flowchart-v2" id="mmd-l-0_flowchart-v2-crossEnd" markerheight="11" markerunits="userSpaceOnUse" markerwidth="11" orient="auto" refx="12" refy="5.2" viewbox="0 0 11 11"><path class="arrowMarkerPath" d="M 1,1 l 9,9 M 10,1 l -9,9" style="stroke-width: 2; stroke-dasharray: 1, 0;"></path></marker><marker class="marker cross flowchart-v2" id="mmd-l-0_flowchart-v2-crossStart" markerheight="11" markerunits="userSpaceOnUse" markerwidth="11" orient="auto" refx="-1" refy="5.2" viewbox="0 0 11 11"><path class="arrowMarkerPath" d="M 1,1 l 9,9 M 10,1 l -9,9" style="stroke-width: 2; stroke-dasharray: 1, 0;"></path></marker><marker class="marker cross flowchart-v2" id="mmd-l-0_flowchart-v2-crossEnd-margin" markerheight="12" markerunits="userSpaceOnUse" markerwidth="12" orient="auto" refx="17.7" refy="7.5" viewbox="0 0 15 15"><path class="arrowMarkerPath" d="M 1,1 L 14,14 M 1,14 L 14,1" style="stroke-width: 2.5;"></path></marker><marker class="marker cross flowchart-v2" id="mmd-l-0_flowchart-v2-crossStart-margin" markerheight="12" markerunits="userSpaceOnUse" markerwidth="12" orient="auto" refx="-3.5" refy="7.5" viewbox="0 0 15 15"><path class="arrowMarkerPath" d="M 1,1 L 14,14 M 1,14 L 14,1" style="stroke-width: 2.5; stroke-dasharray: 1, 0;"></path></marker><g class="root"><g class="clusters"></g><g class="edgePaths"></g><g class="edgeLabels"></g><g class="nodes"><g class="root" transform="translate(23.2421875, 0)"><g class="clusters"><g class="cluster" data-look="classic" id="mmd-l-0-S2"><rect height="258" style="" width="342.90625" x="-15.2421875" y="8"></rect><g class="cluster-label" transform="translate(-11.2421875, 8)"><foreignobject height="24" width="334.90625"><div style="display: table-cell; white-space: nowrap; line-height: 1.5;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>入队首元 x 后: front 指向 x, rear 指向新空结点</p></span></div></foreignobject></g></g></g><g class="edgePaths"><path class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" d="M129.376,99.5L123.164,105.75C116.953,112,104.529,124.5,104.059,136.527C103.589,148.554,115.073,160.109,120.815,165.886L126.556,171.663" data-edge="true" data-et="edge" data-id="L_A0_A1_0" data-look="classic" data-points="W3sieCI6MTI5LjM3NjA5MDExNjI3OTA3LCJ5Ijo5OS41fSx7IngiOjkyLjEwNTQ2ODc1LCJ5IjoxMzd9LHsieCI6MTI5LjM3NjA5MDExNjI3OTA3LCJ5IjoxNzQuNX1d" id="mmd-l-0-L_A0_A1_0" marker-end="url(#mmd-l-0_flowchart-v2-pointEnd)" style=";"></path><path class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" d="M183.046,174.5L189.258,168.25C195.469,162,207.893,149.5,208.363,137.473C208.833,125.446,197.349,113.891,191.607,108.114L185.866,102.337" data-edge="true" data-et="edge" data-id="L_A1_A0_0" data-look="classic" data-points="W3sieCI6MTgzLjA0NTc4NDg4MzcyMDkzLCJ5IjoxNzQuNX0seyJ4IjoyMjAuMzE2NDA2MjUsInkiOjEzN30seyJ4IjoxODMuMDQ1Nzg0ODgzNzIwOTMsInkiOjk5LjV9XQ==" id="mmd-l-0-L_A1_A0_0" marker-end="url(#mmd-l-0_flowchart-v2-pointEnd)" style=";"></path></g><g class="edgeLabels"><g class="edgeLabel"><g class="label" data-id="L_A0_A1_0" transform="translate(0, 0)"><foreignobject height="0" width="0"><div class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignobject></g></g><g class="edgeLabel"><g class="label" data-id="L_A1_A0_0" transform="translate(0, 0)"><foreignobject height="0" width="0"><div class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignobject></g></g></g><g class="nodes"><g class="node default" data-look="classic" id="mmd-l-0-flowchart-A0-3" transform="translate(156.2109375, 72.5)"><rect class="basic label-container" height="54" style="" width="226.421875" x="-113.2109375" y="-27"></rect><g class="label" style="" transform="translate(-83.2109375, -12)"><rect></rect><foreignobject height="24" width="166.421875"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>结点 N0 (存 x) &lt;-- front</p></span></div></foreignobject></g></g><g class="node default" data-look="classic" id="mmd-l-0-flowchart-A1-4" transform="translate(156.2109375, 201.5)"><rect class="basic label-container" height="54" style="" width="206.78125" x="-103.390625" y="-27"></rect><g class="label" style="" transform="translate(-73.390625, -12)"><rect></rect><foreignobject height="24" width="146.78125"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>新空结点 N1 &lt;-- rear</p></span></div></foreignobject></g></g></g></g><g class="root" transform="translate(70.7421875, 308)"><g class="clusters"><g class="cluster" data-look="classic" id="mmd-l-0-S1"><rect height="279.20000000298023" style="" width="201.421875" x="8" y="8"></rect><g class="cluster-label" transform="translate(25.4609375, 8)"><foreignobject height="24" width="166.5"><div style="display: table-cell; white-space: nowrap; line-height: 1.5;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>初始空态: front == rear</p></span></div></foreignobject></g></g></g><g class="edgePaths"><path class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" d="M96.606,99.5L94.791,103.55C92.975,107.6,89.344,115.7,95.194,119.75C101.045,123.8,116.377,123.8,122.501,120.358C128.624,116.917,125.538,110.033,123.995,106.592L122.452,103.15" data-edge="true" data-et="edge" data-id="L_N0_N0_0" data-look="classic" data-points="W3sieCI6OTYuNjA2MjkxMTE4NDIxMDUsInkiOjk5LjV9LHsieCI6ODUuNzEyMTA5Mzc1LCJ5IjoxMjMuOH0seyJ4IjoxMzEuNzA5NzY1NjI1LCJ5IjoxMjMuOH0seyJ4IjoxMjAuODE1NTgzODgxNTc4OTUsInkiOjk5LjV9XQ==" id="mmd-l-0-L_N0_N0_0" marker-end="url(#mmd-l-0_flowchart-v2-pointEnd)" style=";"></path></g><g class="edgeLabels"><g class="edgeLabel"><g class="label" data-id="L_N0_N0_0" transform="translate(0, 0)"><foreignobject height="0" width="0"><div class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignobject></g></g></g><g class="nodes"><g class="node default" data-look="classic" id="mmd-l-0-flowchart-N0-0" transform="translate(108.7109375, 72.5)"><rect class="basic label-container" height="54" style="" width="131.421875" x="-65.7109375" y="-27"></rect><g class="label" style="" transform="translate(-35.7109375, -12)"><rect></rect><foreignobject height="24" width="71.421875"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>空结点 N0</p></span></div></foreignobject></g></g><g class="label edgeLabel" id="N0---N0---1" transform="translate(75.88046875037253, 174.55000000074506)"><rect height="0.1" width="0.1"></rect><g class="label" style="" transform="translate(0, 0)"><rect></rect><foreignobject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 10px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"></span></div></foreignobject></g></g><g class="label edgeLabel" id="N0---N0---2" transform="translate(108.7109375, 249.65000000223517)"><rect height="0.1" width="0.1"></rect><g class="label" style="" transform="translate(0, 0)"><rect></rect><foreignobject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 10px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"></span></div></foreignobject></g></g></g></g></g></g></g><defs><filter height="130%" id="mmd-l-0-drop-shadow" width="130%"><fedropshadow dx="4" dy="4" flood-color="#000000" flood-opacity="0.06" stddeviation="0"></fedropshadow></filter></defs><defs><filter height="150%" id="mmd-l-0-drop-shadow-small" width="150%"><fedropshadow dx="2" dy="2" flood-color="#000000" flood-opacity="0.06" stddeviation="0"></fedropshadow></filter></defs></svg></div><div class="mmd-svg-dark"><svg aria-roledescription="flowchart-v2" class="flowchart" id="mmd-d-0" role="graphics-document document" style="max-width: 358.90625px;" viewbox="0 0 358.90625 603.2000122070312" width="100%" xmlns="http://www.w3.org/2000/svg"><style>#mmd-d-0{font-family:"trebuchet ms",verdana,arial,sans-serif;font-size:16px;fill:#ccc;}@keyframes edge-animation-frame{from{stroke-dashoffset:0;}}@keyframes dash{to{stroke-dashoffset:0;}}#mmd-d-0 .edge-animation-slow{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 50s linear infinite;stroke-linecap:round;}#mmd-d-0 .edge-animation-fast{stroke-dasharray:9,5!important;stroke-dashoffset:900;animation:dash 20s linear infinite;stroke-linecap:round;}#mmd-d-0 .error-icon{fill:#a44141;}#mmd-d-0 .error-text{fill:#ddd;stroke:#ddd;}#mmd-d-0 .edge-thickness-normal{stroke-width:1px;}#mmd-d-0 .edge-thickness-thick{stroke-width:3.5px;}#mmd-d-0 .edge-pattern-solid{stroke-dasharray:0;}#mmd-d-0 .edge-thickness-invisible{stroke-width:0;fill:none;}#mmd-d-0 .edge-pattern-dashed{stroke-dasharray:3;}#mmd-d-0 .edge-pattern-dotted{stroke-dasharray:2;}#mmd-d-0 .marker{fill:lightgrey;stroke:lightgrey;}#mmd-d-0 .marker.cross{stroke:lightgrey;}#mmd-d-0 svg{font-family:"trebuchet ms",verdana,arial,sans-serif;font-size:16px;}#mmd-d-0 p{margin:0;}#mmd-d-0 .label{font-family:"trebuchet ms",verdana,arial,sans-serif;color:#ccc;}#mmd-d-0 .cluster-label text{fill:#F9FFFE;}#mmd-d-0 .cluster-label span{color:#F9FFFE;}#mmd-d-0 .cluster-label span p{background-color:transparent;}#mmd-d-0 .label text,#mmd-d-0 span{fill:#ccc;color:#ccc;}#mmd-d-0 .node rect,#mmd-d-0 .node circle,#mmd-d-0 .node ellipse,#mmd-d-0 .node polygon,#mmd-d-0 .node path{fill:#1f2020;stroke:#ccc;stroke-width:1px;}#mmd-d-0 .rough-node .label text,#mmd-d-0 .node .label text,#mmd-d-0 .image-shape .label,#mmd-d-0 .icon-shape .label{text-anchor:middle;}#mmd-d-0 .node .katex path{fill:#000;stroke:#000;stroke-width:1px;}#mmd-d-0 .rough-node .label,#mmd-d-0 .node .label,#mmd-d-0 .image-shape .label,#mmd-d-0 .icon-shape .label{text-align:center;}#mmd-d-0 .node.clickable{cursor:pointer;}#mmd-d-0 .root .anchor path{fill:lightgrey!important;stroke-width:0;stroke:lightgrey;}#mmd-d-0 .arrowheadPath{fill:lightgrey;}#mmd-d-0 .edgePath .path{stroke:lightgrey;stroke-width:1px;}#mmd-d-0 .flowchart-link{stroke:lightgrey;fill:none;}#mmd-d-0 .edgeLabel{background-color:hsl(0, 0%, 34.4117647059%);text-align:center;}#mmd-d-0 .edgeLabel p{background-color:hsl(0, 0%, 34.4117647059%);}#mmd-d-0 .edgeLabel rect{opacity:0.5;background-color:hsl(0, 0%, 34.4117647059%);fill:hsl(0, 0%, 34.4117647059%);}#mmd-d-0 .labelBkg{background-color:rgba(87.75, 87.75, 87.75, 0.5);}#mmd-d-0 .cluster rect{fill:hsl(180, 1.5873015873%, 28.3529411765%);stroke:rgba(255, 255, 255, 0.25);stroke-width:1px;}#mmd-d-0 .cluster text{fill:#F9FFFE;}#mmd-d-0 .cluster span{color:#F9FFFE;}#mmd-d-0 .node .collapsed-indicator{fill:rgba(255, 255, 255, 0.25);stroke:none;opacity:0.6;}#mmd-d-0 .node .collapsed-separator{stroke:rgba(255, 255, 255, 0.25);stroke-width:0.75px;}#mmd-d-0 div.mermaidTooltip{position:absolute;text-align:center;max-width:200px;padding:2px;font-family:"trebuchet ms",verdana,arial,sans-serif;font-size:12px;background:hsl(20, 1.5873015873%, 12.3529411765%);border:1px solid rgba(255, 255, 255, 0.25);border-radius:2px;pointer-events:none;z-index:100;}#mmd-d-0 .flowchartTitleText{text-anchor:middle;font-size:18px;fill:#ccc;}#mmd-d-0 rect.text{fill:none;stroke-width:0;}#mmd-d-0 .icon-shape,#mmd-d-0 .image-shape{background-color:hsl(0, 0%, 34.4117647059%);text-align:center;}#mmd-d-0 .icon-shape p,#mmd-d-0 .image-shape p{background-color:hsl(0, 0%, 34.4117647059%);padding:2px;}#mmd-d-0 .icon-shape .label rect,#mmd-d-0 .image-shape .label rect{opacity:0.5;background-color:hsl(0, 0%, 34.4117647059%);fill:hsl(0, 0%, 34.4117647059%);}#mmd-d-0 .label-icon{display:inline-block;height:1em;overflow:visible;vertical-align:-0.125em;}#mmd-d-0 .node .label-icon path{fill:currentColor;stroke:revert;stroke-width:revert;}#mmd-d-0 .node .neo-node{stroke:#ccc;}#mmd-d-0 [data-look="neo"].node rect,#mmd-d-0 [data-look="neo"].cluster rect,#mmd-d-0 [data-look="neo"].node polygon{stroke:url(#mmd-d-0-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#mmd-d-0 [data-look="neo"].swimlane.cluster rect{filter:none;}#mmd-d-0 [data-look="neo"].node path{stroke:url(#mmd-d-0-gradient);stroke-width:1px;}#mmd-d-0 [data-look="neo"].node .outer-path{filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#mmd-d-0 [data-look="neo"].node .neo-line path{stroke:#ccc;filter:none;}#mmd-d-0 [data-look="neo"].node circle{stroke:url(#mmd-d-0-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#mmd-d-0 [data-look="neo"].node circle .state-start{fill:#000000;}#mmd-d-0 [data-look="neo"].icon-shape .icon{fill:url(#mmd-d-0-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#mmd-d-0 [data-look="neo"].icon-shape .icon-neo path{stroke:url(#mmd-d-0-gradient);filter:drop-shadow( 1px 2px 2px rgba(185,185,185,1));}#mmd-d-0 :root{--mermaid-font-family:"trebuchet ms",verdana,arial,sans-serif;}</style><g><marker class="marker flowchart-v2" id="mmd-d-0_flowchart-v2-pointEnd" markerheight="8" markerunits="userSpaceOnUse" markerwidth="8" orient="auto" refx="5" refy="5" viewbox="0 0 10 10"><path class="arrowMarkerPath" d="M 0 0 L 10 5 L 0 10 z" style="stroke-width: 1; stroke-dasharray: 1, 0;"></path></marker><marker class="marker flowchart-v2" id="mmd-d-0_flowchart-v2-pointStart" markerheight="8" markerunits="userSpaceOnUse" markerwidth="8" orient="auto" refx="4.5" refy="5" viewbox="0 0 10 10"><path class="arrowMarkerPath" d="M 0 5 L 10 10 L 10 0 z" style="stroke-width: 1; stroke-dasharray: 1, 0;"></path></marker><marker class="marker flowchart-v2" id="mmd-d-0_flowchart-v2-pointEnd-margin" markerheight="14" markerunits="userSpaceOnUse" markerwidth="10.5" orient="auto" refx="11.5" refy="7" viewbox="0 0 11.5 14"><path class="arrowMarkerPath" d="M 0 0 L 11.5 7 L 0 14 z" style="stroke-width: 0; stroke-dasharray: 1, 0;"></path></marker><marker class="marker flowchart-v2" id="mmd-d-0_flowchart-v2-pointStart-margin" markerheight="14" markerunits="userSpaceOnUse" markerwidth="11.5" orient="auto" refx="1" refy="7" viewbox="0 0 11.5 14"><polygon class="arrowMarkerPath" points="0,7 11.5,14 11.5,0" style="stroke-width: 0; stroke-dasharray: 1, 0;"></polygon></marker><marker class="marker flowchart-v2" id="mmd-d-0_flowchart-v2-circleEnd" markerheight="11" markerunits="userSpaceOnUse" markerwidth="11" orient="auto" refx="11" refy="5" viewbox="0 0 10 10"><circle class="arrowMarkerPath" cx="5" cy="5" r="5" style="stroke-width: 1; stroke-dasharray: 1, 0;"></circle></marker><marker class="marker flowchart-v2" id="mmd-d-0_flowchart-v2-circleStart" markerheight="11" markerunits="userSpaceOnUse" markerwidth="11" orient="auto" refx="-1" refy="5" viewbox="0 0 10 10"><circle class="arrowMarkerPath" cx="5" cy="5" r="5" style="stroke-width: 1; stroke-dasharray: 1, 0;"></circle></marker><marker class="marker flowchart-v2" id="mmd-d-0_flowchart-v2-circleEnd-margin" markerheight="14" markerunits="userSpaceOnUse" markerwidth="14" orient="auto" refx="12.25" refy="5" viewbox="0 0 10 10"><circle class="arrowMarkerPath" cx="5" cy="5" r="5" style="stroke-width: 0; stroke-dasharray: 1, 0;"></circle></marker><marker class="marker flowchart-v2" id="mmd-d-0_flowchart-v2-circleStart-margin" markerheight="14" markerunits="userSpaceOnUse" markerwidth="14" orient="auto" refx="-2" refy="5" viewbox="0 0 10 10"><circle class="arrowMarkerPath" cx="5" cy="5" r="5" style="stroke-width: 0; stroke-dasharray: 1, 0;"></circle></marker><marker class="marker cross flowchart-v2" id="mmd-d-0_flowchart-v2-crossEnd" markerheight="11" markerunits="userSpaceOnUse" markerwidth="11" orient="auto" refx="12" refy="5.2" viewbox="0 0 11 11"><path class="arrowMarkerPath" d="M 1,1 l 9,9 M 10,1 l -9,9" style="stroke-width: 2; stroke-dasharray: 1, 0;"></path></marker><marker class="marker cross flowchart-v2" id="mmd-d-0_flowchart-v2-crossStart" markerheight="11" markerunits="userSpaceOnUse" markerwidth="11" orient="auto" refx="-1" refy="5.2" viewbox="0 0 11 11"><path class="arrowMarkerPath" d="M 1,1 l 9,9 M 10,1 l -9,9" style="stroke-width: 2; stroke-dasharray: 1, 0;"></path></marker><marker class="marker cross flowchart-v2" id="mmd-d-0_flowchart-v2-crossEnd-margin" markerheight="12" markerunits="userSpaceOnUse" markerwidth="12" orient="auto" refx="17.7" refy="7.5" viewbox="0 0 15 15"><path class="arrowMarkerPath" d="M 1,1 L 14,14 M 1,14 L 14,1" style="stroke-width: 2.5;"></path></marker><marker class="marker cross flowchart-v2" id="mmd-d-0_flowchart-v2-crossStart-margin" markerheight="12" markerunits="userSpaceOnUse" markerwidth="12" orient="auto" refx="-3.5" refy="7.5" viewbox="0 0 15 15"><path class="arrowMarkerPath" d="M 1,1 L 14,14 M 1,14 L 14,1" style="stroke-width: 2.5; stroke-dasharray: 1, 0;"></path></marker><g class="root"><g class="clusters"></g><g class="edgePaths"></g><g class="edgeLabels"></g><g class="nodes"><g class="root" transform="translate(23.2421875, 0)"><g class="clusters"><g class="cluster" data-look="classic" id="mmd-d-0-S2"><rect height="258" style="" width="342.90625" x="-15.2421875" y="8"></rect><g class="cluster-label" transform="translate(-11.2421875, 8)"><foreignobject height="24" width="334.90625"><div style="display: table-cell; white-space: nowrap; line-height: 1.5;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>入队首元 x 后: front 指向 x, rear 指向新空结点</p></span></div></foreignobject></g></g></g><g class="edgePaths"><path class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" d="M129.376,99.5L123.164,105.75C116.953,112,104.529,124.5,104.059,136.527C103.589,148.554,115.073,160.109,120.815,165.886L126.556,171.663" data-edge="true" data-et="edge" data-id="L_A0_A1_0" data-look="classic" data-points="W3sieCI6MTI5LjM3NjA5MDExNjI3OTA3LCJ5Ijo5OS41fSx7IngiOjkyLjEwNTQ2ODc1LCJ5IjoxMzd9LHsieCI6MTI5LjM3NjA5MDExNjI3OTA3LCJ5IjoxNzQuNX1d" id="mmd-d-0-L_A0_A1_0" marker-end="url(#mmd-d-0_flowchart-v2-pointEnd)" style=";"></path><path class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" d="M183.046,174.5L189.258,168.25C195.469,162,207.893,149.5,208.363,137.473C208.833,125.446,197.349,113.891,191.607,108.114L185.866,102.337" data-edge="true" data-et="edge" data-id="L_A1_A0_0" data-look="classic" data-points="W3sieCI6MTgzLjA0NTc4NDg4MzcyMDkzLCJ5IjoxNzQuNX0seyJ4IjoyMjAuMzE2NDA2MjUsInkiOjEzN30seyJ4IjoxODMuMDQ1Nzg0ODgzNzIwOTMsInkiOjk5LjV9XQ==" id="mmd-d-0-L_A1_A0_0" marker-end="url(#mmd-d-0_flowchart-v2-pointEnd)" style=";"></path></g><g class="edgeLabels"><g class="edgeLabel"><g class="label" data-id="L_A0_A1_0" transform="translate(0, 0)"><foreignobject height="0" width="0"><div class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignobject></g></g><g class="edgeLabel"><g class="label" data-id="L_A1_A0_0" transform="translate(0, 0)"><foreignobject height="0" width="0"><div class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignobject></g></g></g><g class="nodes"><g class="node default" data-look="classic" id="mmd-d-0-flowchart-A0-3" transform="translate(156.2109375, 72.5)"><rect class="basic label-container" height="54" style="" width="226.421875" x="-113.2109375" y="-27"></rect><g class="label" style="" transform="translate(-83.2109375, -12)"><rect></rect><foreignobject height="24" width="166.421875"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>结点 N0 (存 x) &lt;-- front</p></span></div></foreignobject></g></g><g class="node default" data-look="classic" id="mmd-d-0-flowchart-A1-4" transform="translate(156.2109375, 201.5)"><rect class="basic label-container" height="54" style="" width="206.78125" x="-103.390625" y="-27"></rect><g class="label" style="" transform="translate(-73.390625, -12)"><rect></rect><foreignobject height="24" width="146.78125"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>新空结点 N1 &lt;-- rear</p></span></div></foreignobject></g></g></g></g><g class="root" transform="translate(70.7421875, 308)"><g class="clusters"><g class="cluster" data-look="classic" id="mmd-d-0-S1"><rect height="279.20000000298023" style="" width="201.421875" x="8" y="8"></rect><g class="cluster-label" transform="translate(25.4609375, 8)"><foreignobject height="24" width="166.5"><div style="display: table-cell; white-space: nowrap; line-height: 1.5;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>初始空态: front == rear</p></span></div></foreignobject></g></g></g><g class="edgePaths"><path class="edge-thickness-normal edge-pattern-solid edge-thickness-normal edge-pattern-solid flowchart-link" d="M96.606,99.5L94.791,103.55C92.975,107.6,89.344,115.7,95.194,119.75C101.045,123.8,116.377,123.8,122.501,120.358C128.624,116.917,125.538,110.033,123.995,106.592L122.452,103.15" data-edge="true" data-et="edge" data-id="L_N0_N0_0" data-look="classic" data-points="W3sieCI6OTYuNjA2MjkxMTE4NDIxMDUsInkiOjk5LjV9LHsieCI6ODUuNzEyMTA5Mzc1LCJ5IjoxMjMuOH0seyJ4IjoxMzEuNzA5NzY1NjI1LCJ5IjoxMjMuOH0seyJ4IjoxMjAuODE1NTgzODgxNTc4OTUsInkiOjk5LjV9XQ==" id="mmd-d-0-L_N0_N0_0" marker-end="url(#mmd-d-0_flowchart-v2-pointEnd)" style=";"></path></g><g class="edgeLabels"><g class="edgeLabel"><g class="label" data-id="L_N0_N0_0" transform="translate(0, 0)"><foreignobject height="0" width="0"><div class="labelBkg" style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="edgeLabel"></span></div></foreignobject></g></g></g><g class="nodes"><g class="node default" data-look="classic" id="mmd-d-0-flowchart-N0-0" transform="translate(108.7109375, 72.5)"><rect class="basic label-container" height="54" style="" width="131.421875" x="-65.7109375" y="-27"></rect><g class="label" style="" transform="translate(-35.7109375, -12)"><rect></rect><foreignobject height="24" width="71.421875"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 200px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"><p>空结点 N0</p></span></div></foreignobject></g></g><g class="label edgeLabel" id="N0---N0---1" transform="translate(75.88046875037253, 174.55000000074506)"><rect height="0.1" width="0.1"></rect><g class="label" style="" transform="translate(0, 0)"><rect></rect><foreignobject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 10px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"></span></div></foreignobject></g></g><g class="label edgeLabel" id="N0---N0---2" transform="translate(108.7109375, 249.65000000223517)"><rect height="0.1" width="0.1"></rect><g class="label" style="" transform="translate(0, 0)"><rect></rect><foreignobject height="0" width="0"><div style="display: table-cell; white-space: nowrap; line-height: 1.5; max-width: 10px; text-align: center;" xmlns="http://www.w3.org/1999/xhtml"><span class="nodeLabel"></span></div></foreignobject></g></g></g></g></g></g></g><defs><filter height="130%" id="mmd-d-0-drop-shadow" width="130%"><fedropshadow dx="4" dy="4" flood-color="#FFFFFF" flood-opacity="0.06" stddeviation="0"></fedropshadow></filter></defs><defs><filter height="150%" id="mmd-d-0-drop-shadow-small" width="150%"><fedropshadow dx="2" dy="2" flood-color="#FFFFFF" flood-opacity="0.06" stddeviation="0"></fedropshadow></filter></defs><lineargradient gradientunits="objectBoundingBox" id="mmd-d-0-gradient" x1="0%" x2="100%" y1="0%" y2="0%"><stop offset="0%" stop-color="#cccccc" stop-opacity="1"></stop><stop offset="100%" stop-color="hsl(180, 0%, 18.3529411765%)" stop-opacity="1"></stop></lineargradient></svg></div></div><div class="mermaid-src-wrap"><pre>flowchart LR
+    subgraph S1["初始空态: front == rear"]
+        N0["空结点 N0"]
+        N0 --&gt; N0
+    end
+    subgraph S2["入队首元 x 后: front 指向 x, rear 指向新空结点"]
+        A0["结点 N0 (存 x) &lt;-- front"] --&gt; A1["新空结点 N1 &lt;-- rear"]
+        A1 --&gt; A0
+    end</pre></div></div><ol start="3">
+<li><strong>第一个元素 <code>x</code> 入队后的状态（2 分）</strong>：
+<ul>
+<li>检测 <code>rear-&gt;next == front</code>（当前仅 1 结点，已满！），于是动态申请新结点 <code>s</code> 插入 <code>rear</code> 之后（形成 2 个结点的环：<code>N0 -&gt; N1 -&gt; N0</code>）；</li>
+<li>将 <code>x</code> 存入 <code>rear-&gt;data</code>（即 <code>N0</code>），再令 <code>rear = rear-&gt;next</code>（指向新空闲结点 <code>N1</code>），此时 <code>front</code> 仍指 <code>N0</code>（队头元素 <code>x</code>），<code>rear</code> 指 <code>N1</code>（下一个可写空位）。</li>
+</ul>
+</li>
+<li><strong>入队与出队基本过程（4 分，全 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(1)</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.02778em;">O</span><span class="mopen">(</span><span class="mord">1</span><span class="mclose">)</span></span></span></span></span>）</strong>：
+<ul>
+<li><strong>入队操作 <code>EnQueue(x)</code></strong>：<div class="code-card"><div class="code-card-head"><span>C</span><button class="copy-btn" type="button">复制</button></div><pre><code><span class="tok-k">if</span><span class="tok-w"> </span><span class="tok-p">(</span><span class="tok-n">rear</span><span class="tok-o">-&gt;</span><span class="tok-n">next</span><span class="tok-w"> </span><span class="tok-o">==</span><span class="tok-w"> </span><span class="tok-n">front</span><span class="tok-p">)</span><span class="tok-w"> </span><span class="tok-p">{</span><span class="tok-w">                 </span><span class="tok-c1">// 环中已无多余复用空结点，需要扩容</span>
+<span class="tok-w">    </span><span class="tok-n">Node</span><span class="tok-w"> </span><span class="tok-o">*</span><span class="tok-n">s</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-p">(</span><span class="tok-n">Node</span><span class="tok-o">*</span><span class="tok-p">)</span><span class="tok-n">malloc</span><span class="tok-p">(</span><span class="tok-k">sizeof</span><span class="tok-p">(</span><span class="tok-n">Node</span><span class="tok-p">));</span>
+<span class="tok-w">    </span><span class="tok-n">s</span><span class="tok-o">-&gt;</span><span class="tok-n">next</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-n">rear</span><span class="tok-o">-&gt;</span><span class="tok-n">next</span><span class="tok-p">;</span><span class="tok-w">                  </span><span class="tok-c1">// 新空结点插在 rear 之后</span>
+<span class="tok-w">    </span><span class="tok-n">rear</span><span class="tok-o">-&gt;</span><span class="tok-n">next</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-n">s</span><span class="tok-p">;</span>
+<span class="tok-p">}</span>
+<span class="tok-n">rear</span><span class="tok-o">-&gt;</span><span class="tok-n">data</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-n">x</span><span class="tok-p">;</span><span class="tok-w">                            </span><span class="tok-c1">// 直接写入当前 rear 所指的空闲结点（复用或新建）</span>
+<span class="tok-n">rear</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-n">rear</span><span class="tok-o">-&gt;</span><span class="tok-n">next</span><span class="tok-p">;</span><span class="tok-w">                         </span><span class="tok-c1">// rear 后移至下一个空闲结点</span>
+</code></pre></div></li>
+<li><strong>出队操作 <code>DeQueue(&amp;x)</code></strong>：<div class="code-card"><div class="code-card-head"><span>C</span><button class="copy-btn" type="button">复制</button></div><pre><code><span class="tok-k">if</span><span class="tok-w"> </span><span class="tok-p">(</span><span class="tok-n">front</span><span class="tok-w"> </span><span class="tok-o">==</span><span class="tok-w"> </span><span class="tok-n">rear</span><span class="tok-p">)</span><span class="tok-w"> </span><span class="tok-k">return</span><span class="tok-w"> </span><span class="tok-nb">false</span><span class="tok-p">;</span><span class="tok-w">           </span><span class="tok-c1">// 队空，出队失败</span>
+<span class="tok-n">x</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-n">front</span><span class="tok-o">-&gt;</span><span class="tok-n">data</span><span class="tok-p">;</span><span class="tok-w">                           </span><span class="tok-c1">// 取出队头元素</span>
+<span class="tok-n">front</span><span class="tok-w"> </span><span class="tok-o">=</span><span class="tok-w"> </span><span class="tok-n">front</span><span class="tok-o">-&gt;</span><span class="tok-n">next</span><span class="tok-p">;</span><span class="tok-w">                       </span><span class="tok-c1">// 仅后移 front，原结点留在环内自动变为可复用空位！</span>
+<span class="tok-k">return</span><span class="tok-w"> </span><span class="tok-nb">true</span><span class="tok-p">;</span>
+</code></pre></div></li>
+</ul>
+</li>
+</ol>
+<hr/>
+<h3 id="反过拟合迁移-老师自问自答"><span class="heading-text">反过拟合迁移（老师自问自答）</span><span class="heading-tools"><button class="bm-btn" data-bm-doc="L01-P2 · 栈与队列" data-bm-title="反过拟合迁移（老师自问自答）" data-bm-url="L01-P2.html#反过拟合迁移-老师自问自答" type="button">☆ 收藏</button></span></h3>
+<ul>
+<li><strong>问 1（顺序循环队列三方案实算对照）</strong>：设 <code>MaxSize = 8</code>，空队列依次「入 6 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>→</mo></mrow><annotation encoding="application/x-tex">\to</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.3669em;"></span><span class="mrel">→</span></span></span></span></span> 出 2 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>→</mo></mrow><annotation encoding="application/x-tex">\to</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.3669em;"></span><span class="mrel">→</span></span></span></span></span> 入 3」，三套方案分别能否全部入队？<br/>
+<strong>老师自答</strong>：<span class="recall-cloak" data-recall-cell="true"><span class="recall-content"><strong>方案一（牺牲 1 单元，容量 7）</strong>：入 6 后余 4（出 2），再入 3 个时前 2 个进去已达 6 个，第 3 个进去后 <code>count=7</code> 恰好满队——等等仔细验坐标！入 6 后 <code>front=0, rear=6</code>（6 个）；出 2 后 <code>front=2, rear=6</code>（4 个）；再入第 1 个放下标 6(<code>rear=7</code>，共 5 个)，第 2 个放下标 7(<code>rear=0</code>，共 6 个)，第 3 个放下标 0(<code>rear=1</code>，共 7 个)，此时 <code>(1+1)%8 == 2 == front</code> 刚好满队！<strong>第 3 个其实能放进去，只是放完就满，再入第 4 个才溢出！</strong> <em>(注意原讲义第 373 行旧笔误少算了 1 格，这里已用 100% 严密坐标修正：<code>4 + 3 = 7 == MaxSize - 1</code>，7 个刚好能全进！)</em> 若改为「再入 4 个」，则方案一只能进 3 个（满 7 个），方案二/三（容量 8）可以 4 个全进！</span><button class="recall-peek-btn" type="button">👁️ 点击揭晓</button></span>：</li>
+<li><strong>问 2（<span class="q-pill" data-qid="2019-Q42">2019·Q42</span> 参数扰动）</strong>：若 <span class="q-pill" data-qid="2019-Q42">2019·Q42</span> 改成「要求初始为空，但<strong>允许不牺牲任何空闲结点</strong>（即入第 1 个元素时环内只有 1 个结点）」，如何修改？<br/>
+<strong>老师自答</strong>：<span class="recall-cloak" data-recall-cell="true"><span class="recall-content">套用循环队列方案二/三，额外增加一个整型变量 <code>count</code>（或 1 bit 标志位 <code>tag</code>），初始 <code>front = rear = NULL, count = 0</code>；入队时当 <code>count == capacity</code> 才申请新结点并插入环中，否则复用现有结点。但考场优先写<strong>牺牲 1 结点方案</strong>，无需维护额外变量，最简洁零失分！</span><button class="recall-peek-btn" type="button">👁️ 点击揭晓</button></span>：套用循环队列方案二/三，额外增加一个整型变量 </li>
+<li><strong>问 3（用两个栈模拟一个队列）</strong>：如何用两个栈 （入队栈）、（出队栈）实现一个队列，均摊复杂度多少？<br/>
+<strong>老师自答</strong>：<span class="recall-cloak" data-recall-cell="true"><span class="recall-content"><strong>入队</strong>一律压入 <code>S1</code>；<strong>出队</strong>先看 <code>S2</code>——若 <code>S2</code> 非空直接弹出栈顶；若 <code>S2</code> 为空，则把 <code>S1</code> 中所有元素一次性全部弹出并压入 <code>S2</code>（倒两次负负得正变 FIFO！），再弹 <code>S2</code> 栈顶。<strong>判空</strong>：<code>S1</code> 空且 <code>S2</code> 空。每个元素最多经历「入 <code>S1</code> <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>→</mo></mrow><annotation encoding="application/x-tex">\to</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.3669em;"></span><span class="mrel">→</span></span></span></span></span> 出 <code>S1</code> <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>→</mo></mrow><annotation encoding="application/x-tex">\to</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.3669em;"></span><span class="mrel">→</span></span></span></span></span> 入 <code>S2</code> <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>→</mo></mrow><annotation encoding="application/x-tex">\to</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:0.3669em;"></span><span class="mrel">→</span></span></span></span></span> 出 <code>S2</code>」共 4 次操作，故均摊时间复杂度仍为 <strong><span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(1)</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.02778em;">O</span><span class="mopen">(</span><span class="mord">1</span><span class="mclose">)</span></span></span></span></span></strong>！</span><button class="recall-peek-btn" type="button">👁️ 点击揭晓</button></span></li>
+</ul>
+<hr/>
+<h2 id="六-考前-3-分钟极速复盘清单-下讲钩子"><span class="heading-text">六、考前 3 分钟极速复盘清单 &amp; 下讲钩子</span><span class="heading-tools"><button class="bm-btn" data-bm-doc="L01-P2 · 栈与队列" data-bm-title="六、考前 3 分钟极速复盘清单 &amp; 下讲钩子" data-bm-url="L01-P2.html#六-考前-3-分钟极速复盘清单-下讲钩子" type="button">☆ 收藏</button></span></h2>
+<ol>
+<li><strong>顺序栈两套约定</strong>：看初值——<code>top=-1</code> 先加后存、满为 <code>MaxSize-1</code>；<code>top=0</code> 先存后加、满为 <code>MaxSize</code>。</li>
+<li><strong>🚨 共享栈（0 考高危）</strong>：两栈底分居 <code>0</code> 与 <code>MaxSize-1</code>，相向生长；常规满栈条件 <strong><code>top1 + 1 == top2</code></strong>，分界线动态浮动，存取仍 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(1)</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.02778em;">O</span><span class="mopen">(</span><span class="mord">1</span><span class="mclose">)</span></span></span></span></span>。</li>
+<li><strong>循环队列铁三角（牺牲 1 单元）</strong>：队空 <code>front==rear</code>、队满 <code>(rear+1)%M==front</code>、个数 <code>(rear-front+M)%M</code>、最大容量 <code>M-1</code>；逆向减法取模必加 <code>M</code> 防负！</li>
+<li><strong>指针指向变体</strong>：若 <code>rear</code> 指队尾元素本身且首元放 <code>A[0]</code>，则空队初值 <code>front=0, rear=n-1</code>（<span class="q-pill" data-qid="2011-Q03">2011·Q03</span>）。</li>
+<li><strong>链队列两大排雷</strong>：删最后一个元素必须 <code>if(rear==p) rear=front;</code>；王道勘误规范表述为<strong>「不带头结点的链式队列」</strong>；递归改非递归<strong>不一定</strong>必须用栈（<span class="q-pill" data-qid="2017-Q02">2017·Q02</span>）。</li>
+<li><strong>⚠️ 双端队列</strong>：输出受限（两端进一端出）首二元素必相邻（<span class="q-pill" data-qid="2010-Q02">2010·Q02</span>、<span class="q-pill" data-qid="2021-Q02">2021·Q02</span>）；输入受限（一端进两端出）相当于「两头漏的栈」；双端循环空满判据同普通循环队列（<span class="q-pill" data-qid="2014-Q03">2014·Q03</span>）。</li>
+<li><strong>压轴神模型 <span class="q-pill" data-qid="2019-Q42">2019·Q42</span></strong>：空间复用 + 动态扩容 + 始终 <span class="math-inline"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>O</mi><mo stretchy="false">(</mo><mn>1</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">O(1)</annotation></semantics></math></span><span aria-hidden="true" class="katex-html"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.02778em;">O</span><span class="mopen">(</span><span class="mord">1</span><span class="mclose">)</span></span></span></span></span> = <strong>单向循环链表（牺牲 1 结点）</strong>。</li>
+</ol>
+<blockquote>
+<p><strong>下讲钩子（L01-P3）</strong>：栈和队列工具已就绪，下一讲我们让它们上战场——用栈把人类的嵌套括号、中缀表达式、递归调用拍平成线性流水线，用几何反射双射推导出卡特兰数，并用队列搞定打印缓冲与多轨道列车重排！</p>
+</blockquote>
+
+
+<section class="mistakes-appendix mistakes-empty" id="sec-mistakes-wrap" data-study-tag="mistake">
+  <h2 id="sec-mistakes">
+    <span class="heading-text">🏆 本节实考错题复盘（2009–2026 零错题）</span>
+  </h2>
+  <div class="callout callout-tip">
+    <div class="callout-header">🌟 全真模考零失分保持中</div>
+    <p>2009–2026 年全部 18 套统考真题中，归属于本讲考点的题目已全数做对（0 错题），继续保持手感即可！</p>
+  </div>
+</section>
+
+            <div class="filter-empty-note" id="filter-empty-note">
+              本讲暂无标注为「🚨 零考 / ⚠️ 极少考 / 🔥 个人踩坑」的独立段落。点击上方「恢复完整讲义」即可返回正常阅读。
+            </div>
+          </div>
+        </article>
+        <nav class="chapter-pager" aria-label="章节切换">
+          <a class="pager-card prev" href="L01-P1.html"><span class="pager-dir">← 上一讲</span><span class="pager-title">L01-P1 · 内存模型·顺序表·链表</span></a>
+          <a class="pager-card next" href="L01-P3.html"><span class="pager-dir">下一讲 →</span><span class="pager-title">L01-P3 · 栈的应用与卡特兰数</span></a>
+        </nav>
+      </main>
+      <aside class="toc-panel" aria-label="本讲目录">
+        <div class="toc-title"><span>本讲大纲导览</span></div>
+        <ul class="toc-list"><li><a class="toc-link lv-2" href="#一-本讲坐标-母题归位与-2027-考纲频次热力表">一、本讲坐标、母题归位与 2027 考纲频次热力表</a></li>
+<li><a class="toc-link lv-3" href="#母题归位">母题归位</a></li>
+<li><a class="toc-link lv-3" href="#2027-考纲逐条覆盖-2009-2025-实证频次热力表">2027 考纲逐条覆盖 × 2009–2025 实证频次热力表</a></li>
+<li><a class="toc-link lv-2" href="#二-全景架构图">二、全景架构图</a></li>
+<li><a class="toc-link lv-2" href="#三-核心机理深度穿透-因果主线-就地真题全谱系-盲区警报">三、核心机理深度穿透（因果主线 + 就地真题全谱系 + 盲区警报）</a></li>
+<li><a class="toc-link lv-3" href="#3-1-栈-stack-lifo-嵌套的线性表达">3.1 栈（Stack）：LIFO 嵌套的线性表达</a></li>
+<li><a class="toc-link lv-3" href="#3-2-队列-queue-fifo-循环队列与链式队列">3.2 队列（Queue）：FIFO、循环队列与链式队列</a></li>
+<li><a class="toc-link lv-2" href="#四-408-官方特殊口径-王道-2027-勘误与考场必背红黑榜">四、🎯 408 官方特殊口径、王道 2027 勘误与考场必背红黑榜</a></li>
+<li><a class="toc-link lv-2" href="#五-真实-408-压轴大题穿透-反过拟合迁移-老师自问自答">五、⚔️ 真实 408 压轴大题穿透 &amp; 反过拟合迁移（老师自问自答）</a></li>
+<li><a class="toc-link lv-3" href="#压轴大题-2019-q42-空间复用动态扩容队列设计-个人复盘擂台终极版">压轴大题： 2019·Q42 空间复用动态扩容队列设计（🔥 个人复盘擂台终极版）</a></li>
+<li><a class="toc-link lv-3" href="#反过拟合迁移-老师自问自答">反过拟合迁移（老师自问自答）</a></li>
+<li><a class="toc-link lv-2" href="#六-考前-3-分钟极速复盘清单-下讲钩子">六、考前 3 分钟极速复盘清单 &amp; 下讲钩子</a></li>
+<li><a class="toc-link lv-2" href="#sec-mistakes">🏆 本节实考错题复盘 (0题)</a></li></ul>
+      </aside>
+    </div>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="search-backdrop" role="dialog" aria-modal="true" aria-label="全库检索">
+  <div class="search-modal">
+    <div class="search-input-row">
+      <span>🔍</span>
+      <input id="search-input" type="text" placeholder="输入真题号（如 2020 Q46）、考点（如 VIPT / 红黑树 / 零窗口）或关键词…" autocomplete="off">
+      <span class="kbd">ESC</span>
+    </div>
+    <div class="search-tabs">
+      <button type="button" class="pill-btn active" data-search-tab="all">全部结果</button>
+      <button type="button" class="pill-btn" data-search-tab="question">真题锚点</button>
+      <button type="button" class="pill-btn" data-search-tab="mistake">🔥 个人踩坑</button>
+      <button type="button" class="pill-btn" data-search-tab="heading">小节标题</button>
+    </div>
+    <div class="search-results" id="search-results"></div>
+  </div>
+</div>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="图表放大查看">
+  <div class="lightbox-bar">
+    <span class="lightbox-title" id="lightbox-title">图表全屏查看</span>
+    <div class="lightbox-controls">
+      <button type="button" id="lb-zoom-out">−</button>
+      <button type="button" id="lb-zoom-reset"><span id="lightbox-zoom-label">100%</span></button>
+      <button type="button" id="lb-zoom-in">+</button>
+      <button type="button" id="lb-close">✕ 关闭 (Esc)</button>
+    </div>
+  </div>
+  <div class="lightbox-stage" id="lightbox-stage">
+    <div class="lightbox-inner" id="lightbox-inner"></div>
+  </div>
+</div>
+
+<script src="assets/search-index.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

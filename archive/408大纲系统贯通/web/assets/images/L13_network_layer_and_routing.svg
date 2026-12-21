@@ -1,0 +1,276 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 930" width="1240" height="930" style="background:#0b1120; font-family:'Segoe UI',-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;">
+  <defs>
+    <linearGradient id="headerGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0284c7" />
+      <stop offset="50%" stop-color="#38bdf8" />
+      <stop offset="100%" stop-color="#818cf8" />
+    </linearGradient>
+    <linearGradient id="cardGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b" />
+      <stop offset="100%" stop-color="#0f172a" />
+    </linearGradient>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000000" flood-opacity="0.5"/>
+    </filter>
+    <marker id="arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#4ade80"/>
+    </marker>
+    <marker id="arrowYellow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#facc15"/>
+    </marker>
+    <marker id="arrowRed" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#f87171"/>
+    </marker>
+    <marker id="arrowPurple" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 8 5 L 0 9 z" fill="#c084fc"/>
+    </marker>
+  </defs>
+
+  <!-- 顶部主标题栏 -->
+  <rect x="20" y="16" width="1200" height="54" rx="10" fill="#1e293b" stroke="#334155" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="40" y="50" font-size="22" font-weight="bold" fill="url(#headerGrad)">L13｜全球寻址：网络层全景与路由微架构 (408大纲全景图解)</text>
+  <rect x="880" y="28" width="165" height="28" rx="6" fill="#0284c7" fill-opacity="0.3" stroke="#38bdf8" stroke-width="1"/>
+  <text x="890" y="47" font-size="12" font-weight="bold" fill="#38bdf8">408分值最高核心枢纽</text>
+  <rect x="1055" y="28" width="150" height="28" rx="6" fill="#a855f7" fill-opacity="0.3" stroke="#c084fc" stroke-width="1"/>
+  <text x="1065" y="47" font-size="12" font-weight="bold" fill="#c084fc">含SDN与移动IP潜伏</text>
+
+  <!-- ======================== 卡片 1 (左上)：IPv4首部与分片微架构 ======================== -->
+  <g transform="translate(20, 85)">
+    <rect width="585" height="400" rx="12" fill="url(#cardGrad)" stroke="#334155" stroke-width="1.5" filter="url(#shadow)"/>
+    <rect x="15" y="14" width="8" height="20" rx="3" fill="#38bdf8"/>
+    <text x="32" y="30" font-size="16" font-weight="bold" fill="#f8fafc">一、IPv4 协议首部、字段单位与分片推演</text>
+
+    <!-- IPv4 20B 首部字段排布 -->
+    <rect x="20" y="46" width="545" height="150" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="1.2"/>
+    <rect x="20" y="46" width="545" height="24" rx="8" fill="#0284c7" fill-opacity="0.3"/>
+    <text x="30" y="63" font-size="11" font-weight="bold" fill="#38bdf8">【IPv4 20 字节固定首部位域架构】</text>
+
+    <!-- 行 1 -->
+    <rect x="28" y="76" width="60" height="26" rx="3" fill="#0f172a" stroke="#475569"/>
+    <text x="36" y="93" font-size="9" fill="#94a3b8">版本(4b)</text>
+
+    <rect x="92" y="76" width="90" height="26" rx="3" fill="#0369a1" fill-opacity="0.4" stroke="#38bdf8"/>
+    <text x="96" y="93" font-size="9.5" fill="#38bdf8" font-weight="bold">首部长度(4b)</text>
+
+    <rect x="186" y="76" width="90" height="26" rx="3" fill="#0f172a" stroke="#475569"/>
+    <text x="195" y="93" font-size="9" fill="#94a3b8">服务类型(8b)</text>
+
+    <rect x="280" y="76" width="275" height="26" rx="3" fill="#15803d" fill-opacity="0.4" stroke="#4ade80"/>
+    <text x="340" y="93" font-size="9.5" fill="#4ade80" font-weight="bold">总长度 Total Length (16b)</text>
+
+    <!-- 行 2: 分片三件套 -->
+    <rect x="28" y="106" width="248" height="26" rx="3" fill="#0f172a" stroke="#475569"/>
+    <text x="100" y="123" font-size="9" fill="#cbd5e1">标识 Identification (16b)</text>
+
+    <rect x="280" y="106" width="70" height="26" rx="3" fill="#7e22ce" fill-opacity="0.3" stroke="#c084fc"/>
+    <text x="286" y="123" font-size="9" fill="#c084fc" font-weight="bold">标志(3b)</text>
+
+    <rect x="354" y="106" width="201" height="26" rx="3" fill="#a16207" fill-opacity="0.4" stroke="#facc15"/>
+    <text x="395" y="123" font-size="9.5" fill="#facc15" font-weight="bold">片偏移 Offset (13b)</text>
+
+    <!-- 行 3 -->
+    <rect x="28" y="136" width="75" height="26" rx="3" fill="#be123c" fill-opacity="0.3" stroke="#f87171"/>
+    <text x="34" y="153" font-size="9" fill="#f87171" font-weight="bold">TTL(8b)</text>
+
+    <rect x="107" y="136" width="85" height="26" rx="3" fill="#0f172a" stroke="#475569"/>
+    <text x="115" y="153" font-size="9" fill="#cbd5e1">协议(8b)</text>
+
+    <rect x="196" y="136" width="180" height="26" rx="3" fill="#0f172a" stroke="#475569"/>
+    <text x="235" y="153" font-size="9" fill="#94a3b8">首部校验和(16b)</text>
+
+    <rect x="380" y="136" width="175" height="26" rx="3" fill="#0f172a" stroke="#475569"/>
+    <text x="410" y="153" font-size="9" fill="#94a3b8">源/目的 IP 地址 (各32b)</text>
+
+    <text x="30" y="185" font-size="9.5" fill="#facc15" font-weight="bold">【408 核心四单位口诀】: <tspan fill="#4ade80">总长 1B</tspan> | <tspan fill="#38bdf8">首长 4B</tspan> | <tspan fill="#facc15">片偏 8B</tspan> | <tspan fill="#f87171">TTL 1 (每过一跳减1)</tspan></text>
+
+    <!-- 分片手算模型 -->
+    <rect x="20" y="205" width="545" height="180" rx="8" fill="#1e293b" stroke="#facc15" stroke-width="1.2"/>
+    <rect x="20" y="205" width="545" height="24" rx="8" fill="#a16207" fill-opacity="0.3"/>
+    <text x="30" y="222" font-size="11" font-weight="bold" fill="#fde047">【IP 分片与重组手算模型 (MTU 约束)】</text>
+
+    <text x="28" y="244" font-size="10" fill="#38bdf8" font-weight="bold">分片三字段规则:</text>
+    <text x="35" y="260" font-size="9.5" fill="#e2e8f0">• <tspan fill="#cbd5e1" font-weight="bold">标识 (ID):</tspan> 同一数据报的所有分片拥有相同的 ID，供目的端重组装</text>
+    <text x="35" y="276" font-size="9.5" fill="#e2e8f0">• <tspan fill="#c084fc" font-weight="bold">标志 (Flags):</tspan> DF=0 允许分片; <tspan fill="#f87171" font-weight="bold">MF=1 代表后面还有分片，MF=0 代表最后一个分片！</tspan></text>
+    <text x="35" y="292" font-size="9.5" fill="#e2e8f0">• <tspan fill="#facc15" font-weight="bold">片偏移 (Offset):</tspan> 该分片数据在原数据中的起点字节偏移量 <tspan fill="#facc15" font-weight="bold">除以 8</tspan>！(必须是8的倍数)</text>
+
+    <rect x="30" y="306" width="525" height="66" rx="4" fill="#0f172a" stroke="#4ade80" stroke-width="0.8"/>
+    <text x="40" y="324" font-size="9.5" fill="#4ade80" font-weight="bold">真题推演: 原 IP 报文长 3820B (首部 20B + 数据 3800B)，经 MTU=1420B 链路分片:</text>
+    <text x="40" y="340" font-size="9" fill="#e2e8f0">• 片 1: 首部 20B + 数据 1400B (1400是8倍数) $\implies$ 总长 1420B, <tspan fill="#f87171">MF=1</tspan>, <tspan fill="#facc15">Offset=0</tspan></text>
+    <text x="40" y="354" font-size="9" fill="#e2e8f0">• 片 2: 首部 20B + 数据 1400B $\implies$ 总长 1420B, <tspan fill="#f87171">MF=1</tspan>, <tspan fill="#facc15">Offset=1400/8=175</tspan></text>
+    <text x="40" y="368" font-size="9" fill="#e2e8f0">• 片 3: 首部 20B + 数据 1000B $\implies$ 总长 1020B, <tspan fill="#4ade80">MF=0</tspan>, <tspan fill="#facc15">Offset=2800/8=350</tspan></text>
+  </g>
+
+  <!-- ======================== 卡片 2 (右上)：CIDR与网络辅助协议 ======================== -->
+  <g transform="translate(635, 85)">
+    <rect width="585" height="400" rx="12" fill="url(#cardGrad)" stroke="#334155" stroke-width="1.5" filter="url(#shadow)"/>
+    <rect x="15" y="14" width="8" height="20" rx="3" fill="#4ade80"/>
+    <text x="32" y="30" font-size="16" font-weight="bold" fill="#f8fafc">二、CIDR 最长前缀、NAT 与辅助协议四剑客</text>
+
+    <!-- CIDR 与最长前缀匹配 -->
+    <rect x="20" y="46" width="265" height="150" rx="8" fill="#1e293b" stroke="#4ade80" stroke-width="1.2"/>
+    <rect x="20" y="46" width="265" height="24" rx="8" fill="#15803d" fill-opacity="0.4"/>
+    <text x="30" y="63" font-size="11" font-weight="bold" fill="#86efac">【CIDR 与最长前缀匹配 (LPM)】</text>
+
+    <text x="28" y="85" font-size="9.5" fill="#e2e8f0">• <tspan fill="#38bdf8" font-weight="bold">无分类编址 CIDR:</tspan> a.b.c.d / n</text>
+    <text x="35" y="99" font-size="9" fill="#94a3b8">前 n 位为网络前缀，后 32-n 位为主机号</text>
+
+    <text x="28" y="117" font-size="9.5" fill="#facc15" font-weight="bold">• 路由聚合 (超网 Supernet):</text>
+    <text x="35" y="131" font-size="9" fill="#94a3b8">找多个连续子网二进制的【最长公共前缀】</text>
+
+    <text x="28" y="149" font-size="9.5" fill="#4ade80" font-weight="bold">• 最长前缀匹配 (LPM 铁律):</text>
+    <text x="35" y="163" font-size="9" fill="#e2e8f0">转发表有多条匹配路由时，<tspan fill="#f87171" font-weight="bold">选前缀最长(/n最大)</tspan></text>
+    <text x="35" y="177" font-size="9" fill="#94a3b8">因为前缀越长，其网络范围越小、定位越精准！</text>
+
+    <!-- NAT 转换 -->
+    <rect x="295" y="46" width="270" height="150" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="1.2"/>
+    <rect x="295" y="46" width="270" height="24" rx="8" fill="#0284c7" fill-opacity="0.3"/>
+    <text x="305" y="63" font-size="11" font-weight="bold" fill="#38bdf8">【NAT / NAPT 网络地址转换】</text>
+
+    <text x="305" y="85" font-size="9.5" fill="#facc15" font-weight="bold">三大私有 IP 专用地址空间 (严禁公网路由):</text>
+    <text x="315" y="100" font-size="9" fill="#e2e8f0">A类: 10.0.0.0/8 | B类: 172.16.0.0/12 | C类: 192.168.0.0/16</text>
+
+    <text x="305" y="120" font-size="9.5" fill="#4ade80" font-weight="bold">NAPT 端口复用微观机制:</text>
+    <text x="315" y="135" font-size="9" fill="#94a3b8">路由器维护 NAT 转换表: [内部IP:Port &lt;=&gt; 全球IP:Port]</text>
+    <text x="315" y="150" font-size="9" fill="#e2e8f0">出站: 替换源 IP 与源 Port; 进站: 替换目的 IP 与目的 Port</text>
+    <text x="305" y="172" font-size="8.5" fill="#f87171">本质: 缓解 IPv4 枯竭，同时起到了天然网络安全屏障作用</text>
+
+    <!-- 辅助协议四剑客 -->
+    <rect x="20" y="205" width="545" height="180" rx="8" fill="#1e293b" stroke="#a855f7" stroke-width="1.2"/>
+    <rect x="20" y="205" width="545" height="24" rx="8" fill="#7e22ce" fill-opacity="0.3"/>
+    <text x="30" y="222" font-size="11" font-weight="bold" fill="#c084fc">【网络层辅助协议四剑客：ARP / DHCP / ICMP】</text>
+
+    <text x="28" y="244" font-size="9.5" fill="#38bdf8" font-weight="bold">1. ARP 协议 (IP $\implies$ MAC 解析):</text>
+    <text x="35" y="259" font-size="9" fill="#94a3b8">• 同一网段: 广播 ARP 请求帧 (全F)，目的主机单播 ARP 响应；</text>
+    <text x="35" y="273" font-size="9" fill="#4ade80">• 跨网段通信: 源主机查默认网关 IP，解析出【默认网关路由器接口的 MAC 地址】！</text>
+    <text x="35" y="287" font-size="9" fill="#f87171">核心铁律: 数据报跨路由逐跳转发时，源/目的 IP 恒定不变，源/目的 MAC 逐跳更换！</text>
+
+    <text x="28" y="307" font-size="9.5" fill="#facc15" font-weight="bold">2. DHCP 协议 (动态分配 IP): <tspan fill="#94a3b8" font-weight="normal">应用层协议，基于 UDP 67/68 端口</tspan></text>
+    <text x="35" y="322" font-size="9" fill="#e2e8f0">四步全广播交互: Discover (广播寻) $	o$ Offer (提供) $	o$ Request (申请选定) $	o$ ACK (确认)</text>
+
+    <text x="28" y="342" font-size="9.5" fill="#c084fc" font-weight="bold">3. ICMP 协议: <tspan fill="#94a3b8" font-weight="normal">直接封装在 IP 数据报中传输 (协议号 1)</tspan></text>
+    <text x="35" y="357" font-size="9" fill="#94a3b8">• 差错报文: 终点不可达 / 时间超过 (TTL=0) / 参数问题 / 重定向</text>
+    <text x="35" y="371" font-size="9" fill="#4ade80">• 经典应用: Ping (测试连通性，Echo 请求/回答) ｜ Traceroute (探测路径，发 TTL=1,2,3...)</text>
+  </g>
+
+  <!-- ======================== 卡片 3 (左下)：路由协议三剑客微架构 ======================== -->
+  <g transform="translate(20, 500)">
+    <rect width="585" height="410" rx="12" fill="url(#cardGrad)" stroke="#334155" stroke-width="1.5" filter="url(#shadow)"/>
+    <rect x="15" y="14" width="8" height="20" rx="3" fill="#facc15"/>
+    <text x="32" y="30" font-size="16" font-weight="bold" fill="#f8fafc">三、路由三剑客微架构大对撞：RIP vs OSPF vs BGP</text>
+
+    <!-- 三大路由协议全景矩阵 -->
+    <rect x="20" y="46" width="545" height="225" rx="8" fill="#0f172a" stroke="#475569" stroke-width="1"/>
+    <path d="M 20 46 L 565 46 L 565 72 L 20 72 Z" fill="#1e293b"/>
+    <text x="30" y="64" font-size="10" font-weight="bold" fill="#94a3b8">协议名称</text>
+    <text x="110" y="64" font-size="10" font-weight="bold" fill="#94a3b8">核心算法与类型</text>
+    <text x="235" y="64" font-size="10" font-weight="bold" fill="#94a3b8">路由度量 Metric</text>
+    <text x="360" y="64" font-size="10" font-weight="bold" fill="#94a3b8">传输层封装与特性</text>
+    <text x="495" y="64" font-size="10" font-weight="bold" fill="#94a3b8">收敛与环路</text>
+
+    <!-- RIP -->
+    <line x1="20" y1="120" x2="565" y2="120" stroke="#334155"/>
+    <text x="30" y="90" font-size="10" font-weight="bold" fill="#38bdf8">1. RIP</text>
+    <text x="30" y="104" font-size="8.5" fill="#94a3b8">(IGP 内部)</text>
+    <text x="110" y="90" font-size="9" fill="#e2e8f0">距离-向量 (D-V)</text>
+    <text x="110" y="104" font-size="9" fill="#94a3b8">Bellman-Ford 算法</text>
+    <text x="235" y="90" font-size="9" fill="#f87171">跳数 (Hop Count)</text>
+    <text x="235" y="104" font-size="8.5" fill="#facc15">最大 15 跳，16跳不可达</text>
+    <text x="360" y="90" font-size="9" fill="#e2e8f0">UDP 报文 (端口 520)</text>
+    <text x="360" y="104" font-size="8.5" fill="#94a3b8">每 30s 与相邻路由器全换表</text>
+    <text x="495" y="90" font-size="9" fill="#f87171">慢收敛！</text>
+    <text x="495" y="104" font-size="8" fill="#f87171">坏消息传得慢</text>
+
+    <!-- OSPF -->
+    <line x1="20" y1="172" x2="565" y2="172" stroke="#334155"/>
+    <text x="30" y="140" font-size="10" font-weight="bold" fill="#4ade80">2. OSPF</text>
+    <text x="30" y="154" font-size="8.5" fill="#94a3b8">(IGP 内部)</text>
+    <text x="110" y="140" font-size="9" fill="#4ade80">链路状态 (L-S)</text>
+    <text x="110" y="154" font-size="9" fill="#94a3b8">Dijkstra 最短路</text>
+    <text x="235" y="140" font-size="9" fill="#4ade80">费用 (Cost)</text>
+    <text x="235" y="154" font-size="8.5" fill="#94a3b8">基于带宽，无跳数限制</text>
+    <text x="360" y="140" font-size="9" fill="#4ade80">直接装在 IP (协议89)</text>
+    <text x="360" y="154" font-size="8.5" fill="#94a3b8">全网泛洪 LSA，链路变化才发</text>
+    <text x="495" y="140" font-size="9" fill="#4ade80">极速收敛！</text>
+    <text x="495" y="154" font-size="8.5" fill="#4ade80">绝无路由环路</text>
+
+    <!-- BGP -->
+    <text x="30" y="196" font-size="10" font-weight="bold" fill="#c084fc">3. BGP-4</text>
+    <text x="30" y="210" font-size="8.5" fill="#94a3b8">(EGP 外部)</text>
+    <text x="110" y="196" font-size="9" fill="#c084fc">路径-向量 (P-V)</text>
+    <text x="110" y="210" font-size="9" fill="#94a3b8">基于策略的自治系统路由</text>
+    <text x="235" y="196" font-size="9" fill="#c084fc">AS-PATH 属性</text>
+    <text x="235" y="210" font-size="8.5" fill="#94a3b8">列出沿途穿越的全部 AS 列表</text>
+    <text x="360" y="196" font-size="9" fill="#c084fc">TCP 连接 (端口 179)</text>
+    <text x="360" y="210" font-size="8.5" fill="#94a3b8">BGP 发言人建立持久 TCP</text>
+    <text x="495" y="196" font-size="9" fill="#4ade80">无环路！</text>
+    <text x="495" y="210" font-size="8.5" fill="#94a3b8">AS-PATH 查重</text>
+
+    <!-- 路由器微架构 -->
+    <rect x="20" y="280" width="545" height="115" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="1.2"/>
+    <rect x="20" y="280" width="545" height="24" rx="8" fill="#0284c7" fill-opacity="0.3"/>
+    <text x="30" y="297" font-size="11" font-weight="bold" fill="#38bdf8">【路由器微观结构与设备边界】</text>
+
+    <text x="28" y="318" font-size="9.5" fill="#facc15" font-weight="bold">• 核心三大组成:</text>
+    <text x="35" y="333" font-size="9" fill="#94a3b8">① 输入端口 (物理层/链路层解封装 + 查转发表 FIB 排队)；</text>
+    <text x="35" y="347" font-size="9" fill="#4ade80">② 交换结构 (Switch Fabric: 经内存 / 经总线 / 经纵横互连交叉网络)；</text>
+    <text x="35" y="361" font-size="9" fill="#94a3b8">③ 输出端口 (排队缓冲 + 链路层封装发送)</text>
+    <text x="28" y="382" font-size="9.5" fill="#f87171" font-weight="bold">冲突域与广播域终极铁律: 路由器各个接口【既隔离冲突域，又隔离广播域】！</text>
+  </g>
+
+  <!-- ======================== 卡片 4 (右下)：潜伏高地 IPv6/组播/移动IP/SDN ======================== -->
+  <g transform="translate(635, 500)">
+    <rect width="585" height="410" rx="12" fill="url(#cardGrad)" stroke="#334155" stroke-width="1.5" filter="url(#shadow)"/>
+    <rect x="15" y="14" width="8" height="20" rx="3" fill="#c084fc"/>
+    <text x="32" y="30" font-size="16" font-weight="bold" fill="#f8fafc">四、2027 考纲潜伏高地：IPv6、组播、移动 IP 与 SDN 🟣</text>
+
+    <!-- IPv6 特性与过渡 -->
+    <rect x="20" y="46" width="265" height="165" rx="8" fill="#1e293b" stroke="#38bdf8" stroke-width="1.2"/>
+    <rect x="20" y="46" width="265" height="24" rx="8" fill="#0284c7" fill-opacity="0.3"/>
+    <text x="30" y="63" font-size="11" font-weight="bold" fill="#38bdf8">🟣 【IPv6 协议核心革命】</text>
+
+    <text x="28" y="85" font-size="9.5" fill="#4ade80" font-weight="bold">1. 地址与首部革命:</text>
+    <text x="35" y="100" font-size="9" fill="#e2e8f0">• 128 位超大地址 (冒号十六进制 + 零压缩)</text>
+    <text x="35" y="114" font-size="9" fill="#e2e8f0">• 40B 固定首部，扩展首部链式挂接</text>
+    <text x="35" y="128" font-size="9" fill="#f87171">• 取消路由器分片！(路径MTU由源端负责)</text>
+    <text x="35" y="142" font-size="9" fill="#f87171">• 取消首部校验和！(加速路由器转发)</text>
+
+    <text x="28" y="162" font-size="9.5" fill="#facc15" font-weight="bold">2. IPv4 向 IPv6 过渡两大技术:</text>
+    <text x="35" y="177" font-size="9" fill="#94a3b8">• 双协议栈 (Dual Stack): 设备同时跑 IPv4 与 v6</text>
+    <text x="35" y="191" font-size="9" fill="#94a3b8">• 隧道技术 (Tunneling): 将 IPv6 报文封装入 IPv4 穿透</text>
+
+    <!-- IP 组播 -->
+    <rect x="295" y="46" width="270" height="165" rx="8" fill="#1e293b" stroke="#a855f7" stroke-width="1.2"/>
+    <rect x="295" y="46" width="270" height="24" rx="8" fill="#7e22ce" fill-opacity="0.3"/>
+    <text x="305" y="63" font-size="11" font-weight="bold" fill="#c084fc">🟣 【IP 组播与 MAC 映射】</text>
+
+    <text x="305" y="85" font-size="9.5" fill="#e2e8f0">• <tspan fill="#facc15" font-weight="bold">D 类地址:</tspan> 224.0.0.0 ~ 239.255.255.255</text>
+    <text x="305" y="102" font-size="9.5" fill="#4ade80" font-weight="bold">组播 MAC 地址 32:1 映射陷阱 (必考！):</text>
+    <text x="315" y="117" font-size="9" fill="#94a3b8">以太网组播 MAC 固定前缀: 01-00-5E (前25位)</text>
+    <text x="315" y="131" font-size="9" fill="#e2e8f0">IP 组播地址低 23 位直接拷贝入 MAC 低 23 位;</text>
+    <text x="315" y="145" font-size="9" fill="#f87171">IP 剩余 5 位丢失 $\implies$ 2^5 = 32 个不同 IP 组播地址</text>
+    <text x="315" y="159" font-size="9" fill="#f87171">会映射到同一个组播 MAC 地址！产生二义性！</text>
+
+    <text x="305" y="182" font-size="9" fill="#cbd5e1">• IGMP 协议: 本地主机与组播路由器协商成员关系</text>
+
+    <!-- 移动 IP 与 SDN -->
+    <rect x="20" y="220" width="545" height="175" rx="8" fill="#1e293b" stroke="#f43f5e" stroke-width="1.2"/>
+    <rect x="20" y="220" width="545" height="24" rx="8" fill="#be123c" fill-opacity="0.3"/>
+    <text x="30" y="237" font-size="11" font-weight="bold" fill="#fca5a5">🟣 【移动 IP 三角路由与软件定义网络 (SDN)】</text>
+
+    <text x="28" y="258" font-size="10" fill="#38bdf8" font-weight="bold">1. 移动 IP 三角路由全流程:</text>
+    <text x="35" y="274" font-size="9" fill="#94a3b8">• 移动节点漫游到外地网络，获取【转交地址 (Care-of Address, CoA)】，向归属代理登记；</text>
+    <text x="35" y="288" font-size="9" fill="#e2e8f0">• 通信对端发往主地址的包被【归属代理截获】，通过隧道封装重定向发往外地网络 CoA；</text>
+    <text x="35" y="302" font-size="9" fill="#4ade80">• 移动节点向对端回复数据时，直接走正常路由单向发送 (构成三角路由 Triangle Routing)！</text>
+
+    <text x="28" y="324" font-size="10" fill="#c084fc" font-weight="bold">2. 软件定义网络 (SDN) 核心架构革命:</text>
+    <text x="35" y="340" font-size="9" fill="#facc15">• 控制平面 (Control Plane) 与 数据平面 (Data Plane) 彻底解耦分离！</text>
+    <text x="35" y="354" font-size="9" fill="#94a3b8">• 控制平面集中化为 SDN 控制器 (生成流表 Flow Table); 硬件交换机退化为纯转发引擎；</text>
+    <text x="35" y="368" font-size="9" fill="#4ade80">• 南向接口: OpenFlow 协议 (控制器向交换机下发流表) ｜ 北向接口: 为上层应用提供 API</text>
+  </g>
+
+  <!-- 底部注脚与来源标示 (符合 9.1 规范) -->
+  <text x="30" y="920" font-size="11" fill="#64748b">按 408 考纲口径自绘，非教材原图 ｜ 注意看：IPv4分片Offset除8计算、CIDR最长前缀匹配LPM、三大路由协议封装差异及组播32:1 MAC映射陷阱</text>
+</svg>

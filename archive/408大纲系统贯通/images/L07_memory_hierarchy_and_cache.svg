@@ -1,0 +1,247 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 860" width="100%" height="100%">
+  <defs>
+    <!-- 渐变定义 -->
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="panelGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#334155" stop-opacity="0.95"/>
+    </linearGradient>
+    <linearGradient id="pyramidTop" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f43f5e"/>
+      <stop offset="100%" stop-color="#be123c"/>
+    </linearGradient>
+    <linearGradient id="pyramidMid" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#0284c7"/>
+    </linearGradient>
+    <linearGradient id="pyramidBot" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#047857"/>
+    </linearGradient>
+    
+    <!-- 箭头标记 -->
+    <marker id="arrow" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#94a3b8"/>
+    </marker>
+    <marker id="arrowCyan" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arrowAmber" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#fbbf24"/>
+    </marker>
+
+    <!-- 阴影滤镜 -->
+    <filter id="dropShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="2" dy="4" stdDeviation="4" flood-color="#000000" flood-opacity="0.4"/>
+    </filter>
+  </defs>
+
+  <style>
+    .title { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif; font-size: 24px; font-weight: bold; fill: #f8fafc; }
+    .subtitle { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 13px; fill: #94a3b8; }
+    .panel-title { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", sans-serif; font-size: 16px; font-weight: bold; fill: #38bdf8; }
+    .code-text { font-family: "JetBrains Mono", Consolas, "Courier New", monospace; font-size: 12px; fill: #f1f5f9; }
+    .tag { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 11px; font-weight: bold; }
+  </style>
+
+  <!-- 背景画布 -->
+  <rect width="1200" height="860" fill="url(#bgGrad)"/>
+  <rect x="15" y="15" width="1170" height="830" rx="12" fill="none" stroke="#334155" stroke-width="1.5"/>
+
+  <!-- 顶部主标题 -->
+  <g transform="translate(40, 50)">
+    <circle cx="15" cy="0" r="14" fill="#3b82f6" filter="url(#dropShadow)"/>
+    <text x="15" y="5" font-family="sans-serif" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">07</text>
+    <text x="40" y="6" class="title">局部性变成速度：存储层次结构、Cache 映射与替换算法全景</text>
+    <text x="40" y="26" class="subtitle">408 核心命题区：SRAM/DRAM 物理特性 · 低位多模块交叉存取 · Cache 组相联位域拆解 · 替换/写策略与 AMAT 极值</text>
+  </g>
+
+  <!-- ================= 板块 1：左上区 存储层次金字塔与局部性原理 ================= -->
+  <g transform="translate(40, 95)">
+    <rect width="530" height="340" rx="10" fill="url(#panelGrad)" stroke="#475569" stroke-width="1.2" filter="url(#dropShadow)"/>
+    <rect x="0" y="0" width="530" height="38" rx="10" fill="#1e293b"/>
+    <text x="20" y="25" class="panel-title">① 存储层次金字塔 (Memory Hierarchy)</text>
+
+    <g transform="translate(25, 45)">
+      <!-- 金字塔梯形层叠 -->
+      <!-- 寄存器 -->
+      <polygon points="190,10 290,10 310,40 170,40" fill="url(#pyramidTop)" stroke="#f43f5e" filter="url(#dropShadow)"/>
+      <text x="240" y="28" class="code-text" fill="#fff" font-weight="bold" text-anchor="middle">CPU 寄存器 (&lt;1ns, 约1KB)</text>
+
+      <!-- Cache (L1/L2/L3) -->
+      <polygon points="170,43 310,43 340,85 140,85" fill="url(#pyramidMid)" stroke="#38bdf8" filter="url(#dropShadow)"/>
+      <text x="240" y="60" class="code-text" fill="#fff" font-weight="bold" text-anchor="middle">SRAM: L1~L3 Cache</text>
+      <text x="240" y="75" class="subtitle" font-size="10" fill="#e0f2fe" text-anchor="middle">1~10ns ｜ 几MB~几十MB</text>
+
+      <!-- 主存 DRAM -->
+      <polygon points="140,88 340,88 380,140 100,140" fill="url(#pyramidBot)" stroke="#10b981" filter="url(#dropShadow)"/>
+      <text x="240" y="108" class="code-text" fill="#fff" font-weight="bold" text-anchor="middle">DRAM: 主存储器 (Main Memory)</text>
+      <text x="240" y="125" class="subtitle" font-size="10" fill="#ecfdf5" text-anchor="middle">50~100ns ｜ 8GB~64GB (速度慢一个数量级!)</text>
+
+      <!-- 外存 SSD / 机械磁盘 -->
+      <polygon points="100,143 380,143 420,200 60,200" fill="#334155" stroke="#64748b" filter="url(#dropShadow)"/>
+      <text x="240" y="166" class="code-text" fill="#fff" text-anchor="middle">外存: NVMe SSD / HDD 机械磁盘</text>
+      <text x="240" y="184" class="subtitle" font-size="10" fill="#cbd5e1" text-anchor="middle">SSD 10~100μs ｜ 磁盘 5~10ms (物理天堑 100,000 倍!)</text>
+
+      <!-- 局部性原理总结 -->
+      <g transform="translate(0, 215)">
+        <rect width="480" height="60" rx="4" fill="#0f172a" stroke="#334155"/>
+        <text x="12" y="22" class="tag" fill="#38bdf8">局部性原理 (Locality) 是存储层次生效的唯一根基：</text>
+        <text x="12" y="38" class="code-text" font-size="11">时间局部性: 当前被访问的代码/数据，不久后极可能再次被访问 (循环/变量)</text>
+        <text x="12" y="52" class="code-text" font-size="11">空间局部性: 当前被访问单元的相邻单元，不久后极可能被访问 (数组/顺序执行)</text>
+      </g>
+    </g>
+  </g>
+
+  <!-- ================= 板块 2：右上区 DRAM 刷新与多模块低位交叉存取 ================= -->
+  <g transform="translate(610, 95)">
+    <rect width="550" height="340" rx="10" fill="url(#panelGrad)" stroke="#475569" stroke-width="1.2" filter="url(#dropShadow)"/>
+    <rect x="0" y="0" width="550" height="38" rx="10" fill="#1e293b"/>
+    <text x="20" y="25" class="panel-title">② DRAM 物理特性与多模块低位交叉存取流水线</text>
+
+    <g transform="translate(25, 45)">
+      <!-- SRAM vs DRAM 对比简表 -->
+      <g transform="translate(0, 5)">
+        <rect width="500" height="65" rx="4" fill="#0f172a" stroke="#334155"/>
+        <text x="10" y="18" class="tag" fill="#38bdf8">SRAM: 六管双稳态触发器，极快，价格高，不需刷新 (用于 Cache)</text>
+        <text x="10" y="35" class="tag" fill="#fbbf24">DRAM: 单管栅极电容存电荷，高集成度，便宜，漏电必须定期刷新 (用于主存)</text>
+        <text x="10" y="52" class="subtitle" font-size="10">刷新方式: 集中刷新(有死区)、分散刷新(无死区但周期长)、异步刷新(死区均摊分散)</text>
+      </g>
+
+      <!-- 多模块低位交叉存取流水线 -->
+      <g transform="translate(0, 80)">
+        <text x="0" y="18" class="tag" fill="#cbd5e1">四模块 (m=4) 低位交叉编址 (横向连续分布流水存取)：</text>
+
+        <!-- 4个模块排布 -->
+        <g transform="translate(0, 28)">
+          <rect x="0" y="0" width="115" height="35" rx="4" fill="#1e293b" stroke="#38bdf8"/>
+          <text x="57" y="22" class="code-text" text-anchor="middle">模块 0 (0,4,8...)</text>
+
+          <rect x="125" y="0" width="115" height="35" rx="4" fill="#1e293b" stroke="#38bdf8"/>
+          <text x="182" y="22" class="code-text" text-anchor="middle">模块 1 (1,5,9...)</text>
+
+          <rect x="250" y="0" width="115" height="35" rx="4" fill="#1e293b" stroke="#38bdf8"/>
+          <text x="307" y="22" class="code-text" text-anchor="middle">模块 2 (2,6,10..)</text>
+
+          <rect x="375" y="0" width="115" height="35" rx="4" fill="#1e293b" stroke="#38bdf8"/>
+          <text x="432" y="22" class="code-text" text-anchor="middle">模块 3 (3,7,11..)</text>
+        </g>
+
+        <!-- 流水线时空展开 -->
+        <g transform="translate(0, 75)">
+          <rect width="500" height="95" rx="4" fill="#0f172a" stroke="#818cf8"/>
+          <text x="15" y="20" class="tag" fill="#a5b4fc">🔥 408 核心手算：连续读取 k 个字总耗时公式</text>
+          <text x="15" y="42" class="code-text" font-size="11">存取周期 T (内部读出与电容恢复)，总线传输周期 τ (总线极速读走)</text>
+          <text x="15" y="62" class="code-text" font-size="12" fill="#38bdf8">连续读 k 个字总时间: t_k = T + (k - 1) × τ</text>
+          <text x="15" y="82" class="subtitle" font-size="10" fill="#fde68a">流水线不发生模块冲突的充要条件: 模块数 m ≥ T / τ</text>
+        </g>
+      </g>
+    </g>
+  </g>
+
+  <!-- ================= 板块 3：左下区 Cache 三大映射机制位域拆解 ================= -->
+  <g transform="translate(40, 460)">
+    <rect width="530" height="360" rx="10" fill="url(#panelGrad)" stroke="#475569" stroke-width="1.2" filter="url(#dropShadow)"/>
+    <rect x="0" y="0" width="530" height="38" rx="10" fill="#1e293b"/>
+    <text x="20" y="25" class="panel-title">③ Cache 三大映射机制主存物理地址位域拆解</text>
+
+    <g transform="translate(25, 45)">
+      <!-- 1. 直接映射 -->
+      <g transform="translate(0, 5)">
+        <text x="0" y="15" class="tag" fill="#f43f5e">1. 直接映射 (Direct Mapped: 每块唯一定位到 Cache 行号 i = 主存块号 mod 行数)</text>
+        <g transform="translate(0, 22)">
+          <rect x="0" y="0" width="220" height="26" fill="#be123c" stroke="#f43f5e"/>
+          <text x="110" y="17" class="code-text" text-anchor="middle">主存标记 Tag (较长)</text>
+
+          <rect x="220" y="0" width="160" height="26" fill="#1e3a8a" stroke="#3b82f6"/>
+          <text x="300" y="17" class="code-text" text-anchor="middle">Cache 行号 c 位</text>
+
+          <rect x="380" y="0" width="100" height="26" fill="#065f46" stroke="#10b981"/>
+          <text x="430" y="17" class="code-text" text-anchor="middle">块内偏移 b 位</text>
+        </g>
+      </g>
+
+      <!-- 2. 全相联映射 -->
+      <g transform="translate(0, 75)">
+        <text x="0" y="15" class="tag" fill="#38bdf8">2. 全相联映射 (Fully Associative: 可任意存入任一行，命中需全局并发比对)</text>
+        <g transform="translate(0, 22)">
+          <rect x="0" y="0" width="380" height="26" fill="#0284c7" stroke="#38bdf8"/>
+          <text x="190" y="17" class="code-text" text-anchor="middle">主存标记 Tag (极长，需多路相联比较器)</text>
+
+          <rect x="380" y="0" width="100" height="26" fill="#065f46" stroke="#10b981"/>
+          <text x="430" y="17" class="code-text" text-anchor="middle">块内偏移 b 位</text>
+        </g>
+      </g>
+
+      <!-- 3. 组相联映射 -->
+      <g transform="translate(0, 145)">
+        <text x="0" y="15" class="tag" fill="#fbbf24">3. 组相联映射 (Set Associative: 组间直接映射，组内全相联) 🔥 408 必考！</text>
+        <g transform="translate(0, 22)">
+          <rect x="0" y="0" width="240" height="26" fill="#b45309" stroke="#fbbf24"/>
+          <text x="120" y="17" class="code-text" text-anchor="middle">主存标记 Tag (比对用)</text>
+
+          <rect x="240" y="0" width="140" height="26" fill="#1e3a8a" stroke="#3b82f6"/>
+          <text x="310" y="17" class="code-text" text-anchor="middle">组地址 (Set) s 位</text>
+
+          <rect x="380" y="0" width="100" height="26" fill="#065f46" stroke="#10b981"/>
+          <text x="430" y="17" class="code-text" text-anchor="middle">块内偏移 b 位</text>
+        </g>
+      </g>
+
+      <!-- 核心位宽计算推导 -->
+      <g transform="translate(0, 215)">
+        <rect width="480" height="85" rx="4" fill="#0f172a" stroke="#334155"/>
+        <text x="12" y="20" class="tag" fill="#38bdf8">位宽拆解黄金法则：</text>
+        <text x="12" y="38" class="code-text" font-size="11">① 块内偏移 b: 块大小为 B 字节 ➔ b = log2(B)</text>
+        <text x="12" y="54" class="code-text" font-size="11">② 组地址 s: Cache 容量 C，每块 B，r 路组相联 ➔ 组数 Q = C/(B×r) ➔ s = log2(Q)</text>
+        <text x="12" y="70" class="code-text" font-size="11">③ Tag 标记位 = 物理地址总位宽 - s - b</text>
+      </g>
+    </g>
+  </g>
+
+  <!-- ================= 板块 4：右下区 替换/写策略与 AMAT 及 TLB 交互 ================= -->
+  <g transform="translate(610, 460)">
+    <rect width="550" height="360" rx="10" fill="url(#panelGrad)" stroke="#475569" stroke-width="1.2" filter="url(#dropShadow)"/>
+    <rect x="0" y="0" width="550" height="38" rx="10" fill="#1e293b"/>
+    <text x="20" y="25" class="panel-title">④ Cache 替换、写策略、AMAT 与 TLB 虚存交互</text>
+
+    <g transform="translate(25, 45)">
+      <!-- 写策略对比 -->
+      <g transform="translate(0, 5)">
+        <text x="0" y="15" class="tag" fill="#cbd5e1">Cache 写策略两两组合配对：</text>
+        <rect y="22" width="240" height="60" rx="4" fill="#0f172a" stroke="#38bdf8"/>
+        <text x="10" y="40" class="tag" fill="#38bdf8">全写法 (Write-through)</text>
+        <text x="10" y="55" class="subtitle" font-size="10">同时写入 Cache 与主存 (需写缓冲 Write Buffer)</text>
+        <text x="10" y="70" class="subtitle" font-size="10">通常搭配: 非写分配法 (写缺失只写主存)</text>
+
+        <rect x="255" y="22" width="245" height="60" rx="4" fill="#0f172a" stroke="#fbbf24"/>
+        <text x="10" y="40" class="tag" fill="#fbbf24">写回法 (Write-back)</text>
+        <text x="10" y="55" class="subtitle" font-size="10">只写 Cache，换出时才写回 (必须有脏位 Dirty bit)</text>
+        <text x="10" y="70" class="subtitle" font-size="10">通常搭配: 写分配法 (写缺失调入 Cache 后写)</text>
+      </g>
+
+      <!-- AMAT 核心公式 -->
+      <g transform="translate(0, 100)">
+        <rect width="500" height="65" rx="4" fill="#1e1e38" stroke="#818cf8"/>
+        <text x="15" y="22" class="tag" fill="#a5b4fc">🔥 平均访存时间 (AMAT, Average Memory Access Time)</text>
+        <text x="15" y="44" class="code-text" font-size="12" fill="#38bdf8">AMAT = T_hit + Miss Rate × Miss Penalty</text>
+        <text x="15" y="58" class="subtitle" font-size="10">分级 Cache: AMAT = T_L1 + Miss_L1 × (T_L2 + Miss_L2 × Penalty_Mem)</text>
+      </g>
+
+      <!-- 虚存与 Cache 全链路访问顺序 -->
+      <g transform="translate(0, 180)">
+        <text x="0" y="15" class="tag" fill="#10b981">虚拟地址 (VA) 到物理地址 (PA) 再到 Cache 访问判定链：</text>
+        <rect y="22" width="500" height="75" rx="4" fill="#0f172a" stroke="#10b981"/>
+        <text x="10" y="40" class="code-text" font-size="11">VA ➔ 先查 TLB 快表 ──(未命中)──> 查内存页表 ──(缺页)──> OS 缺页异常</text>
+        <text x="10" y="58" class="code-text" font-size="11">TLB命中/页表命中得到 PA ➔ 拿 PA 查 L1 Cache ──(命中)──> 极速取数完成</text>
+        <text x="10" y="76" class="subtitle" font-size="10" fill="#fde68a">考场金律: TLB 命中则页表必命中；Cache 缺失绝不影响虚存；缺页则 Cache 必未命中！</text>
+      </g>
+    </g>
+  </g>
+
+  <!-- 底部作者与口径水印 -->
+  <text x="600" y="848" class="subtitle" text-anchor="middle" font-size="11">22408 计算机组成原理核心教案 · 按 2027 考研大纲口径自绘 · 存储层次结构与 Cache 硬件架构全景</text>
+</svg>

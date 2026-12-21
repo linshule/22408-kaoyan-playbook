@@ -1,0 +1,2589 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>高数专题五：反常积分与定积分几何物理应用 · 折叠互动刷题版</title>
+<link rel="stylesheet" href="../_assets/katex/katex.min.css">
+<style>
+:root {
+  --bg: #f6f8fb;
+  --surface: #ffffff;
+  --surface-2: #f1f5f9;
+  --text: #1e293b;
+  --muted: #64748b;
+  --border: #e2e8f0;
+  --primary: #2563eb;
+  --primary-soft: #eff6ff;
+  --danger: #dc2626;
+  --danger-soft: #fef2f2;
+  --success: #16a34a;
+  --success-soft: #f0fdf4;
+  --warn: #d97706;
+  --warn-soft: #fffbeb;
+  --purple: #7c3aed;
+  --purple-soft: #f5f3ff;
+  --shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+  --radius: 12px;
+}
+[data-theme="dark"] {
+  --bg: #0f172a;
+  --surface: #1e293b;
+  --surface-2: #273449;
+  --text: #e2e8f0;
+  --muted: #94a3b8;
+  --border: #334155;
+  --primary: #60a5fa;
+  --primary-soft: #1e3a5f;
+  --danger: #f87171;
+  --danger-soft: #3b1d24;
+  --success: #4ade80;
+  --success-soft: #153425;
+  --warn: #fbbf24;
+  --warn-soft: #3b2e14;
+  --purple: #c084fc;
+  --purple-soft: #2e1d44;
+  --shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.75;
+  font-size: 15.5px;
+}
+a { color: var(--primary); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* Layout */
+.layout { display: flex; min-height: 100vh; }
+.sidebar {
+  width: 260px;
+  flex-shrink: 0;
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  padding: 20px 16px;
+}
+.sidebar h2 { font-size: 15px; margin: 0 0 12px; color: var(--text); }
+.nav-link {
+  display: block;
+  padding: 7px 10px;
+  border-radius: 8px;
+  color: var(--text);
+  font-size: 13.5px;
+  margin-bottom: 4px;
+  transition: background 0.15s;
+}
+.nav-link:hover { background: var(--surface-2); text-decoration: none; }
+.nav-link.home { background: var(--primary-soft); color: var(--primary); font-weight: 600; margin-bottom: 12px; }
+.nav-sep { height: 1px; background: var(--border); margin: 12px 0; }
+.nav-meta { font-size: 12.5px; color: var(--muted); padding: 0 6px; }
+
+.main { flex: 1; min-width: 0; padding: 0 28px 64px; max-width: 1080px; margin: 0 auto; }
+
+/* Sticky Toolbar */
+.toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+  padding: 10px 16px;
+  margin: 0 -28px 22px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+}
+.toolbar-group { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.btn {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  padding: 5px 11px;
+  border-radius: 8px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.15s;
+  font-weight: 500;
+}
+.btn:hover { border-color: var(--primary); color: var(--primary); }
+.btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+.btn.primary { background: var(--primary-soft); color: var(--primary); border-color: transparent; }
+.progress-pill {
+  font-size: 13px;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--success-soft);
+  color: var(--success);
+}
+
+/* Header & Guide Card */
+.hero {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 22px 26px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow);
+}
+.hero h1 { margin: 0 0 10px; font-size: 24px; line-height: 1.35; }
+.hero-meta { display: flex; flex-wrap: wrap; gap: 10px; font-size: 13.5px; color: var(--muted); }
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: var(--surface-2);
+  padding: 4px 10px;
+  border-radius: 999px;
+  color: var(--text);
+}
+
+.guide-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--primary);
+  border-radius: var(--radius);
+  padding: 18px 22px;
+  margin-bottom: 24px;
+  box-shadow: var(--shadow);
+}
+.guide-card h2 { margin-top: 0; font-size: 18px; }
+.syllabus-warn {
+  background: var(--warn-soft);
+  border-left: 3px solid var(--warn);
+  padding: 10px 14px;
+  border-radius: 6px;
+  margin: 12px 0;
+  font-size: 14px;
+}
+
+/* Tier Heading */
+.tier-heading {
+  margin: 30px 0 14px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--border);
+  font-size: 19px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Question Card */
+.q-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px 22px;
+  margin-bottom: 18px;
+  box-shadow: var(--shadow);
+  transition: border-color 0.2s, opacity 0.2s;
+}
+.q-card.done { border-left: 4px solid var(--success); }
+.q-card.tier-T1_SAN { border-top: 3px solid var(--danger); }
+.q-card.tier-SUPP { border-top: 3px solid var(--purple); }
+.q-card.hidden { display: none; }
+
+.q-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px dashed var(--border);
+}
+.q-title-wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.q-num {
+  font-weight: 700;
+  font-size: 14px;
+  background: var(--primary-soft);
+  color: var(--primary);
+  padding: 2px 9px;
+  border-radius: 6px;
+}
+.q-card.tier-T1_SAN .q-num { background: var(--danger-soft); color: var(--danger); }
+.q-card.tier-SUPP .q-num { background: var(--purple-soft); color: var(--purple); }
+.q-title { font-weight: 700; font-size: 15.5px; }
+.q-badge {
+  font-size: 12px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--muted);
+}
+.check-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  cursor: pointer;
+  user-select: none;
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: var(--surface-2);
+}
+.check-label input { width: 16px; height: 16px; cursor: pointer; accent-color: var(--success); }
+
+.q-statement {
+  font-size: 15.5px;
+  padding: 4px 2px 10px;
+  overflow-x: auto;
+}
+.q-statement > p:first-child { margin-top: 0; }
+.q-statement > p:last-child { margin-bottom: 0; }
+
+/* Real Collapsible Details Panel */
+details.fold-panel {
+  margin-top: 10px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface-2);
+  overflow: hidden;
+}
+details.fold-panel[open] {
+  background: var(--surface);
+  border-color: color-mix(in srgb, var(--primary) 40%, var(--border));
+}
+details.fold-panel > summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 11px 16px;
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  user-select: none;
+  background: var(--surface-2);
+}
+details.fold-panel > summary::-webkit-details-marker { display: none; }
+details.fold-panel > summary::before {
+  content: "▶";
+  font-size: 11px;
+  transition: transform 0.18s ease;
+  display: inline-block;
+}
+details.fold-panel[open] > summary::before { transform: rotate(90deg); }
+details.fold-panel > summary:hover { filter: brightness(0.97); }
+.fold-body {
+  padding: 16px 20px;
+  border-top: 1px solid var(--border);
+  overflow-x: auto;
+}
+.fold-body h4, .fold-body h5, .fold-body h6 { margin: 16px 0 8px; color: var(--text); }
+.fold-body blockquote {
+  margin: 10px 0;
+  padding: 8px 14px;
+  border-left: 3px solid var(--primary);
+  background: var(--surface-2);
+  border-radius: 0 6px 6px 0;
+}
+.fold-body table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 12px 0;
+  font-size: 13.5px;
+}
+.fold-body th, .fold-body td {
+  border: 1px solid var(--border);
+  padding: 7px 10px;
+  text-align: left;
+}
+.fold-body th { background: var(--surface-2); }
+.fold-body pre {
+  background: #0f172a;
+  color: #e2e8f0;
+  padding: 12px 14px;
+  border-radius: 8px;
+  overflow-x: auto;
+  font-size: 13px;
+}
+.fold-body code {
+  background: var(--surface-2);
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-size: 0.92em;
+}
+.fold-body pre code { background: transparent; padding: 0; }
+.katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
+
+/* Overview grid */
+.topic-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  gap: 16px;
+  margin-top: 18px;
+}
+.topic-tile {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+}
+.topic-tile h3 { margin: 0 0 6px; font-size: 16.5px; }
+.tile-pages { font-size: 13px; color: var(--muted); }
+.tile-stats { font-size: 13px; display: flex; flex-wrap: wrap; gap: 6px; }
+.tile-bar { height: 7px; background: var(--surface-2); border-radius: 999px; overflow: hidden; }
+.tile-bar > div { height: 100%; background: var(--success); width: 0%; transition: width 0.25s; }
+.tile-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.tile-actions a {
+  font-size: 12.5px;
+  padding: 5px 10px;
+  border-radius: 7px;
+  font-weight: 600;
+  border: 1px solid var(--border);
+}
+.tile-actions a.primary-btn {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+}
+
+@media (max-width: 900px) {
+  .sidebar { display: none; }
+  .main { padding: 0 14px 48px; }
+  .toolbar { margin: 0 -14px 16px; }
+}
+</style>
+<script defer src="../_assets/katex/katex.min.js"></script>
+<script defer src="../_assets/katex/auto-render.min.js"></script>
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar">
+    <h2>📚 T05 专题导航</h2>
+    <a class="nav-link home" href="../00_考研数学二_错题专题大复盘_互动主页.html">🏠 返回 12 专题互动主页</a><a class="nav-link" href="#sec-guide">📖 强化讲义页码与病灶</a><a class="nav-link" href="#sec-T1_SAN">🔴 第一梯队 (2)</a><a class="nav-link" href="#sec-T2_REAL">📗 第二梯队 (8)</a><a class="nav-link" href="#sec-T3_MOCK">📘 第三梯队 (7)</a><a class="nav-link" href="#sec-T4_EXTRA">💡 第四梯队 (2)</a><a class="nav-link" href="#sec-SUPP">🌟 精选补充模拟题 (5)</a><div class="nav-sep"></div><div class="nav-meta">快速切换其他专题</div><a class="nav-link" href="../01_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E4%B8%80_%E5%87%BD%E6%95%B0%E6%9E%81%E9%99%90%E4%B8%8E%E8%BF%9E%E7%BB%AD/03_01_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E4%B8%80_%E5%87%BD%E6%95%B0%E6%9E%81%E9%99%90%E4%B8%8E%E8%BF%9E%E7%BB%AD_%E6%8A%98%E5%8F%A0%E4%BA%92%E5%8A%A8%E5%88%B7%E9%A2%98%E7%89%88.html">T01 函数、极限与连续</a><a class="nav-link" href="../02_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E4%BA%8C_%E4%B8%80%E5%85%83%E5%BE%AE%E5%88%86%E6%A6%82%E5%BF%B5%E8%AE%A1%E7%AE%97%E4%B8%8E%E5%87%A0%E4%BD%95%E6%80%A7%E6%80%81/03_02_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E4%BA%8C_%E4%B8%80%E5%85%83%E5%BE%AE%E5%88%86%E6%A6%82%E5%BF%B5%E8%AE%A1%E7%AE%97%E4%B8%8E%E5%87%A0%E4%BD%95%E6%80%A7%E6%80%81_%E6%8A%98%E5%8F%A0%E4%BA%92%E5%8A%A8%E5%88%B7%E9%A2%98%E7%89%88.html">T02 一元微分概念、计算与几何性态</a><a class="nav-link" href="../03_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E4%B8%89_%E4%B8%AD%E5%80%BC%E5%AE%9A%E7%90%86%E4%B8%8D%E7%AD%89%E5%BC%8F%E4%B8%8E%E5%AF%BC%E6%95%B0%E8%AF%81%E6%98%8E/03_03_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E4%B8%89_%E4%B8%AD%E5%80%BC%E5%AE%9A%E7%90%86%E4%B8%8D%E7%AD%89%E5%BC%8F%E4%B8%8E%E5%AF%BC%E6%95%B0%E8%AF%81%E6%98%8E_%E6%8A%98%E5%8F%A0%E4%BA%92%E5%8A%A8%E5%88%B7%E9%A2%98%E7%89%88.html">T03 中值定理、不等式与导数证明</a><a class="nav-link" href="../04_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E5%9B%9B_%E4%B8%80%E5%85%83%E7%A7%AF%E5%88%86%E8%AE%A1%E7%AE%97%E4%B8%8E%E5%8F%98%E9%99%90%E7%A7%AF%E5%88%86/03_04_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E5%9B%9B_%E4%B8%80%E5%85%83%E7%A7%AF%E5%88%86%E8%AE%A1%E7%AE%97%E4%B8%8E%E5%8F%98%E9%99%90%E7%A7%AF%E5%88%86_%E6%8A%98%E5%8F%A0%E4%BA%92%E5%8A%A8%E5%88%B7%E9%A2%98%E7%89%88.html">T04 一元积分计算与变限积分</a><a class="nav-link" href="../05_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E4%BA%94_%E5%8F%8D%E5%B8%B8%E7%A7%AF%E5%88%86%E4%B8%8E%E5%AE%9A%E7%A7%AF%E5%88%86%E5%87%A0%E4%BD%95%E7%89%A9%E7%90%86%E5%BA%94%E7%94%A8/03_05_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E4%BA%94_%E5%8F%8D%E5%B8%B8%E7%A7%AF%E5%88%86%E4%B8%8E%E5%AE%9A%E7%A7%AF%E5%88%86%E5%87%A0%E4%BD%95%E7%89%A9%E7%90%86%E5%BA%94%E7%94%A8_%E6%8A%98%E5%8F%A0%E4%BA%92%E5%8A%A8%E5%88%B7%E9%A2%98%E7%89%88.html">👉 T05 反常积分与定积分几何物理应用</a><a class="nav-link" href="../06_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E5%85%AD_%E5%B8%B8%E5%BE%AE%E5%88%86%E6%96%B9%E7%A8%8B%E4%B8%8E%E5%87%A0%E4%BD%95%E7%BB%BC%E5%90%88%E5%BA%94%E7%94%A8/03_06_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E5%85%AD_%E5%B8%B8%E5%BE%AE%E5%88%86%E6%96%B9%E7%A8%8B%E4%B8%8E%E5%87%A0%E4%BD%95%E7%BB%BC%E5%90%88%E5%BA%94%E7%94%A8_%E6%8A%98%E5%8F%A0%E4%BA%92%E5%8A%A8%E5%88%B7%E9%A2%98%E7%89%88.html">T06 常微分方程与几何综合应用</a><a class="nav-link" href="../07_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E4%B8%83_%E5%A4%9A%E5%85%83%E5%87%BD%E6%95%B0%E5%BE%AE%E5%88%86%E5%AD%A6%E4%B8%8E%E5%81%8F%E5%BE%AE%E5%88%86%E6%96%B9%E7%A8%8B/03_07_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E4%B8%83_%E5%A4%9A%E5%85%83%E5%87%BD%E6%95%B0%E5%BE%AE%E5%88%86%E5%AD%A6%E4%B8%8E%E5%81%8F%E5%BE%AE%E5%88%86%E6%96%B9%E7%A8%8B_%E6%8A%98%E5%8F%A0%E4%BA%92%E5%8A%A8%E5%88%B7%E9%A2%98%E7%89%88.html">T07 多元函数微分学与偏微分方程</a><a class="nav-link" href="../08_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E5%85%AB_%E4%BA%8C%E9%87%8D%E7%A7%AF%E5%88%86%E8%AE%A1%E7%AE%97%E4%B8%8E%E7%BB%BC%E5%90%88%E5%BA%94%E7%94%A8/03_08_%E9%AB%98%E6%95%B0%E4%B8%93%E9%A2%98%E5%85%AB_%E4%BA%8C%E9%87%8D%E7%A7%AF%E5%88%86%E8%AE%A1%E7%AE%97%E4%B8%8E%E7%BB%BC%E5%90%88%E5%BA%94%E7%94%A8_%E6%8A%98%E5%8F%A0%E4%BA%92%E5%8A%A8%E5%88%B7%E9%A2%98%E7%89%88.html">T08 二重积分计算与综合应用</a><a class="nav-link" href="../09_%E7%BA%BF%E4%BB%A3%E4%B8%93%E9%A2%98%E4%B8%80_%E8%A1%8C%E5%88%97%E5%BC%8F%E4%B8%8E%E5%88%9D%E7%AD%89%E5%8F%98%E6%8D%A2%E7%9F%A9%E9%98%B5%E7%BB%BC%E5%90%88/03_09_%E7%BA%BF%E4%BB%A3%E4%B8%93%E9%A2%98%E4%B8%80_%E8%A1%8C%E5%88%97%E5%BC%8F%E4%B8%8E%E5%88%9D%E7%AD%89%E5%8F%98%E6%8D%A2%E7%9F%A9%E9%98%B5%E7%BB%BC%E5%90%88_%E6%8A%98%E5%8F%A0%E4%BA%92%E5%8A%A8%E5%88%B7%E9%A2%98%E7%89%88.html">T09 行列式与初等变换、矩阵综合</a><a class="nav-link" href="../10_%E7%BA%BF%E4%BB%A3%E4%B8%93%E9%A2%98%E4%BA%8C_%E5%90%91%E9%87%8F%E7%BB%84%E4%B8%8E%E7%BA%BF%E6%80%A7%E6%96%B9%E7%A8%8B%E7%BB%84/03_10_%E7%BA%BF%E4%BB%A3%E4%B8%93%E9%A2%98%E4%BA%8C_%E5%90%91%E9%87%8F%E7%BB%84%E4%B8%8E%E7%BA%BF%E6%80%A7%E6%96%B9%E7%A8%8B%E7%BB%84_%E6%8A%98%E5%8F%A0%E4%BA%92%E5%8A%A8%E5%88%B7%E9%A2%98%E7%89%88.html">T10 向量组与线性方程组</a><a class="nav-link" href="../11_%E7%BA%BF%E4%BB%A3%E4%B8%93%E9%A2%98%E4%B8%89_%E7%89%B9%E5%BE%81%E5%80%BC%E7%89%B9%E5%BE%81%E5%90%91%E9%87%8F%E4%B8%8E%E7%9B%B8%E4%BC%BC%E5%AF%B9%E8%A7%92%E5%8C%96/03_11_%E7%BA%BF%E4%BB%A3%E4%B8%93%E9%A2%98%E4%B8%89_%E7%89%B9%E5%BE%81%E5%80%BC%E7%89%B9%E5%BE%81%E5%90%91%E9%87%8F%E4%B8%8E%E7%9B%B8%E4%BC%BC%E5%AF%B9%E8%A7%92%E5%8C%96_%E6%8A%98%E5%8F%A0%E4%BA%92%E5%8A%A8%E5%88%B7%E9%A2%98%E7%89%88.html">T11 特征值、特征向量与相似对角化</a><a class="nav-link" href="../12_%E7%BA%BF%E4%BB%A3%E4%B8%93%E9%A2%98%E5%9B%9B_%E4%BA%8C%E6%AC%A1%E5%9E%8B%E4%B8%8E%E5%90%88%E5%90%8C%E6%AD%A3%E5%AE%9A%E6%80%A7/03_12_%E7%BA%BF%E4%BB%A3%E4%B8%93%E9%A2%98%E5%9B%9B_%E4%BA%8C%E6%AC%A1%E5%9E%8B%E4%B8%8E%E5%90%88%E5%90%8C%E6%AD%A3%E5%AE%9A%E6%80%A7_%E6%8A%98%E5%8F%A0%E4%BA%92%E5%8A%A8%E5%88%B7%E9%A2%98%E7%89%88.html">T12 二次型与合同、正定性</a>
+  </aside>
+  <main class="main">
+    <div class="toolbar">
+      <div class="toolbar-group">
+        <button class="btn primary" onclick="foldAll(false)">📂 全部折叠</button>
+        <button class="btn" onclick="foldAll(true)">📖 全部展开</button>
+        <button class="btn filter-btn active" data-filter="ALL" onclick="applyFilter('ALL')">全部</button>
+        <button class="btn filter-btn" data-filter="T1_SAN" onclick="applyFilter('T1_SAN')">🔴 三刷高危</button>
+        <button class="btn filter-btn" data-filter="T2_REAL" onclick="applyFilter('T2_REAL')">📗 真题</button>
+        <button class="btn filter-btn" data-filter="T3_MOCK" onclick="applyFilter('T3_MOCK')">📘 超越</button>
+        <button class="btn filter-btn" data-filter="SUPP" onclick="applyFilter('SUPP')">🌟 补充题</button>
+        <button class="btn filter-btn" data-filter="UNDONE" onclick="applyFilter('UNDONE')">⬜ 仅未打卡</button>
+      </div>
+      <div class="toolbar-group">
+        <span class="progress-pill" id="progress-pill">已打卡 0 / 24</span>
+        <button class="btn" onclick="toggleTheme()">🌓 暗/浅</button>
+      </div>
+    </div>
+
+    <section class="hero">
+      <h1>📘 高数专题五：反常积分与定积分几何物理应用</h1>
+      <div class="hero-meta">
+        <span class="hero-badge">📅 建议排期：Day 5（12月2日）</span>
+        <span class="hero-badge">📕 历史错题 19 项（🔴2 / 📗8 / 📘7 / 💡2）</span>
+        <span class="hero-badge">🌟 精选模拟 5 题</span>
+        <a class="hero-badge" href="#" title="商业强化讲义未上传，请自备正版" target="_blank">📖 直达强化讲义 PDF（第 138 页）</a>
+      </div>
+    </section>
+
+    <section class="guide-card" id="sec-guide">
+      <h2>📖 复习前必读：强化讲义精准页码与病灶聚焦</h2>
+      <p><strong>对应讲义</strong>：<a href="#" title="商业强化讲义未上传，请自备正版" target="_blank">26武忠祥《高等数学辅导讲义》.pdf</a>（点击新标签页直达 PDF 第 138 页）</p>
+      <div><p>第三章 第三节 ＋ 第四节 · 书页 <strong>P127–P137</strong>（PDF 实际页码 <strong>P138–P148</strong>，偏移 <code>+11</code>）</p>
+</div>
+      <ul>
+<li><strong>第三节 反常积分</strong>（无穷区间与瑕积分审敛、比较判别、计算）：书页 <code>P127–P131</code>（PDF <code>P138–P142</code>）</li>
+<li><strong>第四节 定积分应用</strong>：书页 <code>P132–P137</code>（PDF <code>P143–P148</code>）
+<ul>
+<li>题型一 几何应用（平面面积、极坐标面积、旋转体体积[圆盘/柱壳/古尔丁]、弧长、旋转体侧面积）：书页 <code>P132–P135</code>（PDF <code>P143–P146</code>）</li>
+<li>题型二 物理应用（数二法定仅 4 项：变力直线/抽水做功、细棒引力、液体静压力、平面薄板形心质心）：书页 <code>P136–P137</code>（PDF <code>P147–P148</code>）</li>
+</ul>
+</li>
+</ul>
+
+      <div class="syllabus-warn"><strong>数二考纲与跳读提示：</strong><p>⚠️ <strong>跳读预警</strong>：严格跳过第三章第五节《导数在经济学中的应用》（书页 P138–P142，PDF P149–P153，数三专属，数二不考）；物理应用不看转动惯量。</p>
+</div>
+      <h3>🎯 本考生本专题历史高频失分病灶 TOP 3</h3>
+      <ol>
+<li><strong>旋转体识图漏区域与系数漏 $\pi$</strong>（如 <code>MATH-56</code> 绕 $x$ 轴旋转区域识图走偏、<code>2024 Q19</code> 漏乘 $\pi$、<code>25超越模二 Q18</code> 漏算负半轴第二封闭叶片、<code>25超越模八 Q13</code> 星形线常数遗漏）</li>
+<li><strong>双参数反常积分瑕点+无穷远双重审敛与定义域穿透</strong>（如 <code>MATH-08</code> 瑕点与无穷远同判、<code>25超越模五 Q4</code> 被积函数趋于无穷仍可收敛穿透定义域、<code>MATH-66</code> 含参反常积分求导）</li>
+<li><strong>分段绝对值面积极限与形心/物理建模公式混淆</strong>（如 <code>MATH-52</code> 衰减振荡面积分段公比求和、<code>MATH-29</code> 形心公式记忆、<code>2024 Q15</code> 平均速度物理定义）</li>
+</ol>
+
+    </section>
+
+    <h2 class="tier-heading" id="sec-T1_SAN"><span>🔴 第一梯队：三刷攻坚 &amp; 二刷失分核心顽疾题（最高优先级）</span><span class="q-badge">2 项</span></h2>
+<article class="q-card tier-T1_SAN" data-tier="T1_SAN" id="q-MATH-52">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">【01】</span>
+      <span class="q-title">MATH-52｜2019年 第 19 题</span>
+      <span class="q-badge">🔴 三刷高危攻坚</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="MATH-52"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><p>设 $n$ 为正整数，记 $S_n$ 为曲线 $y = e^{-x}\sin x \ (0 \le x \le n\pi)$ 与 $x$ 轴所围图形的面积，求 $S_n$，并求 $\lim_{n\to\infty} S_n$。</p>
+</div>
+  <details class="fold-panel">
+    <summary>👉 闭卷做完后，点击展开：原错题集完整表述（含错误还原、错因诊断、标准解答与二/三刷原录）</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>原错题集原标题</strong>：📌 【MATH-52】2019 年数二 第 19 题：指数衰减振荡曲线围成面积无穷级数极限</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th style="text-align:center">题目唯一编号</th>
+<th style="text-align:center">考查科目板块</th>
+<th style="text-align:center">题型与满分</th>
+<th style="text-align:center">历史实得分</th>
+<th style="text-align:center">考场失分</th>
+<th style="text-align:center">核心病灶标签</th>
+<th style="text-align:center">专题分类归属</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center"><strong><code>MATH-52</code></strong></td>
+<td style="text-align:center">高等数学 · 积分应用</td>
+<td style="text-align:center">第 19 题 (10分 / 实得 2分)</td>
+<td style="text-align:center">实得 2分</td>
+<td style="text-align:center"><strong>失 8 分</strong></td>
+<td style="text-align:center"><code>[分段定积分带绝对值零点分段未写清楚]</code></td>
+<td style="text-align:center">专题五：积分高级计算</td>
+</tr>
+</tbody>
+</table>
+<h5>2. ❌ 考场手写作答与思维还原</h5>
+<p>考生直接写出：
+$$I = \int_0^{n\pi} e^{-x}\sin x dx = \dots = -\frac{1}{2}e^{-n\pi}(\cos n\pi + \sin n\pi) + \frac{1}{2}$$
+并直接令 $S_n = I$，最后写出 $\lim_{n\to\infty} S_n = 0$！<br />
+考生将几何概念“<strong>图形所围面积</strong>”直接等同于“<strong>代数定积分</strong>”！</p>
+<h5>3. 🎯 错因病理解剖与失分诊断</h5>
+<ul>
+<li><strong>病灶定位</strong>：审题不过脑，混淆几何量与代数积分。</li>
+<li><strong>名师防爆金律</strong>：
+<ul>
+<li>定积分 $\int_a^b f(x) dx$ 是<strong>代数和</strong>（$x$ 轴上方为正，下方为负）；</li>
+<li>图形所围面积是<strong>几何面积</strong>，必须加绝对值：$S = \int_a^b |f(x)| dx$！</li>
+<li>振荡函数（如 $e^{-x}\sin x$、$e^{-x}|\cos x|$）在区间 $[0, n\pi]$ 上跨越多个正负半波，每一波面积都必须单独积分然后<strong>累加成等比数列求和</strong>！</li>
+</ul>
+</li>
+</ul>
+<h5>4. ✅ 官方标准规范解答（分步采分）</h5>
+<ol>
+<li><strong>分段表达几何面积</strong>：
+在区间 $[k\pi, (k+1)\pi]$ ($k = 0, 1, \dots, n-1$) 上，$\sin x$ 符号恒定，其符号为 $(-1)^k$。<br />
+因此该区间上的图形面积为：
+$$A_k = \int_{k\pi}^{(k+1)\pi} |e^{-x}\sin x| dx = (-1)^k \int_{k\pi}^{(k+1)\pi} e^{-x}\sin x dx$$</li>
+<li><strong>计算单段定积分</strong>：
+由不定积分 $\int e^{-x}\sin x dx = -\frac{1}{2}e^{-x}(\sin x + \cos x) + C$：
+$$A_k = (-1)^k \left[ -\frac{1}{2}e^{-x}(\sin x + \cos x) \right]_{k\pi}^{(k+1)\pi}$$
+$$= (-1)^k \left( \frac{1}{2}e^{-(k+1)\pi}(-1)^k - \left(-\frac{1}{2}e^{-k\pi}(-1)^k\right) \right) = \frac{1+e^{-\pi}}{2} e^{-k\pi}$$</li>
+<li><strong>等比数列求和与极限</strong>：
+总面积为 $n$ 个区间面积之和：
+$$S_n = \sum_{k=0}^{n-1} A_k = \frac{1+e^{-\pi}}{2} \sum_{k=0}^{n-1} (e^{-\pi})^k = \frac{1+e^{-\pi}}{2} \cdot \frac{1 - e^{-n\pi}}{1 - e^{-\pi}} = \frac{e^\pi + 1}{2(e^\pi - 1)} (1 - e^{-n\pi})$$
+由于 $e^{-\pi} &lt; 1$，当 $n \to \infty$ 时 $e^{-n\pi} \to 0$：
+$$\lim_{n\to\infty} S_n = \frac{e^\pi + 1}{2(e^\pi - 1)}$$</li>
+</ol>
+<hr />
+<h5>🎯 二刷实战打卡与闭环自测</h5>
+<ul>
+<li>[x] <strong>二刷记录（MATH-52）</strong>：完成日期 <code>2026年11月06日</code> ｜ 订正得分 <code>10 / 10分</code> ｜ 判定：<code>🟢满分闭环</code> ｜ [01批改报告](../../批改与错题库/考研数学二_错题二刷_第6批/01_批改报告_考研数学二_错题二刷_第6批.md)</li>
+<li><strong>复做卡点与反思记录</strong>：________________________________________________</li>
+</ul>
+<hr />
+<hr />
+<h5>🔁 二刷批改原录（第 1～7 批追踪实况）</h5>
+<ul>
+<li><strong>二刷第 6 批成绩总表原行</strong>：
+<blockquote>
+<p>| <strong><code>MATH-52</code></strong> | 2019 第 19 题 | 高等数学 · 积分应用 | 解答题 (10分) | 2分 | <strong>10分</strong> 🟢 | +8 | <strong>满分闭环</strong>（分段积分去绝对值通项公式严密，等比级数求和与无穷极限 $\frac{e^\pi+1}{2(e^\pi-1)}$ 毫无瑕疵） |</p>
+</blockquote>
+</li>
+</ul>
+<p><strong>【二刷第 6 批逐题批改原录】</strong></p>
+<h6>🏷️ 【MATH-52】2019 年第 19 题：指数衰减振荡曲线围成面积无穷级数极限（满分 10分 ｜ 实得 10分 🟢）</h6>
+<ul>
+<li><strong>考查考点</strong>：绝对值分段定积分、指数与三角乘积积分公式、等比数列求和、无穷级数极限。</li>
+<li><strong>考生答卷表现</strong>：
+<ul>
+<li>正确分析 $y = e^{-x}\sin x$ 在每个区间 $[k\pi, (k+1)\pi]$ 上的符号，写出：
+$$A_k = \int_{k\pi}^{(k+1)\pi} |e^{-x}\sin x|\,dx = (-1)^k \int_{k\pi}^{(k+1)\pi} e^{-x}\sin x\,dx$$</li>
+<li>正确求出不定积分 $\int e^{-x}\sin x\,dx = -\frac{1}{2}e^{-x}(\sin x + \cos x) + C$；</li>
+<li>代入上下限算出通项：$A_k = \frac{1+e^{-\pi}}{2}e^{-k\pi}$；</li>
+<li>对等比数列求和：$S_n = \sum_{k=0}^{n-1} A_k = \frac{1+e^{-\pi}}{2} \cdot \frac{1-e^{-n\pi}}{1-e^{-\pi}} = \frac{e^\pi+1}{2(e^\pi-1)}(1 - e^{-n\pi})$；</li>
+<li>由 $e^{-\pi} &lt; 1$，准确求极限：$\lim_{n\to\infty} S_n = \frac{e^\pi+1}{2(e^\pi-1)}$；</li>
+<li>过程步步扎实，书写极为工整，无任何瑕疵！</li>
+</ul>
+</li>
+<li><strong>采分点评定</strong>：
+<ul>
+<li>分段积分列式与绝对值化简：3 分</li>
+<li>求出单段面积通项 $A_k$：3 分</li>
+<li>等比数列求和化简 $S_n$：2 分</li>
+<li>求出无穷极限：2 分</li>
+<li><strong>实得分</strong>：<strong>10 / 10 分（满分闭环）</strong>。</li>
+</ul>
+</li>
+</ul>
+<hr />
+<hr />
+<h5>🎯 三刷攻坚本原录（考前终极封箱病理解剖与破局心法）</h5>
+<table>
+<thead>
+<tr>
+<th style="text-align:center">题目唯一编号</th>
+<th style="text-align:center">考查科目板块</th>
+<th style="text-align:center">题型与满分</th>
+<th style="text-align:center">二刷实得分</th>
+<th style="text-align:center">二刷失分项</th>
+<th style="text-align:center">入选三刷标签</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center"><strong><code>MATH-52</code></strong></td>
+<td style="text-align:center">高等数学 · 积分应用</td>
+<td style="text-align:center">解答题 (10分)</td>
+<td style="text-align:center">实得 10分</td>
+<td style="text-align:center"><strong>失 0 分</strong></td>
+<td style="text-align:center"><code>[思维盯防·考生主动加练]</code></td>
+</tr>
+</tbody>
+</table>
+<h6>1. 🩸 二刷表现与主动盯防动机</h6>
+<ul>
+<li><strong>入选动机</strong>：考生明确指示将本题收录入三刷攻坚本。该题融合了反常振荡曲线绝对值分段积分、单周期几何自相似性公比 $q = e^{-\pi}$ 的提炼，以及等比数列求和求极限。考前盲写一次，可彻底封死“求面积漏绝对值”与“等比级数项数手滑”的隐患。</li>
+</ul>
+<h6>2. 📖 纯净原题（考前一个月遮挡盲做）</h6>
+<blockquote>
+<p>设 $n$ 为正整数，记 $S_n$ 为曲线 $y = e^{-x}\sin x \ (0 \le x \le n\pi)$ 与 $x$ 轴所围图形的面积，求 $S_n$，并求 $\lim_{n\to\infty} S_n$。</p>
+</blockquote>
+<h6>3. 🔑 考场首见应急破局心法与自检口诀</h6>
+<blockquote>
+<p><strong>所围面积必带模，以零点拆成半周期！</strong><br />
+<strong>自相似压缩律：平移 $\pi$ 纵坐标缩放 $e^{-\pi}$，面积天然等比数列！</strong></p>
+<ol>
+<li>$A_k = \int_{k\pi}^{(k+1)\pi} |e^{-x}\sin x|dx = (-1)^k \int_{k\pi}^{(k+1)\pi} e^{-x}\sin x dx$；</li>
+<li>算出第 0 拱面积 $A_0 =
+rac{1+e^{-\pi}}{2}$，后续各项通项直接为 $A_k = A_0 (e^{-\pi})^k$；</li>
+<li>项数共 $n$ 项：$S_n = A_0 \frac{1 - e^{-n\pi}}{1 - e^{-\pi}} = \frac{e^\pi+1}{2(e^\pi-1)}(1 - e^{-n\pi})$；</li>
+<li>$e^{-\pi} &lt; 1$，极限项直接归零！</li>
+</ol>
+</blockquote>
+<h6>4. ✅ 官方标准规范解答</h6>
+<p><strong>👉 盲写完成后，点击展开官方采点与标准答案对账</strong></p>
+<p><strong>【解】</strong><br />
+曲线与 $x$ 轴交点为 $x = k\pi \ (k = 0, 1, \dots, n)$。<br />
+图形面积为：<br />
+$$S_n = \int_0^{n\pi} |e^{-x}\sin x|\,dx = \sum_{k=0}^{n-1} A_k\quad (\text{2分})$$<br />
+其中：<br />
+$$A_k = \int_{k\pi}^{(k+1)\pi} |e^{-x}\sin x|\,dx = (-1)^k \int_{k\pi}^{(k+1)\pi} e^{-x}\sin x\,dx$$<br />
+利用不定积分 $\int e^{-x}\sin x\,dx = -\frac{1}{2}e^{-x}(\sin x + \cos x) + C$：<br />
+$$A_k = \frac{1 + e^{-\pi}}{2}e^{-k\pi}\quad (\text{4分})$$<br />
+由于 $A_k$ 为等比数列，公比 $q = e^{-\pi} &lt; 1$：<br />
+$$S_n = \sum_{k=0}^{n-1} \frac{1 + e^{-\pi}}{2}e^{-k\pi} = \frac{1 + e^{-\pi}}{2} \cdot \frac{1 - e^{-n\pi}}{1 - e^{-\pi}} = \frac{e^\pi + 1}{2(e^\pi - 1)}(1 - e^{-n\pi})\quad (\text{2分})$$<br />
+当 $n \to \infty$ 时，$e^{-n\pi} \to 0$，故：<br />
+$$\lim_{n\to\infty} S_n = \frac{e^\pi + 1}{2(e^\pi - 1)}\quad (\text{2分})$$</p>
+<h6>🎯 三刷实战打卡与闭环自测</h6>
+<ul>
+<li>[ ] <strong>三刷记录（MATH-52）</strong>：完成日期 <code>2026年12月__日</code> ｜ 独立手写耗时 <code>____</code> 分钟 ｜ 订正得分 <code>____ / 10分</code> ｜ 判定：<code>🟢彻底歼灭封箱 / 🔴仍有疑点需单独盯防</code></li>
+</ul>
+<hr />
+</div>
+  </details>
+</article>
+<article class="q-card tier-T1_SAN" data-tier="T1_SAN" id="q-MATH-56">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">【02】</span>
+      <span class="q-title">MATH-56｜2020年 第 18 题</span>
+      <span class="q-badge">🔴 三刷高危攻坚</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="MATH-56"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><p>设 $f(x)$ 的定义域为 $(0,+\infty)$ 且满足
+$$2f(x)+x^2f\!\left(\frac1x\right)=\frac{x^2+2x}{\sqrt{1+x^2}}$$
+求 $f(x)$，并求曲线 $y=f(x)$、$y=\frac12$、$y=\frac{\sqrt3}{2}$ 及 $y$ 轴所围图形绕 $x$ 轴旋转所成旋转体的体积。</p>
+</div>
+  <details class="fold-panel">
+    <summary>👉 闭卷做完后，点击展开：原错题集完整表述（含错误还原、错因诊断、标准解答与二/三刷原录）</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>原错题集原标题</strong>：📌 【MATH-56】2020 年数二 第 18 题：函数代数方程反解与绕x轴旋转体体积计算</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th style="text-align:center">题目唯一编号</th>
+<th style="text-align:center">考查科目板块</th>
+<th style="text-align:center">题型与满分</th>
+<th style="text-align:center">历史实得分</th>
+<th style="text-align:center">考场失分</th>
+<th style="text-align:center">核心病灶标签</th>
+<th style="text-align:center">专题分类归属</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center"><strong><code>MATH-56</code></strong></td>
+<td style="text-align:center">高等数学 · 综合应用</td>
+<td style="text-align:center">第 18 题 (10分 / 实得 3分)</td>
+<td style="text-align:center">实得 3分</td>
+<td style="text-align:center"><strong>失 7 分</strong></td>
+<td style="text-align:center"><code>[旋转体体积公式漏乘2π/反函数定界算错]</code></td>
+<td style="text-align:center">专题四：微分方程应用</td>
+</tr>
+</tbody>
+</table>
+<h5>2. ❌ 考场手写作答与思维还原</h5>
+<p>以 $\frac1x$ 代 $x$ 得
+$$2f\!\left(\frac1x\right)+\frac{1}{x^2}f(x)=\frac{\frac{1}{x^2}+\frac2x}{\sqrt{1+\frac{1}{x^2}}}\ \overset{\text{✘}}{=}\ \frac{x^2+2x^3}{\sqrt{x^2+1}}$$
+进而 $f(x)=\dfrac{2x^2+4x-x^4-2x^5}{3\sqrt{x^2+1}}$；体积写成
+$$V=\iint_D2\pi|y|\,d\sigma=\int_{1/2}^{\sqrt3/2}dy\int_0^{x(y)}y\,dx=\int_{1/2}^{\sqrt3/2}y\,x(y)\,dy$$
+随后停止（因 $x(y)$ 无法反解）。</p>
+<h5>3. 🎯 错因病理解剖与失分诊断</h5>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">层次</th>
+<th style="text-align:left">内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>表层</strong></td>
+<td style="text-align:left">根式分式化简时<strong>多乘了 $x^3$</strong>：正确应为 $\frac{1/x^2+2/x}{\sqrt{1+1/x^2}}=\frac{1+2x}{x\sqrt{1+x^2}}=\frac{2x^2+x}{\sqrt{1+x^2}}\cdot\frac{1}{x^2}$… 即 $\frac{2x^2+x}{\sqrt{1+x^2}}$（同乘 $x$），你却乘了 $x^3$</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>中层</strong></td>
+<td style="text-align:left">组合消元 $3f=2\times(1)-(2)$ 的<strong>机械执行正确</strong>，但<strong>没有代值自检</strong>——若取 $x=1$ 代入，左边 $\frac{1}{1}+\frac{2}{1}=\frac{3}{\sqrt2}$，右边 $\frac{1+2}{\sqrt2}=\frac{3}{\sqrt2}$ 立刻能发现错</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>底层</strong></td>
+<td style="text-align:left">体积部分：<strong>Pappus/柱壳公式记住了一半</strong>——$V=\iint2\pi|y|d\sigma$ 写对了，化成累次积分时把 $2\pi$ 丢了；这说明对&quot;$\sigma$ 是面积元、$2\pi y$ 是周长因子&quot;的物理含义不熟</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>附加</strong></td>
+<td style="text-align:left">因 $f$ 错导致 $x=\frac{y}{\sqrt{1-y^2}}$ 反解不出，<strong>一处错、全题崩</strong>——这正是&quot;多环节题&quot;的典型传导失分</td>
+</tr>
+</tbody>
+</table>
+<h5>4. ✅ 官方标准规范解答（分步采分）</h5>
+<p><strong>(1) 求 $f(x)$（5 分）</strong></p>
+<ul>
+<li>以 $\frac1x$ 代 $x$：$2f\!\left(\frac1x\right)+\frac{1}{x^2}f(x)=\dfrac{1+2x}{x\sqrt{1+x^2}}$；两边乘 $x^2$ 得
+$$f(x)+2x^2f\!\left(\frac1x\right)=\frac{2x^2+x}{\sqrt{1+x^2}}$$ …… <strong>【2 分】</strong></li>
+<li>$2\times(1)-(2)$：$3f(x)=\dfrac{2x^2+4x-2x^2-x}{\sqrt{1+x^2}}=\dfrac{3x}{\sqrt{1+x^2}}$ …… <strong>【2 分】</strong></li>
+<li>故 $f(x)=\dfrac{x}{\sqrt{1+x^2}}$ …… <strong>【1 分】</strong></li>
+</ul>
+<p><strong>(2) 体积（5 分）</strong></p>
+<ul>
+<li>反解：$y^2(1+x^2)=x^2\Rightarrow x=\dfrac{y}{\sqrt{1-y^2}}$；$y=\frac12\Rightarrow x=\frac{\sqrt3}{3}$，$y=\frac{\sqrt3}{2}\Rightarrow x=\sqrt3$ …… <strong>【2 分】</strong></li>
+<li>柱壳法：$V=\displaystyle\int_{1/2}^{\sqrt3/2}2\pi y\cdot\dfrac{y}{\sqrt{1-y^2}}\,dy$ …… <strong>【2 分】</strong></li>
+<li>令 $y=\sin\theta$，$\theta\in\left[\frac{\pi}{6},\frac{\pi}{3}\right]$：
+$$V=2\pi\int_{\pi/6}^{\pi/3}\sin^2\theta\,d\theta=2\pi\left[\frac{\theta}{2}-\frac{\sin2\theta}{4}\right]_{\pi/6}^{\pi/3}=\frac{\pi^2}{6}$$ …… <strong>【1 分】</strong>
+（官方圆环法亦得 $\frac{\pi^2}{6}$，已用 SymPy 双法互证）</li>
+</ul>
+<h5>5. 🔑 提分避坑口诀与核心心法</h5>
+<blockquote>
+<p><strong>「函数方程代换完，先代 $x=1$ 验一遍」</strong>——含 $f(x)$ 与 $f(1/x)$ 的方程组，$x=1$ 是最廉价的校验点；
+<strong>「柱壳必带 $2\pi$，圆环必带 $\pi$」</strong>——写完体积式先数 $\pi$ 个数，绕 $x$ 轴柱壳法一定是 $2\pi y\cdot x(y)$。</p>
+</blockquote>
+<h5>6. 🚀 变式拓展与举一反三</h5>
+<ul>
+<li>[ ] 第 1 次：闭卷重做（限时 12 分钟）——日期：<code>____</code>，结果：<code>____</code></li>
+<li>[ ] 第 2 次：换 2018 Q20（动面积）与 2015 Q16（旋转体）连做——日期：<code>____</code>，结果：<code>____</code></li>
+</ul>
+<hr />
+<h5>🎯 二刷实战打卡与闭环自测</h5>
+<ul>
+<li>[x] <strong>二刷记录（MATH-56）</strong>：完成日期 <code>2026年11月06日</code> ｜ 订正得分 <code>6 / 10分</code> ｜ 判定：<code>🟡部分失分</code> ｜ [01批改报告](../../批改与错题库/考研数学二_错题二刷_第6批/01_批改报告_考研数学二_错题二刷_第6批.md)</li>
+<li><strong>复做卡点与反思记录</strong>：________________________________________________</li>
+</ul>
+<hr />
+<hr />
+<h5>🔁 二刷批改原录（第 1～7 批追踪实况）</h5>
+<ul>
+<li><strong>二刷第 6 批成绩总表原行</strong>：
+<blockquote>
+<p>| <strong><code>MATH-56</code></strong> | 2020 第 18 题 | 高等数学 · 综合应用 | 解答题 (10分) | 3分 | <strong>6分</strong> 🟡 | +3 | <strong>部分失分</strong>（(1)问成功反解 $f(x)=\frac{x}{\sqrt{1+x^2}}$ 拿满 5 分；(2)问区域识图走偏，将曲线与 $y$ 轴图形误算作与 $x$ 轴图形，得 1 分失 4 分） |</p>
+</blockquote>
+</li>
+</ul>
+<p><strong>【二刷第 6 批逐题批改原录】</strong></p>
+<h6>🏷️ 【MATH-56】2020 年第 18 题：函数代数方程反解与绕 x 轴旋转体体积（满分 10分 ｜ 实得 6分 🟡）</h6>
+<ul>
+<li><strong>考查考点</strong>：倒数代换反解函数方程、绕 $x$ 轴旋转体体积公式（柱壳法 / 圆环截面法）、积分定界。</li>
+<li><strong>考生答卷表现</strong>：
+<ul>
+<li><strong>第 (1) 问（5 分）</strong>：
+以 $\frac{1}{x}$ 代替 $x$，联立消去 $f(\frac{1}{x})$，精准求出 $f(x) = \frac{x}{\sqrt{1+x^2}}$，一雪初刷代数失误之耻，斩获满分 5 分！</li>
+<li><strong>第 (2) 问（5 分）</strong>：
+<ul>
+<li>考生算出了 $x$ 的两端交点 $x = \frac{\sqrt{3}}{3}$ 与 $x = \sqrt{3}$（可得 1 分）；</li>
+<li>但考生严重审题与识图错误：题目明确要求是曲线 $y=f(x)$、$y=\frac{1}{2}$、$y=\frac{\sqrt{3}}{2}$ 与 <strong>$y$ 轴</strong> 所围成的图形；</li>
+<li>考生在答卷中却写出：
+$$V = \iint_D 2\pi|y|\,d\sigma = \int_{\frac{\sqrt{3}}{3}}^{\sqrt{3}} dx \int_0^{f(x)} 2\pi y\,dy = \pi \int_{\frac{\sqrt{3}}{3}}^{\sqrt{3}} \frac{x^2}{1+x^2}\,dx$$</li>
+<li>考生不仅遗漏了 $0 \le x \le \frac{\sqrt{3}}{3}$（由 $y=1/2$ 到 $y=\sqrt{3}/2$ 与 $y$ 轴构成的矩形区域），而且在 $[\frac{\sqrt{3}}{3}, \sqrt{3}]$ 上把区域误认成了“曲线下方到 $x$ 轴”的图形（积分下限设成了 $y=0$）！</li>
+<li>从而算出了错误的体积 $\frac{2\sqrt{3}}{3}\pi - \frac{\pi^2}{6}$（标准正确答案应为 $\frac{\pi^2}{6}$）。</li>
+</ul>
+</li>
+</ul>
+</li>
+<li><strong>采分点评定</strong>：
+<ul>
+<li>第 (1) 问反解 $f(x)$：5 分</li>
+<li>第 (2) 问求出交点坐标：1 分</li>
+<li>第 (2) 问旋转体列式与积分计算（区域识别错误）：0 / 4 分</li>
+<li><strong>实得分</strong>：<strong>6 / 10 分（扣 4 分）</strong>。</li>
+</ul>
+</li>
+</ul>
+<hr />
+<p><strong>【二刷第 6 批逐题批改原录】</strong></p>
+<h6>2. 旋转体几何区域识图与柱壳法规范（针对 MATH-56 扣 4 分）</h6>
+<ul>
+<li><strong>病因解剖</strong>：考题要求的是曲线、两条水平线 $y=1/2$、$y=\sqrt{3}/2$ 与 <strong>$y$ 轴</strong>（$x=0$）所围的区域。考生误当成了曲线与 $x$ 轴围成的常规区域。</li>
+<li><strong>避坑口诀</strong>：
+<ul>
+<li>凡是见到“绕 $x$ 轴旋转，但边界是 $y$ 的常数界 $y=c, y=d$ 且贴近 $y$ 轴”，<strong>一律优先使用柱壳法（以 $y$ 为自变量）</strong>：
+$$V = 2\pi \int_c^d y \cdot x(y)\,dy$$</li>
+<li>一笔直接穿透，无需横向分段，更绝无识图走偏的风险！</li>
+</ul>
+</li>
+</ul>
+<hr />
+<hr />
+<h5>🎯 三刷攻坚本原录（考前终极封箱病理解剖与破局心法）</h5>
+<table>
+<thead>
+<tr>
+<th style="text-align:center">题目唯一编号</th>
+<th style="text-align:center">考查科目板块</th>
+<th style="text-align:center">题型与满分</th>
+<th style="text-align:center">二刷实得分</th>
+<th style="text-align:center">二刷失分项</th>
+<th style="text-align:center">入选三刷标签</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center"><strong><code>MATH-56</code></strong></td>
+<td style="text-align:center">高等数学 · 综合应用</td>
+<td style="text-align:center">解答题 (10分)</td>
+<td style="text-align:center">实得 6分</td>
+<td style="text-align:center"><strong>失 4 分</strong></td>
+<td style="text-align:center"><code>[非笔误·旋转体区域识图走偏]</code></td>
+</tr>
+</tbody>
+</table>
+<h6>1. 🩸 二刷翻车病理解剖（为什么必须三刷？）</h6>
+<ul>
+<li><strong>翻车实录</strong>：二刷成功在第 (1) 问求得 $f(x) = \frac{x}{\sqrt{1+x^2}}$；但在第 (2) 问审题时，将“曲线、两条水平线 $y=1/2, y=\sqrt{3}/2$ 与 $y$ 轴围成的图形”严重误读为“曲线下方与 $x$ 轴围成的图形”，遗漏了靠近 $y$ 轴的矩形部分且下底选错，列式为 $\pi\int_{\sqrt{3}/3}^{\sqrt{3}} \frac{x^2}{1+x^2}dx$，直接扣除 4 分。</li>
+<li><strong>致命本质</strong>：对贴近 $y$ 轴但绕 $x$ 轴旋转的图形缺乏几何图景感。必须在考前盲写巩固“柱壳法一笔直接秒杀”的肌肉记忆！</li>
+</ul>
+<h6>2. 📖 纯净原题（考前一个月遮挡盲做）</h6>
+<blockquote>
+<p>设 $f(x)$ 的定义域为 $(0,+\infty)$ 且满足 $2f(x)+x^2f\!\left(\frac{1}{x}\right)=\frac{x^2+2x}{\sqrt{1+x^2}}$。<br />
+求 $f(x)$，并求曲线 $y=f(x)$、$y=\frac{1}{2}$、$y=\frac{\sqrt{3}}{2}$ 及 $y$ 轴所围图形绕 $x$ 轴旋转所成旋转体的体积。</p>
+</blockquote>
+<h6>3. 🔑 考场首见应急破局心法与自检口诀</h6>
+<blockquote>
+<p><strong>水平界定靠 $y$ 轴，绕 $x$ 轴转用柱壳！</strong></p>
+<ol>
+<li>以 $\frac{1}{x}$ 代 $x$ 联立方程，消去 $f(\frac{1}{x})$ 秒出 $f(x) = \frac{x}{\sqrt{1+x^2}}$；</li>
+<li>反解 $x$ 关于 $y$ 的函数：$x = \frac{y}{\sqrt{1-y^2}}$；</li>
+<li>柱壳法公式（以 $y$ 为自变量）：$V = 2\pi \int_{\frac{1}{2}}^{\frac{\sqrt{3}}{2}} y \cdot x(y)\,dy$；</li>
+<li>令 $y = \sin\theta$，直接化为 $2\pi\int_{\pi/6}^{\pi/3} \sin^2\theta d\theta = \frac{\pi^2}{6}$，1分钟心算出数！</li>
+</ol>
+</blockquote>
+<h6>4. ✅ 官方标准规范解答</h6>
+<p><strong>👉 盲写完成后，点击展开官方采点与标准答案对账</strong></p>
+<p><strong>【解】</strong><br />
+<strong>(1) 求 $f(x)$：</strong><br />
+以 $\frac{1}{x}$ 代替 $x$：<br />
+$$2f\left(\frac{1}{x}\right) + \frac{1}{x^2}f(x) = \frac{\frac{1}{x^2}+\frac{2}{x}}{\sqrt{1+\frac{1}{x^2}}} = \frac{1+2x}{x\sqrt{1+x^2}}\quad (\text{2分})$$<br />
+两边乘 $x^2$ 得：$f(x) + 2x^2 f(\frac{1}{x}) = \frac{2x^2+x}{\sqrt{1+x^2}}$。<br />
+$2 \times (\text{原式}) - (\text{上式})$ 得：<br />
+$$3f(x) = \frac{2x^2+4x - 2x^2 - x}{\sqrt{1+x^2}} = \frac{3x}{\sqrt{1+x^2}} \implies f(x) = \frac{x}{\sqrt{1+x^2}}\quad (\text{3分})$$</p>
+<p><strong>(2) 求体积 $V$：</strong><br />
+由 $y = \frac{x}{\sqrt{1+x^2}}$ 反解得 $x = \frac{y}{\sqrt{1-y^2}}$。（1分）<br />
+当 $y = \frac{1}{2}$ 时 $x = \frac{\sqrt{3}}{3}$；当 $y = \frac{\sqrt{3}}{2}$ 时 $x = \sqrt{3}$。<br />
+所围区域为 $x$ 从 $0$ 到 $\frac{y}{\sqrt{1-y^2}}$（$y \in [\frac{1}{2}, \frac{\sqrt{3}}{2}]$）。<br />
+绕 $x$ 轴旋转，采用柱壳法：<br />
+$$V = 2\pi \int_{\frac{1}{2}}^{\frac{\sqrt{3}}{2}} y \cdot x(y)\,dy = 2\pi \int_{\frac{1}{2}}^{\frac{\sqrt{3}}{2}} \frac{y^2}{\sqrt{1-y^2}}\,dy\quad (\text{2分})$$<br />
+令 $y = \sin\theta$，$\theta \in [\frac{\pi}{6}, \frac{\pi}{3}]$：<br />
+$$V = 2\pi \int_{\frac{\pi}{6}}^{\frac{\pi}{3}} \sin^2\theta\,d\theta = 2\pi \left[ \frac{\theta}{2} - \frac{\sin 2\theta}{4} \right]_{\frac{\pi}{6}}^{\frac{\pi}{3}} = 2\pi \left[ \frac{\pi}{12} - \left( \frac{\sqrt{3}}{8} - \frac{\sqrt{3}}{8} \right) \right] = \frac{\pi^2}{6}\quad (\text{2分})$$</p>
+<h6>🎯 三刷实战打卡与闭环自测</h6>
+<ul>
+<li>[ ] <strong>三刷记录（MATH-56）</strong>：完成日期 <code>2026年12月__日</code> ｜ 独立手写耗时 <code>____</code> 分钟 ｜ 订正得分 <code>____ / 10分</code> ｜ 判定：<code>🟢彻底歼灭封箱 / 🔴仍有疑点需单独盯防</code></li>
+</ul>
+<hr />
+</div>
+  </details>
+</article><h2 class="tier-heading" id="sec-T2_REAL"><span>📗 第二梯队：历年真题历史错题（2009～2026）</span><span class="q-badge">8 项</span></h2>
+<article class="q-card tier-T2_REAL" data-tier="T2_REAL" id="q-MATH-08">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">【03】</span>
+      <span class="q-title">MATH-08｜2010年 第 4 题</span>
+      <span class="q-badge">🟢 一刷错 / 二刷：4分 🟢</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="MATH-08"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><p>设 $m, n$ 均是正整数，则反常积分 $\int_0^1 \frac{\sqrt[m]{\ln^2(1-x)}}{\sqrt[n]{x}} dx$ 的敛散性 ( )
+(A) 仅与 $m$ 的取值有关
+(B) 仅与 $n$ 的取值有关
+(C) 与 $m, n$ 的取值都有关
+(D) 与 $m, n$ 的取值都无关</p>
+</div>
+  <details class="fold-panel">
+    <summary>👉 闭卷做完后，点击展开：原错题集完整表述（含错误还原、错因诊断、标准解答与二/三刷原录）</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>原错题集原标题</strong>：📌 【MATH-08】2010 年数二 第 4 题：双参数反常积分敛散性判定 (选择)</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th style="text-align:center">题目唯一编号</th>
+<th style="text-align:center">考查科目板块</th>
+<th style="text-align:center">题型与满分</th>
+<th style="text-align:center">历史实得分</th>
+<th style="text-align:center">考场失分</th>
+<th style="text-align:center">核心病灶标签</th>
+<th style="text-align:center">专题分类归属</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center"><strong><code>MATH-08</code></strong></td>
+<td style="text-align:center">高等数学 · 反常积分</td>
+<td style="text-align:center">第 4 题 (4分 / 实得 0分)</td>
+<td style="text-align:center">实得 0分</td>
+<td style="text-align:center"><strong>失 4 分</strong></td>
+<td style="text-align:center"><code>[瑕点与无穷远点双重敛散性混淆]</code></td>
+<td style="text-align:center">专题七：概念选择辨析</td>
+</tr>
+</tbody>
+</table>
+<h5>2. ❌ 考场手写作答与思维还原</h5>
+<ul>
+<li><strong>手写作答</strong>：选 <strong>C</strong>。</li>
+<li><strong>当时思维盲区</strong>：草稿中仅简单抄写了 $\frac{(\ln^2(1-x))^{1/m}}{x^{1/n}}$，看到被积函数同时带有参数 $m$ 和 $n$，凭感觉认为收敛与否必然受 $m$ 和 $n$ 共同制约。没有将积分区间 $(0, 1)$ 在两端瑕点 $x=0$ 与 $x=1$ 处拆开做极限比较审敛。</li>
+</ul>
+<h5>3. 🎯 错因病理解剖与失分诊断</h5>
+<ul>
+<li><strong>错因分类</strong>：<code>[概念模糊·阶数未拆分]</code></li>
+<li><strong>扣分环节</strong>：选择题四选一单选，选错直接扣 4 分。</li>
+</ul>
+<h5>4. ✅ 官方标准规范解答（分步采分）</h5>
+<p>反常积分的潜在瑕点为 $x=0$ 和 $x=1$。将积分拆分为：
+$$I = \int_0^{1/2} \frac{\sqrt[m]{\ln^2(1-x)}}{\sqrt[n]{x}} dx + \int_{1/2}^1 \frac{\sqrt[m]{\ln^2(1-x)}}{\sqrt[n]{x}} dx = I_1 + I_2$$</p>
+<ol>
+<li>
+<p><strong>分析 $I_1$（$x=0$ 处）</strong>：
+当 $x \to 0^+$ 时，$\ln(1-x) \sim -x$，因此：
+$$\sqrt[m]{\ln^2(1-x)} = [(-x)^2]^{1/m} = x^{2/m}$$
+被积函数等价于：
+$$\frac{x^{2/m}}{x^{1/n}} = \frac{1}{x^{1/n - 2/m}}$$
+由于 $m, n$ 均为正整数，故 $n \ge 1, m \ge 1$，从而 $\frac{1}{n} \le 1$ 且 $\frac{2}{m} &gt; 0$。
+幂次指数满足：
+$$p = \frac{1}{n} - \frac{2}{m} &lt; \frac{1}{n} \le 1$$
+由 $p$-积分审敛法，$\int_0^{1/2} \frac{1}{x^p} dx$ 在 $p &lt; 1$ 时必收敛。因此 $I_1$ 对<strong>任意正整数 $m, n$ 恒收敛</strong>。</p>
+</li>
+<li>
+<p><strong>分析 $I_2$（$x=1$ 处）</strong>：
+当 $x \to 1^-$ 时，分母 $\sqrt[n]{x} \to 1$ 不是瑕点因子。
+令 $t = 1-x \to 0^+$，分子为 $[\ln^2 t]^{1/m} = (-\ln t)^{2/m}$。
+因为对任意 $\alpha &gt; 0$，都有 $\lim_{t\to 0^+} t^\alpha (-\ln t)^{2/m} = 0$，取 $\alpha = 1/2 &lt; 1$，可得 $I_2$ 对<strong>任意正整数 $m$ 也恒收敛</strong>。</p>
+</li>
+</ol>
+<p>综上，$I$ 的敛散性与 $m, n$ 的取值都无关（恒收敛）。正确选项为 <strong>D</strong>。</p>
+<h5>5. 🔑 提分避坑口诀与核心心法</h5>
+<blockquote>
+<p>🔑 <strong>核心记忆法</strong>：</p>
+<ol>
+<li>“反常积分两头看，瑕点拆开独立断”；</li>
+<li>“零处等价看幂次，$p&lt;1$ 瑕点必敛”；</li>
+<li>“对数增长极缓慢，乘任何正幂都趋零，瑕点对数永不散”。</li>
+</ol>
+</blockquote>
+<h5>6. 🚀 变式拓展与举一反三</h5>
+<ul>
+<li><strong>思考题</strong>：若题干改为 $\int_0^1 \frac{1}{x^n [-\ln(1-x)]^m} dx$（$m, n$ 为正整数），此时积分在什么条件下收敛？
+<em>(提示：在 $x\to 0$ 处看 $x^{n+m}$；在 $x\to 1$ 处看对数幂次)</em></li>
+</ul>
+<hr />
+<h5>🎯 二刷实战打卡与闭环自测</h5>
+<ul>
+<li>[x] <strong>二刷记录（MATH-08）</strong>：完成日期 <code>2026年11月01日</code> ｜ 订正得分 <code>4分</code> ｜ 判定：<code>🟢</code> ｜ [01批改报告](../../批改与错题库/考研数学二_错题二刷_第1批/01_批改报告_考研数学二_错题二刷_第1批.md)</li>
+<li><strong>复做卡点与反思记录</strong>：________________________________________________</li>
+</ul>
+<hr />
+<hr />
+<h5>🔁 二刷批改原录（第 1～7 批追踪实况）</h5>
+<ul>
+<li><strong>二刷第 1 批成绩总表原行</strong>：
+<blockquote>
+<p>| <strong><code>MATH-08</code></strong> | 2010 第4题 | 高数 · 反常积分 | 4分 | 0分 | <strong>4分</strong> | 满分！瑕点 $x=0$ 与 $x=1$ 分段拆分与幂次极限审敛完全正确（选 D） | 🟢 <strong>满分闭环</strong> |</p>
+</blockquote>
+</li>
+</ul>
+<p><strong>【二刷第 1 批逐题批改原录】</strong></p>
+<h6>🏷️ 【MATH-08】2010 年第 4 题：双参数反常积分敛散性判定 (选择)（满分 4分 ｜ 实得 4分 🟢）</h6>
+<ul>
+<li><strong>考查考点</strong>：反常积分瑕点拆分、对数函数与幂函数的渐近等价阶、p-反常积分审敛定理。</li>
+<li><strong>考生答卷表现</strong>：
+<ul>
+<li>准确将区间拆分为瑕点 $x=0$ 与瑕点 $x=1$ 两部分；</li>
+<li>$x\to 0^+$ 时分子 $\sim (-x)^{2/m}$，分母为 $x^{1/n}$，综合指数 $\frac{1}{n} - \frac{2}{m} &lt; \frac{1}{n} \le 1 &lt; 1$ 恒收敛；</li>
+<li>$x\to 1^-$ 时利用对数弱于任意幂函数证明收敛；锁定选项 <strong>D</strong>。</li>
+</ul>
+</li>
+<li><strong>采分点评定</strong>：
+<ul>
+<li>结论正确且推导草稿完全严密。</li>
+<li><strong>实得分</strong>：<strong>4 / 4 分（满分闭环）</strong>。</li>
+</ul>
+</li>
+</ul>
+<hr />
+</div>
+  </details>
+</article>
+<article class="q-card tier-T2_REAL" data-tier="T2_REAL" id="q-MATH-21">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">【04】</span>
+      <span class="q-title">MATH-21｜2012年 第 17 题</span>
+      <span class="q-badge">🟢 一刷错 / 二刷：10分 🟢</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="MATH-21"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><p>过点 $(0, 1)$ 作曲线 $L: y = \ln x$ 的切线，切点为 $A$，又 $L$ 与 $x$ 轴交于 $B$ 点，区域 $D$ 由 $L$ 与直线 $AB$ 围成。求区域 $D$ 的面积及 $D$ 绕 $x$ 轴旋转一周所得旋转体的体积。（本题满分 12 分）</p>
+</div>
+  <details class="fold-panel">
+    <summary>👉 闭卷做完后，点击展开：原错题集完整表述（含错误还原、错因诊断、标准解答与二/三刷原录）</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>原错题集原标题</strong>：📌 【MATH-21】2012 年数二 第 17 题：对数曲线切线方程与旋转体体积</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th style="text-align:center">题目唯一编号</th>
+<th style="text-align:center">考查科目板块</th>
+<th style="text-align:center">题型与满分</th>
+<th style="text-align:center">历史实得分</th>
+<th style="text-align:center">考场失分</th>
+<th style="text-align:center">核心病灶标签</th>
+<th style="text-align:center">专题分类归属</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center"><strong><code>MATH-21</code></strong></td>
+<td style="text-align:center">高等数学 · 几何应用</td>
+<td style="text-align:center">第 17 题 (10分 / 实得 6分)</td>
+<td style="text-align:center">实得 6分</td>
+<td style="text-align:center"><strong>失 4 分</strong></td>
+<td style="text-align:center"><code>[漏答绕y轴旋转体积或柱壳法漏项]</code></td>
+<td style="text-align:center">专题四：微分方程应用</td>
+</tr>
+</tbody>
+</table>
+<h5>2. ❌ 考场手写作答与思维还原</h5>
+<ul>
+<li><strong>考生手写记录</strong>：
+正确求出切点 $A(e^2, 2)$，割线方程 $y = \frac{2}{e^2-1}(x-1)$，随后直接写出旋转体体积双重积分并准确算得 $V = \frac{2\pi}{3}(e^2-1)$。</li>
+<li><strong>病因精准定位</strong>：
+<strong>考场非智力审题严重遗漏！</strong> 题干由两个清晰的问题组成：“求区域 $D$ 的面积”与“求旋转体体积”。考生由于全力聚焦在难度较高的旋转体体积积分上，完全遗漏了“求区域 $D$ 的面积”这一问，直接白白送掉 4 分！</li>
+</ul>
+<h5>3. 🎯 错因病理解剖与失分诊断</h5>
+<h5>(1) 确定切线方程与交点坐标</h5>
+<p>设切点为 $A(x_0, \ln x_0)$。曲线 $y = \ln x$ 的切线斜率为 $y'(x_0) = \frac{1}{x_0}$。
+切线方程为：
+$$y - \ln x_0 = \frac{1}{x_0}(x - x_0)$$
+因为切线过点 $(0, 1)$，代入得：
+$$1 - \ln x_0 = \frac{1}{x_0}(0 - x_0) = -1 \implies \ln x_0 = 2 \implies x_0 = e^2$$
+所以切点为 $A(e^2, 2)$。
+曲线 $L: y = \ln x$ 与 $x$ 轴的交点令 $y = 0$，得 $x = 1$，故 $B(1, 0)$。
+连接 $A(e^2, 2)$ 与 $B(1, 0)$ 的割线 $AB$ 的方程为：
+$$y - 0 = \frac{2 - 0}{e^2 - 1}(x - 1) \implies y = \frac{2}{e^2 - 1}(x - 1)$$</p>
+<h5>(2) 计算区域 $D$ 的面积 $S$</h5>
+<p>在区间 $[1, e^2]$ 上，由于曲线 $y = \ln x$ 上凸，曲线在割线上方，即 $\ln x \ge \frac{2}{e^2 - 1}(x - 1)$。
+$$S = \int_1^{e^2} \left[\ln x - \frac{2}{e^2 - 1}(x - 1)\right] dx$$
+其中：
+$$\int_1^{e^2} \ln x dx = (x\ln x - x)\Big|_1^{e^2} = (2e^2 - e^2) - (0 - 1) = e^2 + 1$$
+$$\int_1^{e^2} \frac{2}{e^2 - 1}(x - 1) dx = \frac{2}{e^2 - 1} \cdot \frac{(x - 1)^2}{2}\Big|_1^{e^2} = \frac{(e^2 - 1)^2}{e^2 - 1} = e^2 - 1$$
+故区域 $D$ 的面积为：
+$$S = (e^2 + 1) - (e^2 - 1) = 2$$</p>
+<h5>(3) 计算旋转体体积 $V$</h5>
+<p>绕 $x$ 轴旋转一周的体积：
+$$V = \pi \int_1^{e^2} \left[(\ln x)^2 - \left(\frac{2}{e^2 - 1}(x - 1)\right)^2\right] dx = \pi \left[\int_1^{e^2} (\ln x)^2 dx - \frac{4}{(e^2 - 1)^2}\int_1^{e^2} (x - 1)^2 dx\right]$$
+计算各分部积分：
+$$\int_1^{e^2} (\ln x)^2 dx = x(\ln x)^2\Big|_1^{e^2} - 2\int_1^{e^2} \ln x dx = 4e^2 - 2(e^2 + 1) = 2e^2 - 2$$
+$$\int_1^{e^2} (x - 1)^2 dx = \frac{(x - 1)^3}{3}\Big|_1^{e^2} = \frac{(e^2 - 1)^3}{3}$$
+代入得：
+$$V = \pi \left[2(e^2 - 1) - \frac{4}{3}(e^2 - 1)\right] = \frac{2\pi}{3}(e^2 - 1)$$</p>
+<h5>4. ✅ 官方标准规范解答（分步采分）</h5>
+<blockquote>
+<p><strong>大题每读一遍题，题眼打勾划到底！</strong>
+考场做大题前，在草稿纸上标出 (1)面积 (2)体积 两问，逐问作答并划掉，杜绝“做一问漏一问”的重大失分。</p>
+</blockquote>
+<hr />
+<h5>🎯 二刷实战打卡与闭环自测</h5>
+<ul>
+<li>[x] <strong>二刷记录（MATH-21）</strong>：完成日期 <code>2026年11月03日</code> ｜ 订正得分 <code>10 / 10分</code> ｜ 判定：<code>🟢满分闭环</code> ｜ [01批改报告](../../批改与错题库/考研数学二_错题二刷_第3批/01_批改报告_考研数学二_错题二刷_第3批.md)</li>
+<li><strong>复做卡点与反思记录</strong>：________________________________________________</li>
+</ul>
+<hr />
+<hr />
+<h5>🔁 二刷批改原录（第 1～7 批追踪实况）</h5>
+<ul>
+<li><strong>二刷第 3 批成绩总表原行</strong>：
+<blockquote>
+<p>| <strong><code>MATH-21</code></strong> | 2012 第 17 题 | 高等数学 · 几何应用 | 解答题 (10分) | 6分 | <strong>10分</strong> 🟢 | <strong>+4</strong> | <strong>满分闭环</strong>（补齐面积 S=2，旋转体体积 2π/3(e²-1) 全对） |</p>
+</blockquote>
+</li>
+</ul>
+</div>
+  </details>
+</article>
+<article class="q-card tier-T2_REAL" data-tier="T2_REAL" id="q-MATH-29">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">【05】</span>
+      <span class="q-title">MATH-29｜2013年 第 21 题 (II)</span>
+      <span class="q-badge">🟢 一刷错 / 二刷：5分 🟢</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="MATH-29"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><blockquote>
+<p>设曲线 $L$ 的方程为 $y = \frac{1}{4}x^2 - \frac{1}{2}\ln x$ ($1 \le x \le e$)，
+(I) 求 $L$ 的弧长；
+(II) 设 $D$ 是由曲线 $L$，直线 $x = 1, x = e$ 及 $x$ 轴所围平面图形，求 $D$ 的形心的横坐标。</p>
+</blockquote>
+</div>
+  <details class="fold-panel">
+    <summary>👉 闭卷做完后，点击展开：原错题集完整表述（含错误还原、错因诊断、标准解答与二/三刷原录）</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>原错题集原标题</strong>：📌 【MATH-29】2013 年数二 第 21 题 (II)：平面图形形心坐标积分公式计算</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th style="text-align:center">题目唯一编号</th>
+<th style="text-align:center">考查科目板块</th>
+<th style="text-align:center">题型与满分</th>
+<th style="text-align:center">历史实得分</th>
+<th style="text-align:center">考场失分</th>
+<th style="text-align:center">核心病灶标签</th>
+<th style="text-align:center">专题分类归属</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center"><strong><code>MATH-29</code></strong></td>
+<td style="text-align:center">高等数学 · 几何应用</td>
+<td style="text-align:center">第 21 题 (II) (5分 / 实得 3分)</td>
+<td style="text-align:center">实得 3分</td>
+<td style="text-align:center"><strong>失 2 分</strong></td>
+<td style="text-align:center"><code>[形心横纵坐标静力矩公式符号记混]</code></td>
+<td style="text-align:center">专题四：微分方程应用</td>
+</tr>
+</tbody>
+</table>
+<h5>2. ❌ 考场手写作答与思维还原</h5>
+<ul>
+<li><strong>手写/提交作答</strong>：
+<blockquote>
+<p>(I) 弧长计算完全正确，得 5 分；
+(II) 分子静力矩写成了：
+$$\iint_D x d\sigma = \frac{1}{2}\int_1^e \left(\frac{1}{4}x^2 - \ln x\right)^2 dx$$
+随后展开为 5 次幂进行积分，得到极复杂的错误大分式：$\frac{9e^5 - 80e^3 + 720e - 1489}{120e^3 - 840}$。</p>
+</blockquote>
+</li>
+<li><strong>当时思维盲区</strong>：
+混淆了平面图形对 $y$ 轴的静力矩 $M_y = \iint_D x dxdy$ 与对 $x$ 轴的静力矩 $M_x = \iint_D y dxdy$ 的化简形式！对于曲边梯形：
+<ul>
+<li>$\bar{x}$ 的分子应为 $\int_a^b x y dx$（质点横坐标为 $x$）；</li>
+<li>$\bar{y}$ 的分子才为 $\frac{1}{2} \int_a^b y^2 dx$（薄片微元的质心高度在 $\frac{y}{2}$ 处）。
+考生在求横坐标 $\bar{x}$ 时误用了求纵坐标 $\bar{y}$ 的平方积分公式。</li>
+</ul>
+</li>
+</ul>
+<h5>3. 🎯 错因病理解剖与失分诊断</h5>
+<ul>
+<li><strong>错因分类</strong>：<code>[公式记忆混淆]</code> / <code>[考场几何应用死记硬背]</code></li>
+<li><strong>扣分环节</strong>：分子定积分公式错误，导致分子积分及最终答案错误，扣 2 分。</li>
+</ul>
+<h5>4. ✅ 官方标准规范解答（分步采分）</h5>
+<p><strong>解题步骤</strong>：
+由质心/形心坐标公式，平面图形 $D$ 的形心横坐标为：
+$$\bar{x} = \frac{\iint_D x dx dy}{\iint_D dx dy}$$</p>
+<p><strong>1. 计算分母（图形面积 $S$）</strong>：
+$$S = \int_1^e y dx = \int_1^e \left( \frac{1}{4}x^2 - \frac{1}{2}\ln x \right) dx$$</p>
+<ul>
+<li>$\int_1^e \frac{1}{4}x^2 dx = \left[ \frac{1}{12}x^3 \right]_1^e = \frac{e^3 - 1}{12}$</li>
+<li>$\int_1^e \frac{1}{2}\ln x dx = \frac{1}{2} [x\ln x - x]_1^e = \frac{1}{2}[(e - e) - (0 - 1)] = \frac{1}{2}$
+因此：
+$$S = \frac{e^3 - 1}{12} - \frac{1}{2} = \frac{e^3 - 7}{12}$$</li>
+</ul>
+<p><strong>2. 计算分子（对 $y$ 轴的静力矩 $M_y$）</strong>：
+$$M_y = \iint_D x dx dy = \int_1^e x dx \int_0^y dy = \int_1^e x y dx = \int_1^e x \left( \frac{1}{4}x^2 - \frac{1}{2}\ln x \right) dx$$
+拆分为两项积分：</p>
+<ul>
+<li>第一项：$\int_1^e \frac{1}{4}x^3 dx = \left[ \frac{1}{16}x^4 \right]_1^e = \frac{e^4 - 1}{16}$</li>
+<li>第二项（分部积分法）：
+$$\int_1^e \frac{1}{2}x \ln x dx = \frac{1}{4} \int_1^e \ln x d(x^2) = \frac{1}{4} \left[ x^2 \ln x \right]_1^e - \frac{1}{4} \int_1^e x^2 \cdot \frac{1}{x} dx$$
+$$= \frac{e^2}{4} - \frac{1}{4} \left[ \frac{x^2}{2} \right]_1^e = \frac{e^2}{4} - \frac{e^2 - 1}{8} = \frac{e^2 + 1}{8}$$
+合并分子：
+$$M_y = \frac{e^4 - 1}{16} - \frac{e^2 + 1}{8} = \frac{e^4 - 2e^2 - 3}{16}$$</li>
+</ul>
+<p><strong>3. 计算形心横坐标 $\bar{x}$</strong>：
+$$\bar{x} = \frac{M_y}{S} = \frac{\frac{e^4 - 2e^2 - 3}{16}}{\frac{e^3 - 7}{12}} = \frac{12(e^4 - 2e^2 - 3)}{16(e^3 - 7)} = \frac{3(e^4 - 2e^2 - 3)}{4(e^3 - 7)}$$</p>
+<h5>5. 🔑 提分避坑口诀与核心心法</h5>
+<blockquote>
+<p>🔑 <strong>核心记忆法</strong>：
+“求横坐标 $\bar{x}$，微元宽度是 $dx$，微元质心就在 $x$，分子积分必是 $x \cdot y\,dx$！”
+“求纵坐标 $\bar{y}$，直条高度是 $y$，质心半高 $\frac{y}{2}$，分子积分才是 $\frac{1}{2} y^2\,dx$！”
+考场牢记微元质心物理含义，彻底告别公式记混。</p>
+</blockquote>
+<hr />
+<h5>🎯 二刷实战打卡与闭环自测</h5>
+<ul>
+<li>[x] <strong>二刷记录（MATH-29）</strong>：完成日期 <code>2026年11月03日</code> ｜ 订正得分 <code>5 / 5分</code> ｜ 判定：<code>🟢满分闭环</code> ｜ [01批改报告](../../批改与错题库/考研数学二_错题二刷_第3批/01_批改报告_考研数学二_错题二刷_第3批.md)</li>
+<li><strong>复做卡点与反思记录</strong>：________________________________________________</li>
+</ul>
+<hr />
+<hr />
+<h5>🔁 二刷批改原录（第 1～7 批追踪实况）</h5>
+<ul>
+<li><strong>二刷第 3 批成绩总表原行</strong>：
+<blockquote>
+<p>| <strong><code>MATH-29</code></strong> | 2013 第 21 题(II) | 高等数学 · 几何应用 | 解答题 (5分) | 3分 | <strong>5分</strong> 🟢 | <strong>+2</strong> | <strong>满分闭环</strong>（分子分母无混淆，精准化简为标准大分式） |</p>
+</blockquote>
+</li>
+</ul>
+</div>
+  </details>
+</article>
+<article class="q-card tier-T2_REAL" data-tier="T2_REAL" id="q-MATH-34">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">【06】</span>
+      <span class="q-title">MATH-34｜2014年 第 21 题</span>
+      <span class="q-badge">🟢 一刷错 / 二刷：10分 🟢</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="MATH-34"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><blockquote>
+<p>已知函数 $f(x, y)$ 满足 $\frac{\partial f}{\partial y} = 2(y + 1)$，且 $f(y, y) = (y + 1)^2 - (2 - y)\ln y$。求曲线 $f(x, y) = 0$ 所围图形绕直线 $y = -1$ 旋转所成旋转体的体积。</p>
+</blockquote>
+</div>
+  <details class="fold-panel">
+    <summary>👉 闭卷做完后，点击展开：原错题集完整表述（含错误还原、错因诊断、标准解答与二/三刷原录）</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>原错题集原标题</strong>：📌 【MATH-34】2014 年数二 第 21 题：旋转体体积计算与截面圆盘法</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th style="text-align:center">题目唯一编号</th>
+<th style="text-align:center">考查科目板块</th>
+<th style="text-align:center">题型与满分</th>
+<th style="text-align:center">历史实得分</th>
+<th style="text-align:center">考场失分</th>
+<th style="text-align:center">核心病灶标签</th>
+<th style="text-align:center">专题分类归属</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center"><strong><code>MATH-34</code></strong></td>
+<td style="text-align:center">高等数学 · 几何应用</td>
+<td style="text-align:center">第 21 题 (10分 / 实得 7分)</td>
+<td style="text-align:center">实得 7分</td>
+<td style="text-align:center"><strong>失 3 分</strong></td>
+<td style="text-align:center"><code>[截面圆盘法与柱壳法积分微元混淆]</code></td>
+<td style="text-align:center">专题四：微分方程应用</td>
+</tr>
+</tbody>
+</table>
+<h5>2. ❌ 考场手写作答与思维还原</h5>
+<ul>
+<li><strong>手写做题记录</strong>：
+正确还原出曲线方程 $(y+1)^2 = (2-x)\ln x$。
+但在列旋转体体积公式时，写成了：
+$$V = 2\pi \int_1^2 (2-x)\ln x \mathrm{d}x$$
+并由于分部积分符号错误，最终算出了 $(4\ln 2 - \frac{5}{2})\pi$。</li>
+<li><strong>当时思维盲区</strong>：
+考生混淆了“圆盘法截面圆面积 $\pi R^2$”与“柱壳法面积微元 $2\pi r h$”的系数；或者误以为曲线上下对称，在对半径平方积分时错误地多乘以了 2。</li>
+</ul>
+<h5>3. 🎯 错因病理解剖与失分诊断</h5>
+<ul>
+<li><strong>错因分类</strong>：<code>[几何公式混淆·圆盘法与柱壳法概念不清]</code></li>
+<li><strong>扣分环节</strong>：体积微元列式扣 2 分，积分计算及最终结果扣 1 分，共扣 3 分。</li>
+</ul>
+<h5>4. ✅ 官方标准规范解答（分步采分）</h5>
+<ol>
+<li><strong>求 $f(x, y)$ 的表达式</strong>：
+$$\frac{\partial f}{\partial y} = 2(y+1) \implies f(x, y) = (y+1)^2 + \varphi(x)$$
+令 $x = y$：
+$$f(y, y) = (y+1)^2 + \varphi(y) = (y+1)^2 - (2-y)\ln y \implies \varphi(y) = (y-2)\ln y$$
+故 $\varphi(x) = (x-2)\ln x$。
+曲线方程 $f(x, y) = 0$ 即为：
+$$(y+1)^2 = (2-x)\ln x$$</li>
+<li><strong>确定图形范围</strong>：
+因为 $(y+1)^2 \ge 0$，要求 $(2-x)\ln x \ge 0$。
+当 $x &gt; 0$ 时，$\ln x$ 与 $2-x$ 同号，解得 $1 \le x \le 2$。
+曲线关于水平直线 $y = -1$ 对称，上支为 $y = -1 + \sqrt{(2-x)\ln x}$，下支为 $y = -1 - \sqrt{(2-x)\ln x}$。</li>
+<li><strong>计算绕直线 $y = -1$ 旋转的体积</strong>：
+在 $x \in [1, 2]$ 处，作垂直于旋转轴 $y = -1$ 的截面，截面是一个圆盘。
+圆盘的半径为曲线上点到轴 $y = -1$ 的距离：
+$$R(x) = |y - (-1)| = \sqrt{(2-x)\ln x}$$
+截面圆的面积为：
+$$A(x) = \pi R^2(x) = \pi (2-x)\ln x$$
+故旋转体体积为：
+$$V = \int_1^2 A(x) \mathrm{d}x = \pi \int_1^2 (2-x)\ln x \mathrm{d}x$$
+利用分部积分法：
+$$\int_1^2 (2-x)\ln x \mathrm{d}x = \int_1^2 \ln x \mathrm{d}(2x - \frac{1}{2}x^2) = \left[ (2x - \frac{1}{2}x^2)\ln x \right]_1^2 - \int_1^2 (2x - \frac{1}{2}x^2) \frac{1}{x} \mathrm{d}x$$
+$$= (4 - 2)\ln 2 - 0 - \int_1^2 (2 - \frac{1}{2}x) \mathrm{d}x = 2\ln 2 - \left[ 2x - \frac{1}{4}x^2 \right]_1^2$$
+$$= 2\ln 2 - \left[ (4 - 1) - (2 - \frac{1}{4}) \right] = 2\ln 2 - \frac{5}{4}$$
+因此旋转体体积为：
+$$V = \pi \left(2\ln 2 - \frac{5}{4}\right) = \frac{\pi}{4}(8\ln 2 - 5)$$</li>
+</ol>
+<h5>5. 🔑 提分避坑口诀与核心心法</h5>
+<blockquote>
+<p>🔑 <strong>核心记忆法</strong>：
+“垂直于旋转轴切片是圆盘：$S = \pi R^2$；平行于旋转轴切片是柱壳：$S = 2\pi r h$；切莫混淆系数与对称性！”</p>
+</blockquote>
+<hr />
+<h5>🎯 二刷实战打卡与闭环自测</h5>
+<ul>
+<li>[x] <strong>二刷记录（MATH-34）</strong>：完成日期 <code>2026年11月04日</code> ｜ 订正得分 <code>10 / 10分</code> ｜ 判定：<code>🟢满分闭环</code> ｜ [01批改报告](../../批改与错题库/考研数学二_错题二刷_第4批/01_批改报告_考研数学二_错题二刷_第4批.md)</li>
+<li><strong>复做卡点与反思记录</strong>：________________________________________________</li>
+</ul>
+<hr />
+<hr />
+<h5>🔁 二刷批改原录（第 1～7 批追踪实况）</h5>
+<ul>
+<li><strong>二刷第 4 批成绩总表原行</strong>：
+<blockquote>
+<p>| <strong><code>MATH-34</code></strong> | 2014 第 21 题 | 高等数学 · 几何应用 | 解答题 (10分) | 7分 | <strong>10分</strong> 🟢 | +3 | <strong>满分闭环</strong>（偏导还原曲线方程准确，圆盘法旋转体体积算得 $\pi(2\ln 2 - \frac{5}{4})$） |</p>
+</blockquote>
+</li>
+</ul>
+</div>
+  </details>
+</article>
+<article class="q-card tier-T2_REAL" data-tier="T2_REAL" id="q-MATH-40">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">【07】</span>
+      <span class="q-title">MATH-40｜2016年 第 20 题</span>
+      <span class="q-badge">🟢 一刷错 / 二刷：11分 🟢</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="MATH-40"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><p>设 $D$ 是由曲线 $y = \sqrt{1-x^2}$ ($0 \le x \le 1$) 与 $\begin{cases} x = \cos^3 t \\ y = \sin^3 t \end{cases}$ ($0 \le t \le \frac{\pi}{2}$) 围成的平面区域，求 $D$ 绕 $x$ 轴旋转一周所得旋转体的体积和表面积。</p>
+</div>
+  <details class="fold-panel">
+    <summary>👉 闭卷做完后，点击展开：原错题集完整表述（含错误还原、错因诊断、标准解答与二/三刷原录）</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>原错题集原标题</strong>：📌 【MATH-40】2016 年数二 第 20 题：星形线与圆弧围成图形旋转体体积与侧面积</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th style="text-align:center">题目唯一编号</th>
+<th style="text-align:center">考查科目板块</th>
+<th style="text-align:center">题型与满分</th>
+<th style="text-align:center">历史实得分</th>
+<th style="text-align:center">考场失分</th>
+<th style="text-align:center">核心病灶标签</th>
+<th style="text-align:center">专题分类归属</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center"><strong><code>MATH-40</code></strong></td>
+<td style="text-align:center">高等数学 · 几何应用</td>
+<td style="text-align:center">第 20 题 (11分 / 实得 9分)</td>
+<td style="text-align:center">实得 9分</td>
+<td style="text-align:center"><strong>失 2 分</strong></td>
+<td style="text-align:center"><code>[侧面积侧向微元公式求积分代数笔误]</code></td>
+<td style="text-align:center">专题四：微分方程应用</td>
+</tr>
+</tbody>
+</table>
+<h5>2. ❌ 考场手写作答与思维还原</h5>
+<ul>
+<li><strong>表面积部分</strong>：完全满分（5/5分）！圆弧侧面积 $S_1 = 2\pi$，星形线侧面积 $S_2 = \frac{6\pi}{5}$，总面积 $S = \frac{16\pi}{5}$ 准确无误。</li>
+<li><strong>体积部分扣分点</strong>：
+外圆体积 $V_1 = \frac{2}{3}\pi$ 正确。
+计算星形线体积 $V_2$ 时，参数微分：
+$$dx = d(\cos^3 t) = -3\cos^2 t \sin t dt$$
+考生在第 2 行草稿中写了 $3\cos^2 t dt$，但在第 3 行展开时：
+误写为：$\pi \int_0^{\pi/2}\sin^7 t (1-\sin^2 t)dt$（<strong>漏掉了常数系数 $3$</strong>）！
+导致算出的 $V_2 = \frac{16\pi}{315}$（实际应为 $\frac{16\pi}{105}$），进而最终体积算成 $\frac{194\pi}{315}$（标准答案为 $\frac{18\pi}{35}$）。</li>
+<li><strong>提分策略</strong>：
+参数微分中的常数倍数（如 $3$、$\pi$ 等）必须在积分号前<strong>单独括出并用方括号圈注</strong>，绝不留在被积式内部边化简边求积。</li>
+</ul>
+<hr />
+<h5>3. 🎯 错因病理解剖与失分诊断</h5>
+<h5>(1) 体积 $V$ 的计算：</h5>
+<p>由对称性与几何意义，平面区域 $D$ 绕 $x$ 轴旋转所得旋转体的体积等于半圆盘旋转体积减去星形线围成区域旋转体积：
+$$V = V_1 - V_2$$
+其中：
+$$V_1 = \pi \int_0^1 y^2 dx = \pi \int_0^1 (1-x^2)dx = \pi \left[x - \frac{x^3}{3}\right]_0^1 = \frac{2}{3}\pi$$
+对于星形线部分，当 $x$ 从 $0$ 变到 $1$ 时，$t$ 从 $\frac{\pi}{2}$ 变到 $0$，且 $dx = -3\cos^2 t\sin t dt$：
+$$V_2 = \pi \int_0^1 y^2 dx = \pi \int_{\frac{\pi}{2}}^0 (\sin^3 t)^2 (-3\cos^2 t\sin t)dt = 3\pi \int_0^{\frac{\pi}{2}} \sin^7 t \cos^2 t dt$$
+利用点火公式（华里士公式）：
+$$V_2 = 3\pi \int_0^{\frac{\pi}{2}} \sin^7 t (1 - \sin^2 t)dt = 3\pi \left(\int_0^{\frac{\pi}{2}} \sin^7 t dt - \int_0^{\frac{\pi}{2}}\sin^9 t dt\right)$$
+$$\int_0^{\frac{\pi}{2}}\sin^7 t dt = \frac{6}{7}\cdot\frac{4}{5}\cdot\frac{2}{3} = \frac{16}{35}$$
+$$\int_0^{\frac{\pi}{2}}\sin^9 t dt = \frac{8}{9}\cdot\frac{16}{35} = \frac{128}{315}$$
+两式相减：
+$$\frac{16}{35} - \frac{128}{315} = \frac{16}{315}$$
+因此：
+$$V_2 = 3\pi \times \frac{16}{315} = \frac{16}{105}\pi$$
+所求总体积为：
+$$V = V_1 - V_2 = \frac{2}{3}\pi - \frac{16}{105}\pi = \frac{70 - 16}{105}\pi = \frac{54}{105}\pi = \frac{18}{35}\pi$$</p>
+<h5>(2) 表面积 $S$ 的计算：</h5>
+<p>旋转体的表面积由外球面部分 $S_1$ 和内旋转曲面部分 $S_2$ 组成：
+$$S_1 = 2\pi \int_0^1 y \sqrt{1 + y'^2} dx = 2\pi \int_0^1 \sqrt{1-x^2} \cdot \frac{1}{\sqrt{1-x^2}}dx = 2\pi \int_0^1 dx = 2\pi$$
+对于星形线部分，弧长微元：
+$$ds = \sqrt{x'(t)^2 + y'(t)^2}dt = \sqrt{9\cos^4 t\sin^2 t + 9\sin^4 t\cos^2 t}dt = 3\sin t\cos t dt$$
+$$S_2 = 2\pi \int_0^{\frac{\pi}{2}} y(t) ds = 2\pi \int_0^{\frac{\pi}{2}} \sin^3 t (3\sin t\cos t) dt = 6\pi \int_0^{\frac{\pi}{2}} \sin^4 t d(\sin t) = 6\pi \left[\frac{\sin^5 t}{5}\right]_0^{\frac{\pi}{2}} = \frac{6}{5}\pi$$
+总表面积为：
+$$S = S_1 + S_2 = 2\pi + \frac{6}{5}\pi = \frac{16}{5}\pi$$</p>
+<hr />
+<h5>🎯 二刷实战打卡与闭环自测</h5>
+<ul>
+<li>[x] <strong>二刷记录（MATH-40）</strong>：完成日期 <code>2026年11月04日</code> ｜ 订正得分 <code>11 / 11分</code> ｜ 判定：<code>🟢满分闭环</code> ｜ [01批改报告](../../批改与错题库/考研数学二_错题二刷_第4批/01_批改报告_考研数学二_错题二刷_第4批.md)</li>
+<li><strong>复做卡点与反思记录</strong>：________________________________________________</li>
+</ul>
+<hr />
+<hr />
+<h5>🔁 二刷批改原录（第 1～7 批追踪实况）</h5>
+<ul>
+<li><strong>二刷第 4 批成绩总表原行</strong>：
+<blockquote>
+<p>| <strong><code>MATH-40</code></strong> | 2016 第 20 题 | 高等数学 · 几何应用 | 解答题 (11分) | 9分 | <strong>11分</strong> 🟢 | +2 | <strong>满分闭环</strong>（常数系数 3 牢牢守住，体积 $\frac{18}{35}\pi$ 与侧面积 $\frac{16}{5}\pi$ 双满分） |</p>
+</blockquote>
+</li>
+</ul>
+</div>
+  </details>
+</article>
+<article class="q-card tier-T2_REAL" data-tier="T2_REAL" id="q-MATH-66">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">【08】</span>
+      <span class="q-title">MATH-66｜2023年 Q6</span>
+      <span class="q-badge">🟢 一刷错 / 二刷：5分 🟢</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="MATH-66"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><p>若函数 $f(\alpha) = \int_2^{+\infty} \frac{1}{x(\ln x)^{\alpha+1}} dx$ 在 $\alpha = \alpha_0$ 处取得最小值，则 $\alpha_0 = (\quad)$<br />
+A. $-\frac{1}{\ln(\ln 2)}$　　B. $-\ln(\ln 2)$　　C. $\frac{1}{\ln 2}$　　D. $\ln 2$</p>
+</div>
+  <details class="fold-panel">
+    <summary>👉 闭卷做完后，点击展开：原错题集完整表述（含错误还原、错因诊断、标准解答与二/三刷原录）</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>原错题集原标题</strong>：📌 【MATH-66】2023 年数二 Q6：含参数对数反常积分极值与最值点求解 (选择)</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th style="text-align:center">题目唯一编号</th>
+<th style="text-align:center">考查科目板块</th>
+<th style="text-align:center">题型与满分</th>
+<th style="text-align:center">历史实得分</th>
+<th style="text-align:center">考场失分</th>
+<th style="text-align:center">核心病灶标签</th>
+<th style="text-align:center">专题分类归属</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center"><strong><code>MATH-66</code></strong></td>
+<td style="text-align:center">高等数学 · 反常积分</td>
+<td style="text-align:center">Q6 (5分 / 实得 0分)</td>
+<td style="text-align:center">实得 0分</td>
+<td style="text-align:center"><strong>失 5 分</strong></td>
+<td style="text-align:center"><code>[反常积分结果分母对自变量求导复合链乘错]</code></td>
+<td style="text-align:center">专题七：概念选择辨析</td>
+</tr>
+</tbody>
+</table>
+<h5>2. ❌ 考场手写作答与思维还原</h5>
+<ol>
+<li>在草稿上进行凑微分：
+$$f(\alpha) = \int_2^{+\infty} \frac{d\ln x}{(\ln x)^{\alpha+1}} = \int_2^{+\infty} (\ln x)^{-(\alpha+1)} d\ln x$$</li>
+<li><strong>发生严重认知偏差与书写停顿</strong>：
+你在积分写出 $\left. \frac{(\ln x)^{-2}}{-2} \right|_2^{+\infty}$，直接把参数 $\alpha$ 当成了 1 或者常量代入；随后虽然算出了形如 $\frac{1}{\alpha}(\ln 2)^{-\alpha}$ 的形式，但在尝试代入数值验证时陷入混乱，写了 $f(\frac{1}{\ln 2})$ 和 $f(\ln 2)$，最后主观猜测选择了 <strong>D</strong>！</li>
+</ol>
+<hr />
+<h5>3. 🎯 错因病理解剖与失分诊断</h5>
+<pre><code class="language-mermaid">flowchart TD
+    A[&quot;含参反常积分 f(α)&quot;] --&gt; B[&quot;先对 x 完成反常积分，求出显式解析式 f(α)&quot;]
+    B --&gt; C[&quot;必须明确定义域：反常积分收敛需 α+1 &gt; 1 ⇔ α &gt; 0&quot;]
+    C --&gt; D[&quot;得到显式函数 f(α) = 1 / [α · (ln 2)^α]&quot;]
+    D --&gt; E[&quot;求导求极值：将分母记为 g(α) = α · (ln 2)^α&quot;]
+    E --&gt; F[&quot;对 g(α) 求导找驻点：g'(α) = (ln 2)^α · [1 + α ln(ln 2)] = 0&quot;]
+    F --&gt; G[&quot;解得唯一驻点 α_0 = -1 / ln(ln 2)&quot;]
+    
+    style G fill:#e8f5e9,stroke:#2e7d32,stroke-width:2px
+</code></pre>
+
+<ul>
+<li><strong>本质错因一：混淆了“积分变量 $x$”与“参数变量 $\alpha$”</strong>：
+在积分符号内，$\alpha$ 是<strong>常量参数</strong>，积分变量是 $x$。第一步必须把关于 $x$ 的积分彻底算干净，得到一个纯粹关于 $\alpha$ 的单变量函数！</li>
+<li><strong>本质错因二：忽视了 $\ln 2 &lt; 1 \implies \ln(\ln 2) &lt; 0$ 的符号特征</strong>：
+注意 $2 &lt; e \implies \ln 2 \approx 0.693 &lt; 1$，所以 $\ln(\ln 2) &lt; 0$！
+因此，$\alpha_0 = -\frac{1}{\ln(\ln 2)}$ 实际上是一个<strong>正数</strong>（符合 $\alpha &gt; 0$ 的收敛域要求）！很多考生看到负号以为是负数不敢选 A，实则是对常数大小不敏感。</li>
+</ul>
+<hr />
+<h5>4. ✅ 官方标准规范解答（分步采分）</h5>
+<h5>第一步：计算反常积分，求出 $f(\alpha)$</h5>
+<p>当 $\alpha &gt; 0$ 时，反常积分收敛：
+$$f(\alpha) = \int_2^{+\infty} (\ln x)^{-(\alpha+1)} d(\ln x) = \left[ \frac{(\ln x)^{-\alpha}}{-\alpha} \right]_2^{+\infty} = 0 - \left( -\frac{(\ln 2)^{-\alpha}}{\alpha} \right) = \frac{1}{\alpha (\ln 2)^\alpha}\quad (\alpha &gt; 0)$$</p>
+<h5>第二步：求分母函数的最值点</h5>
+<p>由于 $\alpha &gt; 0$ 且 $(\ln 2)^\alpha &gt; 0$，求 $f(\alpha)$ 的<strong>最小值</strong>等价于求分母：
+$$g(\alpha) = \alpha (\ln 2)^\alpha = \alpha e^{\alpha \ln(\ln 2)}$$
+的<strong>最大值</strong>！</p>
+<h5>第三步：对 $g(\alpha)$ 求导</h5>
+<p>$$g'(\alpha) = 1 \cdot (\ln 2)^\alpha + \alpha \cdot (\ln 2)^\alpha \ln(\ln 2) = (\ln 2)^\alpha [1 + \alpha \ln(\ln 2)]$$
+令 $g'(\alpha) = 0$，因 $(\ln 2)^\alpha \ne 0$，必有：
+$$1 + \alpha \ln(\ln 2) = 0 \implies \alpha_0 = -\frac{1}{\ln(\ln 2)}$$</p>
+<ul>
+<li>当 $0 &lt; \alpha &lt; \alpha_0$ 时，$g'(\alpha) &gt; 0$（$g$ 单调递增）；</li>
+<li>当 $\alpha &gt; \alpha_0$ 时，$g'(\alpha) &lt; 0$（$g$ 单调递减）。
+因此 $g(\alpha)$ 在 $\alpha_0$ 处取得唯一极大值，对应 $f(\alpha)$ 取得最小值！
+<strong>正确答案选 A</strong>。</li>
+</ul>
+<hr />
+<h5>🎯 二刷实战打卡与闭环自测</h5>
+<ul>
+<li>[x] <strong>二刷记录（MATH-66）</strong>：完成日期 <code>2026年11月07日</code> ｜ 独立手写耗时 <code>掐表实战</code> 分钟 ｜ 订正得分 <code>5 / 5分</code> ｜ 判定：<code>🟢满分闭环</code></li>
+<li><strong>复做卡点与反思记录</strong>：________________________________________________</li>
+</ul>
+<hr />
+<hr />
+<h5>🔁 二刷批改原录（第 1～7 批追踪实况）</h5>
+<ul>
+<li><strong>二刷第 7 批成绩总表原行</strong>：
+<blockquote>
+<p>| <strong><code>MATH-66</code></strong> | 2023 第 6 题 | 高等数学 · 反常积分 | 选择题 (5分) | 0分 | <strong>5分</strong> 🟢 | +5 | <strong>满分翻盘</strong>（准确命中选项 A！凑微分完成对积分变量 $x$ 的彻底分离，得到显式函数 $f(\alpha) = \frac{(\ln 2)^{-\alpha}}{\alpha}$，商法则求导锁定唯一极小值点 $\alpha_0 = -\frac{1}{\ln(\ln 2)}$） |</p>
+</blockquote>
+</li>
+</ul>
+<p><strong>【二刷第 7 批逐题批改原录】</strong></p>
+<h6>🏷️ 【MATH-66】2023 年第 6 题：含参数反常积分极值与最值点（满分 5分 ｜ 实得 5分 🟢）</h6>
+<ul>
+<li><strong>考查考点</strong>：含参反常积分计算、商法则求导、对数极值点。</li>
+<li><strong>考生答卷表现</strong>：
+<ul>
+<li>准确选出 <strong>(A)</strong>！</li>
+<li>演算过程：凑微分先算 $x$ 的反常积分：
+$$f(\alpha) = \int_2^{+\infty} (\ln x)^{-(\alpha+1)} d\ln x = \left[ -\frac{(\ln x)^{-\alpha}}{\alpha} \right]_2^{+\infty} = \frac{(\ln 2)^{-\alpha}}{\alpha} = \frac{1}{\alpha (\ln 2)^\alpha}$$</li>
+<li>商法则求导：令分母 $g(\alpha) = \alpha (\ln 2)^\alpha$，则 $g'(\alpha) = (\ln 2)^\alpha [1 + \alpha\ln(\ln 2)] = 0 \implies \alpha_0 = -\frac{1}{\ln(\ln 2)}$。</li>
+<li>干净利落，毫无迟疑！</li>
+</ul>
+</li>
+<li><strong>采分点评定</strong>：
+<ul>
+<li>选择题选项正确：5 分</li>
+<li><strong>实得分</strong>：<strong>5 / 5 分（满分闭环）</strong>。</li>
+</ul>
+</li>
+</ul>
+<hr />
+</div>
+  </details>
+</article>
+<article class="q-card tier-T2_REAL" data-tier="T2_REAL" id="q-REAL-2024-03">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">【09】</span>
+      <span class="q-title">2024年真题 第 15 题（`REAL-2024-03`）</span>
+      <span class="q-badge">📗 真题一刷错题</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="REAL-2024-03"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><p>某物体以速度 $v(t) = t + k\sin \pi t$ 作直线运动，若它从 $t=0$ 到 $t=3$ 的时间段内平均速度为 $\dfrac{5}{2}$，则 $k = \underline{\hspace{3em}}$。</p>
+</div>
+  <details class="fold-panel">
+    <summary>👉 闭卷做完后，点击展开：原错题集完整表述（含错误还原、错因诊断、标准解答与二/三刷原录）</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>原错题集原标题</strong>：📌 错题三：第 15 题（定积分物理应用 · 平均速度）</p>
+</blockquote>
+<h5>2. 考生考场作答与思维误区还原</h5>
+<ul>
+<li><strong>考场作答</strong>：$k = -\pi$ （不得分，0分）</li>
+<li><strong>错误还原与病因解剖</strong>：
+考生在考场草稿中混淆了“平均速度”与“总位移”的概念：
+错误列式：$\int_0^3 v(t)dt = \frac{5}{2}$。
+积分得：$\left[\frac{t^2}{2} - \frac{k}{\pi}\cos\pi t\right]_0^3 = \frac{9}{2} - \frac{k}{\pi}(-1 - 1) = \frac{9}{2} + \frac{2k}{\pi} = \frac{5}{2}$。
+解得：$\frac{2k}{\pi} = -2 \implies k = -\pi$。
+<strong>根本失误</strong>：漏除了时间间隔 $T = 3 - 0 = 3$！</li>
+</ul>
+<h5>3. 教育部官方标准解答</h5>
+<p>根据平均速度的定义：
+$$\bar{v} = \frac{1}{3 - 0}\int_0^3 v(t)dt = \frac{5}{2}$$
+因此总位移应为：
+$$\int_0^3 (t + k\sin\pi t)dt = 3 \times \frac{5}{2} = \frac{15}{2}$$
+计算左侧定积分：
+$$\left[ \frac{1}{2}t^2 - \frac{k}{\pi}\cos\pi t \right]_0^3 = \left(\frac{9}{2} - \frac{k}{\pi}\cos 3\pi\right) - \left(0 - \frac{k}{\pi}\cos 0\right) = \frac{9}{2} - \frac{k}{\pi}(-1) + \frac{k}{\pi}(1) = \frac{9}{2} + \frac{2k}{\pi}$$
+由方程：
+$$\frac{9}{2} + \frac{2k}{\pi} = \frac{15}{2} \implies \frac{2k}{\pi} = 3 \implies k = \frac{3}{2}\pi$$</p>
+<h5>4. 核心避坑口诀与长效防御</h5>
+<blockquote>
+<p>🔑 <strong>避坑口诀</strong>：见“平均”必除以区间长度！连续函数 $f(x)$ 在 $[a,b]$ 上的平均值恒为 $\bar{f} = \frac{1}{b-a}\int_a^b f(x)dx$。</p>
+</blockquote>
+</div>
+  </details>
+</article>
+<article class="q-card tier-T2_REAL" data-tier="T2_REAL" id="q-REAL-2024-04">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">【10】</span>
+      <span class="q-title">2024年真题 第 19 题（`REAL-2024-04`）</span>
+      <span class="q-badge">📗 真题一刷错题</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="REAL-2024-04"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><p>设 $t &gt; 0$，平面有界区域 $D$ 由曲线 $y = \sqrt{x} e^{-x}, x=t, x=2t$ 及 $x$ 轴围成，$D$ 绕 $x$ 轴旋转一周所得旋转体的体积为 $V(t)$，求 $V(t)$ 的最大值。</p>
+</div>
+  <details class="fold-panel">
+    <summary>👉 闭卷做完后，点击展开：原错题集完整表述（含错误还原、错因诊断、标准解答与二/三刷原录）</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>原错题集原标题</strong>：📌 错题四：第 19 题（旋转体体积最大值计算 · 结果漏乘 $\pi$）</p>
+</blockquote>
+<h5>2. 考生考场作答与思维误区还原</h5>
+<ul>
+<li><strong>考场作答</strong>：前序所有步骤、定积分式、求导单调性判定全部满分，最终结论写为：“即 $V(t)$ 最大值为 $\frac{1}{16}\ln 2 + \frac{3}{64}$”。（扣 1 分，得 11 分）</li>
+<li><strong>错误还原与病因解剖</strong>：
+在计算 $V(\ln 2)$ 时，卷面原式为 $V(t) = \pi \left(\frac{1}{2}t e^{-2t} + \frac{1}{4}e^{-2t} - t e^{-4t} - \frac{1}{4}e^{-4t}\right)$。
+考生在代入 $t = \ln 2$ 时，草稿中极其精准地计算出了括号内的数值：
+$$\left(\frac{1}{8}\ln 2 + \frac{1}{16} - \frac{1}{16}\ln 2 - \frac{1}{64}\right) = \frac{1}{16}\ln 2 + \frac{3}{64}$$
+但在誊写到答题卡最终结论时，把最外层的公因子 $\pi$ 遗漏了。</li>
+</ul>
+<h5>3. 教育部官方标准解答</h5>
+<p>旋转体体积为：
+$$V(t) = \pi \int_t^{2t} y^2 dx = \pi \int_t^{2t} x e^{-2x}dx$$
+利用分部积分法：
+$$\int x e^{-2x}dx = -\frac{1}{2}x e^{-2x} - \frac{1}{4}e^{-2x}$$
+代入上下限得：
+$$V(t) = \pi \left[ \left(-t e^{-4t} - \frac{1}{4}e^{-4t}\right) - \left(-\frac{1}{2}t e^{-2t} - \frac{1}{4}e^{-2t}\right) \right] = \pi \left(\frac{1}{2}t e^{-2t} + \frac{1}{4}e^{-2t} - t e^{-4t} - \frac{1}{4}e^{-4t}\right)$$
+求导：
+$$V'(t) = \pi t e^{-4t}(4 - e^{2t})$$
+令 $V'(t) = 0$，由 $t &gt; 0$ 解得唯一驻点 $t = \ln 2$。
+当 $0 &lt; t &lt; \ln 2$ 时，$V'(t) &gt; 0$，$V(t)$ 单调递增；当 $t &gt; \ln 2$ 时，$V'(t) &lt; 0$，$V(t)$ 单调递减。
+故 $V(t)$ 在 $t = \ln 2$ 处取得最大值：
+$$V(\ln 2) = \pi \left( \frac{1}{16}\ln 2 + \frac{3}{64} \right) = \frac{4\pi\ln 2 + 3\pi}{64}$$</p>
+</div>
+  </details>
+</article><h2 class="tier-heading" id="sec-T3_MOCK"><span>📘 第三梯队：合工大超越模拟卷错题（2025 模 1～10 &amp; 2024 模 1～3）</span><span class="q-badge">7 项</span></h2>
+<article class="q-card tier-T3_MOCK" data-tier="T3_MOCK" id="q-CY25-M2-D01">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">【11】</span>
+      <span class="q-title">2025超越模拟二（大题） 第 18 题（`CY25-M2-D01`）</span>
+      <span class="q-badge">📘 模拟卷一刷错题</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="CY25-M2-D01"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><p>设 $f(x) = \displaystyle\lim_{n\to\infty} \frac{6x[e^{nx} - \sin(e^{nx})]}{(1+x^2)e^{3nx}}, \; x \in (-\infty, +\infty)$。<br />
+(I) 求 $f(x)$；<br />
+(II) 求曲线 $y = f(x)$ 与两条直线 $x = 1$ 和 $y = \dfrac{1}{2}x$ 所围成的所有封闭区域绕 $y$ 轴旋转一周形成的旋转体体积。</p>
+</div>
+  <details class="fold-panel">
+    <summary>👉 闭卷做完后，点击展开：原错题集完整表述（含错误还原、错因诊断、标准解答与二/三刷原录）</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>原错题集原标题</strong>：🔴 错题 1：第 18 题（解答题 · 丢失 4 分）</p>
+</blockquote>
+<ul>
+<li><strong>【失分病灶】</strong>：考生仅计算了第一象限区域 $D_1$（$x \in [0, 1]$）绕 $y$ 轴体积 $V_1 = \frac{\pi}{3}$；漏看了 $x &lt; 0$ 侧曲线 $y = \frac{x}{1+x^2}$ 与直线 $y = \frac{1}{2}x$ 在 $x \in [-1, 0]$ 围成的封闭叶片 $D_2$！</li>
+<li><strong>【标准修正】</strong>：
+联立求交点：$\frac{x}{1+x^2} = \frac{1}{2}x \implies x = 0$ 或 $x = -1$。
+在 $[-1, 0]$ 上，$\frac{1}{2}x \ge \frac{x}{1+x^2}$，柱壳法（到 $y$ 轴距离为 $|x| = -x$）：
+$$V_2 = 2\pi \int_{-1}^0 (-x) \left( \frac{1}{2}x - \frac{x}{1+x^2} \right) dx = 2\pi \left(\frac{5}{6} - \frac{\pi}{4}\right) = \frac{5\pi}{3} - \frac{\pi^2}{2}$$
+总体积：$V = V_1 + V_2 = \frac{\pi}{3} + \left(\frac{5\pi}{3} - \frac{\pi^2}{2}\right) = \mathbf{2\pi - \frac{\pi^2}{2}}$。</li>
+</ul>
+</div>
+  </details>
+</article>
+<article class="q-card tier-T3_MOCK" data-tier="T3_MOCK" id="q-CY25-M5-X01">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">【12】</span>
+      <span class="q-title">2025超越模拟五（选填） 第 4 题（`CY25-M5-X01`）</span>
+      <span class="q-badge">📘 模拟卷一刷错题</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="CY25-M5-X01"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><p>函数 $y = \int_0^x \frac{(\frac{\pi}{2}-t)^{4/3}}{1-\sin^3 t} dt$ 的定义域为（　　）<br />
+(A) $\left(-\frac{3\pi}{2}, \frac{5\pi}{2}\right)$<br />
+(B) $\left(-\frac{\pi}{2}, \frac{3\pi}{2}\right)$<br />
+(C) $\left(-\frac{3\pi}{2}, \frac{\pi}{2}\right)$<br />
+(D) $x \ne 2k\pi + \frac{\pi}{2}, k = 0, \pm 1, \pm 2, \dots$</p>
+</div>
+  <details class="fold-panel">
+    <summary>👉 闭卷做完后，点击展开：原错题集完整表述（含错误还原、错因诊断、标准解答与二/三刷原录）</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>原错题集原标题</strong>：📌 错题一：第 4 题（选择题 · 5分）· 变限反常积分函数的定义域判定</p>
+</blockquote>
+<h5>2. 考生原卷痕迹与病灶诊断</h5>
+<ul>
+<li><strong>考生作答</strong>：选 <code>C</code>（得分：0 / 5 分）</li>
+<li><strong>草稿纸痕迹分析</strong>：
+考生在草稿纸上找到了分母无定义点 $t = \frac{\pi}{2}$，对积分进行了极限化简：
+$$\lim_{t \to \pi/2} \frac{(\frac{\pi}{2}-t)^{4/3}}{1-\sin^3 t} = \lim_{x \to 0} \frac{x^{4/3}}{\frac{1}{2}x^2(1+\cos x+\dots)} = \infty$$
+考生看到极限趋向无穷大，便直觉地以为在 $t = \frac{\pi}{2}$ 处该反常积分发散，从而把 $t = \frac{\pi}{2}$ 排斥在定义域之外，误选了以 $\frac{\pi}{2}$ 为右边界的 (C) 选项！</li>
+<li><strong>致命误区</strong>：
+<strong>被积函数在奇点处极限为无穷大，并不代表反常积分发散！</strong> 反常积分的敛散性看的是<strong>无穷小的阶数（$p$ 判别法）</strong>，即 $\int \frac{1}{(t-t_0)^p} dt$，只要 $p &lt; 1$，反常积分依然绝对收敛！</li>
+</ul>
+<hr />
+<h5>3. 官方权威通法详解</h5>
+<p>变限反常积分 $y(x) = \int_0^x f(t) dt$ 有定义，等价于区间 $[0, x]$（或 $[x, 0]$）上的反常积分收敛。</p>
+<p>被积函数的无定义点为分母为 0 处：$1 - \sin^3 t = 0 \implies \sin t = 1$，即：
+$$t_k = 2k\pi + \frac{\pi}{2} \quad (k \in \mathbb{Z})$$
+与积分下限 $0$ 最近的奇点为 $t = \frac{\pi}{2}$，以及两翼的 $t = -\frac{3\pi}{2}$ 和 $t = \frac{5\pi}{2}$。</p>
+<h6>步骤 1：检验最近奇点 $t = \frac{\pi}{2}$ 的敛散性</h6>
+<p>分母因式分解：
+$$1 - \sin^3 t = (1 - \sin t)(1 + \sin t + \sin^2 t)$$
+当 $t \to \frac{\pi}{2}$ 时：
+$$1 - \sin t = 1 - \cos\left(t - \frac{\pi}{2}\right) \sim \frac{1}{2}\left(t - \frac{\pi}{2}\right)^2, \quad 1 + \sin t + \sin^2 t \to 3$$
+所以分母的局部渐近行为是：
+$$1 - \sin^3 t \sim \frac{3}{2}\left(t - \frac{\pi}{2}\right)^2$$
+注意！分子在 $t = \frac{\pi}{2}$ 也是 0：
+$$\left(\frac{\pi}{2} - t\right)^{4/3} = \left(t - \frac{\pi}{2}\right)^{4/3}$$
+因此整个被积函数在 $t \to \frac{\pi}{2}$ 时的渐近等价阶数为：
+$$f(t) \sim \frac{\left(t - \frac{\pi}{2}\right)^{4/3}}{\frac{3}{2}\left(t - \frac{\pi}{2}\right)^2} = \frac{2}{3} \cdot \frac{1}{\left(t - \frac{\pi}{2}\right)^{2/3}}$$
+此处的 $p$ 值为：
+$$p = \frac{2}{3} &lt; 1$$
+<strong>由反常积分的 $p$ 检验法，在 $t = \frac{\pi}{2}$ 处的反常积分收敛！</strong><br />
+因此，函数在 $x = \frac{\pi}{2}$ 处不仅有定义，积分还能平稳穿过 $t = \frac{\pi}{2}$ 继续向右延伸！</p>
+<h6>步骤 2：检验两翼下一个奇点 $t = -\frac{3\pi}{2}$ 与 $t = \frac{5\pi}{2}$</h6>
+<ul>
+<li>当 $t \to -\frac{3\pi}{2}$ 时，$\sin t \to 1$，分母依然有 $1 - \sin^3 t \sim \frac{3}{2}\left(t + \frac{3\pi}{2}\right)^2$（二次零点）；</li>
+<li>但是分子变为：
+$$\left(\frac{\pi}{2} - \left(-\frac{3\pi}{2}\right)\right)^{4/3} = (2\pi)^{4/3} \ne 0 \quad (\text{非零常数！})$$</li>
+<li>此时被积函数满足：
+$$f(t) \sim \frac{(2\pi)^{4/3}}{\frac{3}{2}\left(t + \frac{3\pi}{2}\right)^2} \implies p = 2 \ge 1$$
+<strong>反常积分彻底发散！</strong></li>
+<li>同理，在 $t = \frac{5\pi}{2}$ 处，分子同样为非零常数，分母为 2 阶零点，$p = 2 \ge 1$，反常积分发散。</li>
+</ul>
+<p>综上所述，积分在区间 $\left(-\frac{3\pi}{2}, \frac{5\pi}{2}\right)$ 内处处收敛，但在两个端点外发散。<br />
+故定义域为 $\left(-\frac{3\pi}{2}, \frac{5\pi}{2}\right)$。<strong>正确答案为 (A)</strong>。</p>
+<hr />
+<h5>4. 🔑 核心避坑口诀与通法提炼</h5>
+<blockquote>
+<p><strong>反常积分定义域口诀</strong>：<br />
+<strong>一看奇点谁最近，二看分子零不零。</strong><br />
+<strong>分子有零阶数减，降到一内能过门（$p &lt; 1$ 收敛穿透）；</strong><br />
+<strong>分子若为非零数，二阶分母必发散（$p \ge 1$ 成为边界）！</strong></p>
+</blockquote>
+</div>
+  </details>
+</article>
+<article class="q-card tier-T3_MOCK" data-tier="T3_MOCK" id="q-CY25-M6-04">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">【13】</span>
+      <span class="q-title">2025超越模拟六（选填） 第 7 题（`CY25-M6-04`）</span>
+      <span class="q-badge">📘 模拟卷一刷错题</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="CY25-M6-04"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><p>曲线 $|\ln x| + |\ln y| = 1$ 所围成的平面图形的面积为 $(\quad)$
+(A) $e$<br />
+(B) $\frac{1}{e}$<br />
+(C) $e + \frac{1}{e}$<br />
+(D) $e - \frac{1}{e}$</p>
+</div>
+  <details class="fold-panel">
+    <summary>👉 闭卷做完后，点击展开：原错题集完整表述（含错误还原、错因诊断、标准解答与二/三刷原录）</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>原错题集原标题</strong>：📌 错题 4：第 7 题 · 绝对值对数曲线所围面积</p>
+</blockquote>
+<h5>2. 【考生原卷痕迹与草稿深度诊断】</h5>
+<ul>
+<li><strong>考生考场记录</strong>：卷面选 <code>C</code>。草稿纸求出了上下两条曲线的积分分别带有 $e$ 和 $\frac{1}{e}$，但最后把两部分简单加在了一起得到 $e + \frac{1}{e}$。</li>
+<li><strong>失分病灶</strong>：直角坐标下围成封闭图形的面积公式是“上曲线减下曲线”，而对数函数的减法导致两部分相减，不是相加！</li>
+</ul>
+<h5>3. 【官方标准答案与规范推演】</h5>
+<ul>
+<li><strong>正确答案</strong>：<strong>选 (D)</strong></li>
+<li><strong>严谨推导（两种绝妙解法）</strong>：
+<ul>
+<li><strong>通法（二元换元法·极速秒杀）</strong>：
+令 $u = \ln x, v = \ln y$，则 $x = e^u, y = e^v$。
+Jacobi 行列式 $J = \left|\begin{matrix} e^u &amp; 0 \\ 0 &amp; e^v \end{matrix}\right| = e^{u+v}$。
+原积分区域变为 $D': |u| + |v| \le 1$（平面上的菱形）。
+$$S = \iint_{D'} e^{u+v} du dv = \iint_{D'} e^u e^v du dv$$
+由对称性与 Fubini 定理：
+$$S = \int_{-1}^0 e^u du \int_{-1-u}^{1+u} e^v dv + \int_0^1 e^u du \int_{u-1}^{1-u} e^v dv$$
+$$= \int_{-1}^0 e^u (e^{1+u} - e^{-1-u})du + \int_0^1 e^u (e^{1-u} - e^{u-1})du$$
+直接展开计算：
+$$\int_{-1}^0 (e \cdot e^{2u} - e^{-1})du + \int_0^1 (e - e^{-1}e^{2u})du$$
+$$= \left[\frac{e}{2}e^{2u} - e^{-1}u\right]_{-1}^0 + \left[eu - \frac{e^{-1}}{2}e^{2u}\right]_0^1$$
+$$= \left(\frac{e}{2} - \frac{e^{-1}}{2} - e^{-1}\right) + \left(e - \frac{e}{2} + \frac{e^{-1}}{2}\right) = e - \frac{1}{e}$$</li>
+</ul>
+</li>
+</ul>
+<h5>4. 【🔑 核心避坑军规】</h5>
+<blockquote>
+<p><strong>形如 $|f(x)| + |g(y)| \le 1$ 的面积，优先换元 $u=f(x), v=g(y)$！</strong>
+用雅可比行列式把不规则双曲对数边界直接压平为标准菱形，积分干净清爽，绝不犯加减号低级错误！</p>
+</blockquote>
+</div>
+  </details>
+</article>
+<article class="q-card tier-T3_MOCK" data-tier="T3_MOCK" id="q-CY25-M8-03">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">【14】</span>
+      <span class="q-title">2025超越模拟八（选填） 第 13 题（`CY25-M8-03`）</span>
+      <span class="q-badge">📘 模拟卷一刷错题</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="CY25-M8-03"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><p>平面曲线 $x = a\cos^3 t, y = a\sin^3 t$ ($a &gt; 0, 0 \le t \le \frac{\pi}{2}$) 和坐标轴围成的图形绕 $y$ 轴旋转一周形成的旋转体的体积 $V = $ ________.</p>
+</div>
+  <details class="fold-panel">
+    <summary>👉 闭卷做完后，点击展开：原错题集完整表述（含错误还原、错因诊断、标准解答与二/三刷原录）</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>原错题集原标题</strong>：📌 错题三：第 13 题（星形线旋转体体积 · 常数遗漏失分）</p>
+</blockquote>
+<h5>🎯 结论 ＆ 题型定位</h5>
+<ul>
+<li><strong>官方标准答案</strong>：<strong>$\frac{16}{105}\pi a^3$</strong></li>
+<li><strong>考生考场作答</strong>：$\frac{16\pi a^3}{315}$（漏乘常数 3，差了 3 倍）</li>
+<li><strong>题型定位</strong>：定积分几何应用 · 参数曲线绕坐标轴旋转体体积计算（柱壳法/圆盘截面法）与 Wallis 公式。</li>
+</ul>
+<h5>🔍 这类题长什么样（识别信号与特征指纹）</h5>
+<ul>
+<li><strong>识别信号</strong>：星形线（Astroid）第一象限分支绕 $y$ 轴旋转。</li>
+<li><strong>计算指纹</strong>：绕 $y$ 轴旋转，既可以用柱壳法 $V = 2\pi \int_0^a x y \, dx$，也可以用圆盘法 $V = \pi \int_0^a x^2 \, dy$。</li>
+</ul>
+<h5>💡 核心数学思想（本质逻辑与解题原理）</h5>
+<ul>
+<li><strong>圆盘法最简路径</strong>：
+取微元 $dV = \pi x^2 dy$。
+由 $y = a\sin^3 t \implies dy = 3a\sin^2 t \cos t \, dt$。
+$x^2 = a^2\cos^6 t$。
+$$V = \pi \int_0^{\pi/2} (a^2\cos^6 t) \cdot (3a\sin^2 t \cos t) \, dt = 3\pi a^3 \int_0^{\pi/2} \cos^7 t \sin^2 t \, dt.$$
+利用点火公式（Wallis 公式）：
+$$\int_0^{\pi/2} \cos^7 t (1 - \cos^2 t) \, dt = \int_0^{\pi/2} \cos^7 t \, dt - \int_0^{\pi/2} \cos^9 t \, dt = I_7 - I_9.$$
+$$I_7 = \frac{6}{7} \times \frac{4}{5} \times \frac{2}{3} \times 1 = \frac{16}{35}.$$
+$$I_9 = \frac{8}{9} I_7 = \frac{8}{9} \times \frac{16}{35} = \frac{128}{315}.$$
+$$I_7 - I_9 = \frac{1}{9} I_7 = \frac{1}{9} \times \frac{16}{35} = \frac{16}{315}.$$
+乘以外部常数 $3\pi a^3$：
+$$V = 3\pi a^3 \times \frac{16}{315} = \frac{16}{105}\pi a^3.$$</li>
+</ul>
+<h5>📐 标准做法（考场保底通法）</h5>
+<ol>
+<li><strong>写出柱壳法（考生选用通法，逻辑完全正确）</strong>：
+$$V = 2\pi \int_0^a x y \, dx.$$</li>
+<li><strong>严密换元，微元求导</strong>：
+$$x = a\cos^3 t \implies dx = 3a\cos^2 t (-\sin t) \, dt.$$
+当 $x$ 从 $0$ 变到 $a$ 时，$t$ 从 $\frac{\pi}{2}$ 变到 $0$。
+$$V = 2\pi \int_{\pi/2}^0 (a\cos^3 t)(a\sin^3 t) [3a\cos^2 t(-\sin t)] \, dt = 6\pi a^3 \int_0^{\pi/2} \cos^5 t \sin^4 t \, dt.$$
+<strong>【关键警示点】外部常数为 $2\pi \times 3a^3 = 6\pi a^3$！</strong></li>
+<li><strong>计算三角积分</strong>：
+$$\int_0^{\pi/2} \cos^5 t \sin^4 t \, dt = \int_0^{\pi/2} \cos^5 t (1 - 2\cos^2 t + \cos^4 t) \, dt = I_5 - 2I_7 + I_9.$$
+由 Wallis 公式：
+$$I_5 = \frac{4}{5} \times \frac{2}{3} = \frac{8}{15}.$$
+$$I_7 = \frac{6}{7} I_5 = \frac{48}{105} = \frac{16}{35}.$$
+$$I_9 = \frac{8}{9} I_7 = \frac{128}{315}.$$
+$$I_5 - 2I_7 + I_9 = \frac{8}{15} - \frac{32}{35} + \frac{128}{315} = \frac{8}{315}.$$</li>
+<li><strong>回乘常数</strong>：
+$$V = 6\pi a^3 \times \frac{8}{315} = \frac{48}{315}\pi a^3 = \frac{16}{105}\pi a^3.$$</li>
+</ol>
+<h5>✍️ 考场手写草稿真图深度诊断</h5>
+<ul>
+<li><strong>真迹把脉</strong>：翻看 <code>25超越8_3.jpg</code>，考生的第 4 行与第 5 行为：
+<code>= - \int_0^{\pi/2} 2\pi a\cos^3 t a\sin^3 t \cdot d(a\cos^3 t)</code>
+<code>= 2\pi a^3 \int_0^{\pi/2} \cos^3 t \sin^3 t \cdot \sin t \cdot 3\cos^2 t dt</code>
+而在下一行（第 6 行），考生写道：
+<code>= 2\pi a^3 \int_0^{\pi/2} \cos^5 t \sin^4 t dt</code>（<strong>那个 3 在合并不知不觉被漏抄了！</strong>）
+随后考生进行了极为庞大、极其耐心的分数通分运算，最后把 $\frac{8}{315}$ 乘以 $2\pi a^3$ 得到 $\frac{16\pi a^3}{315}$。全部工序精湛无瑕，唯独丢了一个小常数 3，直接导致 5 分全扣！</li>
+</ul>
+<h5>⚠️ 容易错的地方 ＆ 🔑 核心避坑口诀</h5>
+<ul>
+<li><strong>高频陷阱</strong>：微元法换元时，$dx$ 产生的求导常数（如 $3a$）在多项式长算式抄写中极其容易被忽略。</li>
+<li>🔑 <strong>避坑口诀</strong>：<strong>“微元换元第一条，求导系数先圈好；外部常数单独立，乘回结果才算跑！”</strong></li>
+</ul>
+</div>
+  </details>
+</article>
+<article class="q-card tier-T3_MOCK" data-tier="T3_MOCK" id="q-CY24-M1-02">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">【15】</span>
+      <span class="q-title">2024超越模拟一（选填） Q2（`CY24-M1-02`）</span>
+      <span class="q-badge">📘 模拟卷一刷错题</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="CY24-M1-02"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><p>设有积分 $I_1 = \displaystyle\int_0^1 \frac{\sin x}{\sqrt{1-x^2}} \, dx, \; I_2 = \int_0^1 \frac{\cos x}{\sqrt{1-x^2}} \, dx$，则下列说法正确的是 ( )<br />
+(A) $I_1$ 发散，$I_2$ 收敛且 $I_2 &lt; 1$<br />
+(B) $I_1$ 收敛，$I_2$ 发散且 $I_1 &lt; 1$<br />
+(C) $I_1, I_2$ 均收敛且 $I_1 &lt; 1, \; I_2 &lt; 1$<br />
+(D) $I_1, I_2$ 均收敛且 $I_1 &lt; 1, \; I_2 &gt; 1$</p>
+</div>
+  <details class="fold-panel">
+    <summary>👉 闭卷做完后，点击展开：原错题集完整表述（含错误还原、错因诊断、标准解答与二/三刷原录）</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>原错题集原标题</strong>：📌 错题 02 · Q2（选择）：反常积分敛散性与定积分估大小</p>
+</blockquote>
+<h5>2. 卡点定位与错因标签</h5>
+<ul>
+<li><strong>卡点标签</strong>：<code>[瑕点幂次判定]</code> <code>[想不到用统一换元 x=sin t 比较大小]</code></li>
+<li><strong>核心病根</strong>：对 $I_2$ 硬在直角坐标里构造函数求导比较，卡壳耗时间；其实 $I_1$ 和 $I_2$ 分母都有 $\sqrt{1-x^2}$，只要统一令 $x = \sin t$ 就能把分母约光，同时拿 $\sin t &lt; t$ 一次估出两个大小。</li>
+</ul>
+<h5>3. 标准解答（统一换元保底通法）</h5>
+<ol>
+<li><strong>判敛散性</strong>：唯一瑕点在 $x = 1$。当 $x \to 1^-$ 时，$\frac{\sin x}{\sqrt{1-x^2}} \sim \frac{\sin 1}{\sqrt{2}(1-x)^{1/2}}$，$\frac{\cos x}{\sqrt{1-x^2}} \sim \frac{\cos 1}{\sqrt{2}(1-x)^{1/2}}$，均为有限区间 $p = \frac{1}{2} &lt; 1$ 型瑕积分，所以 $I_1, I_2$ <strong>均收敛</strong>。</li>
+<li><strong>统一换元 $x = \sin t$（$t \in [0, \frac{\pi}{2}]$）</strong>：$dx = \cos t\,dt$，约掉分母 $\sqrt{1-\sin^2 t} = \cos t$：
+<ul>
+<li>$I_1 = \int_0^{\pi/2} \sin(\sin t)\,dt &lt; \int_0^{\pi/2} \sin t\,dt = 1$（因为 $(0, \frac{\pi}{2})$ 上 $0 &lt; \sin t &lt; t$ 且 $\sin$ 递增）。</li>
+<li>$I_2 = \int_0^{\pi/2} \cos(\sin t)\,dt &gt; \int_0^{\pi/2} \cos t\,dt = 1$（因为 $(0, \frac{\pi}{2})$ 上 $0 &lt; \sin t &lt; t$ 而 <strong>$\cos$ 递减，不等号反向</strong>！）。</li>
+</ul>
+</li>
+<li><strong>正确答案</strong>：<strong>(D)</strong>。</li>
+</ol>
+<blockquote>
+<p>🔑 <strong>避坑口诀</strong>：有限区间看瑕点，$p &lt; 1$ 就收敛；见到 $\sqrt{1-x^2}$ 换 $x = \sin t$，$\sin t &lt; t$ 配单调性一次比两项（<strong>记住 $\cos$ 在 $(0,\frac{\pi}{2})$ 递减要反向</strong>）。</p>
+</blockquote>
+</div>
+  </details>
+</article>
+<article class="q-card tier-T3_MOCK" data-tier="T3_MOCK" id="q-CY24-M1-03">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">【16】</span>
+      <span class="q-title">2024超越模拟一（选填） Q5（`CY24-M1-03`）</span>
+      <span class="q-badge">📘 模拟卷一刷错题</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="CY24-M1-03"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><p>设 $y = f(x)$ 在 $[a, b] \; (b &gt; a &gt; 0)$ 上有连续导数，若 $x = r(\theta)\cos\theta, \; y = f(x) = r(\theta)\sin\theta$，且 $\alpha = \arctan\dfrac{f(a)}{a}, \; \beta = \arctan\dfrac{f(b)}{b}$，则当 $\displaystyle\int_a^b f(x) \, dx = 0$ 时，$\displaystyle\int_{\alpha}^{\beta} r^2(\theta) \, d\theta =$ ( )<br />
+(A) $bf(a) - af(b)$<br />
+(B) $af(b) - bf(a)$<br />
+(C) $bf(b) - af(a)$<br />
+(D) $af(a) - bf(b)$</p>
+<blockquote>
+<p>⚠️ <strong>原卷避坑</strong>：本地 PDF 将积分下限错印为拉丁字母 $a$，正确应为希腊字母 $\alpha$。</p>
+</blockquote>
+</div>
+  <details class="fold-panel">
+    <summary>👉 闭卷做完后，点击展开：原错题集完整表述（含错误还原、错因诊断、标准解答与二/三刷原录）</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>原错题集原标题</strong>：📌 错题 03 · Q5（选择）：极坐标面积微元与定积分转换</p>
+</blockquote>
+<h5>2. 卡点定位与错因标签</h5>
+<ul>
+<li><strong>卡点标签</strong>：<code>[PDF印刷错印干扰]</code> <code>[不会把 dθ 翻回 dx]</code></li>
+<li><strong>核心病根</strong>：看到极坐标和反正切吓住了，不知道直接从 $\theta = \arctan\frac{f(x)}{x}$ 两边求微分就能约掉 $r^2(\theta) = x^2 + f^2(x)$；也不熟用特例直线 $f(x) = x - 2$ 在 $[1, 3]$ 秒杀选择题。</li>
+</ul>
+<h5>3. 标准解答（纯一元变量代换 + 分部积分）</h5>
+<ol>
+<li>$r^2(\theta) = x^2 + f^2(x)$；因 $x &gt; 0$，$\theta = \arctan\frac{f(x)}{x}$，微分得：
+$$d\theta = \frac{1}{1+\frac{f^2(x)}{x^2}}\cdot\frac{x f'(x) - f(x)}{x^2}\,dx = \frac{x f'(x) - f(x)}{x^2 + f^2(x)}\,dx$$</li>
+<li>相乘约分并换上下限：
+$$\int_\alpha^\beta r^2(\theta)\,d\theta = \int_a^b [x f'(x) - f(x)]\,dx = \int_a^b x\,df(x) - \int_a^b f(x)\,dx$$</li>
+<li>分部积分：$\int_a^b x\,df(x) = [xf(x)]_a^b - \int_a^b f(x)\,dx$，故原式 $= bf(b) - af(a) - 2\int_a^b f(x)\,dx = bf(b) - af(a)$。</li>
+<li><strong>正确答案</strong>：<strong>(C)</strong>。</li>
+</ol>
+<blockquote>
+<p>🔑 <strong>避坑口诀</strong>：极角求微靠 $\arctan(f(x)/x)$，分母刚好约掉 $r^2$；选择题可直接代直线 $f(x) = x - 2$（$[1, 3]$）秒验！</p>
+</blockquote>
+</div>
+  </details>
+</article>
+<article class="q-card tier-T3_MOCK" data-tier="T3_MOCK" id="q-CY24-M2-05">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">【17】</span>
+      <span class="q-title">2024超越模拟二（选填） Q15（`CY24-M2-05`）</span>
+      <span class="q-badge">📘 模拟卷一刷错题</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="CY24-M2-05"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><p>设曲线 $f(x)=[x]\sin\pi x\;(0\le x\le 12)$，$[x]$ 表示不超过 $x$ 的最大整数，则曲线 $f(x)$ 绕 $x$ 轴旋转一周形成的旋转体体积 $V=$ ______。</p>
+</div>
+  <details class="fold-panel">
+    <summary>👉 闭卷做完后，点击展开：原错题集完整表述（含错误还原、错因诊断、标准解答与二/三刷原录）</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>原错题集原标题</strong>：📌 错题 05 · Q15（填空）：取整阶梯三角函数的旋转体体积</p>
+</blockquote>
+<h5>2. 考场草稿还原与错因剖析</h5>
+<ul>
+<li><strong>手写草稿</strong>：算出了单位弧 $y=\sin\pi x$ 在 $[0,1]$ 上绕 $x$ 轴旋转的体积为 $\frac{\pi}{2}$（还顺带验算了一遍 $\iint 2\pi|y|d\sigma$），但接着在左侧直接把每段的整数高度 $[x]=k$ 线性加总：$0+1+\dots+11 = \frac{11\times 12}{2} = 66$，乘上 $\frac{\pi}{2}$ 写成了 <strong><code>$33\pi$</code></strong>！</li>
+<li><strong>为什么一定不能只加 $k$</strong>：
+在区间 $[k, k+1)$ 上，$f(x) = k\sin\pi x$，它对应的圆盘横截面半径扩大了 $k$ 倍，圆面积是 $\pi r^2 = \pi k^2\sin^2\pi x$——<strong>体积和振幅的平方 $k^2$ 成正比，不是和 $k$ 成正比！</strong></li>
+</ul>
+<h5>3. 考场保底标准做法</h5>
+<ol>
+<li><strong>逐段写出 $[x]$ 常数值并套旋转体积公式</strong>：
+$$V = \pi\int_0^{12} [f(x)]^2\,dx = \pi\sum_{k=0}^{11}\int_k^{k+1} k^2\sin^2(\pi x)\,dx = \pi\sum_{k=0}^{11}k^2\int_k^{k+1}\sin^2(\pi x)\,dx$$</li>
+<li><strong>用平移与降幂算单位段积分</strong>：
+令 $t = x - k$，$\int_k^{k+1}\sin^2(\pi x)\,dx = \int_0^1 \sin^2(\pi t)\,dt = \int_0^1\frac{1-\cos 2\pi t}{2}\,dt = \frac{1}{2}$。</li>
+<li><strong>套自然数平方和公式收尾</strong>：
+$$V = \frac{\pi}{2}\sum_{k=1}^{11}k^2 = \frac{\pi}{2}\cdot\frac{11\times 12\times 23}{6} = \frac{\pi}{2}\times 506 = \mathbf{253\pi}。$$</li>
+</ol>
+<blockquote>
+<p>🔑 <strong>避坑口诀</strong>：<strong>绕轴旋转先平方，振幅放大 $k$ 倍、体积放大 $k^2$ 倍；$\sum_{k=1}^n k^2 = \frac{n(n+1)(2n+1)}{6}$ 别写成 $\frac{n(n+1)}{2}$！</strong></p>
+</blockquote>
+</div>
+  </details>
+</article><h2 class="tier-heading" id="sec-T4_EXTRA"><span>💡 第四梯队：考后专项追问、准错题与未做带做大题</span><span class="q-badge">2 项</span></h2>
+<article class="q-card tier-T4_EXTRA" data-tier="T4_EXTRA" id="q-REAL-2024-QA03">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">【18】</span>
+      <span class="q-title">2024年真题专项追问｜专项追问：选择题第 7 题（反常积分概念题的核心思维与反例武器库）</span>
+      <span class="q-badge">💡 专项追问 / 准错题</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="REAL-2024-QA03"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><p style="color:var(--muted);">📌 专项追问 / 考后防坑备忘笔记（点击下方折叠条展开全文）</p></div>
+  <details class="fold-panel">
+    <summary>👉 点击展开：专项追问 / 备忘完整原录</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>原错题集原标题</strong>：📌 专项追问：选择题第 7 题（反常积分概念题的核心思维与反例武器库）</p>
+</blockquote>
+<ul>
+<li>
+<p>❓ <strong>考生真实提问记录</strong>：“第七题给我讲讲反常积分概念题的常见思路与反例构造”</p>
+</li>
+<li>
+<p>🔍 <strong>数学机理定论（反常积分审敛逻辑体系与三大反例神器）</strong>：
+考研命题人在考非负反常积分 $\int_0^{+\infty} f(x)dx$ 时，最爱考**“面积收敛能否推出点态衰减”<strong>以及</strong>“幂次高低与收敛快慢”**的虚假因果关系：</p>
+<ol>
+<li><strong>【反例神器一：一阶倒数衰减列 · 专破“平方收敛推一次收敛”】</strong>：
+<ul>
+<li><strong>原型</strong>：$f(x) = \frac{1}{x+1}$；</li>
+<li><strong>杀招功能</strong>：在无穷区间上，$\int_0^{+\infty} \frac{1}{(x+1)^2}dx = 1$ 收敛，但 $\int_0^{+\infty} \frac{1}{x+1}dx = +\infty$ 发散！</li>
+<li><strong>原理</strong>：无穷远处函数值趋于 0，平方反而让函数衰减得更快（更贴近 $x$ 轴），所以<strong>平方收敛推不出一次方收敛</strong>！（但在有限瑕积分区间 $[0, 1]$ 上刚好相反，$\frac{1}{\sqrt{x}}$ 一次收敛而平方发散）。</li>
+</ul>
+</li>
+<li><strong>【反例神器二：对数临界慢衰减列 · 专破“积分收敛必有 $p&gt;1$ 阶”】</strong>：
+<ul>
+<li><strong>原型</strong>：$f(x) = \frac{1}{(x+2)\ln^2(x+2)}$；</li>
+<li><strong>杀招功能</strong>：积分 $\int_0^{+\infty} \frac{1}{(x+2)\ln^2(x+2)}dx = \frac{1}{\ln 2}$ 稳稳收敛！但对任何 $p &gt; 1$，都有 $\lim_{x\to+\infty} x^p f(x) = +\infty$！</li>
+<li><strong>原理</strong>：很多考生误以为反常积分收敛就一定要比某个 $\frac{1}{x^p} (p&gt;1)$ 衰减得快，忘记了对数函数的“极度迟钝”，它卡在 1 阶和 $p$ 阶之间，是专杀命题 3 的致命武器。</li>
+</ul>
+</li>
+<li><strong>【反例神器三：等面积高频三角脉冲列 · 专破“积分收敛推极限为 0”】</strong>：
+<ul>
+<li><strong>原型</strong>：在每个整数 $n = 2, 3, 4, \dots$ 处搭一个高为 1、底宽为 $\frac{1}{n^2}$ 的等腰三角形脉冲，其余平地为 0；</li>
+<li><strong>杀招功能</strong>：总面积等于三角形面积和 $\sum \frac{1}{2n^2} &lt; +\infty$（反常积分收敛），但函数在无穷远处反复耸立起高度为 1 的山峰，$\lim_{x\to+\infty} f(x)$ 根本不存在！</li>
+<li><strong>真命题边界</strong>：只有当 $f(x)$ 满足<strong>单调递减且非负</strong>时，反常积分收敛才能推出 $\lim_{x\to\infty} f(x) = 0$（甚至 $\lim x f(x) = 0$）。</li>
+</ul>
+</li>
+</ol>
+</li>
+<li>
+<p>🔑 <strong>一句话避坑金句</strong>：</p>
+<blockquote>
+<p><strong>“平方收敛莫推原，无穷小乘方更扁；对数慢衰卡临界，脉冲高耸无极限；非负单减方保零，极限存在方为先！”</strong></p>
+</blockquote>
+</li>
+<li>
+<p>❓ <strong>追问 10（反常积分收敛条件的“弱性”剖析：能推出什么 vs 不能推出什么？）</strong>：“是不是反常积分收敛是一个很弱的条件，这个条件能推出什么，不能推出什么？”</p>
+</li>
+<li>
+<p>🔍 <strong>数学机理定论（宏观面积与微观高度的割裂 · 红黑对照总表）</strong>：
+<strong>是的！反常积分收敛在高等数学中是一个典型的“宏观总量极弱条件”！</strong><br />
+积分是一个平滑累加器，它只要求曲线下方的“总面积有限”，而对曲线微观上的局部的“颠簸、暴走、耸立高尖峰甚至无界”有着巨大的包容性！</p>
+<p>📊 <strong>考研反常积分【能推 vs 不能推】终极判据红黑大表</strong>：</p>
+<table>
+<thead>
+<tr>
+<th style="text-align:left">维度分类</th>
+<th style="text-align:left">命题陈述</th>
+<th style="text-align:center">能否推出</th>
+<th style="text-align:left">底层数学逻辑与典型反例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:left"><strong>点态极限</strong></td>
+<td style="text-align:left">$\int_0^{+\infty} f(x)dx$ 收敛 $\implies \lim_{x\to+\infty} f(x) = 0$</td>
+<td style="text-align:center">❌ <strong>绝对不能</strong></td>
+<td style="text-align:left">经典反例：底宽 $\frac{1}{n^2}$、高为 1 的高瘦脉冲尖峰，积分收敛但极限不存在！</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>有界性质</strong></td>
+<td style="text-align:left">$\int_0^{+\infty} f(x)dx$ 收敛 $\implies f(x)$ 在 $[0,+\infty)$ 上有界</td>
+<td style="text-align:center">❌ <strong>绝对不能</strong></td>
+<td style="text-align:left">惊天反例：底宽 $\frac{1}{n^3}$、高为 $n$ 的极窄尖峰，峰值 $f(n)=n \to +\infty$ 冲向无穷（<strong>无界</strong>），但面积和 $\sum \frac{1}{2n^2}$ 依然收敛！</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>衰减阶数</strong></td>
+<td style="text-align:left">$\int_0^{+\infty} f(x)dx$ 收敛 $\implies \exists p&gt;1, \lim x^p f(x)$ 存在</td>
+<td style="text-align:center">❌ <strong>绝对不能</strong></td>
+<td style="text-align:left">经典反例：临界慢衰减函数 $f(x) = \frac{1}{(x+2)\ln^2(x+2)}$，积分收敛但比任何 $p&gt;1$ 阶都衰减得慢，极限为 $+\infty$！</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>高次幂次</strong></td>
+<td style="text-align:left">$\int_0^{+\infty} f(x)dx$ 收敛 $\implies \int_0^{+\infty} f^2(x)dx$ 收敛</td>
+<td style="text-align:center">❌ <strong>绝对不能</strong></td>
+<td style="text-align:left">尖峰函数平方后高度剧增，可能导致积分发散；反向亦然（$1/(x+1)$ 平方收敛但一次发散）。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>绝对收敛</strong></td>
+<td style="text-align:left">$\int_0^{+\infty} f(x)dx$ 收敛 $\implies \int_0^{+\infty} \|f(x)\|dx$ 收敛</td>
+<td style="text-align:center">❌ <strong>绝对不能</strong></td>
+<td style="text-align:left">经典反例：狄利克雷积分 $\int_0^{+\infty} \frac{\sin x}{x}dx$ 条件收敛，但取绝对值后发散！</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>宏观尾巴</strong></td>
+<td style="text-align:left">$\int_0^{+\infty} f(x)dx$ 收敛 $\implies \lim_{A\to+\infty} \int_A^{+\infty} f(x)dx = 0$</td>
+<td style="text-align:center">✅ <strong>必然成立</strong></td>
+<td style="text-align:left"><strong>柯西收敛原理</strong>：宏观无穷远处尾部的总面积必然衰减到无穷小！</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>单调强化</strong></td>
+<td style="text-align:left">若 $f(x) \ge 0$ <strong>单调递减</strong> 且积分收敛 $\implies \lim_{x\to+\infty} f(x) = 0$</td>
+<td style="text-align:center">✅ <strong>必然成立</strong></td>
+<td style="text-align:left">单调性消灭了一切脉冲尖峰，不仅 $\lim f(x)=0$，更有强结论 $\lim x f(x) = 0$！</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>已知极限</strong></td>
+<td style="text-align:left">若<strong>已知极限 $L = \lim_{x\to+\infty} f(x)$ 存在</strong> 且积分收敛 $\implies L = 0$</td>
+<td style="text-align:center">✅ <strong>必然成立</strong></td>
+<td style="text-align:left">若 $L \ne 0$，根据保号性，尾部必产生无穷宽矩形带，面积必然发散为无穷大。</td>
+</tr>
+<tr>
+<td style="text-align:left"><strong>导数有界</strong></td>
+<td style="text-align:left">若 $f(x)$ 可导且导数有界 $|f'(x)| \le M$，且积分收敛 $\implies \lim f(x) = 0$</td>
+<td style="text-align:center">✅ <strong>必然成立</strong></td>
+<td style="text-align:left"><strong>Barbalat 引理</strong>：导数有界限制了尖峰的陡峭程度，排除了极窄极高的脉冲，迫使函数必归零！</td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>
+<p>🔑 <strong>一句话避坑金句</strong>：</p>
+<blockquote>
+<p><strong>“积分收敛面积穷，点态高低未必空；无界跳跃尖峰起，单调保号导限通！”</strong></p>
+</blockquote>
+</li>
+</ul>
+</div>
+  </details>
+</article>
+<article class="q-card tier-T4_EXTRA" data-tier="T4_EXTRA" id="q-REAL-2025-QA03">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">【19】</span>
+      <span class="q-title">2025年真题深度追问｜针对第 6 题深度追问：考研数学二常考物理应用基本公式与建模母题手册</span>
+      <span class="q-badge">💡 专项追问 / 准错题</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="REAL-2025-QA03"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><p style="color:var(--muted);">📌 专项追问 / 考后防坑备忘笔记（点击下方折叠条展开全文）</p></div>
+  <details class="fold-panel">
+    <summary>👉 点击展开：专项追问 / 备忘完整原录</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>原错题集原标题</strong>：📌 针对第 6 题深度追问：考研数学二常考物理应用基本公式与建模母题手册</p>
+</blockquote>
+<ul>
+<li>❓ <strong>考生真实提问记录</strong>：“给我讲讲物理应用常见必须要知道的基本物理公式”</li>
+<li>🔍 <strong>数学/机理定论</strong>：
+数学二考纲对物理应用的考查严格限制在两大阵地：<strong>一元定积分物理应用</strong> ＋ <strong>微分方程物理建模</strong>。不考数一的三重积分、曲线曲面积分与场论。考研命题的核心是**“微元法（元素法）”**，把物理定律写成极微小的局域表达式 $dW, dF, dI$，再积分累加。</li>
+<li>⚡ <strong>考场核心物理公式武器库</strong>：
+<ol>
+<li><strong>变力沿直线做功 ($W$)</strong>：
+<ul>
+<li>$dW = F_{\parallel} dx = F \cos\theta dx$（力在位移方向上的分量乘以微元位移）；</li>
+<li>弹簧做功（胡克定律）：$F = kx \implies W = \int_a^b kx dx = \frac{1}{2}k(b^2 - a^2)$；</li>
+<li>引力/库仑力：$F = \frac{G m_1 m_2}{r^2} \implies dW = F \cos\theta dx$；</li>
+<li>水体抽水做功：把厚度为 $dy$ 的薄片提升高度 $h(y)$，微元功 $dW = \rho g A(y) h(y) dy$。</li>
+</ul>
+</li>
+<li><strong>液体侧压力 ($F$)</strong>：
+<ul>
+<li>核心定律：压强 $p = \rho g h$（$h$ 为水深）。</li>
+<li>必须<strong>水平切片</strong>（同一深度压强相同）：宽度 $L(y)$、厚度 $dy$、深度 $h(y)$，微元侧压力 $dF = \rho g h(y) L(y) dy$。</li>
+</ul>
+</li>
+<li><strong>质心与形心坐标</strong>：
+<ul>
+<li>细棒（密度 $\rho(x)$）：总质量 $M = \int_a^b \rho(x)dx$，静矩 $M_0 = \int_a^b x \rho(x)dx \implies \bar{x} = \frac{M_0}{M}$；</li>
+<li>平面图形形心：$\bar{x} = \frac{\int x dA}{A}$，$\bar{y} = \frac{\frac{1}{2}\int (y_2^2 - y_1^2) dx}{A}$（结合巴普斯定理 $V = 2\pi \bar{y} A$）。</li>
+</ul>
+</li>
+<li><strong>转动惯量 ($I$)</strong>：
+<ul>
+<li>物理定律：$dI = r^2 dm = r^2 \rho(x) dx$。</li>
+</ul>
+</li>
+<li><strong>微分方程四大物理模型</strong>：
+<ul>
+<li>牛顿第二定律：$F = m \frac{dv}{dt}$；<strong>无时间 $t$ 降阶换元神技</strong>：$a = \frac{dv}{dt} = v \frac{dv}{dx}$；</li>
+<li>牛顿冷却定律：$\frac{dT}{dt} = -k(T - T_{\text{env}})$（降温速率与温差成正比）；</li>
+<li>放射性衰变：$\frac{dm}{dt} = -km$（衰变速率与当前质量成正比）；</li>
+<li>托里拆利小孔排水：出流速度 $v = \sqrt{2gh}$，体积守恒 $A(h) dh = -a \sqrt{2gh} dt$。</li>
+</ul>
+</li>
+</ol>
+</li>
+<li>🔑 <strong>一句话避坑金句</strong>：
+<blockquote>
+<p><strong>功是切向力乘位移，水压横切深度乘以面；牛二无时换成 $v \frac{dv}{dx}$，冷却衰变指数全！</strong></p>
+</blockquote>
+</li>
+</ul>
+</div>
+  </details>
+</article><h2 class="tier-heading" id="sec-SUPP"><span>🌟 精选高质量补充模拟题（迁移检验）</span><span class="q-badge">5 题</span></h2>
+<article class="q-card tier-SUPP" data-tier="SUPP" id="q-T05-SUPP-01">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">补充 1</span>
+      <span class="q-title">精选模拟题 1（出处：李艳芳三套卷）</span>
+      <span class="q-badge">🌟 精选补充模拟题</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="T05-SUPP-01"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><p>设 $p$ 为常数，若反常积分 $\displaystyle\int_0^{\frac{\pi}{2}} \frac{\tan x}{(1 - \sin x)^{1-p}\sin^p x}\,dx$ 收敛，则 $p$ 的取值范围是 $\underline{\hspace{3cm}}$。</p>
+</div>
+  <details class="fold-panel">
+    <summary>👉 闭卷试做后，点击展开：标准答案、完整解析与名师避坑提醒</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>完整考点标题</strong>：🌟 补充题 1：双瑕点三角含参反常积分敛散性判定（出处：李艳芳三套卷）</p>
+</blockquote>
+<blockquote>
+<p><strong>入选理由</strong>：精准对标「双参数/双瑕点反常积分敛散性」高频错题。本题在区间端点 $x = 0$ 与 $x = \dfrac{\pi}{2}$ 处<strong>同时存在潜在瑕点</strong>，其中 $x \to \left(\dfrac{\pi}{2}\right)^-$ 时必须通过余角换元 $t = \dfrac{\pi}{2} - x$ 把 $1 - \sin x$ 转化为 $1 - \cos t \sim \dfrac{1}{2}t^2$，极易因漏算某个端点或把 $1 - \sin x$ 误估为 1 阶无穷小而全盘皆输。</p>
+</blockquote>
+<p><strong>【标准答案】</strong>：$(1, 2)$</p>
+<p><strong>【详细解析】</strong>：</p>
+<p>被积函数在开区间 $\left(0, \dfrac{\pi}{2}\right)$ 内连续且恒正，两个可能的瑕点为端点 $x = 0$ 与 $x = \dfrac{\pi}{2}$。任取中间点 $x = \dfrac{\pi}{4}$，将原积分拆分为两部分：
+$$I = \int_0^{\frac{\pi}{4}} \frac{\tan x}{(1 - \sin x)^{1-p}\sin^p x}\,dx + \int_{\frac{\pi}{4}}^{\frac{\pi}{2}} \frac{\tan x}{(1 - \sin x)^{1-p}\sin^p x}\,dx \triangleq I_1 + I_2$$
+原反常积分收敛的充分必要条件是 $I_1$ 与 $I_2$ <strong>同时收敛</strong>。</p>
+<ol>
+<li>
+<p><strong>考察 $I_1$（端点 $x \to 0^+$）</strong>：<br />
+当 $x \to 0^+$ 时，$\tan x \sim x$，$\sin x \sim x$，$1 - \sin x \to 1$，故被积函数满足：
+$$\frac{\tan x}{(1 - \sin x)^{1-p}\sin^p x} \sim \frac{x}{1^{1-p}\cdot x^p} = \frac{1}{x^{p-1}}$$</p>
+<ul>
+<li>当 $p \le 1$ 时，$x = 0$ 不是无界间断点（非瑕点），积分 $I_1$ 为正常定积分，收敛；</li>
+<li>当 $p &gt; 1$ 时，由等价比较判别法，$I_1$ 与 $\displaystyle\int_0^{\frac{\pi}{4}} \frac{1}{x^{p-1}}\,dx$ 同敛散，收敛的充要条件为 $p - 1 &lt; 1$，即 $p &lt; 2$。<br />
+综上，$I_1$ 收敛 $\iff p &lt; 2$。</li>
+</ul>
+</li>
+<li>
+<p><strong>考察 $I_2$（端点 $x \to \left(\dfrac{\pi}{2}\right)^-$）</strong>：<br />
+将 $\tan x$ 写成 $\dfrac{\sin x}{\cos x}$，并作余角换元 $t = \dfrac{\pi}{2} - x$（当 $x = \dfrac{\pi}{4}$ 时 $t = \dfrac{\pi}{4}$；当 $x = \dfrac{\pi}{2}$ 时 $t = 0$，$dx = -dt$）：
+$$I_2 = \int_{\frac{\pi}{4}}^{\frac{\pi}{2}} \frac{\sin x}{\cos x (1 - \sin x)^{1-p}\sin^p x}\,dx = \int_0^{\frac{\pi}{4}} \frac{\cos t}{\sin t (1 - \cos t)^{1-p}\cos^p t}\,dt$$
+当 $t \to 0^+$ 时，$\cos t \to 1$，$\sin t \sim t$，$1 - \cos t \sim \dfrac{1}{2}t^2$，故被积函数满足：
+$$\frac{1}{\sin t (1 - \cos t)^{1-p}\cos^{p-1} t} \sim \frac{1}{t \cdot \left(\frac{1}{2}t^2\right)^{1-p} \cdot 1} = \frac{2^{1-p}}{t^{3-2p}}$$</p>
+<ul>
+<li>当 $3 - 2p \le 0$（即 $p \ge \dfrac{3}{2}$）时，$t = 0$ 非瑕点，积分 $I_2$ 存在（收敛）；</li>
+<li>当 $3 - 2p &gt; 0$ 时，由等价比较判别法，$I_2$ 与 $\displaystyle\int_0^{\frac{\pi}{4}} \frac{1}{t^{3-2p}}\,dt$ 同敛散，收敛的充要条件为 $3 - 2p &lt; 1$，即 $p &gt; 1$。<br />
+综上，$I_2$ 收敛 $\iff p &gt; 1$。</li>
+</ul>
+</li>
+</ol>
+<p>取 $I_1$ 与 $I_2$ 收敛条件的交集，得 $p \in (1, 2)$。</p>
+<p><strong>【名师避坑提醒】</strong>：</p>
+<ol>
+<li>见到 $x \to \dfrac{\pi}{2}$ 处的 $1 - \sin x$，千万不要凭感觉当成 1 阶无穷小！通过 $t = \dfrac{\pi}{2} - x$ 变成 $1 - \cos t \sim \dfrac{t^2}{2}$，它是 <strong>2 阶无穷小</strong>；同时别忘了 $\tan x = \dfrac{\sin x}{\cos x}$ 分母里还藏着一个 $\cos x = \sin t \sim t$（1 阶无穷小），合并幂次才是 $1 + 2(1-p) = 3 - 2p$！</li>
+<li>遇到多瑕点/混合型反常积分，<strong>必须严格按中间点拆分并取各段收敛条件的交集</strong>；若只顾着化简 $x = 0$ 而忘记 $\tan x$ 在 $x = \dfrac{\pi}{2}$ 处无界，就会漏掉下界 $p &gt; 1$。</li>
+</ol>
+</div>
+  </details>
+</article>
+<article class="q-card tier-SUPP" data-tier="SUPP" id="q-T05-SUPP-02">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">补充 2</span>
+      <span class="q-title">精选模拟题 2（出处：张宇八套卷）</span>
+      <span class="q-badge">🌟 精选补充模拟题</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="T05-SUPP-02"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><p>设 $p &gt; 0$，若反常积分 $\displaystyle\int_2^{+\infty} \frac{dx}{(\ln x)^{(\ln x)^p}}$ 收敛，则 $p$ 的取值范围是（　）</p>
+<p>(A) $0 &lt; p \le 1$<br />
+(B) $p \ge 2$<br />
+(C) $p \ge 1$<br />
+(D) $1 \le p &lt; 2$</p>
+</div>
+  <details class="fold-panel">
+    <summary>👉 闭卷试做后，点击展开：标准答案、完整解析与名师避坑提醒</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>完整考点标题</strong>：🌟 补充题 2：超阶幂指对数结构反常积分放缩判敛（出处：张宇八套卷）</p>
+</blockquote>
+<blockquote>
+<p><strong>入选理由</strong>：专克「常规等价无穷小失效」的压轴级反常积分判敛题。被积函数 $(\ln x)^{(\ln x)^p}$ 无法直接等价成标准 $p$-积分或 $x^\alpha (\ln x)^\beta$，必须用 <strong>$e$-指数抬起法</strong>将其改写为 $x^{\text{指数}}$ 的形式与临界值 $1$ 比较，尤其 $p = 1$ 边界处极易误判为发散！</p>
+</blockquote>
+<p><strong>【标准答案】</strong>：<strong>(C)</strong></p>
+<p><strong>【详细解析】</strong>：</p>
+<p>被积函数在 $[2, +\infty)$ 上连续且恒正，唯一瑕点在 $+\infty$ 处。<br />
+核心策略：把分母写成以 $x$ 为底的幂函数形式 $x^{\varphi(x)}$，通过考察指数 $\varphi(x)$ 在 $x \to +\infty$ 时的趋势来与 $\displaystyle\int_2^{+\infty} \frac{1}{x^2}\,dx$（收敛）或 $\displaystyle\int_2^{+\infty} \frac{1}{x^{1/2}}\,dx$（发散）作比较。</p>
+<p>利用恒等变形 $a^b = e^{b\ln a}$ 与 $e^{\ln x} = x$：
+$$(\ln x)^{(\ln x)^p} = e^{(\ln x)^p \ln(\ln x)} = e^{\ln x \cdot \frac{(\ln x)^p \ln(\ln x)}{\ln x}} = x^{\frac{\ln(\ln x)}{(\ln x)^{1-p}}}$$
+记指数 $\varphi(x) = \dfrac{\ln(\ln x)}{(\ln x)^{1-p}} = (\ln x)^{p-1}\ln(\ln x)$，分三种情况讨论 $x \to +\infty$ 时的极限：</p>
+<ol>
+<li>
+<p><strong>当 $p = 1$ 时</strong>：<br />
+$\varphi(x) = \ln(\ln x)$，满足 $\lim\limits_{x \to +\infty} \ln(\ln x) = +\infty$。<br />
+故存在 $X &gt; 2$（例如取 $X = e^{e^2}$），当 $x \ge X$ 时，恒有 $\ln(\ln x) \ge 2$，从而
+$$0 &lt; \frac{1}{(\ln x)^{\ln x}} = \frac{1}{x^{\ln(\ln x)}} \le \frac{1}{x^2}$$
+因为 $\displaystyle\int_X^{+\infty} \frac{1}{x^2}\,dx$ 收敛，由比较判别法可知，当 $p = 1$ 时原反常积分<strong>收敛</strong>。</p>
+</li>
+<li>
+<p><strong>当 $p &gt; 1$ 时</strong>：<br />
+此时 $(\ln x)^{p-1} \to +\infty$ 且 $\ln(\ln x) \to +\infty$，故 $\lim\limits_{x \to +\infty} \varphi(x) = +\infty$。<br />
+同理，当 $x$ 充分大时 $\varphi(x) \ge 2$，有 $\dfrac{1}{(\ln x)^{(\ln x)^p}} \le \dfrac{1}{x^2}$，由比较判别法知原反常积分<strong>收敛</strong>。（亦可直接由 $p &gt; 1 \implies (\ln x)^{(\ln x)^p} &gt; (\ln x)^{\ln x}$ 从 $p=1$ 收敛推出。）</p>
+</li>
+<li>
+<p><strong>当 $0 &lt; p &lt; 1$ 时</strong>：<br />
+此时 $1 - p &gt; 0$，令 $u = \ln x \to +\infty$，由对数增长远慢于正幂函数知：
+$$\lim_{x \to +\infty} \varphi(x) = \lim_{u \to +\infty} \frac{\ln u}{u^{1-p}} = 0$$
+故存在 $X &gt; 2$，当 $x \ge X$ 时，恒有 $\varphi(x) &lt; \dfrac{1}{2}$，从而
+$$\frac{1}{(\ln x)^{(\ln x)^p}} = \frac{1}{x^{\varphi(x)}} &gt; \frac{1}{x^{\frac{1}{2}}}$$
+因为 $\displaystyle\int_X^{+\infty} \frac{1}{x^{\frac{1}{2}}}\,dx$ 发散，由比较判别法可知，当 $0 &lt; p &lt; 1$ 时原反常积分<strong>发散</strong>。</p>
+</li>
+</ol>
+<p>综合以上三种情况，原反常积分收敛的充要条件为 $p \ge 1$，故选 <strong>(C)</strong>。</p>
+<p><strong>【名师避坑提醒】</strong>：</p>
+<ol>
+<li><strong>临界值 $p = 1$ 必须单独拿出来验算，千万不要想当然选开区间</strong>！虽然 $\ln x$ 很慢，但 $(\ln x)^{\ln x} = x^{\ln(\ln x)}$ 的幂次 $\ln(\ln x)$ 依然趋于 $+\infty$，最终必定压过任意多项式 $x^k$，因此 $p = 1$ 是<strong>闭端点收敛</strong>。</li>
+<li>遇到含 $\ln x$ 的复杂反常积分，也可以顺手做换元 $u = \ln x$（$dx = e^u\,du$），本题化为 $\displaystyle\int_{\ln 2}^{+\infty} e^{u - u^p\ln u}\,du$，一眼即可看出当 $p \ge 1$ 时 $u - u^p\ln u \to -\infty$ 收敛、当 $0 &lt; p &lt; 1$ 时 $u - u^p\ln u \to +\infty$ 发散，考场做选择题 10 秒秒杀！</li>
+</ol>
+</div>
+  </details>
+</article>
+<article class="q-card tier-SUPP" data-tier="SUPP" id="q-T05-SUPP-03">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">补充 3</span>
+      <span class="q-title">精选模拟题 3（出处：李擂八套卷）</span>
+      <span class="q-badge">🌟 精选补充模拟题</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="T05-SUPP-03"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><p>下列命题中错误的有（　）个</p>
+<p>① 若 $f(x)$ 在 $[1, +\infty)$ 上连续，且满足 $\lim\limits_{x \to +\infty} \dfrac{\ln f(x)}{\ln x} = -2$，则 $\displaystyle\int_1^{+\infty} f(x)\,dx$ 收敛；<br />
+② 若 $f(x)$ 在 $[1, +\infty)$ 上连续，且满足 $\lim\limits_{x \to +\infty} \dfrac{\ln f(x)}{\ln x} = 0$，则 $\displaystyle\int_1^{+\infty} f(x)\,dx$ 发散；<br />
+③ 若 $f(x)$ 在 $[1, +\infty)$ 上连续，且满足 $\lim\limits_{x \to +\infty} \dfrac{\ln f(x)}{\ln x} = -1$，则 $\displaystyle\int_1^{+\infty} f(x)\,dx$ 发散；<br />
+④ 若 $f(x)$ 在 $(0, 1]$ 上连续，且满足 $\lim\limits_{x \to 0^+} \dfrac{\ln f(x)}{\ln x} = -\dfrac{1}{2}$，则 $\displaystyle\int_0^1 f(x)\,dx$ 收敛。</p>
+<p>(A) 1<br />
+(B) 2<br />
+(C) 3<br />
+(D) 4</p>
+</div>
+  <details class="fold-panel">
+    <summary>👉 闭卷试做后，点击展开：标准答案、完整解析与名师避坑提醒</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>完整考点标题</strong>：🌟 补充题 3：抽象对数比极限与反常积分敛散性概念辨析（出处：李擂八套卷）</p>
+</blockquote>
+<blockquote>
+<p><strong>入选理由</strong>：直击「反常积分抽象概念题与反例武器库」核心盲区（对标 2024 真题第 7 题同类考点）。本题 4 个命题精准卡位两个致命考场陷阱：一是临界值 $-1$ 处用 $\dfrac{1}{(x+1)\ln^2(x+1)}$ 构造收敛反例；二是命题 ④ 在 $x \to 0^+$ 时 $\ln x &lt; 0$，去分母时<strong>不等号必须反向</strong>！</p>
+</blockquote>
+<p><strong>【标准答案】</strong>：<strong>(A)</strong></p>
+<p><strong>【详细解析】</strong>：</p>
+<p>注意：题设中 $\ln f(x)$ 有意义，已经隐含在相应极限邻域内 $f(x) &gt; 0$。</p>
+<ul>
+<li>
+<p><strong>命题 ① 正确</strong>：<br />
+因为 $f(x)$ 在 $[1, +\infty)$ 上连续，故 $+\infty$ 是唯一可能的瑕点。<br />
+由 $\lim\limits_{x \to +\infty} \dfrac{\ln f(x)}{\ln x} = -2 &lt; -\dfrac{3}{2}$ 及极限局部保号性，存在 $X &gt; 1$，当 $x &gt; X$ 时有 $\ln x &gt; 0$ 且
+$$\frac{\ln f(x)}{\ln x} &lt; -\frac{3}{2} \implies \ln f(x) &lt; -\frac{3}{2}\ln x = \ln\left(x^{-\frac{3}{2}}\right) \implies 0 &lt; f(x) &lt; \frac{1}{x^{\frac{3}{2}}}$$
+由于 $\displaystyle\int_X^{+\infty} \frac{1}{x^{\frac{3}{2}}}\,dx$ 收敛，由比较判别法知 $\displaystyle\int_1^{+\infty} f(x)\,dx$ 收敛。</p>
+</li>
+<li>
+<p><strong>命题 ② 正确</strong>：<br />
+由 $\lim\limits_{x \to +\infty} \dfrac{\ln f(x)}{\ln x} = 0 &gt; -1$ 及局部保号性，存在 $X &gt; 1$，当 $x &gt; X$ 时有 $\ln x &gt; 0$ 且
+$$\frac{\ln f(x)}{\ln x} &gt; -1 \implies \ln f(x) &gt; -\ln x = \ln\left(x^{-1}\right) \implies f(x) &gt; \frac{1}{x}$$
+由于 $\displaystyle\int_X^{+\infty} \frac{1}{x}\,dx$ 发散，由比较判别法知 $\displaystyle\int_1^{+\infty} f(x)\,dx$ 发散。</p>
+</li>
+<li>
+<p><strong>命题 ③ 错误（构造经典反例）</strong>：<br />
+取 $f(x) = \dfrac{1}{(x+1)\ln^2(x+1)}$（$x \in [1, +\infty)$），显然 $f(x)$ 在 $[1, +\infty)$ 上连续且恒正。<br />
+验证反常积分收敛：
+$$\int_1^{+\infty} \frac{1}{(x+1)\ln^2(x+1)}\,dx = \left. -\frac{1}{\ln(x+1)} \right|_1^{+\infty} = \frac{1}{\ln 2} &lt; +\infty$$
+验证极限条件：
+$$\lim_{x \to +\infty} \frac{\ln f(x)}{\ln x} = \lim_{x \to +\infty} \frac{-\ln(x+1) - 2\ln\left(\ln(x+1)\right)}{\ln x} = -1 - 0 = -1$$
+可见当极限恰好等于临界值 $-1$ 时，$\displaystyle\int_1^{+\infty} f(x)\,dx$ 既可能发散（如 $f(x)=\frac{1}{x}$），也可能收敛（如上述反例），故命题 ③ <strong>错误</strong>。</p>
+</li>
+<li>
+<p><strong>命题 ④ 正确（高度警惕 $\ln x &lt; 0$ 变号！）</strong>：<br />
+因为 $f(x)$ 在 $(0, 1]$ 上连续，故 $x = 0$ 是唯一可能的瑕点。<br />
+由 $\lim\limits_{x \to 0^+} \dfrac{\ln f(x)}{\ln x} = -\dfrac{1}{2} &gt; -\dfrac{3}{4}$ 及局部保号性，存在 $\delta \in (0, 1)$，当 $x \in (0, \delta)$ 时有：
+$$\frac{\ln f(x)}{\ln x} &gt; -\frac{3}{4}$$
+<strong>关键一步</strong>：当 $x \in (0, \delta) \subset (0, 1)$ 时，$\ln x &lt; 0$！两边同乘负数 $\ln x$，<strong>不等号必须反向</strong>：
+$$\ln f(x) &lt; -\frac{3}{4}\ln x = \ln\left(x^{-\frac{3}{4}}\right) \implies 0 &lt; f(x) &lt; \frac{1}{x^{\frac{3}{4}}}$$
+因为 $\displaystyle\int_0^\delta \frac{1}{x^{\frac{3}{4}}}\,dx$ 收敛（$\frac{3}{4} &lt; 1$），由比较判别法知 $\displaystyle\int_0^1 f(x)\,dx$ 收敛。</p>
+</li>
+</ul>
+<p>综上，仅有命题 ③ 错误，错误的个数为 1 个，故选 <strong>(A)</strong>。</p>
+<p><strong>【名师避坑提醒】</strong>：</p>
+<ol>
+<li>记牢「<strong>临界值 $-1$ 一律不可判</strong>」：$\lim \dfrac{\ln f(x)}{\ln x} = k$ 本质上是在测 $f(x)$ 像不像 $x^k$。无论是 $x \to +\infty$ 还是 $x \to 0^+$，只要 $k \ne -1$，总能在 $k$ 与 $-1$ 之间插一个中间常数（如 $-\frac{3}{2}$ 或 $-\frac{3}{4}$）用极限保号性夹逼比较；唯有 $k = -1$ 处，$\ln^\beta x$ 因子会在 $\dfrac{\ln f(x)}{\ln x}$ 中消失于无形，却能决定最终敛散性！</li>
+<li>遇到 $x \to 0^+$ 时的不等式变形，看见分母里的 $\ln x$ 立刻亮红灯：<strong>$0 &lt; x &lt; 1 \implies \ln x &lt; 0$</strong>，去分母必变号！</li>
+</ol>
+</div>
+  </details>
+</article>
+<article class="q-card tier-SUPP" data-tier="SUPP" id="q-T05-SUPP-04">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">补充 4</span>
+      <span class="q-title">精选模拟题 4（出处：2023 合工大超越卷五 · 第 3 题）</span>
+      <span class="q-badge">🌟 精选补充模拟题</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="T05-SUPP-04"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><p>设有三条曲线 $L_1: y = \sin x$，$L_2: y = \dfrac{1}{2}\sin 2x$，$L_3: y = \dfrac{1}{3}\sin 3x$，它们在区间 $[0, 2\pi]$ 上的长度分别为 $S_1, S_2, S_3$，则（　）</p>
+<p>(A) $S_1 &lt; S_2 &lt; S_3$<br />
+(B) $S_3 &lt; S_2 &lt; S_1$<br />
+(C) $S_1 &lt; S_3 &lt; S_2$<br />
+(D) $S_1 = S_2 = S_3$</p>
+</div>
+  <details class="fold-panel">
+    <summary>👉 闭卷试做后，点击展开：标准答案、完整解析与名师避坑提醒</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>完整考点标题</strong>：🌟 补充题 4：振荡曲线弧长比较与周期伸缩换元（出处：2023 合工大超越卷五 · 第 3 题）</p>
+</blockquote>
+<blockquote>
+<p><strong>入选理由</strong>：极高思维含量的定积分几何应用（弧长公式）反直觉陷阱题。多数考生一看高频振荡 $L_3: y = \frac{1}{3}\sin 3x$ 就凭视觉直觉误以为「波峰波谷多则弧长短/长」，本题通过写出直角坐标弧长积分并做伸缩换元 $t = nx$，直接揭示「振幅缩为 $\frac{1}{n}$、频率增为 $n$ 倍」时弧长竟然严格不变的几何本质！</p>
+</blockquote>
+<p><strong>【标准答案】</strong>：<strong>(D)</strong></p>
+<p><strong>【详细解析】</strong>：</p>
+<p>一般地，考察曲线族 $L_n: y = \dfrac{1}{n}\sin(nx)$（$n = 1, 2, 3$），$x \in [0, 2\pi]$。</p>
+<ol>
+<li>
+<p><strong>求导并套用直角坐标弧长公式</strong>：<br />
+对 $y = \dfrac{1}{n}\sin(nx)$ 求导，系数恰好抵消：
+$$y' = \frac{1}{n}\cdot n\cos(nx) = \cos(nx)$$
+由平面曲线直角坐标弧长公式 $S = \displaystyle\int_a^b \sqrt{1 + (y')^2}\,dx$，得：
+$$S_n = \int_0^{2\pi} \sqrt{1 + \cos^2(nx)}\,dx$$</p>
+</li>
+<li>
+<p><strong>作伸缩换元并利用周期函数积分性质</strong>：<br />
+令 $t = nx$，则 $dx = \dfrac{1}{n}\,dt$。当 $x = 0$ 时 $t = 0$；当 $x = 2\pi$ 时 $t = 2n\pi$。代入得：
+$$S_n = \frac{1}{n}\int_0^{2n\pi} \sqrt{1 + \cos^2 t}\,dt$$
+因为被积函数 $\sqrt{1 + \cos^2 t}$ 是以 $\pi$（亦以 $2\pi$）为周期的连续周期函数，在任意长度为 $2\pi$ 的周期区间上的积分均相等，故长度为 $2n\pi$ 的区间包含 $n$ 个完整周期：
+$$\int_0^{2n\pi} \sqrt{1 + \cos^2 t}\,dt = n\int_0^{2\pi} \sqrt{1 + \cos^2 t}\,dt$$
+代入上式，$n$ 与 $\dfrac{1}{n}$ 恰好约去：
+$$S_n = \frac{1}{n}\cdot n\int_0^{2\pi} \sqrt{1 + \cos^2 t}\,dt = \int_0^{2\pi} \sqrt{1 + \cos^2 t}\,dt$$
+由此可见，$S_n$ 与正整数 $n$ 完全无关！</p>
+</li>
+</ol>
+<p>因此 $S_1 = S_2 = S_3$，故选 <strong>(D)</strong>。</p>
+<p><strong>【名师避坑提醒】</strong>：</p>
+<ol>
+<li><strong>几何直觉验证</strong>：把 $L_1$ 整体横向与纵向<strong>同时等比例缩小为 $\frac{1}{n}$</strong>，就得到 $L_n$ 在 $\left[0, \frac{2\pi}{n}\right]$ 上的一段，其弧长是 $S_1$ 的 $\frac{1}{n}$；而在 $[0, 2\pi]$ 上恰好完整重复了 $n$ 段，总弧长自然是 $n \times \frac{1}{n}S_1 = S_1$！记住这个「等比例相似缩放 × 重复周期」模型，考场绝不被高频振荡图形迷惑。</li>
+<li>不可求初等原函数的定积分（如本题的椭圆积分 $\int \sqrt{1+\cos^2 t}\,dt$）考场绝对不需要硬算数值，必考<strong>换元化同区间、周期性、对称性或被积函数放缩比较</strong>。</li>
+</ol>
+</div>
+  </details>
+</article>
+<article class="q-card tier-SUPP" data-tier="SUPP" id="q-T05-SUPP-05">
+  <div class="q-header">
+    <div class="q-title-wrap">
+      <span class="q-num">补充 5</span>
+      <span class="q-title">精选模拟题 5（出处：2023 合工大超越卷三 · 第 15 题）</span>
+      <span class="q-badge">🌟 精选补充模拟题</span>
+    </div>
+    <label class="check-label">
+      <input type="checkbox" class="q-check" data-uid="T05-SUPP-05"> 已掌握打卡
+    </label>
+  </div>
+  <div class="q-statement"><p>曲线 $y = \dfrac{1}{1 + x^2}$ 绕其渐近线旋转一周所得旋转体的体积 $V = \underline{\hspace{3cm}}$。</p>
+</div>
+  <details class="fold-panel">
+    <summary>👉 闭卷试做后，点击展开：标准答案、完整解析与名师避坑提醒</summary>
+    <div class="fold-body"><blockquote>
+<p><strong>完整考点标题</strong>：🌟 补充题 5：曲线绕渐近线旋转体体积与无穷区间反常积分计算（出处：2023 合工大超越卷三 · 第 15 题）</p>
+</blockquote>
+<blockquote>
+<p><strong>入选理由</strong>：直击历史错题痛点「旋转体体积公式漏乘 $\pi$」与「几何应用结合反常积分计算」。本题需先准确判断曲线 $y = \dfrac{1}{1+x^2}$ 的渐近线（不要误判存在铅直渐近线），再在 $(-\infty, +\infty)$ 上列旋转体体积反常积分，最后借助偶函数对称性、三角代换 $x = \tan t$ 与华里士公式一气呵成，短小精悍、全真考场风味十足。</p>
+</blockquote>
+<p><strong>【标准答案】</strong>：$\dfrac{\pi^2}{2}$</p>
+<p><strong>【详细解析】</strong>：</p>
+<ol>
+<li>
+<p><strong>求曲线的渐近线</strong>：<br />
+函数 $y = \dfrac{1}{1+x^2}$ 的定义域为 $(-\infty, +\infty)$，分母恒大于 $0$，故无铅直渐近线。<br />
+考察无穷远处极限：
+$$\lim_{x \to \infty} \frac{1}{1+x^2} = 0$$
+因此曲线的唯一渐近线为水平渐近线 $y = 0$（即 $x$ 轴）。</p>
+</li>
+<li>
+<p><strong>列绕 $x$ 轴旋转体体积的反常积分表达式</strong>：<br />
+曲线 $y = \dfrac{1}{1+x^2} &gt; 0$ 关于 $y$ 轴对称（偶函数），绕 $x$ 轴旋转一周所得旋转体的体积为：
+$$V = \pi \int_{-\infty}^{+\infty} y^2\,dx = \pi \int_{-\infty}^{+\infty} \frac{1}{(1 + x^2)^2}\,dx = 2\pi \int_0^{+\infty} \frac{1}{(1 + x^2)^2}\,dx$$</p>
+</li>
+<li>
+<p><strong>三角代换 + 华里士公式计算</strong>：<br />
+令 $x = \tan t$（$t \in \left[0, \dfrac{\pi}{2}\right)$），则 $dx = \sec^2 t\,dt$，$1 + x^2 = \sec^2 t$。当 $x = 0$ 时 $t = 0$；当 $x \to +\infty$ 时 $t \to \left(\dfrac{\pi}{2}\right)^-$。代入得：
+$$\begin{aligned}
+   V &amp;= 2\pi \int_0^{\frac{\pi}{2}} \frac{\sec^2 t}{\sec^4 t}\,dt = 2\pi \int_0^{\frac{\pi}{2}} \cos^2 t\,dt \\
+   &amp;= 2\pi \cdot \left(\frac{1}{2} \cdot \frac{\pi}{2}\right) = \frac{\pi^2}{2}
+   \end{aligned}$$</p>
+</li>
+</ol>
+<p><strong>【名师避坑提醒】</strong>：</p>
+<ol>
+<li><strong>旋转体体积「防漏 $\pi$ 铁律」</strong>：绕 $x$ 轴圆盘法 $V = \pi\int y^2\,dx$ 本身就带一个 $\pi$，加上华里士公式 $\displaystyle\int_0^{\frac{\pi}{2}}\cos^2 t\,dt = \frac{\pi}{4}$ 又贡献一个 $\pi$，最终结果必定含有 <strong>$\pi^2$</strong>！交卷前检查最终体积量纲：旋转体出现 $\pi^2$ 在 $\arctan$/三角代换题中极其常见，切勿少写一次 $\pi$（对标 2024 真题 Q19 漏 $\pi$ 失分教训！）。</li>
+<li>注意对称区间 $(-\infty, +\infty)$ 上偶函数拆成 $2\int_0^{+\infty}$ 时<strong>别忘乘以 $2$</strong>；若用 $\int_{-\pi/2}^{\pi/2}$ 算，则 $\int_{-\pi/2}^{\pi/2}\cos^2 t\,dt = 2\cdot\frac{\pi}{4} = \frac{\pi}{2}$，乘以 $\pi$ 同样得 $\dfrac{\pi^2}{2}$。</li>
+</ol>
+</div>
+  </details>
+</article>
+  </main>
+</div>
+<script>
+const STORAGE_KEY = "kaoyan_math2_review_done_v1";
+function loadDone() {
+  try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}"); } catch { return {}; }
+}
+function saveDone(map) {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(map)); } catch {}
+}
+function updateProgress() {
+  const cards = document.querySelectorAll(".q-card");
+  let done = 0;
+  cards.forEach(c => { if (c.classList.contains("done")) done++; });
+  const el = document.getElementById("progress-pill");
+  if (el) el.textContent = `已打卡 ${done} / ${cards.length}`;
+}
+function initCheckboxes() {
+  const map = loadDone();
+  document.querySelectorAll(".q-check").forEach(cb => {
+    const id = cb.dataset.uid;
+    if (map[id]) {
+      cb.checked = true;
+      cb.closest(".q-card").classList.add("done");
+    }
+    cb.addEventListener("change", () => {
+      const m = loadDone();
+      if (cb.checked) {
+        m[id] = true;
+        cb.closest(".q-card").classList.add("done");
+      } else {
+        delete m[id];
+        cb.closest(".q-card").classList.remove("done");
+      }
+      saveDone(m);
+      updateProgress();
+      applyFilter(currentFilter);
+    });
+  });
+  updateProgress();
+}
+function foldAll(open) {
+  document.querySelectorAll("details.fold-panel").forEach(d => { d.open = open; });
+}
+let currentFilter = "ALL";
+function applyFilter(mode) {
+  currentFilter = mode;
+  document.querySelectorAll(".filter-btn").forEach(b => {
+    b.classList.toggle("active", b.dataset.filter === mode);
+  });
+  document.querySelectorAll(".q-card").forEach(card => {
+    const tier = card.dataset.tier;
+    const isDone = card.classList.contains("done");
+    let show = true;
+    if (mode === "UNDONE") show = !isDone;
+    else if (mode !== "ALL") show = (tier === mode);
+    card.classList.toggle("hidden", !show);
+  });
+}
+function toggleTheme() {
+  const cur = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+  document.documentElement.setAttribute("data-theme", cur);
+  try { localStorage.setItem("kaoyan_math2_theme", cur); } catch {}
+}
+document.addEventListener("DOMContentLoaded", () => {
+  try {
+    const saved = localStorage.getItem("kaoyan_math2_theme");
+    if (saved === "dark") document.documentElement.setAttribute("data-theme", "dark");
+  } catch {}
+  initCheckboxes();
+  if (typeof renderMathInElement === "function") {
+    renderMathInElement(document.body, {
+      delimiters: [
+        {left: "$$", right: "$$", display: true},
+        {left: "$", right: "$", display: false},
+        {left: "\\(", right: "\\)", display: false},
+        {left: "\\[", right: "\\]", display: true}
+      ],
+      throwOnError: false,
+      strict: false
+    });
+  }
+});
+</script>
+</body>
+</html>

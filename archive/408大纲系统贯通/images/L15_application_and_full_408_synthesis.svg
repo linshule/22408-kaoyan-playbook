@@ -1,0 +1,190 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1320 900" width="1320" height="900" style="background:#0b0f19; font-family:'Segoe UI',-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;">
+  <defs>
+    <linearGradient id="headerGrad15" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="50%" stop-color="#a855f7" />
+      <stop offset="100%" stop-color="#ec4899" />
+    </linearGradient>
+    <linearGradient id="cardGrad15" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b" />
+      <stop offset="100%" stop-color="#0f172a" />
+    </linearGradient>
+    <filter id="shadow15" x="-4%" y="-4%" width="108%" height="108%">
+      <feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#000" flood-opacity="0.5"/>
+    </filter>
+    <marker id="arrCyan" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+    </marker>
+    <marker id="arrPurple" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#c084fc"/>
+    </marker>
+    <marker id="arrAmber" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#f59e0b"/>
+    </marker>
+    <marker id="arrEmerald" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981"/>
+    </marker>
+  </defs>
+
+  <!-- Top Banner -->
+  <rect x="25" y="15" width="1270" height="55" rx="8" fill="#1e293b" stroke="#334155" stroke-width="1.5"/>
+  <text x="45" y="50" font-size="22" font-weight="bold" fill="url(#headerGrad15)">408 终极全景：应用层核心协议 ＆ 四科全栈史诗级终极大贯通</text>
+  <text x="895" y="50" font-size="13" fill="#94a3b8">大纲系统贯通大结局 ｜ DNS·FTP·邮件·HTTP ＆ 浏览器URL回车四科全链路穿透</text>
+
+  <!-- ==================== Panel 1: Top-Left (DNS & FTP) ==================== -->
+  <g transform="translate(25, 85)" filter="url(#shadow15)">
+    <rect width="620" height="350" rx="10" fill="url(#cardGrad15)" stroke="#38bdf8" stroke-width="1.5"/>
+    <rect x="0" y="0" width="620" height="36" rx="10" fill="#0284c7" />
+    <text x="20" y="24" font-size="15" font-weight="bold" fill="#ffffff">一、DNS 域名解析体系（递归 vs 迭代）与 FTP 双连接模式</text>
+
+    <!-- DNS Section -->
+    <rect x="15" y="46" width="285" height="155" rx="6" fill="#1e293b" stroke="#475569" stroke-width="1"/>
+    <text x="25" y="65" font-size="12" font-weight="bold" fill="#38bdf8">1. DNS 递归与迭代查询时序对撞</text>
+    <text x="25" y="83" font-size="10" fill="#cbd5e1">· <tspan fill="#38bdf8" font-weight="bold">主机 $	o$ 本地域名服务器</tspan>：通常为<tspan fill="#4ade80" font-weight="bold">递归查询</tspan></text>
+    <text x="35" y="98" font-size="9" fill="#94a3b8">（本地域名服务器必须代办到底，把最终IP回送主机）</text>
+    <text x="25" y="115" font-size="10" fill="#cbd5e1">· <tspan fill="#38bdf8" font-weight="bold">本地域名 $	o$ 根/顶级/权限</tspan>：通常为<tspan fill="#f59e0b" font-weight="bold">迭代查询</tspan></text>
+    <text x="35" y="130" font-size="9" fill="#94a3b8">（根服务器不直接查结果，只回送下级 TLD 的 IP）</text>
+    <text x="25" y="148" font-size="10" fill="#cbd5e1">· <tspan fill="#f43f5e" font-weight="bold">协议与端口</tspan>：常规查询走 <tspan fill="#fbbf24" font-weight="bold">UDP 53</tspan>（轻量极速）；</text>
+    <text x="35" y="163" font-size="9" fill="#94a3b8">主从服务器间区域传输走 TCP 53（可靠性冗余同步）</text>
+    <text x="25" y="180" font-size="9" fill="#2dd4bf">· 层次：根服务器(13个) $	o$ 顶级TLD $	o$ 权限DNS $	o$ 本地DNS</text>
+
+    <!-- FTP Section -->
+    <rect x="315" y="46" width="290" height="155" rx="6" fill="#1e293b" stroke="#475569" stroke-width="1"/>
+    <text x="325" y="65" font-size="12" font-weight="bold" fill="#f59e0b">2. FTP 双连接架构与工作模式</text>
+    <text x="325" y="83" font-size="10" fill="#cbd5e1">· <tspan fill="#38bdf8" font-weight="bold">控制连接 (Port 21)</tspan>：持续整个会话，传命令 USER/PASS</text>
+    <text x="325" y="100" font-size="10" fill="#cbd5e1">· <tspan fill="#f59e0b" font-weight="bold">数据连接 (Port 20/动态)</tspan>：每次传文件临时建，传完即关</text>
+    
+    <rect x="325" y="112" width="270" height="78" rx="4" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+    <text x="335" y="128" font-size="10" font-weight="bold" fill="#f43f5e">主动模式 PORT：</text>
+    <text x="335" y="142" font-size="9" fill="#cbd5e1">服务器从 <tspan fill="#ffffff" font-weight="bold">Port 20</tspan> 主动向客户端端口 N+1 发起连接 (被客户端防火墙拦截)</text>
+    <text x="335" y="158" font-size="10" font-weight="bold" fill="#10b981">被动模式 PASV：</text>
+    <text x="335" y="172" font-size="9" fill="#cbd5e1">服务器开随机端口 P 告知客户端，<tspan fill="#ffffff" font-weight="bold">客户端主动连服务器</tspan> P (穿越友好)</text>
+
+    <!-- Email Protocols Summary -->
+    <rect x="15" y="210" width="590" height="125" rx="6" fill="#1e293b" stroke="#475569" stroke-width="1"/>
+    <text x="25" y="228" font-size="12" font-weight="bold" fill="#a855f7">3. 电子邮件系统三大协议矩阵</text>
+    <text x="25" y="248" font-size="10" fill="#cbd5e1">· <tspan fill="#c084fc" font-weight="bold">SMTP (简单邮件传输协议)</tspan>：<tspan fill="#f43f5e" font-weight="bold">推协议</tspan>，TCP 25。用于发送方 UA $	o$ 发送方邮件服务器，以及邮件服务器 $	o$ 接收方服务器。</text>
+    <text x="25" y="266" font-size="10" fill="#cbd5e1">· <tspan fill="#c084fc" font-weight="bold">POP3 (邮局协议第3版)</tspan>：<tspan fill="#38bdf8" font-weight="bold">拉协议</tspan>，TCP 110。客户端从服务器读取下载邮件，简单无状态。</text>
+    <text x="25" y="284" font-size="10" fill="#cbd5e1">· <tspan fill="#c084fc" font-weight="bold">IMAP (网际报文存取协议)</tspan>：<tspan fill="#10b981" font-weight="bold">拉协议</tspan>，TCP 143。邮件保持在服务器上，支持双向同步状态（已读/未读/文件夹）。</text>
+    <text x="25" y="302" font-size="10" fill="#cbd5e1">· <tspan fill="#fbbf24" font-weight="bold">MIME (多用途网际邮件扩充)</tspan>：由于 SMTP 只能传送 7 位 ASCII 码，MIME 实现了非 ASCII 码及多媒体内容的转换封装。</text>
+    <text x="25" y="320" font-size="9" fill="#94a3b8">💡 基于 Web 的邮件（如网易/QQ 邮箱）：用户浏览器与邮件服务器之间走 HTTP 协议，邮件服务器之间仍走 SMTP！</text>
+  </g>
+
+  <!-- ==================== Panel 2: Top-Right (HTTP Evolution & RTT) ==================== -->
+  <g transform="translate(670, 85)" filter="url(#shadow15)">
+    <rect width="625" height="350" rx="10" fill="url(#cardGrad15)" stroke="#a855f7" stroke-width="1.5"/>
+    <rect x="0" y="0" width="625" height="36" rx="10" fill="#7e22ce" />
+    <text x="20" y="24" font-size="15" font-weight="bold" fill="#ffffff">二、WWW 与 HTTP 协议演进、状态码与 RTT 时延模型</text>
+
+    <!-- HTTP Version Evolution Table -->
+    <rect x="15" y="46" width="595" height="155" rx="6" fill="#1e293b" stroke="#475569" stroke-width="1"/>
+    <text x="25" y="65" font-size="12" font-weight="bold" fill="#f59e0b">1. HTTP 连接模型代际演进与 RTT 算例推导（考研必考大题）</text>
+
+    <text x="25" y="85" font-size="10" fill="#cbd5e1">· <tspan fill="#f43f5e" font-weight="bold">非持续连接 (HTTP/1.0)</tspan>：每个对象必须建一个独立 TCP 连接。每个内嵌资源需要 <tspan fill="#ffffff" font-weight="bold">2 个 RTT</tspan>（1个RTT建连 + 1个RTT请求）；</text>
+    <text x="40" y="100" font-size="9" fill="#fca5a5">算例：主页含 5 个内嵌小图片，无并行串行访问需耗时：1个基础HTML(2 RTT) + 5个图片(5 × 2 RTT) = 12 个 RTT！</text>
+
+    <text x="25" y="120" font-size="10" fill="#cbd5e1">· <tspan fill="#38bdf8" font-weight="bold">持续非流水线 (HTTP/1.1 默认)</tspan>：只建一次 TCP 连接。收到前一个响应才能发下一个请求，每个内嵌资源耗时 <tspan fill="#ffffff" font-weight="bold">1 个 RTT</tspan>；</text>
+    <text x="40" y="135" font-size="9" fill="#93c5fd">算例：主页含 5 个图片串行总耗时 = 2 RTT(建连+主页) + 5 × 1 RTT = 7 个 RTT。</text>
+
+    <text x="25" y="155" font-size="10" fill="#cbd5e1">· <tspan fill="#4ade80" font-weight="bold">持续流水线 (Pipelined)</tspan>：连续发出所有请求无需等待，所有内嵌对象并行在 <tspan fill="#ffffff" font-weight="bold">1 个 RTT</tspan> 内返回，总耗时仅 <tspan fill="#ffffff" font-weight="bold">3 个 RTT</tspan>！</text>
+    <text x="25" y="175" font-size="10" fill="#cbd5e1">· <tspan fill="#c084fc" font-weight="bold">HTTP/2.0 与 HTTP/3.0</tspan>：2.0 二进制分帧与多路复用消灭队头阻塞；3.0 基于 UDP 的 QUIC 协议实现 0-RTT 极速建连。</text>
+
+    <!-- Status Codes & Cookie -->
+    <rect x="15" y="210" width="595" height="125" rx="6" fill="#1e293b" stroke="#475569" stroke-width="1"/>
+    <text x="25" y="228" font-size="12" font-weight="bold" fill="#38bdf8">2. 状态码大分类与 Cookie/缓存机制</text>
+
+    <text x="25" y="248" font-size="10" fill="#cbd5e1">· <tspan fill="#38bdf8" font-weight="bold">1xx 信息</tspan> ｜ <tspan fill="#4ade80" font-weight="bold">2xx 成功 (200 OK)</tspan> ｜ <tspan fill="#fbbf24" font-weight="bold">3xx 重定向 (301 永久移动, 302 临时, 304 Not Modified 走本地缓存)</tspan></text>
+    <text x="25" y="266" font-size="10" fill="#cbd5e1">· <tspan fill="#f43f5e" font-weight="bold">4xx 客户端差错 (400 格式错, 403 Forbidden 禁止访问, 404 Not Found 资源不存在)</tspan></text>
+    <text x="25" y="284" font-size="10" fill="#cbd5e1">· <tspan fill="#ef4444" font-weight="bold">5xx 服务端差错 (500 服务器内部错误, 502 Bad Gateway 网关错误, 503 暂时过载无法服务)</tspan></text>
+    <text x="25" y="302" font-size="10" fill="#cbd5e1">· <tspan fill="#f59e0b" font-weight="bold">Cookie 机制</tspan>：服务器在响应头 `Set-Cookie` 下发标识，客户端存本地，后续请求自动带上，给无状态的 HTTP 赋予“会话记忆”。</text>
+    <text x="25" y="320" font-size="9" fill="#2dd4bf">· 条件 GET (Conditional GET)：请求头带 `If-Modified-Since`，若资源未变服务器返回 304 不带数据体，大幅节省带宽！</text>
+  </g>
+
+  <!-- ==================== Panel 3: Bottom Full-Width (The Grand 408 Full-Stack Journey) ==================== -->
+  <g transform="translate(25, 455)" filter="url(#shadow15)">
+    <rect width="1270" height="425" rx="10" fill="url(#cardGrad15)" stroke="#ec4899" stroke-width="1.8"/>
+    <rect x="0" y="0" width="1270" height="38" rx="10" fill="#be185d" />
+    <text x="20" y="25" font-size="16" font-weight="bold" fill="#ffffff">三、🔥 408 全科终极大对决：在浏览器输入 URL 按下回车，整个计算机系统发生了什么？</text>
+
+    <!-- Step 1: Input & OS -->
+    <g transform="translate(15, 50)">
+      <rect width="235" height="350" rx="6" fill="#1e293b" stroke="#38bdf8" stroke-width="1.2"/>
+      <rect width="235" height="28" rx="6" fill="#0369a1"/>
+      <text x="117" y="19" font-size="11" font-weight="bold" fill="#ffffff" text-anchor="middle">第 1 阶段：键盘硬件与系统调用</text>
+
+      <text x="10" y="46" font-size="11" font-weight="bold" fill="#38bdf8">【计组 ＆ 操作系统】</text>
+      <text x="10" y="65" font-size="10" fill="#cbd5e1">1. <tspan fill="#f59e0b" font-weight="bold">键盘 I/O 中断</tspan>：敲击回车，键盘控制器发中断请求，CPU 关中断、存断点与 PSW，查中断向量表，执行键盘中断服务程序。</text>
+      <text x="10" y="105" font-size="10" fill="#cbd5e1">2. <tspan fill="#f59e0b" font-weight="bold">进程唤醒与调度</tspan>：内核将按键字符写入终端缓冲，唤醒阻塞的浏览器进程，从<tspan fill="#4ade80" font-weight="bold">阻塞态 $	o$ 就绪态</tspan>；调度器选中并分派 CPU。</text>
+      <text x="10" y="150" font-size="10" fill="#cbd5e1">3. <tspan fill="#f59e0b" font-weight="bold">虚存与缺页中断</tspan>：浏览器解析 URL 字符串，申请堆内存触发 `brk/mmap`，若物理页未载入触发<tspan fill="#f43f5e" font-weight="bold">缺页异常 (Page Fault)</tspan>，内核分配物理页框并建立多级页表映射，更新 TLB 快表。</text>
+      <text x="10" y="210" font-size="10" fill="#cbd5e1">4. <tspan fill="#f59e0b" font-weight="bold">系统调用陷入内核</tspan>：调用 `socket()` 与 `connect()`，执行 <tspan fill="#a855f7" font-weight="bold">trap (访管指令)</tspan>，CPU 由用户态 (Mode 3) 切换到内核态 (Mode 0)。</text>
+      <text x="10" y="260" font-size="9" fill="#94a3b8">底层硬件流：Cache 空间局部性预取数据，指令在 5 级流水线中经历 IF-ID-EX-MEM-WB，分支预测执行。</text>
+    </g>
+
+    <!-- Arrow 1 to 2 -->
+    <line x1="255" y1="220" x2="270" y2="220" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrCyan)"/>
+
+    <!-- Step 2: DNS & Network Layer -->
+    <g transform="translate(275, 50)">
+      <rect width="235" height="350" rx="6" fill="#1e293b" stroke="#818cf8" stroke-width="1.2"/>
+      <rect width="235" height="28" rx="6" fill="#4338ca"/>
+      <text x="117" y="19" font-size="11" font-weight="bold" fill="#ffffff" text-anchor="middle">第 2 阶段：DNS 解析与 ARP 寻址</text>
+
+      <text x="10" y="46" font-size="11" font-weight="bold" fill="#818cf8">【网络 ＆ 数据结构】</text>
+      <text x="10" y="65" font-size="10" fill="#cbd5e1">1. <tspan fill="#38bdf8" font-weight="bold">浏览器/主机查缓存</tspan>：检查浏览器 DNS 缓存与 OS `hosts` 文件（常数时间散列表 $O(1)$ 命中）。</text>
+      <text x="10" y="105" font-size="10" fill="#cbd5e1">2. <tspan fill="#38bdf8" font-weight="bold">生成 DNS 查询报文</tspan>：封装为 UDP 数据报（目的端口 53），源 IP 为本机 DHCP 分配的地址，目的 IP 为本地 DNS 地址。</text>
+      <text x="10" y="150" font-size="10" fill="#cbd5e1">3. <tspan fill="#f59e0b" font-weight="bold">ARP 解析默认网关</tspan>：本机查 ARP 缓存；若未命中，广播发送 ARP 请求分组，默认网关单播应答，获取网关的 MAC 地址。</text>
+      <text x="10" y="195" font-size="10" fill="#cbd5e1">4. <tspan fill="#4ade80" font-weight="bold">递归/迭代解析</tspan>：本地 DNS 向根/顶级/权威 DNS 递归或迭代查询，最终权威 DNS 返回 Web 服务器的全球唯一公网 IP 地址！</text>
+      <text x="10" y="245" font-size="9" fill="#94a3b8">数据结构支撑：DNS 域名前缀匹配依托 Trie 树（字典树），路由聚合最长前缀依托二叉检索线索树。</text>
+    </g>
+
+    <!-- Arrow 2 to 3 -->
+    <line x1="515" y1="220" x2="530" y2="220" stroke="#818cf8" stroke-width="2" marker-end="url(#arrPurple)"/>
+
+    <!-- Step 3: Transport Layer & TCP -->
+    <g transform="translate(535, 50)">
+      <rect width="235" height="350" rx="6" fill="#1e293b" stroke="#a855f7" stroke-width="1.2"/>
+      <rect width="235" height="28" rx="6" fill="#7e22ce"/>
+      <text x="117" y="19" font-size="11" font-weight="bold" fill="#ffffff" text-anchor="middle">第 3 阶段：TCP 三次握手与路由</text>
+
+      <text x="10" y="46" font-size="11" font-weight="bold" fill="#a855f7">【网络层 ＆ 传输层】</text>
+      <text x="10" y="65" font-size="10" fill="#cbd5e1">1. <tspan fill="#f43f5e" font-weight="bold">发出 SYN 报文</tspan>：内核生成 TCP 报文段，设置 `SYN=1, seq=x`，源端口动态分配（49152+），目的端口 80/443。</text>
+      <text x="10" y="105" font-size="10" fill="#cbd5e1">2. <tspan fill="#f59e0b" font-weight="bold">跨路由分组转发</tspan>：IP 数据报穿过多个自治系统（OSPF 域内 Dijkstra 寻径，BGP 域间路径向量寻径）。</text>
+      <text x="10" y="145" font-size="10" fill="#cbd5e1">3. <tspan fill="#fbbf24" font-weight="bold">MAC 变而 IP 不变</tspan>：分组每跳经一个路由器，重新封装链路层源/目 MAC，IP 首部 TTL 逐跳减 1，重新计算 IP 校验和。</text>
+      <text x="10" y="190" font-size="10" fill="#cbd5e1">4. <tspan fill="#4ade80" font-weight="bold">完成三次握手</tspan>：服务端回送 SYN+ACK，客户端回送 ACK，双方建立逻辑连接，进入 `ESTABLISHED` 状态！</text>
+      <text x="10" y="245" font-size="9" fill="#94a3b8">拥塞控制状态机就绪：初始 cwnd=1，慢开始门限 ssthresh=16，启动 RTT 平滑估算与滑动窗口流控。</text>
+    </g>
+
+    <!-- Arrow 3 to 4 -->
+    <line x1="775" y1="220" x2="790" y2="220" stroke="#a855f7" stroke-width="2" marker-end="url(#arrPurple)"/>
+
+    <!-- Step 4: HTTP Request & Server Processing -->
+    <g transform="translate(795, 50)">
+      <rect width="235" height="350" rx="6" fill="#1e293b" stroke="#ec4899" stroke-width="1.2"/>
+      <rect width="235" height="28" rx="6" fill="#be185d"/>
+      <text x="117" y="19" font-size="11" font-weight="bold" fill="#ffffff" text-anchor="middle">第 4 阶段：HTTP 传输与服务端 I/O</text>
+
+      <text x="10" y="46" font-size="11" font-weight="bold" fill="#ec4899">【应用层 ＆ 计组/OS】</text>
+      <text x="10" y="65" font-size="10" fill="#cbd5e1">1. <tspan fill="#38bdf8" font-weight="bold">发送 HTTP GET 请求</tspan>：浏览器组装 HTTP 报文 `GET /index.html HTTP/1.1`，通过已建立的 TCP 连接发送。</text>
+      <text x="10" y="105" font-size="10" fill="#cbd5e1">2. <tspan fill="#f59e0b" font-weight="bold">服务端接收与并发</tspan>：网卡触发中断，内核协议栈解封装，根据目的端口唤醒 Web 服务器线程（EPOLL 多路复用）。</text>
+      <text x="10" y="150" font-size="10" fill="#cbd5e1">3. <tspan fill="#a855f7" font-weight="bold">文件系统与 DMA 读取</tspan>：服务端查文件系统目录项与 inode，磁盘控制器以 <tspan fill="#4ade80" font-weight="bold">DMA 方式</tspan>直接将静态网页读入内存缓冲区（周期挪用）。</text>
+      <text x="10" y="200" font-size="10" fill="#cbd5e1">4. <tspan fill="#4ade80" font-weight="bold">回送 HTTP 响应</tspan>：服务端封装 `HTTP/1.1 200 OK` 报文体，网卡通过 TCP 持续连接发回客户端。</text>
+      <text x="10" y="245" font-size="9" fill="#94a3b8">滑动窗口与慢开始：数据量大时分片为 MSS，窗口指数翻倍递增，累积确认保障不丢包。</text>
+    </g>
+
+    <!-- Arrow 4 to 5 -->
+    <line x1="1035" y1="220" x2="1050" y2="220" stroke="#ec4899" stroke-width="2" marker-end="url(#arrEmerald)"/>
+
+    <!-- Step 5: Rendering & Display -->
+    <g transform="translate(1055, 50)">
+      <rect width="200" height="350" rx="6" fill="#1e293b" stroke="#10b981" stroke-width="1.2"/>
+      <rect width="200" height="28" rx="6" fill="#047857"/>
+      <text x="100" y="19" font-size="11" font-weight="bold" fill="#ffffff" text-anchor="middle">第 5 阶段：页面解析与屏幕呈现</text>
+
+      <text x="10" y="46" font-size="11" font-weight="bold" fill="#10b981">【数据结构 ＆ 计组】</text>
+      <text x="10" y="65" font-size="10" fill="#cbd5e1">1. <tspan fill="#38bdf8" font-weight="bold">HTML/CSS 解析</tspan>：浏览器词法语法分析，构建 <tspan fill="#4ade80" font-weight="bold">DOM 树</tspan> 与 CSSOM 树，合并为 Render 渲染树。</text>
+      <text x="10" y="115" font-size="10" fill="#cbd5e1">2. <tspan fill="#f59e0b" font-weight="bold">布局与绘制 (Layout)</tspan>：计算每个结点的几何坐标与盒模型尺寸，遍历渲染树生成图层绘制指令。</text>
+      <text x="10" y="165" font-size="10" fill="#cbd5e1">3. <tspan fill="#a855f7" font-weight="bold">显存映射与刷新</tspan>：GPU 通过总线 DMA 读取栅格化纹理，写入显卡帧缓冲区，DAC 数模转换向显示器输出光电信号。</text>
+      <text x="10" y="225" font-size="10" fill="#cbd5e1">4. <tspan fill="#4ade80" font-weight="bold">全景闭环！</tspan>：从物理电平、微操作、中断、进程、虚存，到路由、握手、流控与树遍历，<tspan fill="#ec4899" font-weight="bold">408 四科终成一体！</tspan></text>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>408 大纲系统贯通 · 考前不看教材终极复习控制台</title>
+<script>
+try {
+  const p = JSON.parse(localStorage.getItem('kaoyan408_prefs_v1') || '{}');
+  if (p.theme) document.documentElement.setAttribute('data-theme', p.theme);
+  if (p.fontSize) document.documentElement.style.setProperty('--reader-font-size', p.fontSize);
+  if (p.maxWidth) document.documentElement.style.setProperty('--reader-max-width', p.maxWidth);
+} catch(e) {}
+</script>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-slug="index" data-badge="主页">
+<div class="app-shell">
+  
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-brand">
+    <div class="brand-row">
+      <a class="brand-title" href="index.html">
+        <span class="brand-logo">408</span>
+        <span>系统贯通 · 冲刺台</span>
+      </a>
+    </div>
+    <div class="sidebar-status">
+      <div class="countdown-row">
+        <span class="countdown-badge js-countdown">距初试 17 天</span>
+        <span>已掌握 <strong class="js-mastery-count">0 / 29</strong></span>
+      </div>
+      <div class="mastery-bar-track"><div class="mastery-bar-fill"></div></div>
+    </div>
+  </div>
+  <nav class="sidebar-scroll" aria-label="课程目录">
+    <a class="nav-home-link active" href="index.html">🏠 考前冲刺总控台 (主页)</a>
+    <div class="nav-group"><div class="nav-group-title"><span>考前防爆四件套 &amp; 序章</span></div><a class="nav-item " href="00-master.html" data-slug="00-master"><span class="nav-code">00</span><span class="nav-label">总控手册 · 16讲总纲与覆盖矩阵</span><span class="nav-badges"><span class="nav-done-dot">✓</span></span></a><a class="nav-item " href="01-blindspots.html" data-slug="01-blindspots"><span class="nav-code">01</span><span class="nav-label">零考与极少考防爆红宝书</span><span class="nav-badges"><span title="3项零考警报">🚨</span><span class="nav-done-dot">✓</span></span></a><a class="nav-item " href="02-pitfalls.html" data-slug="02-pitfalls"><span class="nav-code">02</span><span class="nav-label">官方口径·勘误·个人避坑</span><span class="nav-badges"><span class="nav-done-dot">✓</span></span></a><a class="nav-item " href="03-cheatsheet.html" data-slug="03-cheatsheet"><span class="nav-code">03</span><span class="nav-label">48h公式·端口·大题模板</span><span class="nav-badges"><span class="nav-done-dot">✓</span></span></a><a class="nav-item " href="L00.html" data-slug="L00"><span class="nav-code">L00</span><span class="nav-label">序章 · 系统全景与八大母题</span><span class="nav-badges"><span class="nav-done-dot">✓</span></span></a></div><div class="nav-group"><div class="nav-group-title"><span>横向语言 · 数据结构 (45分)</span></div><a class="nav-item " href="L01-P1.html" data-slug="L01-P1"><span class="nav-code">L01-P1</span><span class="nav-label">内存模型·顺序表·链表</span><span class="nav-badges"><span title="1项零考警报">🚨</span><span class="nav-done-dot">✓</span></span></a><a class="nav-item " href="L01-P2.html" data-slug="L01-P2"><span class="nav-code">L01-P2</span><span class="nav-label">栈与队列</span><span class="nav-badges"><span title="1项零考警报">🚨</span><span class="nav-done-dot">✓</span></span></a><a class="nav-item " href="L01-P3.html" data-slug="L01-P3"><span class="nav-code">L01-P3</span><span class="nav-label">栈的应用与卡特兰数</span><span class="nav-badges"><span class="nav-done-dot">✓</span></span></a><a class="nav-item " href="L01-P4.html" data-slug="L01-P4"><span class="nav-code">L01-P4</span><span class="nav-label">数组·特殊矩阵·KMP</span><span class="nav-badges"><span title="1项极少考预警">⚠️</span><span class="nav-done-dot">✓</span></span></a><a class="nav-item " href="L02-P1.html" data-slug="L02-P1"><span class="nav-code">L02-P1</span><span class="nav-label">二叉树性质与线索化</span><span class="nav-badges"><span title="1项零考警报">🚨</span><span class="nav-done-dot">✓</span></span></a><a class="nav-item " href="L02-P2.html" data-slug="L02-P2"><span class="nav-code">L02-P2</span><span class="nav-label">树森林·哈夫曼·并查集·堆</span><span class="nav-badges"><span title="1项零考警报">🚨</span><span class="nav-done-dot">✓</span></span></a><a class="nav-item " href="L02-P3.html" data-slug="L02-P3"><span class="nav-code">L02-P3</span><span class="nav-label">图存储·BFS/DFS·拓扑</span><span class="nav-badges"><span title="1项零考警报">🚨</span><span class="nav-done-dot">✓</span></span></a><a class="nav-item " href="L02-P4.html" data-slug="L02-P4"><span class="nav-code">L02-P4</span><span class="nav-label">MST·最短路·拓扑·关键路径</span><span class="nav-badges"><span title="2项极少考预警">⚠️</span><span class="nav-done-dot">✓</span></span></a><a class="nav-item " href="L03-P1.html" data-slug="L03-P1"><span class="nav-code">L03-P1</span><span class="nav-label">折半·BST·AVL·红黑树</span><span class="nav-badges"><span title="1项零考警报">🚨</span><span class="nav-done-dot">✓</span></span></a><a class="nav-item " href="L03-P2.html" data-slug="L03-P2"><span class="nav-code">L03-P2</span><span class="nav-label">B/B+树与散列表</span><span class="nav-badges"><span title="1项零考警报">🚨</span><span class="nav-done-dot">✓</span></span></a><a class="nav-item " href="L03-P3.html" data-slug="L03-P3"><span class="nav-code">L03-P3</span><span class="nav-label">九大内部排序与堆应用</span><span class="nav-badges"><span title="1项极少考预警">⚠️</span><span class="nav-done-dot">✓</span></span></a><a class="nav-item " href="L03-P4.html" data-slug="L03-P4"><span class="nav-code">L03-P4</span><span class="nav-label">败者树与外部排序</span><span class="nav-badges"><span title="1项零考警报">🚨</span><span class="nav-done-dot">✓</span></span></a></div><div class="nav-group"><div class="nav-group-title"><span>计算层 · 组成原理 (45分)</span></div><a class="nav-item " href="L04.html" data-slug="L04"><span class="nav-code">L04</span><span class="nav-label">数制·补码·乘除·IEEE754</span><span class="nav-badges"><span title="1项零考警报">🚨</span><span class="nav-done-dot">✓</span></span></a><a class="nav-item " href="L05.html" data-slug="L05"><span class="nav-code">L05</span><span class="nav-label">指令系统与机器级代码</span><span class="nav-badges"><span title="2项极少考预警">⚠️</span><span class="nav-done-dot">✓</span></span></a><a class="nav-item " href="L06.html" data-slug="L06"><span class="nav-code">L06</span><span class="nav-label">CPU数据通路与指令流水线</span><span class="nav-badges"><span title="2项极少考预警">⚠️</span><span class="nav-done-dot">✓</span></span></a></div><div class="nav-group"><div class="nav-group-title"><span>存储层 · 计组×OS交界</span></div><a class="nav-item " href="L07.html" data-slug="L07"><span class="nav-code">L07</span><span class="nav-label">存储层次·Cache·TLB</span><span class="nav-badges"><span title="1项零考警报">🚨</span><span class="nav-done-dot">✓</span></span></a><a class="nav-item " href="L08.html" data-slug="L08"><span class="nav-code">L08</span><span class="nav-label">虚存·多级页表·页面置换</span><span class="nav-badges"><span title="1项零考警报">🚨</span><span class="nav-done-dot">✓</span></span></a></div><div class="nav-group"><div class="nav-group-title"><span>资源层 · 操作系统 (35分)</span></div><a class="nav-item " href="L09.html" data-slug="L09"><span class="nav-code">L09</span><span class="nav-label">进程·线程·CPU调度</span><span class="nav-badges"><span title="4项零考警报">🚨</span><span class="nav-done-dot">✓</span></span></a><a class="nav-item " href="L10.html" data-slug="L10"><span class="nav-code">L10</span><span class="nav-label">PV同步互斥与死锁</span><span class="nav-badges"><span title="3项极少考预警">⚠️</span><span class="nav-done-dot">✓</span></span></a><a class="nav-item " href="L11.html" data-slug="L11"><span class="nav-code">L11</span><span class="nav-label">文件·磁盘·IO与计组总线</span><span class="nav-badges"><span title="3项零考警报">🚨</span><span class="nav-done-dot">✓</span></span></a></div><div class="nav-group"><div class="nav-group-title"><span>通信层 · 计算机网络 (25分)</span></div><a class="nav-item " href="L12.html" data-slug="L12"><span class="nav-code">L12</span><span class="nav-label">体系结构·物理层·链路层</span><span class="nav-badges"><span title="1项零考警报">🚨</span><span class="nav-done-dot">✓</span></span></a><a class="nav-item " href="L13.html" data-slug="L13"><span class="nav-code">L13</span><span class="nav-label">网络层·IP·路由·组播移动IP</span><span class="nav-badges"><span title="2项零考警报">🚨</span><span class="nav-done-dot">✓</span></span></a><a class="nav-item " href="L14.html" data-slug="L14"><span class="nav-code">L14</span><span class="nav-label">传输层·UDP·TCP与拥塞控制</span><span class="nav-badges"><span title="1项零考警报">🚨</span><span class="nav-done-dot">✓</span></span></a><a class="nav-item " href="L15.html" data-slug="L15"><span class="nav-code">L15</span><span class="nav-label">应用层与408全科统合</span><span class="nav-badges"><span title="1项零考警报">🚨</span><span class="nav-done-dot">✓</span></span></a></div>
+  </nav>
+</aside>
+<div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+  <div class="main-wrap">
+    
+<header class="topbar">
+  <div class="topbar-left">
+    <button type="button" class="icon-btn" id="btn-sidebar-toggle" title="折叠/展开目录">☰ 目录</button>
+    <span class="topbar-crumb">考前不看教材 · 终极总复习控制台</span>
+  </div>
+  <div class="topbar-right">
+    <button type="button" class="search-trigger" id="btn-open-search">
+      <span>🔍 全库/真题检索</span>
+      <span class="kbd">Ctrl+K</span>
+    </button>
+    
+    <div class="theme-seg" role="group" aria-label="阅读主题">
+      <button type="button" data-set-theme="light" title="晴空纸墨 (日间)">☀️ 日间</button>
+      <button type="button" data-set-theme="sepia" title="护眼羊皮 (暖纸)">📜 护眼</button>
+      <button type="button" data-set-theme="dark" title="深夜暗夜">🌙 暗夜</button>
+    </div>
+    <div class="popover-wrap">
+      <button type="button" class="icon-btn" id="btn-bookmarks">★ 收藏 (<span class="js-bm-count">0</span>)</button>
+      <div class="popover-panel" id="popover-bookmarks" style="width:330px;max-height:420px;overflow-y:auto;">
+        <div class="pop-label">重点收藏书签</div>
+        <div id="bookmarks-list"></div>
+      </div>
+    </div>
+    <div class="popover-wrap">
+      <button type="button" class="icon-btn" id="btn-settings" title="阅读排版设置">Aa 设置</button>
+      <div class="popover-panel" id="popover-settings">
+        <div class="pop-row">
+          <span class="pop-label">正文字号</span>
+          <div class="pop-btn-row">
+            <button type="button" class="pill-btn" data-set-font="15px">紧凑</button>
+            <button type="button" class="pill-btn" data-set-font="16px">标准</button>
+            <button type="button" class="pill-btn" data-set-font="17.5px">大字</button>
+          </div>
+        </div>
+        <div class="pop-row">
+          <span class="pop-label">阅读栏宽度</span>
+          <div class="pop-btn-row">
+            <button type="button" class="pill-btn" data-set-width="880px">标准专注</button>
+            <button type="button" class="pill-btn" data-set-width="1140px">宽屏表格</button>
+          </div>
+        </div>
+        <div class="pop-row">
+          <span class="pop-label">复习进度备份</span>
+          <div class="pop-btn-row">
+            <button type="button" class="pill-btn" id="btn-export-progress">⬇ 导出 JSON</button>
+            <button type="button" class="pill-btn" id="btn-import-progress">⬆ 导入恢复</button>
+            <input type="file" id="input-import-progress" accept=".json" hidden>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+    <main class="cockpit-wrap">
+      <section class="hero-banner">
+        <div>
+          <span class="hero-kicker">2027 考研 408 · 考前不看教材自足复习系统 v2.0</span>
+          <h1 class="hero-title">408 大纲系统贯通 · 终极阅读与防爆控制台</h1>
+          <p class="hero-sub" id="sprint-phase-text">第 1 轮 · 系统通读扫盲期（精读 L01~L15 高危警报 + 个人实考踩坑）</p>
+          <div class="hero-actions">
+            <a class="cta-btn primary" id="btn-resume-reading" href="01-blindspots.html">开始刷：01 零考红宝书</a>
+            <button type="button" class="cta-btn" id="btn-cockpit-search">🔍 Ctrl+K 搜任意真题 / 考点</button>
+            <a class="cta-btn" href="03-cheatsheet.html">⚡ 48h 速查口袋书</a>
+          </div>
+        </div>
+        <div class="stats-panel">
+          <div class="stat-box">
+            <div class="stat-num js-countdown-num" style="color:var(--caution-border);">17</div>
+            <div class="stat-lbl">距 2026-12-19 初试 (天)</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num js-mastery-count">0 / 29</div>
+            <div class="stat-lbl">全库讲义复习打卡</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">835+</div>
+            <div class="stat-lbl">已锚定 09–25 真题条目</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-num">108</div>
+            <div class="stat-lbl">个人实考踩坑直达雷达</div>
+          </div>
+          <div class="stat-box stat-box-wide">
+            <div class="stat-num js-mistake-total-done" style="color:var(--accent);">0 / 142</div>
+            <div class="stat-lbl">📕 实考错题盲刷通关打卡 （09–26 全收录）</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="cockpit-sec">
+        <div class="sec-head">
+          <h2>🚀 考前冲刺防爆四件套（不看教材直达入口）</h2>
+        </div>
+        <div class="pack-grid">
+          <a class="pack-card" href="01-blindspots.html">
+            <div class="pack-card-top"><span class="pack-card-title">📕 01 · 零考与极少考红宝书</span><span class="doc-badge caution">22+30 项</span></div>
+            <div class="pack-card-desc">17 年真题 0 次未考 + 1~2 次孤例未考切面全穿透，专防 2027 冷门偷袭。</div>
+          </a>
+          <a class="pack-card" href="02-pitfalls.html">
+            <div class="pack-card-top"><span class="pack-card-title">🛡️ 02 · 官方口径·勘误·个人避坑</span><span class="doc-badge mistake">避雷总录</span></div>
+            <div class="pack-card-desc">18 条 408 官口径 + 10 处王道 2027 勘误 + 13 套实考错题 6 大病灶簇。</div>
+          </a>
+          <a class="pack-card" href="03-cheatsheet.html">
+            <div class="pack-card-top"><span class="pack-card-title">⚡ 03 · 考前 48 小时速查口袋书</span><span class="doc-badge primary">考场模板</span></div>
+            <div class="pack-card-desc">四科必背公式常数、排序总表、熟知端口与八大综合大题满分模板。</div>
+          </a>
+          <a class="pack-card" href="00-master.html">
+            <div class="pack-card-top"><span class="pack-card-title">🧭 00 · 总控手册与大纲矩阵</span><span class="doc-badge">100% 覆盖</span></div>
+            <div class="pack-card-desc">16 讲全量总纲、2027 考纲逐条覆盖打勾矩阵与黑书超纲刹车表。</div>
+          </a>
+        </div>
+      </section>
+
+      <section class="cockpit-sec">
+        <div class="sec-head">
+          <h2>🧭 交互式系统视图：纵向栈 × 八大母题（防过拟合核心）</h2>
+        </div>
+        <div class="explorer-grid">
+          <div class="panel-box" id="stack-explorer">
+            <div style="font-weight:800;margin-bottom:10px;color:var(--text-strong);">从硅到应用：点击任意层看「出题接缝」</div>
+            <div class="stack-split">
+              <div class="stack-list" id="stack-list"></div>
+              <div class="motif-detail" id="stack-detail"></div>
+            </div>
+          </div>
+          <div class="panel-box">
+            <div style="font-weight:800;margin-bottom:10px;color:var(--text-strong);">八条生成母题 M1 ~ M8：点选查看四科同构</div>
+            <div class="motif-pills" id="motif-pills"></div>
+            <div class="motif-detail" id="motif-detail"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="cockpit-sec">
+        <div class="sec-head">
+          <h2>🔥 个人实考踩坑全库雷达（点击直接跳转原题行）</h2>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+            <span class="doc-badge mistake" id="mistake-radar-count">0 条</span>
+            <button type="button" class="pill-btn active" data-mistake-subj="ALL">全部</button>
+            <button type="button" class="pill-btn" data-mistake-subj="DS">DS</button>
+            <button type="button" class="pill-btn" data-mistake-subj="CO">CO</button>
+            <button type="button" class="pill-btn" data-mistake-subj="OS">OS</button>
+            <button type="button" class="pill-btn" data-mistake-subj="CN">CN</button>
+          </div>
+        </div>
+        <div class="mistake-list" id="mistake-radar-list"></div>
+      </section>
+
+      <section class="cockpit-sec">
+        <div class="sec-head">
+          <h2>📚 全库 29 份讲义打卡导航（勾选记录本地持久保存）</h2>
+        </div>
+        <div class="doc-grid">
+          <div class="doc-tile" data-slug="00-master">  <div class="doc-tile-head">    <a class="doc-tile-link" href="00-master.html"><span class="nav-code">00</span> 总控手册 · 16讲总纲与覆盖矩阵</a>    <label title="标记已掌握" style="cursor:pointer;display:flex;align-items:center;"><input type="checkbox"></label>  </div>  <div class="doc-tile-meta">    <span>全局</span><span>·</span><span>约 125 分钟</span>    <span class="doc-badge mistake">🔥 2 踩坑</span>  </div></div><div class="doc-tile" data-slug="01-blindspots">  <div class="doc-tile-head">    <a class="doc-tile-link" href="01-blindspots.html"><span class="nav-code">01</span> 零考与极少考防爆红宝书</a>    <label title="标记已掌握" style="cursor:pointer;display:flex;align-items:center;"><input type="checkbox"></label>  </div>  <div class="doc-tile-meta">    <span>全局</span><span>·</span><span>约 33 分钟</span>    <span class="doc-badge caution">🚨 3 零考</span><span class="doc-badge mistake">🔥 22 踩坑</span>  </div></div><div class="doc-tile" data-slug="02-pitfalls">  <div class="doc-tile-head">    <a class="doc-tile-link" href="02-pitfalls.html"><span class="nav-code">02</span> 官方口径·勘误·个人避坑</a>    <label title="标记已掌握" style="cursor:pointer;display:flex;align-items:center;"><input type="checkbox"></label>  </div>  <div class="doc-tile-meta">    <span>全局</span><span>·</span><span>约 17 分钟</span>      </div></div><div class="doc-tile" data-slug="03-cheatsheet">  <div class="doc-tile-head">    <a class="doc-tile-link" href="03-cheatsheet.html"><span class="nav-code">03</span> 48h公式·端口·大题模板</a>    <label title="标记已掌握" style="cursor:pointer;display:flex;align-items:center;"><input type="checkbox"></label>  </div>  <div class="doc-tile-meta">    <span>全局</span><span>·</span><span>约 27 分钟</span>      </div></div><div class="doc-tile" data-slug="L00">  <div class="doc-tile-head">    <a class="doc-tile-link" href="L00.html"><span class="nav-code">L00</span> 序章 · 系统全景与八大母题</a>    <label title="标记已掌握" style="cursor:pointer;display:flex;align-items:center;"><input type="checkbox"></label>  </div>  <div class="doc-tile-meta">    <span>全局</span><span>·</span><span>约 24 分钟</span>      </div></div><div class="doc-tile" data-slug="L01-P1">  <div class="doc-tile-head">    <a class="doc-tile-link" href="L01-P1.html"><span class="nav-code">L01-P1</span> 内存模型·顺序表·链表</a>    <label title="标记已掌握" style="cursor:pointer;display:flex;align-items:center;"><input type="checkbox"></label>  </div>  <div class="doc-tile-meta">    <span>DS</span><span>·</span><span>约 45 分钟</span>    <span class="doc-badge caution">🚨 1 零考</span><span class="doc-badge warning">⚠️ 1 极少考</span><span class="doc-badge mistake">🔥 8 踩坑</span><a class="doc-badge mistake" href="L01-P1.html#sec-mistakes" style="text-decoration:none;">📕 错题 10</a>  </div></div><div class="doc-tile" data-slug="L01-P2">  <div class="doc-tile-head">    <a class="doc-tile-link" href="L01-P2.html"><span class="nav-code">L01-P2</span> 栈与队列</a>    <label title="标记已掌握" style="cursor:pointer;display:flex;align-items:center;"><input type="checkbox"></label>  </div>  <div class="doc-tile-meta">    <span>DS</span><span>·</span><span>约 28 分钟</span>    <span class="doc-badge caution">🚨 1 零考</span><span class="doc-badge warning">⚠️ 1 极少考</span><span class="doc-badge mistake">🔥 2 踩坑</span><a class="doc-badge tip" href="L01-P2.html#sec-mistakes" style="text-decoration:none;background:var(--tip-bg);color:var(--tip-text);border-color:var(--tip-border);">🏆 0错</a>  </div></div><div class="doc-tile" data-slug="L01-P3">  <div class="doc-tile-head">    <a class="doc-tile-link" href="L01-P3.html"><span class="nav-code">L01-P3</span> 栈的应用与卡特兰数</a>    <label title="标记已掌握" style="cursor:pointer;display:flex;align-items:center;"><input type="checkbox"></label>  </div>  <div class="doc-tile-meta">    <span>DS</span><span>·</span><span>约 21 分钟</span>    <a class="doc-badge mistake" href="L01-P3.html#sec-mistakes" style="text-decoration:none;">📕 错题 1</a>  </div></div><div class="doc-tile" data-slug="L01-P4">  <div class="doc-tile-head">    <a class="doc-tile-link" href="L01-P4.html"><span class="nav-code">L01-P4</span> 数组·特殊矩阵·KMP</a>    <label title="标记已掌握" style="cursor:pointer;display:flex;align-items:center;"><input type="checkbox"></label>  </div>  <div class="doc-tile-meta">    <span>DS</span><span>·</span><span>约 33 分钟</span>    <span class="doc-badge warning">⚠️ 1 极少考</span><span class="doc-badge mistake">🔥 2 踩坑</span><a class="doc-badge mistake" href="L01-P4.html#sec-mistakes" style="text-decoration:none;">📕 错题 2</a>  </div></div><div class="doc-tile" data-slug="L02-P1">  <div class="doc-tile-head">    <a class="doc-tile-link" href="L02-P1.html"><span class="nav-code">L02-P1</span> 二叉树性质与线索化</a>    <label title="标记已掌握" style="cursor:pointer;display:flex;align-items:center;"><input type="checkbox"></label>  </div>  <div class="doc-tile-meta">    <span>DS</span><span>·</span><span>约 36 分钟</span>    <span class="doc-badge caution">🚨 1 零考</span><span class="doc-badge warning">⚠️ 1 极少考</span><span class="doc-badge mistake">🔥 2 踩坑</span><a class="doc-badge mistake" href="L02-P1.html#sec-mistakes" style="text-decoration:none;">📕 错题 1</a>  </div></div><div class="doc-tile" data-slug="L02-P2">  <div class="doc-tile-head">    <a class="doc-tile-link" href="L02-P2.html"><span class="nav-code">L02-P2</span> 树森林·哈夫曼·并查集·堆</a>    <label title="标记已掌握" style="cursor:pointer;display:flex;align-items:center;"><input type="checkbox"></label>  </div>  <div class="doc-tile-meta">    <span>DS</span><span>·</span><span>约 40 分钟</span>    <span class="doc-badge caution">🚨 1 零考</span><span class="doc-badge mistake">🔥 3 踩坑</span><a class="doc-badge mistake" href="L02-P2.html#sec-mistakes" style="text-decoration:none;">📕 错题 5</a>  </div></div><div class="doc-tile" data-slug="L02-P3">  <div class="doc-tile-head">    <a class="doc-tile-link" href="L02-P3.html"><span class="nav-code">L02-P3</span> 图存储·BFS/DFS·拓扑</a>    <label title="标记已掌握" style="cursor:pointer;display:flex;align-items:center;"><input type="checkbox"></label>  </div>  <div class="doc-tile-meta">    <span>DS</span><span>·</span><span>约 41 分钟</span>    <span class="doc-badge caution">🚨 1 零考</span><span class="doc-badge warning">⚠️ 1 极少考</span><a class="doc-badge mistake" href="L02-P3.html#sec-mistakes" style="text-decoration:none;">📕 错题 1</a>  </div></div><div class="doc-tile" data-slug="L02-P4">  <div class="doc-tile-head">    <a class="doc-tile-link" href="L02-P4.html"><span class="nav-code">L02-P4</span> MST·最短路·拓扑·关键路径</a>    <label title="标记已掌握" style="cursor:pointer;display:flex;align-items:center;"><input type="checkbox"></label>  </div>  <div class="doc-tile-meta">    <span>DS</span><span>·</span><span>约 44 分钟</span>    <span class="doc-badge warning">⚠️ 2 极少考</span><span class="doc-badge mistake">🔥 9 踩坑</span><a class="doc-badge mistake" href="L02-P4.html#sec-mistakes" style="text-decoration:none;">📕 错题 5</a>  </div></div><div class="doc-tile" data-slug="L03-P1">  <div class="doc-tile-head">    <a class="doc-tile-link" href="L03-P1.html"><span class="nav-code">L03-P1</span> 折半·BST·AVL·红黑树</a>    <label title="标记已掌握" style="cursor:pointer;display:flex;align-items:center;"><input type="checkbox"></label>  </div>  <div class="doc-tile-meta">    <span>DS</span><span>·</span><span>约 38 分钟</span>    <span class="doc-badge caution">🚨 1 零考</span><span class="doc-badge warning">⚠️ 1 极少考</span><span class="doc-badge mistake">🔥 5 踩坑</span><a class="doc-badge mistake" href="L03-P1.html#sec-mistakes" style="text-decoration:none;">📕 错题 6</a>  </div></div><div class="doc-tile" data-slug="L03-P2">  <div class="doc-tile-head">    <a class="doc-tile-link" href="L03-P2.html"><span class="nav-code">L03-P2</span> B/B+树与散列表</a>    <label title="标记已掌握" style="cursor:pointer;display:flex;align-items:center;"><input type="checkbox"></label>  </div>  <div class="doc-tile-meta">    <span>DS</span><span>·</span><span>约 39 分钟</span>    <span class="doc-badge caution">🚨 1 零考</span><span class="doc-badge warning">⚠️ 1 极少考</span><span class="doc-badge mistake">🔥 5 踩坑</span><a class="doc-badge mistake" href="L03-P2.html#sec-mistakes" style="text-decoration:none;">📕 错题 2</a>  </div></div><div class="doc-tile" data-slug="L03-P3">  <div class="doc-tile-head">    <a class="doc-tile-link" href="L03-P3.html"><span class="nav-code">L03-P3</span> 九大内部排序与堆应用</a>    <label title="标记已掌握" style="cursor:pointer;display:flex;align-items:center;"><input type="checkbox"></label>  </div>  <div class="doc-tile-meta">    <span>DS</span><span>·</span><span>约 42 分钟</span>    <span class="doc-badge warning">⚠️ 1 极少考</span><span class="doc-badge mistake">🔥 7 踩坑</span><a class="doc-badge mistake" href="L03-P3.html#sec-mistakes" style="text-decoration:none;">📕 错题 4</a>  </div></div><div class="doc-tile" data-slug="L03-P4">  <div class="doc-tile-head">    <a class="doc-tile-link" href="L03-P4.html"><span class="nav-code">L03-P4</span> 败者树与外部排序</a>    <label title="标记已掌握" style="cursor:pointer;display:flex;align-items:center;"><input type="checkbox"></label>  </div>  <div class="doc-tile-meta">    <span>DS</span><span>·</span><span>约 26 分钟</span>    <span class="doc-badge caution">🚨 1 零考</span><span class="doc-badge warning">⚠️ 2 极少考</span><span class="doc-badge mistake">🔥 3 踩坑</span><a class="doc-badge mistake" href="L03-P4.html#sec-mistakes" style="text-decoration:none;">📕 错题 1</a>  </div></div><div class="doc-tile" data-slug="L04">  <div class="doc-tile-head">    <a class="doc-tile-link" href="L04.html"><span class="nav-code">L04</span> 数制·补码·乘除·IEEE754</a>    <label title="标记已掌握" style="cursor:pointer;display:flex;align-items:center;"><input type="checkbox"></label>  </div>  <div class="doc-tile-meta">    <span>CO</span><span>·</span><span>约 73 分钟</span>    <span class="doc-badge caution">🚨 1 零考</span><span class="doc-badge warning">⚠️ 1 极少考</span><span class="doc-badge mistake">🔥 11 踩坑</span><a class="doc-badge mistake" href="L04.html#sec-mistakes" style="text-decoration:none;">📕 错题 5</a>  </div></div><div class="doc-tile" data-slug="L05">  <div class="doc-tile-head">    <a class="doc-tile-link" href="L05.html"><span class="nav-code">L05</span> 指令系统与机器级代码</a>    <label title="标记已掌握" style="cursor:pointer;display:flex;align-items:center;"><input type="checkbox"></label>  </div>  <div class="doc-tile-meta">    <span>CO</span><span>·</span><span>约 38 分钟</span>    <span class="doc-badge warning">⚠️ 2 极少考</span><span class="doc-badge mistake">🔥 16 踩坑</span><a class="doc-badge mistake" href="L05.html#sec-mistakes" style="text-decoration:none;">📕 错题 9</a>  </div></div><div class="doc-tile" data-slug="L06">  <div class="doc-tile-head">    <a class="doc-tile-link" href="L06.html"><span class="nav-code">L06</span> CPU数据通路与指令流水线</a>    <label title="标记已掌握" style="cursor:pointer;display:flex;align-items:center;"><input type="checkbox"></label>  </div>  <div class="doc-tile-meta">    <span>CO</span><span>·</span><span>约 44 分钟</span>    <span class="doc-badge warning">⚠️ 2 极少考</span><span class="doc-badge mistake">🔥 20 踩坑</span><a class="doc-badge mistake" href="L06.html#sec-mistakes" style="text-decoration:none;">📕 错题 8</a>  </div></div><div class="doc-tile" data-slug="L07">  <div class="doc-tile-head">    <a class="doc-tile-link" href="L07.html"><span class="nav-code">L07</span> 存储层次·Cache·TLB</a>    <label title="标记已掌握" style="cursor:pointer;display:flex;align-items:center;"><input type="checkbox"></label>  </div>  <div class="doc-tile-meta">    <span>CO</span><span>·</span><span>约 50 分钟</span>    <span class="doc-badge caution">🚨 1 零考</span><span class="doc-badge warning">⚠️ 2 极少考</span><span class="doc-badge mistake">🔥 19 踩坑</span><a class="doc-badge mistake" href="L07.html#sec-mistakes" style="text-decoration:none;">📕 错题 12</a>  </div></div><div class="doc-tile" data-slug="L08">  <div class="doc-tile-head">    <a class="doc-tile-link" href="L08.html"><span class="nav-code">L08</span> 虚存·多级页表·页面置换</a>    <label title="标记已掌握" style="cursor:pointer;display:flex;align-items:center;"><input type="checkbox"></label>  </div>  <div class="doc-tile-meta">    <span>OS</span><span>·</span><span>约 68 分钟</span>    <span class="doc-badge caution">🚨 1 零考</span><span class="doc-badge warning">⚠️ 4 极少考</span><span class="doc-badge mistake">🔥 6 踩坑</span><a class="doc-badge mistake" href="L08.html#sec-mistakes" style="text-decoration:none;">📕 错题 8</a>  </div></div><div class="doc-tile" data-slug="L09">  <div class="doc-tile-head">    <a class="doc-tile-link" href="L09.html"><span class="nav-code">L09</span> 进程·线程·CPU调度</a>    <label title="标记已掌握" style="cursor:pointer;display:flex;align-items:center;"><input type="checkbox"></label>  </div>  <div class="doc-tile-meta">    <span>OS</span><span>·</span><span>约 59 分钟</span>    <span class="doc-badge caution">🚨 4 零考</span><span class="doc-badge warning">⚠️ 2 极少考</span><span class="doc-badge mistake">🔥 4 踩坑</span><a class="doc-badge mistake" href="L09.html#sec-mistakes" style="text-decoration:none;">📕 错题 6</a>  </div></div><div class="doc-tile" data-slug="L10">  <div class="doc-tile-head">    <a class="doc-tile-link" href="L10.html"><span class="nav-code">L10</span> PV同步互斥与死锁</a>    <label title="标记已掌握" style="cursor:pointer;display:flex;align-items:center;"><input type="checkbox"></label>  </div>  <div class="doc-tile-meta">    <span>OS</span><span>·</span><span>约 35 分钟</span>    <span class="doc-badge warning">⚠️ 3 极少考</span><span class="doc-badge mistake">🔥 5 踩坑</span><a class="doc-badge mistake" href="L10.html#sec-mistakes" style="text-decoration:none;">📕 错题 9</a>  </div></div><div class="doc-tile" data-slug="L11">  <div class="doc-tile-head">    <a class="doc-tile-link" href="L11.html"><span class="nav-code">L11</span> 文件·磁盘·IO与计组总线</a>    <label title="标记已掌握" style="cursor:pointer;display:flex;align-items:center;"><input type="checkbox"></label>  </div>  <div class="doc-tile-meta">    <span>OS</span><span>·</span><span>约 75 分钟</span>    <span class="doc-badge caution">🚨 3 零考</span><span class="doc-badge warning">⚠️ 4 极少考</span><span class="doc-badge mistake">🔥 12 踩坑</span><a class="doc-badge mistake" href="L11.html#sec-mistakes" style="text-decoration:none;">📕 错题 15</a>  </div></div><div class="doc-tile" data-slug="L12">  <div class="doc-tile-head">    <a class="doc-tile-link" href="L12.html"><span class="nav-code">L12</span> 体系结构·物理层·链路层</a>    <label title="标记已掌握" style="cursor:pointer;display:flex;align-items:center;"><input type="checkbox"></label>  </div>  <div class="doc-tile-meta">    <span>CN</span><span>·</span><span>约 99 分钟</span>    <span class="doc-badge caution">🚨 1 零考</span><span class="doc-badge warning">⚠️ 4 极少考</span><span class="doc-badge mistake">🔥 11 踩坑</span><a class="doc-badge mistake" href="L12.html#sec-mistakes" style="text-decoration:none;">📕 错题 16</a>  </div></div><div class="doc-tile" data-slug="L13">  <div class="doc-tile-head">    <a class="doc-tile-link" href="L13.html"><span class="nav-code">L13</span> 网络层·IP·路由·组播移动IP</a>    <label title="标记已掌握" style="cursor:pointer;display:flex;align-items:center;"><input type="checkbox"></label>  </div>  <div class="doc-tile-meta">    <span>CN</span><span>·</span><span>约 64 分钟</span>    <span class="doc-badge caution">🚨 2 零考</span><span class="doc-badge warning">⚠️ 2 极少考</span><span class="doc-badge mistake">🔥 6 踩坑</span><a class="doc-badge mistake" href="L13.html#sec-mistakes" style="text-decoration:none;">📕 错题 8</a>  </div></div><div class="doc-tile" data-slug="L14">  <div class="doc-tile-head">    <a class="doc-tile-link" href="L14.html"><span class="nav-code">L14</span> 传输层·UDP·TCP与拥塞控制</a>    <label title="标记已掌握" style="cursor:pointer;display:flex;align-items:center;"><input type="checkbox"></label>  </div>  <div class="doc-tile-meta">    <span>CN</span><span>·</span><span>约 48 分钟</span>    <span class="doc-badge caution">🚨 1 零考</span><span class="doc-badge warning">⚠️ 1 极少考</span><span class="doc-badge mistake">🔥 4 踩坑</span><a class="doc-badge mistake" href="L14.html#sec-mistakes" style="text-decoration:none;">📕 错题 5</a>  </div></div><div class="doc-tile" data-slug="L15">  <div class="doc-tile-head">    <a class="doc-tile-link" href="L15.html"><span class="nav-code">L15</span> 应用层与408全科统合</a>    <label title="标记已掌握" style="cursor:pointer;display:flex;align-items:center;"><input type="checkbox"></label>  </div>  <div class="doc-tile-meta">    <span>CN</span><span>·</span><span>约 47 分钟</span>    <span class="doc-badge caution">🚨 1 零考</span><span class="doc-badge warning">⚠️ 1 极少考</span><span class="doc-badge mistake">🔥 2 踩坑</span><a class="doc-badge mistake" href="L15.html#sec-mistakes" style="text-decoration:none;">📕 错题 3</a>  </div></div>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="search-backdrop" role="dialog" aria-modal="true" aria-label="全库检索">
+  <div class="search-modal">
+    <div class="search-input-row">
+      <span>🔍</span>
+      <input id="search-input" type="text" placeholder="输入真题号（如 2020 Q46）、考点（如 VIPT / 红黑树 / 零窗口）或关键词…" autocomplete="off">
+      <span class="kbd">ESC</span>
+    </div>
+    <div class="search-tabs">
+      <button type="button" class="pill-btn active" data-search-tab="all">全部结果</button>
+      <button type="button" class="pill-btn" data-search-tab="question">真题锚点</button>
+      <button type="button" class="pill-btn" data-search-tab="mistake">🔥 个人踩坑</button>
+      <button type="button" class="pill-btn" data-search-tab="heading">小节标题</button>
+    </div>
+    <div class="search-results" id="search-results"></div>
+  </div>
+</div>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="图表放大查看">
+  <div class="lightbox-bar">
+    <span class="lightbox-title" id="lightbox-title">图表全屏查看</span>
+    <div class="lightbox-controls">
+      <button type="button" id="lb-zoom-out">−</button>
+      <button type="button" id="lb-zoom-reset"><span id="lightbox-zoom-label">100%</span></button>
+      <button type="button" id="lb-zoom-in">+</button>
+      <button type="button" id="lb-close">✕ 关闭 (Esc)</button>
+    </div>
+  </div>
+  <div class="lightbox-stage" id="lightbox-stage">
+    <div class="lightbox-inner" id="lightbox-inner"></div>
+  </div>
+</div>
+
+<script src="assets/search-index.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
